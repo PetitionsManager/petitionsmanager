@@ -406,6 +406,93 @@ pruefe("erlaubte Tags bleiben unangetastet",
 
 
 # ---------------------------------------------------------------------------
+# 4b. _sichere_url() — eine unzerlegbare Adresse darf nicht WERFEN
+#
+# Anlass (29.11.2026): `urljoin("https://…", "//[")` wirft
+# ValueError('Invalid IPv6 URL'), und der Aufruf stand in _sichere_url
+# ungeschützt. Folge am Change.org-Sprachsweep: 62 von 95 Läufen
+# (13.10.–29.11.) abgebrochen, je bis zu 1.500 Abrufe verworfen — und nicht
+# ein Datensatz fiel aus, sondern der ganze Plattformlauf. Reproduziert an
+# einer echten Petitionsseite mit EINEM eingefügten href="//[".
+#
+# ⚠️ Die Gegenproben sind hier der Kern: „gibt None zurück" allein wäre auch
+# bei einer Funktion erfüllt, die ALLES verwirft — dann hätte die App keine
+# Links mehr. Deshalb steht neben jedem Wurffall ein Fall, der durchkommen
+# MUSS, und einer, der weiter fallen muss (javascript:).
+# ---------------------------------------------------------------------------
+print()
+print("_sichere_url() — unzerlegbare Adressen")
+
+_BASIS = "https://x.test/p/irgendeine-petition"
+
+pruefe("unbalanciertes '[' im Host wirft nicht, sondern verwirft",
+       (core._sichere_url("//[", _BASIS),
+        core._sichere_url("//[::1", _BASIS),
+        core._sichere_url("http://[::1/x", _BASIS)),
+       (None, None, None))
+# Gegenproben: die Funktion darf nicht einfach immer None sagen.
+pruefe("absolute http-Adresse kommt weiter durch",
+       core._sichere_url("https://y.test/z", _BASIS), "https://y.test/z")
+pruefe("relative Adresse wird weiter absolut gemacht",
+       core._sichere_url("/rel", _BASIS), "https://x.test/rel")
+pruefe("javascript: fällt weiter durch die Schemaprüfung",
+       (core._sichere_url("javascript:alert(1)", _BASIS),
+        core._sichere_url("data:text/html,x", _BASIS)),
+       (None, None))
+# Und dasselbe eine Schicht höher, am echten Aufrufweg des Scrapers.
+pruefe("kaputter href: der Link wird ausgepackt, der Text bleibt",
+       sanitiert("<div><p>A <a href='//['>Link</a></p></div>"), "<p>A Link</p>")
+pruefe("kaputtes img-src: das Bild fliegt ganz raus",
+       sanitiert("<div><p>A</p><img src='//['/></div>"), "<p>A</p>")
+pruefe("heiler Link übersteht sanitize_fragment mit href und rel",
+       ('href="https://y.test/z"' in sanitiert(
+            "<div><p><a href='https://y.test/z'>L</a></p></div>"),
+        'rel="noopener"' in sanitiert(
+            "<div><p><a href='https://y.test/z'>L</a></p></div>")),
+       (True, True))
+
+
+# ---------------------------------------------------------------------------
+# 4c. sprachsweep() — das Fenster muss auch bei einem Absturz vermerkt werden
+#
+# Strukturprüfung statt Lauf: der echte Sweep braucht Netz, Bestände und
+# Stunden. Geprüft wird deshalb die EINE Eigenschaft, deren Fehlen den Schaden
+# erzeugt hat — `archiv_mergen` lag hinter der Schleife, also nahm ein
+# Absturz in der Schleife das ganze Fenster mit. Nicht vermerkt heißt beim
+# nächsten Lauf „noch nie angesehen": derselbe Vorrat, derselbe Absturz.
+#
+# ⚠️ Eine Strukturprüfung belegt NICHT, dass das Archiv geschrieben wird —
+# nur, dass der Aufruf im finally-Zweig steht. Die Wirkung belegt der Lauf
+# im Protokoll („Sweep: N von 1500 Kandidaten ohne Archiveintrag").
+# ---------------------------------------------------------------------------
+print()
+print("sprachsweep() — Archivieren liegt im finally")
+
+
+def _archiv_mergen_im_finally() -> bool:
+    quelle = Path(changeorg.__file__).read_text(encoding="utf-8")
+    for knoten in ast.walk(ast.parse(quelle, changeorg.__file__)):
+        if not (isinstance(knoten, ast.FunctionDef)
+                and knoten.name == "sprachsweep"):
+            continue
+        for versuch in ast.walk(knoten):
+            if not isinstance(versuch, ast.Try):
+                continue
+            for zweig in versuch.finalbody:
+                if "archiv_mergen" in ast.unparse(zweig):
+                    return True
+    return False
+
+
+pruefe("archiv_mergen() steht im finally-Zweig von sprachsweep()",
+       _archiv_mergen_im_finally(), True)
+# Negativkontrolle der Prüfung selbst: sie darf nicht für jede Funktion
+# „True" sagen — sonst belegte sie nichts.
+pruefe("Strukturprüfung unterscheidet (run_en hat kein solches finally)",
+       "archiv_mergen" in inspect.getsource(changeorg.run_en), False)
+
+
+# ---------------------------------------------------------------------------
 # 5. CODE_IM_TEXT_RE — Prüfung (f): Quelltext im Petitionstext
 #
 # Die Textbausteine sind ABGELESEN, nicht erfunden: alle „muss greifen"-Fälle

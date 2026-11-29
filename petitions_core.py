@@ -1015,8 +1015,27 @@ def _sichere_url(href, base_url: str, schemata=_ERLAUBTE_LINK_SCHEMATA):
     roh = "".join(c for c in str(href) if c not in "\t\r\n").strip()
     if not roh:
         return None
-    absolut = urljoin(base_url, roh)
-    if urlparse(absolut).scheme.lower() in schemata:
+    # ⚠️⚠️ urljoin()/urlparse() WERFEN bei einer unzerlegbaren Adresse: ein
+    # unbalanciertes '[' im Host (href="//[", "http://[::1/x") ergibt
+    # ValueError('Invalid IPv6 URL'). Das ist kein Sonderfall, sondern
+    # Fremdinhalt, und es stand bis zum 29.11.2026 ungeschützt da — in ALLEN
+    # 17 Aufrufstellen von sanitize_fragment über 11 Scraper. Gemessen am
+    # Change.org-Sprachsweep: 62 von 95 Läufen (13.10.–29.11.2026) starben
+    # daran, und dabei fiel nicht ein Datensatz aus, sondern der GANZE
+    # Plattformlauf — gefangen erst in der Plattform-Schleife, die
+    # „übersprungen, die übrigen Plattformen laufen weiter" meldet und den
+    # Lauf grün lässt. Reproduziert an einer echten Petitionsseite: ein
+    # einziges eingefügtes href="//[" genügt.
+    # ⚠️ Verwerfen ist hier der VERTRAG, keine Notbremse: was kein Parser
+    # zerlegen kann, kann auch kein Browser sinnvoll öffnen — und genau
+    # dafür gibt diese Funktion None zurück. Die Schema-Prüfung darunter
+    # bleibt unberührt, javascript:/data: fallen weiter durch sie.
+    try:
+        absolut = urljoin(base_url, roh)
+        schema = urlparse(absolut).scheme.lower()
+    except ValueError:
+        return None
+    if schema in schemata:
         return absolut
     return None
 
