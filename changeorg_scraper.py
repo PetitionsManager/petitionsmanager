@@ -1143,44 +1143,65 @@ def sprachsweep(args) -> None:
     urteile: dict[str, int] = {}
     fuers_archiv: list[dict] = []
     prog(phase="sweep", current=0, total=len(fenster), message="Sprach-Sweep …")
-    for i, slug in enumerate(fenster, 1):
-        prog(current=i, total=len(fenster), message=slug[:60])
-        url = f"{BASE_URL}/p/{slug}"
+    # ⚠️⚠️ try/finally um die GANZE Schleife (29.11.2026). Vorher lag das
+    # Archivieren hinter ihr, und damit nahm EIN kaputter Kandidat das ganze
+    # Fenster mit: gemessen starben 62 von 95 Läufen (13.10.–29.11.) zwischen
+    # Fensterbeginn und dieser Stelle, je bis zu 1.500 Abrufe, ohne einen
+    # einzigen Vermerk. Das ist ein geschlossener Kreis — nicht vermerkt heißt
+    # beim nächsten Lauf „noch nie angesehen", also wieder dasselbe Fenster.
+    # ⚠️ Ein `except` IN der Schleife würde das NICHT heilen: der Absturz kann
+    # auch nach ihr liegen (für einen der drei nachgerechneten Läufe ist das
+    # nicht ausgeschlossen), und gerettet werden muss der VORRAT, nicht der
+    # Lauf. Der Fehler fliegt deshalb weiter — er gehört gemeldet.
+    try:
+        for i, slug in enumerate(fenster, 1):
+            prog(current=i, total=len(fenster), message=slug[:60])
+            url = f"{BASE_URL}/p/{slug}"
+            try:
+                resp = fetcher.get(url)
+            except Exception as exc:                 # dieselbe Lehre wie oben:
+                core.log(f"  Satz nicht verarbeitbar ({exc!r}): {slug[:60]}")
+                urteile["error"] = urteile.get("error", 0) + 1
+                continue
+            if resp is None or not resp.ok:
+                urteile["error"] = urteile.get("error", 0) + 1
+                continue
+            urteil, befund = sweep_urteil(resp.text)
+            urteile[urteil] = urteile.get(urteil, 0) + 1
+            if urteil == "unklar":
+                # Kein Urteil über die Petition, sondern über unser Auswerten —
+                # gehört NICHT ins Archiv, sonst stünde dort eine Sprache, die
+                # niemand gemessen hat. Der Kandidat kommt nach einer Umdrehung
+                # wieder.
+                continue
+            rec = parse_detail(resp.text, url, urteil) if urteil in ("de", "en") else None
+            eintrag = dict(rec or {})
+            eintrag.setdefault("slug", slug)
+            eintrag.setdefault("url", url)
+            eintrag.setdefault("first_seen", ts)
+            # Die gemessene Sprache steht IMMER drin — auch bei „fremd", wo es
+            # keinen Datensatz gibt. Genau dafür ist das Archiv da.
+            eintrag["lang"] = (befund.split("/")[0] or "") if befund else eintrag.get("lang")
+            if befund and "/" in befund and not eintrag.get("country"):
+                eintrag["country"] = befund.split("/")[-1]
+            fuers_archiv.append(eintrag)
+    finally:
+        # ⚠️⚠️ Das Archivieren selbst noch einmal abgesichert: eine Ausnahme
+        # HIER würde die ursprüngliche ERSETZEN (sie stünde nur noch als
+        # __context__ dahinter) — und damit wäre die Ursache verdeckt, also
+        # genau das Gegenteil des Zwecks.
         try:
-            resp = fetcher.get(url)
-        except Exception as exc:                 # dieselbe Lehre wie oben:
-            core.log(f"  Satz nicht verarbeitbar ({exc!r}): {slug[:60]}")
-            urteile["error"] = urteile.get("error", 0) + 1
-            continue
-        if resp is None or not resp.ok:
-            urteile["error"] = urteile.get("error", 0) + 1
-            continue
-        urteil, befund = sweep_urteil(resp.text)
-        urteile[urteil] = urteile.get(urteil, 0) + 1
-        if urteil == "unklar":
-            # Kein Urteil über die Petition, sondern über unser Auswerten —
-            # gehört NICHT ins Archiv, sonst stünde dort eine Sprache, die
-            # niemand gemessen hat. Der Kandidat kommt nach einer Umdrehung
-            # wieder.
-            continue
-        rec = parse_detail(resp.text, url, urteil) if urteil in ("de", "en") else None
-        eintrag = dict(rec or {})
-        eintrag.setdefault("slug", slug)
-        eintrag.setdefault("url", url)
-        eintrag.setdefault("first_seen", ts)
-        # Die gemessene Sprache steht IMMER drin — auch bei „fremd", wo es
-        # keinen Datensatz gibt. Genau dafür ist das Archiv da.
-        eintrag["lang"] = (befund.split("/")[0] or "") if befund else eintrag.get("lang")
-        if befund and "/" in befund and not eintrag.get("country"):
-            eintrag["country"] = befund.split("/")[-1]
-        fuers_archiv.append(eintrag)
-
-    monate = core.archiv_mergen(PLATFORM.key, fuers_archiv)
-    nicht_vermerkt = max(0, len(fenster) - len(fuers_archiv))
-    # ⚠️ UNBEDINGT, auch bei 0 — siehe Begründung oben am Fenster.
-    log(f"Sweep: {nicht_vermerkt} von {len(fenster)} Kandidaten ohne "
-        f"Archiveintrag (error/unklar); die werden im nächsten Lauf erneut "
-        f"abgerufen. Bleibt die Zahl groß, blockieren sie das Fenster.")
+            monate = core.archiv_mergen(PLATFORM.key, fuers_archiv)
+        except Exception as exc:
+            monate = []
+            core.log(f"  !! Archiv NICHT geschrieben ({exc!r}) – "
+                     f"{len(fuers_archiv)} Kandidat(en) dieses Fensters gehen "
+                     f"verloren und werden erneut abgerufen.")
+        nicht_vermerkt = max(0, len(fenster) - len(fuers_archiv))
+        # ⚠️ UNBEDINGT, auch bei 0 — siehe Begründung oben am Fenster.
+        log(f"Sweep: {nicht_vermerkt} von {len(fenster)} Kandidaten ohne "
+            f"Archiveintrag (error/unklar); die werden im nächsten Lauf erneut "
+            f"abgerufen. Bleibt die Zahl groß, blockieren sie das Fenster.")
     # ⚠️ Der Sweep speichert nur, um `verworfen`/`available` NICHT zu verlieren
     # (save_store baut das _meta bei jedem Schreiben neu auf). Er entdeckt
     # nichts und zählt nichts — jedes Feld, das er hier nicht durchreicht,
