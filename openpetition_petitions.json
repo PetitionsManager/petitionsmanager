@@ -31,14 +31,14 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-11-29T16:49:35-06:00",
+    "generated_at": "2026-11-29T21:07:03-06:00",
     "petition_count": 2950,
-    "available": 1704,
+    "available": 1698,
     "new_petitions_last_run": [],
     "bilanz": {
-      "stand": "2026-11-29T16:49:33-06:00",
-      "gefunden": 1704,
-      "im_bestand": 1704,
+      "stand": "2026-11-29T21:07:00-06:00",
+      "gefunden": 1698,
+      "im_bestand": 1698,
       "unbrauchbar": 0,
       "verworfen": 0,
       "dublette": 0,
@@ -47,7 +47,7 @@
       "offen": 0,
       "offene_beispiele": [],
       "bestand_gesamt": 2950,
-      "bestand_ausserhalb": 1246
+      "bestand_ausserhalb": 1252
     },
     "lauf_verlauf": [
       {
@@ -66,10 +66,27 @@
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
         "neu": 0
+      },
+      {
+        "zeit": "2026-11-29T21:07:00-06:00",
+        "gesamt": 2950,
+        "online": 2950,
+        "offline": 0,
+        "ohne_titel": 0,
+        "platzhalter": 0,
+        "nicht_ausgeliefert": 0,
+        "torsi": 0,
+        "dubletten": 0,
+        "mit_start": 2935,
+        "juengstes_start": "2026-11-27",
+        "mit_code_im_text": 0,
+        "mit_ballast_in_kurzfassung": 0,
+        "herkunft": "lokal_cron",
+        "neu": 0
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-11-29T16:49:33-06:00",
+      "zeit": "2026-11-29T21:07:00-06:00",
       "gesamt": 2950,
       "online": 2950,
       "offline": 0,
