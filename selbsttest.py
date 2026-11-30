@@ -703,6 +703,109 @@ pruefe("die Sperrmeldung selbst bleibt stehen",
 
 
 # ---------------------------------------------------------------------------
+# 5b. entdeckung(abrufe=…) — „Seitenumbau" von „gar nicht angekommen" trennen
+# ---------------------------------------------------------------------------
+# Anlass (30.11.2026): der Wochenbericht meldete für europarl „0 Treffer – Zweig
+# vermutlich ausgefallen (Seitenumbau?)", während dieselbe Adresse von hier
+# HTTP 200 mit 89 DE-Slugs lieferte — am Laufort antwortet die AWS-WAF mit 202.
+# Dieselbe Fehldeutung schon am 16.11.2026 bei foodwatch (vier Zweige, Ursache
+# HTTP 403 auf die Browser-Kennung). Der Melder hatte in beiden Fällen RECHT,
+# nur sein Text zeigte in die falsche Richtung.
+# ⚠️⚠️ Der zweite Fall unten ist der eigentliche Test: dass „Seitenumbau?" in
+# der neuen Lage VERSCHWINDET. Ohne ihn würde ein Text, der beide Sätze trägt,
+# als Erfolg durchgehen — und genau der wäre keine Unterscheidung.
+def entdeckung_befund(gesperrt=False, abrufe=0, abrufe_ok=0, treffer=0):
+    core._TLS.platform = "selbsttest"
+    core.BEFUNDE.pop("selbsttest", None)
+    if gesperrt:
+        core.befund("warnung", core.THEMA_HOST_AUSGELASSEN, "x.test: HTTP 202")
+    core.entdeckung("Testzweig", treffer, erwartet_min=10, name_en="test branch",
+                    abrufe=abrufe, abrufe_ok=abrufe_ok)
+    for b in core.BEFUNDE.get("selbsttest", []):
+        if b["thema"].startswith("Entdeckung"):
+            return b
+    return {"text": "", "text_en": ""}
+
+
+print()
+print("entdeckung(abrufe=…) — unerreichbar ist kein Seitenumbau")
+unerreichbar = entdeckung_befund(abrufe=27, abrufe_ok=0)
+teilweise = entdeckung_befund(abrufe=27, abrufe_ok=3)
+ohne_angabe = entdeckung_befund()
+pruefe("kein Abruf mit 200 → nennt die Quelle unerreichbar",
+       "Quelle unerreichbar, KEIN Seitenumbau" in unerreichbar["text"], True)
+pruefe("kein Abruf mit 200 → die Umbau-VERMUTUNG ist weg",
+       "Seitenumbau?" in unerreichbar["text"], False)
+pruefe("teilweise durchgekommen → Umbau-Vermutung bleibt",
+       "Seitenumbau?" in teilweise["text"], True)
+pruefe("teilweise durchgekommen → Quote steht dabei",
+       "3 von 27 Abrufen lieferten HTTP 200" in teilweise["text"], True)
+# Rückwärtskompatibilität: die 20 nicht verdrahteten Aufrufe (eko, avaaz,
+# foodwatch, wemove, changeorg, …) müssen wörtlich dieselbe Meldung behalten.
+pruefe("ohne Angabe → Text wörtlich der alte",
+       ohne_angabe["text"],
+       "0 Treffer – erwartet mindestens 10. Zweig vermutlich ausgefallen "
+       "(Seitenumbau?).")
+pruefe("gesperrter Host bleibt still, auch mit Abruf-Angabe",
+       entdeckung_befund(gesperrt=True, abrufe=27)["text"], "")
+pruefe("genug Treffer → still, auch wenn kein Abruf 200 war",
+       entdeckung_befund(abrufe=27, abrufe_ok=0, treffer=50)["text"], "")
+# ⚠️⚠️ Schnittstellen-Rechnung, nicht Geschmack: der Wochenbericht schneidet
+# den Text bei 140 Zeichen (wochenbericht.py, _meldungen), Dashboard und
+# CI-Anmerkung bei 200, befund() selbst bei 300. Die UNTERSCHEIDUNG muss vor
+# dem ersten Schnitt stehen — am 8.11.2026 hatte eine Begründung voran die
+# eigentliche Folge aus beiden Vorschauen gedrängt.
+pruefe("die Unterscheidung steht vor dem 140-Zeichen-Schnitt",
+       "KEIN Seitenumbau" in unerreichbar["text"][:140], True)
+pruefe("englische Fassung ebenso",
+       "NOT a page redesign" in unerreichbar["text_en"][:140], True)
+pruefe("Text bleibt unter dem 300-Zeichen-Schnitt von befund()",
+       max(len(unerreichbar["text"]), len(unerreichbar["text_en"])) < 300, True)
+
+# ⚠️⚠️ Und die VERDRAHTUNG, nicht nur der Melder: ohne diesen Fall bliebe die
+# Datei grün, wenn jemand `abrufe=` am Aufruf wegnimmt oder `_suche_land` wieder
+# ein nacktes int zurückgeben lässt. Der Zustand (WAF-202) ist von hier nicht
+# herstellbar — die Challenge kommt nur am Laufort —, deshalb ein Stub.
+class _EntdeckungsFetcher:
+    """Liefert jedem Abruf dieselbe Antwort. ⚠️ 202 ist `ok` (status < 400),
+    aber keine Nutzseite — genau diese Unterscheidung wird hier geprüft."""
+
+    def __init__(self, status: int, text: str):
+        self._a = SimpleNamespace(status_code=status, text=text,
+                                  ok=200 <= status < 400)
+
+    def get(self, url, timeout=None):
+        return self._a
+
+
+def europarl_entdeckung(status, text):
+    core._TLS.platform = "selbsttest"
+    core.BEFUNDE.pop("selbsttest", None)
+    gefunden = europarl.discover_slugs(_EntdeckungsFetcher(status, text))
+    for b in core.BEFUNDE.get("selbsttest", []):
+        if b["thema"].startswith("Entdeckung"):
+            return len(gefunden), b["text"]
+    return len(gefunden), ""
+
+
+_SLUGS = "".join(f'<a href="?petitionNumber={i:04d}%252F2026">x</a>'
+                 for i in range(60))
+waf_n, waf_text = europarl_entdeckung(202, "<html>awswaf challenge</html>")
+gut_n, gut_text = europarl_entdeckung(200, _SLUGS)
+umbau_n, umbau_text = europarl_entdeckung(200, "<html>neu gebaut</html>")
+pruefe("europarl verdrahtet: WAF-202 → 0 gefunden", waf_n, 0)
+pruefe("europarl verdrahtet: WAF-202 → Quelle unerreichbar",
+       "Quelle unerreichbar, KEIN Seitenumbau" in waf_text, True)
+pruefe("europarl verdrahtet: WAF-202 → keine Umbau-Vermutung",
+       "Seitenumbau?" in waf_text, False)
+pruefe("europarl verdrahtet: 200 mit Treffern → still", (gut_n, gut_text), (60, ""))
+pruefe("europarl verdrahtet: 200 ohne Treffer → Umbau-Vermutung mit Quote",
+       "Seitenumbau?" in umbau_text
+       and f"{len(europarl.EU_LAENDER)} von {len(europarl.EU_LAENDER)} Abrufen"
+       in umbau_text, True)
+
+
+# ---------------------------------------------------------------------------
 # 6. felder_gesehen()/felder_melden() — „Neues Feld auf der Quellseite"
 #
 # Warum es das gibt (30.8.2026): ALLE anderen Melder fragen „fehlt etwas?".

@@ -582,15 +582,22 @@ def _mitteilung_anreichern(fetcher: core.Fetcher, rec: dict, slug: str,
 # Entdeckung
 # ----------------------------------------------------------------------------
 def _suche_land(fetcher: core.Fetcher, land: str,
-                found: dict[str, dict]) -> int:
-    """Eine Länder-Suche; ergänzt `found` und gibt die Zahl der Treffer zurück.
+                found: dict[str, dict]) -> tuple[int, bool]:
+    """Eine Länder-Suche; ergänzt `found`. Gibt (neue Treffer, Nutzseite?)
+    zurück — `Nutzseite` heißt: mindestens ein Abruf kam mit HTTP 200 an.
     pageSize wird erhöht, bis keine neuen Treffer mehr kommen."""
     vorher = len(found)
     size = PAGE_SIZE_START
+    nutzseite = False
     while size <= PAGE_SIZE_MAX:
         resp = fetcher.get(LIST_URL.format(land=land, size=size))
         if resp is None or not resp.ok:
             break
+        # ⚠️⚠️ Nicht `resp.ok` als Nutzseiten-Kennzeichen nehmen: `ok` ist
+        # jedes `status < 400`, also auch die **202** der AWS-WAF am Laufort —
+        # genau der Zustand, der hier unterscheidbar werden soll. Verwertbar
+        # ist nur 200. Begründung und Messwerte in core.entdeckung.
+        nutzseite = nutzseite or resp.status_code == 200
         added = treffer = 0
         for m in NUMBER_HREF_RE.finditer(resp.text):
             treffer += 1
@@ -604,7 +611,7 @@ def _suche_land(fetcher: core.Fetcher, land: str,
         if added == 0 or treffer < size:
             break                        # alle Ergebnisse dieses Landes erfasst
         size *= 2
-    return len(found) - vorher
+    return len(found) - vorher, nutzseite
 
 
 def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
@@ -616,8 +623,10 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     prog(phase="discover", current=0, total=len(EU_LAENDER),
          message="Sammle Petitionen …")
     je_land: dict[str, int] = {}
+    nutzseiten = 0
     for i, land in enumerate(EU_LAENDER, 1):
-        je_land[land] = _suche_land(fetcher, land, found)
+        je_land[land], nutzseite = _suche_land(fetcher, land, found)
+        nutzseiten += nutzseite
         prog(current=i, total=len(EU_LAENDER),
              message=f"{land} · {len(found)} Petitionen bisher")
     # Die Aufschlüsselung gehört ins Protokoll: ein Land, das plötzlich 0
@@ -627,7 +636,8 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     if leer:
         log(f"  ohne Treffer: {', '.join(leer)}")
     log(f"Suche: {len(found)} Petitionen aus {len(EU_LAENDER)} Ländern "
-        f"(AVAILABLE).")
+        f"(AVAILABLE). Nutzseiten (HTTP 200): "
+        f"{nutzseiten}/{len(EU_LAENDER)}.")
     # Diese Suche ist die einzige Entdeckung – es gibt keinen zweiten Zweig,
     # der ihren Ausfall auffangen und damit verdecken würde. Heikel ist dabei
     # die Abbruchbedingung oben: greift NUMBER_HREF_RE nach einem Umbau der
@@ -639,9 +649,17 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     # Summe und meldet trotzdem, wenn die Suche reihenweise ausfällt.
     # ⚠️ Eine Gesamtzahl verdeckt den Ausfall EINZELNER Länder; die stehen
     # deshalb oben im Protokoll, Land für Land.
+    # ⚠️⚠️ `abrufe`/`abrufe_ok` trennen „Muster greift nicht mehr" von „gar
+    # nicht angekommen". Anlass ist der Bericht vom 30.11.2026: dort stand
+    # „0 Treffer – Zweig vermutlich ausgefallen (Seitenumbau?)", während von
+    # hier dieselbe Adresse HTTP 200 mit 89 DE-Slugs lieferte — am Laufort
+    # antwortet die WAF mit 202. Die Zeile erscheint überhaupt nur, wenn der
+    # Host NICHT ausgelassen wurde (core.host_gesperrt), die robots.txt war
+    # also lesbar und der Lauf lief weiter.
     core.entdeckung("Länder-Suche (Status AVAILABLE)", len(found),
                     erwartet_min=50,
-                    name_en="per-country search (status AVAILABLE)")
+                    name_en="per-country search (status AVAILABLE)",
+                    abrufe=len(EU_LAENDER), abrufe_ok=nutzseiten)
     return found
 
 

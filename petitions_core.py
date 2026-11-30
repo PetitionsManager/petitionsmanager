@@ -2551,7 +2551,8 @@ def felder_melden(bekannt, plattform_en: str = "") -> set[str]:
 
 
 def entdeckung(name: str, treffer: int, erwartet_min: int = 1,
-               aufgegeben: bool = False, name_en: str = "") -> int:
+               aufgegeben: bool = False, name_en: str = "",
+               abrufe: int = 0, abrufe_ok: int = 0) -> int:
     """Einen Entdeckungszweig zählen und melden, wenn er (fast) leer bleibt.
 
     Genau hier fiel Change.org durch (Fall 1 oben): ein Zweig, der NICHTS mehr
@@ -2565,7 +2566,29 @@ def entdeckung(name: str, treffer: int, erwartet_min: int = 1,
     und eine tägliche Warnung darüber ist bloß Lärm, der die echten Warnungen
     entwertet. Umgekehrt wird die Rückkehr des Zweigs gemeldet: sie ist selten,
     sie ist gute Nachricht, und sie verlangt eine Handlung (Erwartung wieder
-    scharf stellen)."""
+    scharf stellen).
+
+    ``abrufe``/``abrufe_ok`` trennen zwei Lagen, die bis zum 30.11.2026
+    denselben Satz bekamen: „der Zweig findet nichts MEHR" (Seitenumbau — die
+    Seite kommt an, das Muster greift nicht) und „der Zweig kam gar nicht an"
+    (die Quelle antwortet nicht mit Inhalt). Der alte Text behauptete immer das
+    Erste und hat damit zweimal in die falsche Richtung gezeigt:
+      · europarl 30.11.2026 — alle Länder-Suchen beantwortet die AWS-WAF am
+        Laufort mit HTTP 202; von hier gemessen liefert dieselbe Adresse
+        HTTP 200, 369.504 B und 89 Slugs für DE. Umgebaut war nichts.
+      · foodwatch 16.11.2026 — vier Zweige auf einmal „Seitenumbau?", Ursache
+        war HTTP 403 auf die vorgetäuschte Browser-Kennung (siehe
+        foodwatch_scraper, EIGENE Kennung). Umgebaut war ebenfalls nichts.
+    Der Aufrufer zählt in seiner EIGENEN Einheit (bei europarl ein Land, bei
+    einer Listen-API eine Seite) und meldet, wie viele davon eine verwertbare
+    Seite ergaben. ⚠️⚠️ Verwertbar heißt **HTTP 200**, nicht ``resp.ok``:
+    ``ok`` ist jedes ``status < 400``, also auch die 202 der WAF — genau der
+    Fall, um den es hier geht. ⚠️⚠️ Und es ist NICHT am Körper zu erkennen:
+    am 30.11.2026 gemessen stehen „awswaf" und „challenge" auch in der
+    erfolgreichen 200er-Seite (das WAF-JS-SDK ist regulär eingebunden). Wer
+    hier einen Marker im HTML sucht, misst nichts.
+    Ohne die beiden Angaben (``abrufe == 0``) bleibt der Text wörtlich der
+    alte — die 20 noch nicht verdrahteten Aufrufe ändern ihre Meldung nicht."""
     zweig_en = name_en or name
     if aufgegeben:
         if treffer:
@@ -2584,12 +2607,38 @@ def entdeckung(name: str, treffer: int, erwartet_min: int = 1,
     # erwartet mindestens 10") und lieferte damit zweimal dieselbe Auskunft.
     # Die Sperrmeldung bleibt, sie ist die eigentliche.
     if treffer < erwartet_min and not host_gesperrt():
+        # ⚠️⚠️ Die Reihenfolge der Sätze ist gerechnet, nicht gewählt: der
+        # Wochenbericht schneidet den Text bei 140 Zeichen (wochenbericht.py,
+        # _meldungen), Dashboard und CI-Anmerkung bei 200 (:3647). Die
+        # UNTERSCHEIDUNG („Quelle unerreichbar, KEIN Seitenumbau") muss
+        # deshalb vor der Einordnung stehen — am 8.11.2026 hatte eine
+        # Begründung voran die FOLGE aus beiden Vorschauen gedrängt.
+        if abrufe and not abrufe_ok:
+            befund("warnung", f"Entdeckung „{name}“",
+                   f"{treffer} Treffer – 0 von {abrufe} Abrufen kamen mit "
+                   f"HTTP 200: Quelle unerreichbar, KEIN Seitenumbau. Zweig "
+                   f"UNGEPRÜFT, keine frischen Daten von dort. "
+                   f"Der Bestand bleibt unverändert stehen.",
+                   thema_en=f"Discovery “{zweig_en}”",
+                   text_en=f"{treffer} hits – 0 of {abrufe} requests returned "
+                           f"HTTP 200: source unreachable, NOT a page "
+                           f"redesign. Branch UNTESTED, no fresh data from it. "
+                           f"The records stay as they are.")
+            return treffer
+        # Teilweise durchgekommen: dann ist „Seitenumbau?" die richtige
+        # Vermutung — die Quote gehört aber dazu, sonst fehlt sie genau dem,
+        # der den nächsten Lauf vergleicht.
+        quote = (f" {abrufe_ok} von {abrufe} Abrufen lieferten HTTP 200."
+                 if abrufe else "")
+        quote_en = (f" {abrufe_ok} of {abrufe} requests returned HTTP 200."
+                    if abrufe else "")
         befund("warnung", f"Entdeckung „{name}“",
                f"{treffer} Treffer – erwartet mindestens {erwartet_min}. "
-               f"Zweig vermutlich ausgefallen (Seitenumbau?).",
+               f"Zweig vermutlich ausgefallen (Seitenumbau?).{quote}",
                thema_en=f"Discovery “{zweig_en}”",
                text_en=f"{treffer} hits – expected at least {erwartet_min}. "
-                       f"The branch has probably failed (page redesign?).")
+                       f"The branch has probably failed (page redesign?)."
+                       f"{quote_en}")
     return treffer
 
 
