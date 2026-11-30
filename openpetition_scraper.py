@@ -137,10 +137,18 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     found: dict[str, dict] = {}
     prog(phase="discover", current=0, total=0, message="Sammle Petitionen …")
 
+    # ⚠️ Ein Abruf = eine Listenseite; wie viele es werden, entscheidet die
+    # Abbruchbedingung unten erst zur Laufzeit → beim Abrufen hochzählen.
+    # ⚠️⚠️ Nutzseite = HTTP 200, nicht `resp.ok` (jedes status < 400, also
+    # auch die 202 einer Bot-Challenge) — siehe core.entdeckung.
+    abrufe = 0
+    nutzseiten = 0
     page = 1
     while page <= MAX_LIST_PAGES:
         url = LIST_URL if page == 1 else f"{LIST_URL}?seite={page}"
         resp = fetcher.get(url)
+        abrufe += 1
+        nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
         if resp is None or not resp.ok:
             break
         added = 0
@@ -165,7 +173,8 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     # damit auf, während der echte Bestand (die größte deutsche Plattform)
     # dieser Schwelle nie auch nur nahe kommt.
     core.entdeckung("Paginierte Gesamtliste", len(found), erwartet_min=100,
-                    name_en="paginated full list")
+                    name_en="paginated full list",
+                    abrufe=abrufe, abrufe_ok=nutzseiten)
     return found
 
 

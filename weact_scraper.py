@@ -92,13 +92,24 @@ DESC_STOP_WORDS = ("neuigkeiten", "kommentare", "jetzt unterschreiben",
 # ----------------------------------------------------------------------------
 # Entdeckung der Kategorien (bei jedem Lauf live von der Startseite)
 # ----------------------------------------------------------------------------
-def discover_categories(fetcher: core.Fetcher) -> dict[str, str]:
-    """{slug: Anzeigename} aus der Kategorie-Navigation der Startseite.
-    Die Nav-Einträge stecken in <cmpr-tag href="/categories/<slug>">."""
+# ⚠️⚠️ Der Melder für diesen Zweig steht in run() und kommt nicht an `resp`.
+# Die EINE Startseite hier ist die ganze Entdeckung der Kategorie-Navigation —
+# sie ist ein EIGENER Abruf, nicht derselbe wie der in discover_slugs (b).
+# Deshalb gibt die Funktion das Ergebnis des Abrufs MIT zurück: ein
+# Modul-Global hielte denselben Zustand an einer zweiten Stelle, und ein Lauf,
+# der die Funktion überspringt, läse dann den Wert des vorigen.
+def discover_categories(fetcher: core.Fetcher) -> tuple[dict[str, str], int]:
+    """({slug: Anzeigename}, Nutzseiten) aus der Kategorie-Navigation der
+    Startseite. Die Nav-Einträge stecken in <cmpr-tag href="/categories/…">.
+    Die zweite Rückgabe ist 1, wenn die EINE Startseite mit HTTP 200 kam —
+    der Melder in run() braucht sie und kommt nicht an `resp`."""
     resp = fetcher.get(BASE_URL + "/")
+    # ⚠️⚠️ Nutzseite = HTTP 200, nicht `resp.ok` (jedes status < 400, also
+    # auch die 202 einer Bot-Challenge) — Begründung in core.entdeckung.
+    nutzseite = 1 if resp is not None and resp.status_code == 200 else 0
     cats: dict[str, str] = {}
     if not resp or not resp.ok:
-        return cats
+        return cats, nutzseite
     soup = BeautifulSoup(resp.text, "html.parser")
     for el in soup.find_all(href=CATEGORY_HREF_RE):
         m = CATEGORY_HREF_RE.search(el.get("href", ""))
@@ -107,7 +118,7 @@ def discover_categories(fetcher: core.Fetcher) -> dict[str, str]:
         slug = m.group(1)
         label = el.get_text(" ", strip=True) or slug
         cats.setdefault(slug, label)
-    return cats
+    return cats, nutzseite
 
 
 def load_known_categories() -> dict[str, str]:
@@ -183,6 +194,14 @@ def discover_slugs(fetcher: core.Fetcher, category_slugs: list[str]) -> dict[str
     found: dict[str, dict] = {}
     total_steps = len(category_slugs) + 2      # Sitemap + Startseite + je Kategorie
     step = 0
+    # ⚠️ Dieser Zweig holt über DREI Quellenarten, und die Zahl der
+    # Kategorieseiten entsteht erst zur Laufzeit (Paginierung mit Abbruch).
+    # `abrufe` wird deshalb beim Abrufen hochgezählt und nicht aus einer Liste
+    # geschätzt. ⚠️⚠️ Nutzseite = HTTP 200, nicht `resp.ok` (jedes
+    # status < 400, also auch die 202 einer Bot-Challenge) — siehe
+    # core.entdeckung.
+    abrufe = 0
+    nutzseiten = 0
 
     def bump(label: str) -> None:
         nonlocal step
@@ -210,6 +229,8 @@ def discover_slugs(fetcher: core.Fetcher, category_slugs: list[str]) -> dict[str
     # (a) Sitemap – sauberster Weg, falls vorhanden.
     for sm in ("/sitemap.xml", "/petitions/sitemap.xml"):
         resp = fetcher.get(urljoin(BASE_URL, sm))
+        abrufe += 1
+        nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
         if resp and resp.status_code == 200 and "<loc>" in resp.text:
             locs = re.findall(r"<loc>([^<]+)</loc>", resp.text)
             new = 0
@@ -224,6 +245,8 @@ def discover_slugs(fetcher: core.Fetcher, category_slugs: list[str]) -> dict[str
 
     # (b) Startseite.
     resp = fetcher.get(BASE_URL + "/")
+    abrufe += 1
+    nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
     if resp and resp.ok:
         log(f"Startseite: +{harvest(resp.text)} Petitionen.")
     bump("Startseite geprüft")
@@ -235,6 +258,8 @@ def discover_slugs(fetcher: core.Fetcher, category_slugs: list[str]) -> dict[str
         while page <= MAX_LIST_PAGES:
             url = cat_url if page == 1 else f"{cat_url}?{PAGE_PARAM}={page}"
             resp = fetcher.get(url)
+            abrufe += 1
+            nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
             if not resp or not resp.ok:
                 break
             added = harvest(resp.text)
@@ -261,7 +286,8 @@ def discover_slugs(fetcher: core.Fetcher, category_slugs: list[str]) -> dict[str
     # Wette auf den Bestand — einzelne leere Kategorien sind normal.
     core.entdeckung("Sitemap + Startseite + Kategorieseiten", len(found),
                     erwartet_min=200,
-                    name_en="sitemap + home page + category pages")
+                    name_en="sitemap + home page + category pages",
+                    abrufe=abrufe, abrufe_ok=nutzseiten)
     return found
 
 
@@ -644,7 +670,7 @@ def run(args) -> None:
     log("Prüfe Kategorie-Navigation …")
     prog(phase="categories", current=0, total=0, message="Prüfe Kategorien …")
     prev_categories = load_known_categories()
-    live_categories = discover_categories(fetcher)
+    live_categories, navi_ok = discover_categories(fetcher)
     # Der Fallback unten fängt den Ausfall dieses Zweigs auf — und verdeckt ihn
     # damit zugleich: der Lauf geht mit der festen Liste weiter, meldet keinen
     # Fehler und sieht von außen gesund aus. Genau dieses Muster (ein zweiter
@@ -654,8 +680,11 @@ def run(args) -> None:
     # STABILE Struktur ist und nicht mit dem Kampagnenbestand schwankt — so
     # fällt auch der Teilausfall auf, bei dem das Muster nur noch einen Rest
     # der Einträge erkennt.
+    # ⚠️ EIN Abruf (die Startseite in discover_categories) ist hier die ganze
+    # Entdeckung; ob er eine verwertbare Seite ergab, sagt `navi_ok`.
     core.entdeckung("Kategorie-Navigation", len(live_categories),
-                    erwartet_min=10, name_en="category navigation")
+                    erwartet_min=10, name_en="category navigation",
+                    abrufe=1, abrufe_ok=navi_ok)
     if live_categories:
         categories = live_categories
         category_slugs = sorted(categories)

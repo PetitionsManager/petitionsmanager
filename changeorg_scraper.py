@@ -208,11 +208,19 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     resp = fetcher.get(SITEMAP_INDEX)
     maps = (re.findall(r"<loc>([^<]+sitemap-[^<]+)</loc>", resp.text)[:SITEMAP_COUNT]
             if resp is not None and resp.ok else [])
+    # ⚠️⚠️ Nutzseite = HTTP 200, nicht `resp.ok` (das ist jedes status < 400 und
+    # schließt die 202 der Bot-Prüfung ein — genau den Fall, der hier von einem
+    # Seitenumbau zu trennen ist). Begründung und Messwerte in core.entdeckung.
+    # EIN Abruf ist die Index-Datei selbst; dieser Melder zählt, wie viele
+    # Sitemaps der Index nennt, die Monats-Sitemaps darunter hat er nicht im
+    # Blick.
+    ok_index = 1 if resp is not None and resp.status_code == 200 else 0
     # Seit der Themen-Zweig tot ist, hängt die gesamte Entdeckung an den
     # Sitemaps. Fällt auch die aus, findet der Lauf gar nichts mehr — und das
     # darf nicht erst am eingebrochenen Bestand auffallen.
     core.entdeckung("Sitemap-Verzeichnis", len(maps),
-                    name_en="sitemap index")
+                    name_en="sitemap index",
+                    abrufe=1, abrufe_ok=ok_index)
     for j, sm in enumerate(maps, 1):
         r = fetcher.get(sm)
         added = 0
@@ -969,13 +977,25 @@ def discover_en_slugs(fetcher: core.Fetcher,
     """({slug: {}}, neuer_offset) aus einem wandernden Fenster von Ortsseiten."""
     resp = fetcher.get(LOCATION_SITEMAP)
     orte = LOCATION_LOC_RE.findall(resp.text) if (resp and resp.ok) else []
+    # ⚠️⚠️ Nutzseite = HTTP 200, nicht `resp.ok` — siehe core.entdeckung.
+    # EIN Abruf ist die Ortsseiten-Sitemap, und derselbe eine Abruf gehört
+    # BEIDEN Ausgängen darunter: sie melden dieselbe Datei, nur mit anderem
+    # Trefferstand. Die 100 Ortsseiten des Fensters gehören NICHT dazu — die
+    # holt der Lauf erst nach dem Melder, und sie sagen nichts darüber, ob die
+    # Sitemap angekommen ist.
+    ok_sitemap = 1 if resp is not None and resp.status_code == 200 else 0
     if not orte:
         log("  Ortsliste leer – Lauf ohne Entdeckung.")
+        # Genau der Fall, für den die beiden Angaben gebaut sind: die fest
+        # eingetragene 0 entsteht aus ZWEI Lagen — die Sitemap kam an und das
+        # Muster greift nicht (HTTP 200), oder sie kam gar nicht an.
         core.entdeckung("Ortsseiten-Sitemap", 0, erwartet_min=100,
-                        name_en="location sitemap")
+                        name_en="location sitemap",
+                        abrufe=1, abrufe_ok=ok_sitemap)
         return {}, offset
     core.entdeckung("Ortsseiten-Sitemap", len(orte), erwartet_min=100,
-                    name_en="location sitemap")
+                    name_en="location sitemap",
+                    abrufe=1, abrufe_ok=ok_sitemap)
     offset %= len(orte)
     fenster = [orte[(offset + i) % len(orte)] for i in range(EN_ORTE_JE_LAUF)]
     found: dict[str, dict] = {}
@@ -1075,8 +1095,15 @@ def alle_sitemap_slugs(fetcher: core.Fetcher) -> list[str]:
     resp = fetcher.get(SITEMAP_INDEX)
     maps = (re.findall(r"<loc>([^<]+sitemap-[^<]+)</loc>", resp.text)[:SITEMAP_COUNT]
             if resp is not None and resp.ok else [])
+    # ⚠️⚠️ Nutzseite = HTTP 200, nicht `resp.ok` — siehe core.entdeckung. Der
+    # Sweep hat seinen EIGENEN Fetcher (core.Fetcher hat keinen Cache), dieser
+    # Abruf der Index-Datei ist also ein echter eigener, keiner, den der
+    # deutsche Zweig schon bezahlt hat. EIN Abruf = die Index-Datei; die
+    # Monats-Sitemaps in der Schleife darunter zählt kein Melder.
+    ok_index = 1 if resp is not None and resp.status_code == 200 else 0
     core.entdeckung("Sitemap-Verzeichnis (Sweep)", len(maps),
-                    name_en="sitemap index (sweep)")
+                    name_en="sitemap index (sweep)",
+                    abrufe=1, abrufe_ok=ok_index)
     slugs: list[str] = []
     gesehen: set[str] = set()
     for j, sm in enumerate(maps, 1):

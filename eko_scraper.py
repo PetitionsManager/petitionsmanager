@@ -303,8 +303,12 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     sources = ["", *[f"?query={t}" for t in SEARCH_TERMS]]
     total = len(sources)
     prog(phase="discover", current=0, total=total, message="Suche Kampagnen …")
+    nutzseiten = 0
     for i, qs in enumerate(sources, 1):
         resp = fetcher.get(f"{WWW_URL}/de/campaigns{qs}")
+        # ⚠️⚠️ HTTP 200, nicht `resp.ok` — siehe core.entdeckung. Die
+        # Auswertung darunter bleibt bei `resp.ok`, hier wird NUR gezählt.
+        nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
         if resp is not None and resp.ok:
             soup = BeautifulSoup(resp.text, "html.parser")
             # Die Übersicht ist bei eko die Stelle, die WIRKLICH jeden Lauf
@@ -332,8 +336,12 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     # darunter — die Zahl schwankt mit dem Kampagnenbestand, aber dass 26
     # Abfragen zusammen unter 5 Treffer ergeben, ist kein Kampagnenstand mehr,
     # sondern ein Defekt.
+    # ⚠️⚠️ `abrufe`/`abrufe_ok` trennen „das Muster greift nicht mehr" von
+    # „es kam gar nichts an": EIN Abruf ist hier eine Listenseite (Startseite
+    # oder ein Suchbegriff), verwertbar ist sie bei HTTP 200.
     core.entdeckung("Kampagnen-Suche", len(found), erwartet_min=5,
-                    name_en="campaign search")
+                    name_en="campaign search",
+                    abrufe=len(sources), abrufe_ok=nutzseiten)
     return found
 
 
@@ -819,10 +827,15 @@ def discover_en_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     prog(phase="discover", current=0, total=EN_MAX_SEITEN,
          message="Englische Kampagnen …")
     seite = 0
+    nutzseiten = 0
     while seite < EN_MAX_SEITEN:
         seite += 1
         url = EN_LIST_URL if seite == 1 else f"{EN_LIST_URL}/page/{seite}"
         resp = fetcher.get(url)
+        # ⚠️⚠️ HTTP 200, nicht `resp.ok` — siehe core.entdeckung. Vor dem
+        # Abbruch gezählt, denn der Abruf hat stattgefunden; die
+        # Abbruchbedingung darunter bleibt unverändert.
+        nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
         if resp is None or not resp.ok:
             break
         karten = BeautifulSoup(resp.text, "html.parser").select(CARD_SEL)
@@ -838,8 +851,14 @@ def discover_en_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     # Gemessen am 12.8.2026: 30. Die Schwelle liegt bewusst weit darunter — der
     # Bestand schwankt, aber unter 5 ist kein Kampagnenstand mehr, sondern ein
     # Defekt (dieselbe Logik wie im deutschen Zweig).
+    # ⚠️⚠️ `abrufe`/`abrufe_ok` trennen „das Muster greift nicht mehr" von
+    # „es kam gar nichts an": EIN Abruf ist hier eine Listenseite der
+    # Paginierung. `seite` ist dabei genau die Zahl der ABGESETZTEN Abrufe —
+    # die Erhöhung steht VOR dem `fetcher.get`, und beide Abbrüche
+    # (nicht-ok, keine Karten) liegen DAHINTER.
     core.entdeckung("Englische Kampagnen-Liste", len(found), erwartet_min=5,
-                    name_en="English campaign list")
+                    name_en="English campaign list",
+                    abrufe=seite, abrufe_ok=nutzseiten)
     return found
 
 

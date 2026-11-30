@@ -254,8 +254,11 @@ def discover(fetcher: core.Fetcher, lang_code: str = LANG_CODE,
     abfragen = [(r, tf) for r in REGIONS for tf in TIME_FILTERS]
     prog(phase="discover", current=0, total=len(abfragen),
          message=f"Lade Aktionsliste ({sprachname}) …")
+    nutzseiten = 0
     for i, (region, tf) in enumerate(abfragen, 1):
         resp = fetcher.get(_api_url(tf, region, lang_code))
+        # ⚠️⚠️ HTTP 200, nicht `resp.ok` — siehe core.entdeckung.
+        nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
         added = 0
         if resp is not None and resp.ok:
             try:
@@ -288,9 +291,13 @@ def discover(fetcher: core.Fetcher, lang_code: str = LANG_CODE,
     #     schlicht nichts ablesen. Messbar ist nur die Summe.
     # Schwelle: 26 Aktionen gemessen; unter 5 liefern alle sechs Abfragen
     # zusammen fast nichts, und das ist kein Aktionsstand mehr.
+    # ⚠️ EIN Abruf = EINE Kombination (Region × Zeitstufe) aus `abfragen`; die
+    # Schleife läuft ohne `break` durch, len(abfragen) ist also die Zahl der
+    # tatsächlich gemachten Abrufe.
     core.entdeckung("Aktionslisten (Region × Zeitstufe)", len(found),
                     erwartet_min=5,
-                    name_en="action lists (region × time filter)")
+                    name_en="action lists (region × time filter)",
+                    abrufe=len(abfragen), abrufe_ok=nutzseiten)
     return found
 
 

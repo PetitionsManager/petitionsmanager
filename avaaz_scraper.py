@@ -317,8 +317,23 @@ def discover_slugs(fetcher: core.Fetcher,
     prog(phase="discover", current=0, total=len(sources),
          message="Sammle Petitionen …")
 
+    # ⚠️⚠️ Zwei Zähler, weil es zwei Melder sind: die Petitionen kommen aus
+    # ALLEN vier Quellen, die Kampagnen nur aus den HTML-Seiten (CAMP_RE läuft
+    # ausschließlich im html-Zweig unten — die JSON-Feeds führen sie nicht).
+    # Nutzseite = HTTP 200, nicht `resp.ok`: `ok` ist jedes status < 400 und
+    # schließt die 202 der Bot-Challenges ein, also genau den Fall, den
+    # core.entdeckung unterscheiden soll.
+    nutzseiten = 0
+    html_abrufe = 0
+    html_ok = 0
+
     for i, (label, url, kind) in enumerate(sources, 1):
         resp = fetcher.get(url)
+        brauchbar = 1 if resp is not None and resp.status_code == 200 else 0
+        nutzseiten += brauchbar
+        if kind != "json":
+            html_abrufe += 1
+            html_ok += brauchbar
         added = 0
         if resp is not None and resp.ok:
             if kind == "json":
@@ -365,12 +380,18 @@ def discover_slugs(fetcher: core.Fetcher,
     # zählt, ist der Sprung auf null.
     core.entdeckung("Petitions-Quellen", len(found),
                     aufgegeben=sprache in KEINE_PETITIONEN,
-                    name_en="petition sources")
+                    name_en="petition sources",
+                    abrufe=len(sources), abrufe_ok=nutzseiten)
     # Die Kampagnen hängen an EINER Quelle (nur die Startseite verlinkt sie) –
     # der Zweig kann still verschwinden, ohne dass die Petitionen es zeigen.
+    # ⚠️ Deshalb hier NICHT len(sources): für diesen Melder sind nur die
+    # HTML-Abrufe die Entdeckung. Fielen die beiden aus, während die JSON-Feeds
+    # weiter antworten, stünde sonst eine Quote da, die diesen Zweig als
+    # „teilweise durchgekommen" ausweist, obwohl er gar nichts gesehen hat.
     core.entdeckung("Avaaz-eigene Kampagnen", len(campaigns),
                     aufgegeben=sprache in KEINE_KAMPAGNEN,
-                    name_en="Avaaz’s own campaigns")
+                    name_en="Avaaz’s own campaigns",
+                    abrufe=html_abrufe, abrufe_ok=html_ok)
     return found, campaigns
 
 

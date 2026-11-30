@@ -200,8 +200,17 @@ def run(args) -> None:
     seen: set[str] = set()
     verworfen = 0
     offset, total_count, page = 0, None, 0
+    # ⚠️⚠️ EIN Abruf = EINE API-Seite, hochgezählt statt geschätzt: `page`
+    # taugt dafür nicht, es wird erst NACH dem Verarbeiten erhöht und zählt
+    # damit die abgebrochene Seite nicht mit — gerade sie ist hier die
+    # Auskunft. Nutzseite = HTTP 200, nicht `resp.ok` (jedes status < 400,
+    # also auch die 202 einer Bot-Challenge) — siehe core.entdeckung.
+    api_abrufe = 0
+    nutzseiten = 0
     while page < MAX_API_PAGES:
         resp = fetcher.get(API_URL.format(limit=API_LIMIT, offset=offset))
+        api_abrufe += 1
+        nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
         if resp is None or not resp.ok:
             break
         try:
@@ -270,7 +279,8 @@ def run(args) -> None:
     if not args.limit:
         core.entdeckung("Listen-API (/api/v2/posts/initiatives)", len(seen),
                         erwartet_min=250,
-                        name_en="list API (/api/v2/posts/initiatives)")
+                        name_en="list API (/api/v2/posts/initiatives)",
+                        abrufe=api_abrufe, abrufe_ok=nutzseiten)
 
     # Bekannte Einträge, die nicht mehr im API auftauchen → direkt prüfen.
     missing = [s for s in store if s not in seen]

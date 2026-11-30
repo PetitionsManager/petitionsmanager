@@ -148,8 +148,19 @@ def discover_slugs(fetcher: core.Fetcher, status: int = 2) -> dict[str, dict]:
     prog(phase="discover", current=0, total=0,
          message=f"Sammle Petitionen {label} …")
     page = 0
+    # ⚠️ Beide Zähler sind FUNKTIONSLOKAL und gehören damit zu genau dem
+    # Melder dieses Aufrufs: discover_slugs() läuft je Status einmal
+    # (--backfill ruft status.3 und status.4, der Tageslauf status.2), und
+    # jeder Lauf bekommt unten seinen eigenen core.entdeckung-Zweig.
+    # Gezählt werden die LISTENABRUFE; der Cookie-Abruf von Schritt 1 ist
+    # kein Entdeckungsabruf und sein Ergebnis wird nicht ausgewertet.
+    listenabrufe = 0
+    nutzseiten = 0
     while page < MAX_LIST_PAGES:
         resp = fetcher.get(FRAGMENT.format(status=status, page=page))
+        listenabrufe += 1
+        # ⚠️⚠️ HTTP 200, nicht `resp.ok` — siehe core.entdeckung.
+        nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
         if resp is None or not resp.ok:
             break
         soup = BeautifulSoup(resp.text, "html.parser")
@@ -202,7 +213,8 @@ def discover_slugs(fetcher: core.Fetcher, status: int = 2) -> dict[str, dict]:
     # sinnlos, ihre Größenordnungen liegen um Faktor 100 auseinander.
     core.entdeckung(f"Liste {label}", len(found),
                     erwartet_min=ERWARTET_MIN[status],
-                    name_en=f"list {PHASEN_EN[status]}")
+                    name_en=f"list {PHASEN_EN[status]}",
+                    abrufe=listenabrufe, abrufe_ok=nutzseiten)
     return found
 
 

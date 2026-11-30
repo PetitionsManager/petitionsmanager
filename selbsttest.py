@@ -866,6 +866,116 @@ pruefe("foodwatch run_zweig: jeder Zweig hat mindestens eine Listenadresse",
 
 
 # ---------------------------------------------------------------------------
+# 5c. Die Verdrahtung in ALLEN Scrapern — statisch über den Syntaxbaum
+# ---------------------------------------------------------------------------
+# ⚠️⚠️ Diese eine Prüfung ersetzt 21 einzelne: sie findet auch einen NEUEN
+# Entdeckungszweig, den jemand morgen ohne die Angabe anlegt — und genau der
+# bekäme dann wieder „Seitenumbau?" für eine Quelle, die gar nicht antwortet.
+# Die Ausnahme ist nicht gelistet, sondern ABGELEITET: bei `aufgegeben=True`
+# kehrt core.entdeckung zurück, bevor sie `abrufe` liest (die Null ist dort der
+# gewollte Normalfall) — eine Angabe wäre toter Code. Eine Namensliste würde
+# dagegen veralten, sobald ein Zweig umbenannt wird.
+def entdeckungs_aufrufe():
+    for pfad in sorted(glob.glob("*_scraper.py")):
+        baum = ast.parse(Path(pfad).read_text(encoding="utf-8"))
+        for knoten in ast.walk(baum):
+            if (isinstance(knoten, ast.Call)
+                    and isinstance(knoten.func, ast.Attribute)
+                    and knoten.func.attr == "entdeckung"):
+                erstes = knoten.args[0] if knoten.args else None
+                # ⚠️⚠️ Nicht „trägt den Namen aufgegeben", sondern „trägt dort
+                # die LITERALE True": avaaz übergibt
+                # `aufgegeben=sprache in KEINE_PETITIONEN`, also einen Wert,
+                # der zur Laufzeit meist False ist — dort WIRD `abrufe`
+                # gelesen, und eine Ausnahme über den Namen hätte zwei echte
+                # Zweige stillschweigend freigestellt. Gefunden hat das diese
+                # Prüfung selbst, beim ersten Lauf.
+                aufg = next((k.value for k in knoten.keywords
+                             if k.arg == "aufgegeben"), None)
+                yield {
+                    "ort": f"{pfad}:{knoten.lineno}",
+                    "name": (erstes.value
+                             if isinstance(erstes, ast.Constant) else "<f-string>"),
+                    "kw": {k.arg for k in knoten.keywords},
+                    "immer_aufgegeben": (isinstance(aufg, ast.Constant)
+                                         and aufg.value is True),
+                }
+
+
+alle_aufrufe = list(entdeckungs_aufrufe())
+ohne_angabe = [a for a in alle_aufrufe
+               if not a["immer_aufgegeben"]
+               and not {"abrufe", "abrufe_ok"} <= a["kw"]]
+print()
+print("entdeckung(abrufe=…) — Verdrahtung über alle Scraper")
+# Positivkontrolle: findet der Syntaxbaum-Lauf zu wenige Aufrufe, ist ER kaputt
+# und nicht der Code — dann wäre „0 unverdrahtete" eine Aussage über nichts.
+pruefe("der Syntaxbaum findet die Aufrufe überhaupt (Sollwert ≥ 21)",
+       len(alle_aufrufe) >= 21, True)
+pruefe("jeder Aufruf trägt abrufe= UND abrufe_ok=",
+       [a["ort"] for a in ohne_angabe], [])
+pruefe("die Ausnahme ist genau der dauerhaft aufgegebene Zweig",
+       sorted(a["name"] for a in alle_aufrufe if a["immer_aufgegeben"]),
+       ["Themenseiten (trendingTopics)"])
+# Gegenprobe zur Ausnahme: ein `aufgegeben=`, das erst zur Laufzeit entschieden
+# wird, darf NICHT freistellen — sonst wäre die Prüfung oben zahnlos.
+pruefe("bedingtes aufgegeben= stellt nicht frei",
+       sorted(a["name"] for a in alle_aufrufe
+              if "aufgegeben" in a["kw"] and not a["immer_aufgegeben"]),
+       ["Avaaz-eigene Kampagnen", "Petitions-Quellen"])
+# Negativkontrolle des Musters: ein erfundener Attributname darf NICHTS treffen.
+pruefe("Negativkontrolle: Muster trifft nicht alles",
+       len([k for p in sorted(glob.glob("*_scraper.py"))
+            for k in ast.walk(ast.parse(Path(p).read_text(encoding="utf-8")))
+            if isinstance(k, ast.Call) and isinstance(k.func, ast.Attribute)
+            and k.func.attr == "entdeckunx"]), 0)
+
+# …und im LAUF, mit Stub: acht der verdrahteten Zweige über alle vier
+# Zählarten (feste Quellenliste, hochgezählt, Paginierung, zwei Zähler in einer
+# Schleife). ⚠️ Der Stub antwortet mit 202 — `ok` ist dann True, `status_code`
+# aber nicht 200: fiele ein Zweig auf `resp.ok` zurück, stünde hier „HTTP 200
+# bei n von n" statt „unerreichbar".
+import avaaz_scraper as _av                                      # noqa: E402
+import bundestag_scraper as _bt                                  # noqa: E402
+import openpetition_scraper as _op                               # noqa: E402
+import threefifty_scraper as _tf                                 # noqa: E402
+import weact_scraper as _wa                                      # noqa: E402
+
+for marke, fn, args, soll in (
+        ("openpetition (Paginierung)", _op.discover_slugs, (), "0 von 1 Abruf"),
+        ("eko de (26 Quellen)", _eko.discover_slugs, (), "0 von 26 Abrufen"),
+        ("eko en (Paginierung)", _eko.discover_en_slugs, (), "0 von 1 Abruf"),
+        ("bundestag (Fragment)", _bt.discover_slugs, (), "0 von 1 Abruf"),
+        ("threefifty (Region × Zeit)", _tf.discover, (), "0 von 6 Abrufen"),
+        ("weact (Sitemap + Seiten)", _wa.discover_slugs, ([],), "0 von 3 Abrufen"),
+):
+    core._TLS.platform = "selbsttest"
+    core.BEFUNDE.pop("selbsttest", None)
+    fn(_EntdeckungsFetcher(202, "<html>challenge</html>"), *args)
+    texte = [b["text"] for b in core.BEFUNDE.get("selbsttest", [])
+             if b["thema"].startswith("Entdeckung")]
+    pruefe(f"{marke} → unerreichbar, {soll}",
+           bool(texte) and all(soll in t and "Seitenumbau?" not in t
+                               for t in texte), True)
+
+# avaaz ist der Fall mit ZWEI Zählern in EINER Schleife: alle vier Quellen für
+# die Petitionen, nur die zwei HTML-Seiten für die Kampagnen. Eine gemeinsame
+# Zahl würde den Kampagnen-Zweig als „teilweise durchgekommen" ausweisen,
+# obwohl er nichts gesehen hat.
+core._TLS.platform = "selbsttest"
+core.BEFUNDE.pop("selbsttest", None)
+_av.discover_slugs(_EntdeckungsFetcher(202, '{"data":[]}'))
+avaaz_texte = {b["thema"]: b["text"] for b in core.BEFUNDE.get("selbsttest", [])
+               if b["thema"].startswith("Entdeckung")}
+pruefe("avaaz: Petitionen zählen alle vier Quellen",
+       "0 von 4 Abrufen"
+       in avaaz_texte.get("Entdeckung „Petitions-Quellen“", ""), True)
+pruefe("avaaz: Kampagnen zählen nur die zwei HTML-Seiten",
+       "0 von 2 Abrufen"
+       in avaaz_texte.get("Entdeckung „Avaaz-eigene Kampagnen“", ""), True)
+
+
+# ---------------------------------------------------------------------------
 # 6. felder_gesehen()/felder_melden() — „Neues Feld auf der Quellseite"
 #
 # Warum es das gibt (30.8.2026): ALLE anderen Melder fragen „fehlt etwas?".
