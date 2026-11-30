@@ -739,7 +739,16 @@ pruefe("kein Abruf mit 200 → die Umbau-VERMUTUNG ist weg",
 pruefe("teilweise durchgekommen → Umbau-Vermutung bleibt",
        "Seitenumbau?" in teilweise["text"], True)
 pruefe("teilweise durchgekommen → Quote steht dabei",
-       "3 von 27 Abrufen lieferten HTTP 200" in teilweise["text"], True)
+       "HTTP 200 bei 3 von 27 Abrufen" in teilweise["text"], True)
+# ⚠️ Einzahl: foodwatch hat Zweige mit genau EINEM Abruf. „0 von 1 Abrufen"
+# wäre falsches Deutsch in einer Zeile, die der User im Bericht liest.
+einzeln = entdeckung_befund(abrufe=1, abrufe_ok=0)
+pruefe("ein einzelner Abruf → Einzahl im Text",
+       "0 von 1 Abruf mit HTTP 200" in einzeln["text"], True)
+pruefe("ein einzelner Abruf → keine Mehrzahl stehengeblieben",
+       "1 Abrufen" in einzeln["text"], False)
+pruefe("ein einzelner Abruf → Einzahl auch englisch",
+       "0 of 1 request returned" in einzeln["text_en"], True)
 # Rückwärtskompatibilität: die 20 nicht verdrahteten Aufrufe (eko, avaaz,
 # foodwatch, wemove, changeorg, …) müssen wörtlich dieselbe Meldung behalten.
 pruefe("ohne Angabe → Text wörtlich der alte",
@@ -803,6 +812,57 @@ pruefe("europarl verdrahtet: 200 ohne Treffer → Umbau-Vermutung mit Quote",
        "Seitenumbau?" in umbau_text
        and f"{len(europarl.EU_LAENDER)} von {len(europarl.EU_LAENDER)} Abrufen"
        in umbau_text, True)
+
+# Dieselbe Verdrahtung bei den zwei anderen Plattformen, deren Quellen am
+# Laufort wegbrechen. ⚠️ Die Zahlen sind hier KLEIN (foodwatch 1 Abruf je
+# Zweig, wemove 2) — genau deshalb stehen sie dabei: die Einzahl-Fassung des
+# Textes greift nur hier, und ein vertauschtes `abrufe=` fiele sonst nicht auf.
+import wemove_scraper as _wm                                      # noqa: E402
+
+
+def befunde_von(fn, status, text, *a, **kw):
+    core._TLS.platform = "selbsttest"
+    core.BEFUNDE.pop("selbsttest", None)
+    fn(_EntdeckungsFetcher(status, text), *a, **kw)
+    return {b["thema"]: b["text"] for b in core.BEFUNDE.get("selbsttest", [])
+            if b["thema"].startswith("Entdeckung")}
+
+
+# foodwatch, 403 — der echte Fall vom 16.11.2026: beide Länderzweige melden,
+# jeder mit genau EINEM Abruf.
+fw = befunde_von(_fw.discover_slugs, 403, "<html>nginx</html>")
+pruefe("foodwatch verdrahtet: beide Zweige melden",
+       sorted(fw), ["Entdeckung „Mitmachen-Übersicht“",
+                    "Entdeckung „Österreich-Petitionsliste“"])
+pruefe("foodwatch verdrahtet: 403 → unerreichbar, Einzahl",
+       all("0 von 1 Abruf mit HTTP 200" in t and "Seitenumbau?" not in t
+           for t in fw.values()), True)
+# Gegenprobe: 200 ohne Treffer ist bei foodwatch WIRKLICH ein Umbau-Verdacht.
+fw200 = befunde_von(_fw.discover_slugs, 200, "<html>neu gebaut</html>")
+pruefe("foodwatch: 200 ohne Treffer → Umbau-Vermutung mit Quote",
+       all("Seitenumbau?" in t and "HTTP 200 bei 1 von 1 Abruf" in t
+           for t in fw200.values()), True)
+
+# wemove, 202 — die Bot-Challenge von action.wemove.eu, zwei Quellen je Zweig.
+wm = befunde_von(_wm.discover_slugs, 202, "<html>challenge</html>")
+pruefe("wemove verdrahtet: 202 → unerreichbar, 0 von 2",
+       "0 von 2 Abrufen mit HTTP 200"
+       in wm.get("Entdeckung „Startseite + Kampagnen-Übersicht“", ""), True)
+wm_lang = befunde_von(_wm.discover_sprache_slugs, 202, "<html>challenge</html>",
+                      "it")
+pruefe("wemove verdrahtet: auch der Sprachzweig",
+       "0 von 2 Abrufen mit HTTP 200"
+       in wm_lang.get("Entdeckung „Startseite + Kampagnen-Übersicht (it)“", ""),
+       True)
+
+# Der dritte foodwatch-Zweig (run_zweig für fr/nl) braucht Store und args und
+# ist hier nicht fahrbar. Statt ihn auszulassen, die zwei Eigenschaften, an
+# denen er scheitern würde: die Angabe steht am Aufruf, und `abrufe` kann nicht
+# 0 werden — bei `abrufe=0` fiele er stumm auf den alten Text zurück.
+pruefe("foodwatch run_zweig: Angabe steht am Aufruf",
+       "abrufe=len(z[\"liste\"])" in inspect.getsource(_fw.run_zweig), True)
+pruefe("foodwatch run_zweig: jeder Zweig hat mindestens eine Listenadresse",
+       sorted(k for k, z in _fw.ZWEIGE.items() if not z["liste"]), [])
 
 
 # ---------------------------------------------------------------------------

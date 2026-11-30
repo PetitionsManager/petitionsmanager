@@ -157,6 +157,11 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     found: dict[str, dict] = {}
     prog(phase="discover", current=0, total=1, message="Lade Übersicht …")
     resp = fetcher.get(LIST_URL)
+    # ⚠️⚠️ Nutzseite = HTTP 200, nicht `resp.ok` (das ist jedes status < 400).
+    # Begründung und Messwerte in core.entdeckung; der Anlass steht genau hier
+    # in der Kennungs-Erklärung oben: am 16.11.2026 meldeten alle vier Zweige
+    # „Seitenumbau?", während die Quelle mit 403 antwortete.
+    ok_de = 1 if resp is not None and resp.status_code == 200 else 0
     if resp is not None and resp.ok:
         for m in ACTION_HREF_RE.finditer(resp.text):
             slug = m.group(1).rsplit("/", 1)[-1]
@@ -171,7 +176,8 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     # aber den realistischen Teilausfall: nach einem Markup-Umbau passt das
     # Muster nur noch auf einzelne Treffer statt auf alle.
     core.entdeckung("Mitmachen-Übersicht", len(found), erwartet_min=3,
-                    name_en="campaign overview page")
+                    name_en="campaign overview page",
+                    abrufe=1, abrufe_ok=ok_de)
 
     # ---- Österreich (4.9.2026) ---------------------------------------------
     # ⚠️ EIGENE Meldung, nicht in die deutsche Zahl eingerechnet: sonst
@@ -180,6 +186,7 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     # Schwelle würde anschlagen.
     at_gefunden: dict[str, dict] = {}
     resp_at = fetcher.get(AT_LIST_URL)
+    ok_at = 1 if resp_at is not None and resp_at.status_code == 200 else 0
     if resp_at is not None and resp_at.ok:
         for m in AT_ACTION_HREF_RE.finditer(resp_at.text):
             slug = m.group(1).rsplit("/", 1)[-1]
@@ -188,7 +195,8 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     # tief genug für normales Auslaufen von Kampagnen, fängt aber den
     # Markup-Umbau, nach dem das Muster nur noch einzeln greift.
     core.entdeckung("Österreich-Petitionsliste", len(at_gefunden),
-                    erwartet_min=3, name_en="Austrian petition list")
+                    erwartet_min=3, name_en="Austrian petition list",
+                    abrufe=1, abrufe_ok=ok_at)
     log(f"Österreich: {len(at_gefunden)} Aktionen gefunden.")
     found.update(at_gefunden)
     return found
@@ -838,12 +846,16 @@ def run_zweig(args, lang: str) -> None:
 
     # ---- Entdeckung
     pfade: set[str] = set()
+    nutzseiten = 0
     for url in z["liste"]:
         resp = fetcher.get(url)
+        # ⚠️⚠️ HTTP 200, nicht `resp.ok` — siehe core.entdeckung.
+        nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
         if resp is not None and resp.ok:
             pfade |= {m.group(1) for m in z["href"].finditer(resp.text)}
     core.entdeckung(f"foodwatch {lang}", len(pfade), erwartet_min=z["min"],
-                    name_en=f"foodwatch {lang} action list")
+                    name_en=f"foodwatch {lang} action list",
+                    abrufe=len(z["liste"]), abrufe_ok=nutzseiten)
     # ⚠️⚠️ `pfade` sind ganze PFADE (/kampagnen/x/petition-y), der Bestand legt
     # aber unter dem letzten Wegstück ab — siehe `slug = …rsplit("/", 1)[-1]`
     # in der Schleife unten. Die Bilanz ist ein Mengenschnitt gegen den

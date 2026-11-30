@@ -2588,7 +2588,9 @@ def entdeckung(name: str, treffer: int, erwartet_min: int = 1,
     erfolgreichen 200er-Seite (das WAF-JS-SDK ist regulär eingebunden). Wer
     hier einen Marker im HTML sucht, misst nichts.
     Ohne die beiden Angaben (``abrufe == 0``) bleibt der Text wörtlich der
-    alte — die 20 noch nicht verdrahteten Aufrufe ändern ihre Meldung nicht."""
+    alte — die 15 noch nicht verdrahteten Aufrufe ändern ihre Meldung nicht.
+    Verdrahtet sind die 6, deren Quellen am Laufort wegbrechen: europarl (1),
+    foodwatch (3), wemove (2)."""
     zweig_en = name_en or name
     if aufgegeben:
         if treffer:
@@ -2613,14 +2615,21 @@ def entdeckung(name: str, treffer: int, erwartet_min: int = 1,
         # UNTERSCHEIDUNG („Quelle unerreichbar, KEIN Seitenumbau") muss
         # deshalb vor der Einordnung stehen — am 8.11.2026 hatte eine
         # Begründung voran die FOLGE aus beiden Vorschauen gedrängt.
+        # ⚠️ Einzahl ist hier KEINE Kosmetik: foodwatch hat Zweige mit genau
+        # EINEM Abruf (die Mitmachen-Übersicht ist die ganze Entdeckung), und
+        # „0 von 1 Abrufen" wäre falsches Deutsch in einer Zeile, die der User
+        # im Wochenbericht liest. Verbfreie Fügung, damit auch die Zahl davor
+        # („0 von …") keine Beugung erzwingt.
+        wort = "Abruf" if abrufe == 1 else "Abrufen"
+        wort_en = "request" if abrufe == 1 else "requests"
         if abrufe and not abrufe_ok:
             befund("warnung", f"Entdeckung „{name}“",
-                   f"{treffer} Treffer – 0 von {abrufe} Abrufen kamen mit "
+                   f"{treffer} Treffer, aber 0 von {abrufe} {wort} mit "
                    f"HTTP 200: Quelle unerreichbar, KEIN Seitenumbau. Zweig "
                    f"UNGEPRÜFT, keine frischen Daten von dort. "
                    f"Der Bestand bleibt unverändert stehen.",
                    thema_en=f"Discovery “{zweig_en}”",
-                   text_en=f"{treffer} hits – 0 of {abrufe} requests returned "
+                   text_en=f"{treffer} hits – 0 of {abrufe} {wort_en} returned "
                            f"HTTP 200: source unreachable, NOT a page "
                            f"redesign. Branch UNTESTED, no fresh data from it. "
                            f"The records stay as they are.")
@@ -2628,9 +2637,9 @@ def entdeckung(name: str, treffer: int, erwartet_min: int = 1,
         # Teilweise durchgekommen: dann ist „Seitenumbau?" die richtige
         # Vermutung — die Quote gehört aber dazu, sonst fehlt sie genau dem,
         # der den nächsten Lauf vergleicht.
-        quote = (f" {abrufe_ok} von {abrufe} Abrufen lieferten HTTP 200."
+        quote = (f" HTTP 200 bei {abrufe_ok} von {abrufe} {wort}."
                  if abrufe else "")
-        quote_en = (f" {abrufe_ok} of {abrufe} requests returned HTTP 200."
+        quote_en = (f" {abrufe_ok} of {abrufe} {wort_en} returned HTTP 200."
                     if abrufe else "")
         befund("warnung", f"Entdeckung „{name}“",
                f"{treffer} Treffer – erwartet mindestens {erwartet_min}. "

@@ -150,8 +150,14 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
                ("Kampagnen", f"{WWW_URL}/de/campaigns")]
     prog(phase="discover", current=0, total=len(sources),
          message="Sammle Kampagnen …")
+    nutzseiten = 0
     for i, (label, url) in enumerate(sources, 1):
         resp = fetcher.get(url)
+        # ⚠️⚠️ Nutzseite = HTTP 200, nicht `resp.ok` (jedes status < 400).
+        # `action.wemove.eu` antwortet aus dem Rechenzentrum mit 202
+        # (Bot-Challenge) — genau die Lage, die „Seitenumbau?" nicht ist.
+        # Begründung und Messwerte in core.entdeckung.
+        nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
         added = 0
         if resp is not None and resp.ok:
             for m in SIGN_HREF_RE.finditer(resp.text):
@@ -172,7 +178,8 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     # und meldet damit erst, wenn BEIDE Listen nichts mehr hergeben.
     core.entdeckung("Startseite + Kampagnen-Übersicht", len(found),
                     erwartet_min=25,
-                    name_en="home page + campaign overview")
+                    name_en="home page + campaign overview",
+                    abrufe=len(sources), abrufe_ok=nutzseiten)
     return found
 
 
@@ -746,8 +753,13 @@ def discover_sprache_slugs(fetcher: core.Fetcher, lang: str) -> dict[str, dict]:
                (f"Kampagnen ({lang})", f"{WWW_URL}/{lang}/campaigns")]
     prog(phase="discover", current=0, total=len(sources),
          message=f"Sammle Kampagnen ({lang}) …")
+    nutzseiten = 0
     for i, (label, url) in enumerate(sources, 1):
         resp = fetcher.get(url)
+        # ⚠️⚠️ HTTP 200, nicht `resp.ok` — siehe core.entdeckung. Gerade die
+        # Sprachzweige treffen das 202-Fenster: welche gesperrt sind, ist eine
+        # Funktion der Rundlaufposition, nicht des Zweigs.
+        nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
         added = 0
         if resp is not None and resp.ok:
             for m in SIGN_HREF_RE.finditer(resp.text):
@@ -768,7 +780,8 @@ def discover_sprache_slugs(fetcher: core.Fetcher, lang: str) -> dict[str, dict]:
     # gehört sie je Sprache nachgezogen.
     core.entdeckung(f"Startseite + Kampagnen-Übersicht ({lang})", len(found),
                     erwartet_min=25,
-                    name_en=f"home page + campaign overview ({lang})")
+                    name_en=f"home page + campaign overview ({lang})",
+                    abrufe=len(sources), abrufe_ok=nutzseiten)
     return found
 
 
