@@ -31,14 +31,17 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-01T18:24:40-06:00",
-    "petition_count": 1996,
-    "available": 1932,
-    "new_petitions_last_run": [],
+    "generated_at": "2026-12-02T07:44:39-06:00",
+    "petition_count": 1998,
+    "available": 1934,
+    "new_petitions_last_run": [
+      "2068-2026",
+      "2069-2026"
+    ],
     "bilanz": {
-      "stand": "2026-12-01T18:24:40-06:00",
-      "gefunden": 1932,
-      "im_bestand": 1932,
+      "stand": "2026-12-02T07:44:39-06:00",
+      "gefunden": 1934,
+      "im_bestand": 1934,
       "unbrauchbar": 0,
       "verworfen": 0,
       "dublette": 0,
@@ -46,14 +49,14 @@
       "zurueckgestellt": 0,
       "offen": 0,
       "offene_beispiele": [],
-      "bestand_gesamt": 1996,
+      "bestand_gesamt": 1998,
       "bestand_ausserhalb": 64
     },
     "lauf_verlauf": [
       {
-        "zeit": "2026-12-01T10:20:11-06:00",
-        "gesamt": 1996,
-        "online": 1996,
+        "zeit": "2026-12-02T07:44:39-06:00",
+        "gesamt": 1998,
+        "online": 1998,
         "offline": 0,
         "ohne_titel": 0,
         "platzhalter": 0,
@@ -65,47 +68,13 @@
         "mit_code_im_text": 0,
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
-        "neu": 15
-      },
-      {
-        "zeit": "2026-12-01T15:36:37-06:00",
-        "gesamt": 1996,
-        "online": 1996,
-        "offline": 0,
-        "ohne_titel": 0,
-        "platzhalter": 0,
-        "nicht_ausgeliefert": 0,
-        "torsi": 0,
-        "dubletten": 0,
-        "mit_start": 1014,
-        "juengstes_start": "2026-10-27",
-        "mit_code_im_text": 0,
-        "mit_ballast_in_kurzfassung": 0,
-        "herkunft": "lokal_cron",
-        "neu": 0
-      },
-      {
-        "zeit": "2026-12-01T18:24:40-06:00",
-        "gesamt": 1996,
-        "online": 1996,
-        "offline": 0,
-        "ohne_titel": 0,
-        "platzhalter": 0,
-        "nicht_ausgeliefert": 0,
-        "torsi": 0,
-        "dubletten": 0,
-        "mit_start": 1014,
-        "juengstes_start": "2026-10-27",
-        "mit_code_im_text": 0,
-        "mit_ballast_in_kurzfassung": 0,
-        "herkunft": "lokal_cron",
-        "neu": 0
+        "neu": 2
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-01T18:24:40-06:00",
-      "gesamt": 1996,
-      "online": 1996,
+      "zeit": "2026-12-02T07:44:39-06:00",
+      "gesamt": 1998,
+      "online": 1998,
       "offline": 0,
       "ohne_titel": 0,
       "platzhalter": 0,
@@ -117,19 +86,19 @@
       "mit_code_im_text": 0,
       "mit_ballast_in_kurzfassung": 0
     },
-    "verlauf_felder_ab": "2026-12-01T10:20:11-06:00",
+    "verlauf_felder_ab": "2026-12-02T07:44:39-06:00",
     "befunde": [
       {
         "stufe": "hinweis",
         "thema": "Startdatum ist ein Verfahrensdatum",
-        "text": "Tagesgenaues Datum bei 1014 von 1996 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 35 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
-        "zeit": "2026-12-01T18:24:40-06:00",
+        "text": "Tagesgenaues Datum bei 1014 von 1998 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 36 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
+        "zeit": "2026-12-02T07:44:39-06:00",
         "thema_en": "Start date is a procedural date",
-        "text_en": "Day-exact date on 1014 of 1996 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 35 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
+        "text_en": "Day-exact date on 1014 of 1998 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 36 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
       }
     ],
     "health_warning": null,
-    "online_count": 1996
+    "online_count": 1998
   },
   "0474-2026": {
     "slug": "0474-2026",
@@ -121353,5 +121322,105 @@
       "Pre-university"
     ],
     "last_checked": "2026-12-01T10:17:25-06:00"
+  },
+  "2068-2026": {
+    "slug": "2068-2026",
+    "first_seen": "2026-12-02T07:43:15-06:00",
+    "signatures_history": [],
+    "title": "Petition 2068/2026: alleged deterioration of rural healthcare and violation of the labour rights of health professionals at OSI Araba (Spain)",
+    "started_by": "M. C. R. C. (Spanish)",
+    "category": "Social Affairs",
+    "country": "Spain",
+    "description_full": "<p>The petitioner denounces the alleged deterioration of public healthcare services in the rural municipalities of Valdegovia, Añana and Lantarón, particularly affecting an ageing and vulnerable population. The petitioner also alleges breaches of healthcare workers’ labour rights, including inadequate staffing, closure of nursing appointments, changes to staff assignments and working schedules, difficulties in obtaining leave and rest periods, and alleged reprisals against staff who raise concerns. The petitioner considers that these practices may infringe EU rules on working time and workers’ rights, including Directive 2003/88/EC and Article 31 of the Charter of Fundamental Rights, and may contribute to inequalities in access to essential services in rural areas, contrary to EU cohesion objectives. The petitioner therefore calls on the Committee to investigate the situation and urge the competent authorities to restore adequate healthcare provision, transparency and legally compliant working conditions in the affected rural areas.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2068%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2068/2026</a></p>",
+    "summary": "The petitioner denounces the alleged deterioration of public healthcare services in the rural municipalities of Valdegovia, Añana and Lantarón, particularly affecting an ageing and vulnerable populati…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2068-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2068%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-02T07:44:26",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2068/2026: zu einer mutmaßlichen Verschlechterung der Gesundheitsversorgung im ländlichen Raum und zu Verstößen gegen die Arbeitnehmerrechte von Angehörigen der Gesundheitsberufe bei der Integrierten Gesundheitsorganisation Araba (OSI Araba)",
+        "summary": "Die Petentin prangert die mutmaßliche Verschlechterung der öffentlichen Gesundheitsversorgung in den ländlichen Gemeinden Valdegovia, Añana und Lantarón an, unter der besonders die alternden und schut…",
+        "description_full": "<p>Die Petentin prangert die mutmaßliche Verschlechterung der öffentlichen Gesundheitsversorgung in den ländlichen Gemeinden Valdegovia, Añana und Lantarón an, unter der besonders die alternden und schutzbedürftigen Mitglieder der Bevölkerung litten. Zudem berichtet sie von mutmaßlichen Verstößen gegen die Arbeitnehmerrechte von Angehörigen der Gesundheitsberufe, etwa einer zu dünnen Personaldecke, der Aussetzung der Stellennachbesetzung, Änderungen von Personalzuweisungen und Dienstplänen, Schwierigkeiten bei der Inanspruchnahme von Urlaub und Ruhezeiten sowie Repressalien gegen Mitarbeiter, die Missstände ansprechen. Die Petentin ist der Ansicht, dass diese Praktiken gegen EU-Vorschriften zu Arbeitszeiten und Arbeitnehmerrechten, etwa gegen die Richtlinie 2003/88/EG und gegen Artikel 31 der Grundrechtecharta, verstoßen könnten und zu einer Benachteiligung beim Zugang zu grundlegenden Dienstleistungen in ländlichen Gegenden beitragen könnte, was den Kohäsionszielen der EU zuwiderlaufen würde. Die Petentin ersucht den Ausschuss daher, die Situation zu prüfen, und fordert die zuständigen Stellen nachdrücklich auf, dafür zu sorgen, dass in den betroffenen ländlichen Gebieten wieder eine angemessene Gesundheitsversorgung, Transparenz und rechtskonforme Arbeitsbedingungen hergestellt werden.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2068%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2068/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2068%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-02T07:43:15-06:00",
+    "offline_since": null,
+    "tags": [
+      "Healthcare",
+      "Petitioner",
+      "Rural",
+      "Alleged",
+      "Rights",
+      "Deterioration",
+      "Services",
+      "Working",
+      "Municipalities",
+      "Particularly"
+    ],
+    "last_checked": "2026-12-02T07:43:15-06:00"
+  },
+  "2069-2026": {
+    "slug": "2069-2026",
+    "first_seen": "2026-12-02T07:43:15-06:00",
+    "signatures_history": [],
+    "title": "Petition 2069/2026: compatibility of French regulations with EU law affecting international road transport drivers",
+    "started_by": "Kamil Piórkowski (Polish)",
+    "category": "Transport",
+    "country": "Poland",
+    "description_full": "<p>The petitioner raises concerns about French rules and enforcement practices concerning rest periods for drivers carrying out international road transport with vehicles weighing up to 3.5 tonnes. According to the petitioner, the French rules are applied in practice as a general prohibition on taking daily and weekly rest periods inside the vehicle, irrespective of its equipment or the actual conditions provided for rest. The petitioner states that drivers may be required to provide evidence of accommodation outside the vehicle and may face financial penalties for non-compliance. The petitioner considers that these requirements impose additional financial and administrative burdens on transport operators from other Member States, particularly SMEs, and may restrict the cross-border provision of transport services. The petitioner further argues that the rules do not take into account vehicles equipped with suitable sleeping facilities and may therefore be disproportionate to the objective of protecting drivers’ working conditions. The petitioner considers that the French rules and enforcement practices may be contrary to Article 56 TFEU, the principle of proportionality and the functioning of the internal market. The petitioner therefore calls on the European Commission to assess their compatibility with EU law and to consider further harmonisation of rules on rest periods for drivers of vehicles weighing up to 3.5 tonnes.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2069%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2069/2026</a></p>",
+    "summary": "The petitioner raises concerns about French rules and enforcement practices concerning rest periods for drivers carrying out international road transport with vehicles weighing up to 3.5 tonnes. Accor…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2069-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2069%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-02T07:44:33",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2069/2026: zur Vereinbarkeit der französischen Vorschriften mit dem EU-Recht in Bezug auf Fahrer im internationalen Straßenverkehr",
+        "summary": "Der Petent äußert Bedenken hinsichtlich französischer Vorschriften und Durchsetzungsmaßnahmen, die sich auf die Ruhezeiten von Fahrern im grenzüberschreitenden Güterkraftverkehr beziehen, deren Fahrze…",
+        "description_full": "<p>Der Petent äußert Bedenken hinsichtlich französischer Vorschriften und Durchsetzungsmaßnahmen, die sich auf die Ruhezeiten von Fahrern im grenzüberschreitenden Güterkraftverkehr beziehen, deren Fahrzeuge bis zu 3,5 Tonnen wiegen. Ihm zufolge führten die französischen Vorschriften in der Praxis zu einem allgemeinen Verbot, die täglichen und wöchentlichen Ruhezeiten im Fahrzeug zu verbringen, wobei die Ausstattung des Fahrzeugs und dessen tatsächliche Eignung zur dortigen Verbringung der Ruhezeiten keine Rolle spielten. Der Petent bringt vor, dass Fahrer gegebenenfalls nachweisen müssten, dass sie eine Unterkunft außerhalb des Fahrzeugs haben, und dass ihnen eine Geldbuße drohe, wenn sie keinen solchen Nachweis erbringen können. Er ist der Ansicht, dass diese Anforderungen eine zusätzliche finanzielle und administrative Belastung für Transportunternehmen aus anderen Mitgliedstaaten, insbesondere für KMU, darstellen und so die grenzüberschreitende Erbringung von Transportdienstleistungen einschränken könnten. Der Petent macht ferner geltend, dass die Tatsache, dass es mit geeigneten Schlafgelegenheiten ausgestattete Fahrzeuge gibt, in den Vorschriften unberücksichtigt bleibe, was das Ziel, die Arbeitsbedingungen der Fahrer zu schützen, konterkarieren könne. Er ist der Ansicht, dass die französischen Vorschriften und Durchsetzungsmaßnahmen gegen Artikel 56 AEUV und gegen den Grundsatz der Verhältnismäßigkeit verstoßen und das Funktionieren des Binnenmarktes beeinträchtigen. Er fordert daher die Kommission auf, deren Vereinbarkeit mit dem EU-Recht zu prüfen und eine weitere Harmonisierung der Vorschriften über die Ruhezeiten von Fahrern, deren Fahrzeuge bis zu 3,5 Tonnen wiegen, in Erwägung zu ziehen.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2069%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2069/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2069%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-02T07:43:15-06:00",
+    "offline_since": null,
+    "tags": [
+      "Petitioner",
+      "Drivers",
+      "Rules",
+      "Transport",
+      "French",
+      "Rest",
+      "Vehicles",
+      "Periods",
+      "International",
+      "Enforcement"
+    ],
+    "last_checked": "2026-12-02T07:43:15-06:00"
   }
 }
