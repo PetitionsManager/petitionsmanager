@@ -31,14 +31,18 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-02T12:52:27-06:00",
-    "petition_count": 1998,
-    "available": 1934,
-    "new_petitions_last_run": [],
+    "generated_at": "2026-12-03T11:48:35-06:00",
+    "petition_count": 2001,
+    "available": 1937,
+    "new_petitions_last_run": [
+      "2094-2026",
+      "2092-2026",
+      "2080-2026"
+    ],
     "bilanz": {
-      "stand": "2026-12-02T12:52:26-06:00",
-      "gefunden": 1934,
-      "im_bestand": 1934,
+      "stand": "2026-12-03T11:48:34-06:00",
+      "gefunden": 1937,
+      "im_bestand": 1937,
       "unbrauchbar": 0,
       "verworfen": 0,
       "dublette": 0,
@@ -46,14 +50,14 @@
       "zurueckgestellt": 0,
       "offen": 0,
       "offene_beispiele": [],
-      "bestand_gesamt": 1998,
+      "bestand_gesamt": 2001,
       "bestand_ausserhalb": 64
     },
     "lauf_verlauf": [
       {
-        "zeit": "2026-12-02T12:52:26-06:00",
-        "gesamt": 1998,
-        "online": 1998,
+        "zeit": "2026-12-03T11:48:34-06:00",
+        "gesamt": 2001,
+        "online": 2001,
         "offline": 0,
         "ohne_titel": 0,
         "platzhalter": 0,
@@ -65,13 +69,13 @@
         "mit_code_im_text": 0,
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
-        "neu": 0
+        "neu": 3
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-02T12:52:26-06:00",
-      "gesamt": 1998,
-      "online": 1998,
+      "zeit": "2026-12-03T11:48:34-06:00",
+      "gesamt": 2001,
+      "online": 2001,
       "offline": 0,
       "ohne_titel": 0,
       "platzhalter": 0,
@@ -83,19 +87,19 @@
       "mit_code_im_text": 0,
       "mit_ballast_in_kurzfassung": 0
     },
-    "verlauf_felder_ab": "2026-12-02T12:52:26-06:00",
+    "verlauf_felder_ab": "2026-12-03T11:48:34-06:00",
     "befunde": [
       {
         "stufe": "hinweis",
         "thema": "Startdatum ist ein Verfahrensdatum",
-        "text": "Tagesgenaues Datum bei 1014 von 1998 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 36 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
-        "zeit": "2026-12-02T12:52:26-06:00",
+        "text": "Tagesgenaues Datum bei 1014 von 2001 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 37 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
+        "zeit": "2026-12-03T11:48:34-06:00",
         "thema_en": "Start date is a procedural date",
-        "text_en": "Day-exact date on 1014 of 1998 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 36 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
+        "text_en": "Day-exact date on 1014 of 2001 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 37 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
       }
     ],
     "health_warning": null,
-    "online_count": 1998
+    "online_count": 2001
   },
   "0474-2026": {
     "slug": "0474-2026",
@@ -119004,7 +119008,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Petitioner",
@@ -119018,7 +119022,7 @@
       "Climate",
       "Removal"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1709-2026": {
     "slug": "1709-2026",
@@ -119026,7 +119030,7 @@
     "signatures_history": [],
     "title": "Petition 1709/2026: alleged breach of Directive (EU) 2018/2001 on the promotion of the use of energy from renewable sources in Cyprus",
     "started_by": "Rene Schellhorn (German)",
-    "category": "Energy",
+    "category": "Environment",
     "country": "Cyprus",
     "description_full": "<p>The petitioner alleges that the Electricity Authority of Cyprus (EAC) cancelled 4,101 kWh of accumulated solarenergy credits from his netmetering account in March 2026 without remuneration, written notice or an itemised calculation. The petitioner argues that the Cyprus netmetering framework – CERA Decision 28/2020 and Law 107(I)/2022, which transposes the Renewable Energy Directive (RED II) – permits such cancellations, but this practice conflicts with Article 21(2)(d) of Directive 2018/2001, which requires selfconsumers to receive remuneration reflecting the market value of the electricity they feed into the grid. The petitioner argues that a stated threeyear clearing rule was applied to an account of only 15 months old, indicating a systemwide simultaneous clearing, allegedly contrary to the authority’s own policy. The petitioner refers to the opinion of “Your Europe” on his case that allegedly concluded that the unconditional deletion of energy credits is incompatible with the RED II provisions and raised concerns about legitimate expectations and legal certainty. The petitioner notes that the clearing occurred before the 2026 amendment to the Renewable Energy Law entered into force and before a ministerial decree on surpluselectricity management was issued, leaving the regulatory basis undefined. The petitioner requests an assessment of the compatibility of the Cypriot netmetering rules with RED II.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=1709%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 1709/2026</a></p>",
     "summary": "The petitioner alleges that the Electricity Authority of Cyprus (EAC) cancelled 4,101 kWh of accumulated solarenergy credits from his netmetering account in March 2026 without remuneration, written no…",
@@ -119054,7 +119058,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Petitioner",
@@ -119068,7 +119072,7 @@
       "Renewable",
       "Clearing"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1731-2026": {
     "slug": "1731-2026",
@@ -119104,7 +119108,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Petitioner",
@@ -119118,7 +119122,7 @@
       "Greek",
       "Expiration"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1761-2026": {
     "slug": "1761-2026",
@@ -119404,7 +119408,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "European",
@@ -119418,7 +119422,7 @@
       "Parliament",
       "Blackouts"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1817-2026": {
     "slug": "1817-2026",
@@ -119454,7 +119458,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Water",
@@ -119468,7 +119472,7 @@
       "Bulgarian",
       "Directive"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1819-2026": {
     "slug": "1819-2026",
@@ -119504,7 +119508,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Water",
@@ -119518,7 +119522,7 @@
       "Area",
       "Non-compliance"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1810-2026": {
     "slug": "1810-2026",
@@ -119554,7 +119558,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Petitioner",
@@ -119568,7 +119572,7 @@
       "Justice",
       "Claims"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1803-2026": {
     "slug": "1803-2026",
@@ -119576,7 +119580,7 @@
     "signatures_history": [],
     "title": "Petition 1803/2026: alleged abuse of temporary contracts in the Spanish judicial system and breach of Directive 1999/70/EC on fixed-term work",
     "started_by": "Eduardo Carmelo Rodriguez-Cano Gimenez-La Chica (Spanish), on behalf of “Plataforma libre change.org”,",
-    "category": "Justice",
+    "category": "Fundamental Rights",
     "country": "Spain",
     "description_full": "<p>The petitioner denounces that for more than two decades the Spanish Administration of Justice has allegedly made abusive, discriminatory and arbitrary use of temporary judicial and prosecutorial staff.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=1803%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 1803/2026</a></p>",
     "summary": "The petitioner denounces that for more than two decades the Spanish Administration of Justice has allegedly made abusive, discriminatory and arbitrary use of temporary judicial and prosecutorial staff…",
@@ -119604,7 +119608,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Temporary",
@@ -119618,7 +119622,7 @@
       "Arbitrary",
       "Denounces"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1812-2026": {
     "slug": "1812-2026",
@@ -119626,7 +119630,7 @@
     "signatures_history": [],
     "title": "Petition 1812/2026: the terms of bank loans in Swiss francs in Greece and alleged breach of Directive 93/13/EEC on unfair terms in consumer contracts",
     "started_by": "K. S. (Greek)",
-    "category": "Fraud and Corruption",
+    "category": "Financial Services",
     "country": "Greece",
     "description_full": "<p>The petitioner alleges systemic breaches of Directive 93/13/EEC on unfair terms in consumer contracts in connection with a Swiss franc-denominated mortgage loan granted in Greece in 2007. According to the petitioner, the bank failed to provide adequate information on exchange rate risks and exploited borrowers’ limited financial knowledge, leading them to assume substantial financial obligations without understanding the consequences. The petitioner further argues that, during the Greek financial crisis, banks benefited from public recapitalisation while borrowers faced severe financial difficulties without corresponding relief. The petitioner also criticises recent national legislation for allegedly failing to ensure effective consumer protection and imposing conditions requiring borrowers to waive future legal claims under EU law. The petitioner therefore calls on the European Parliament to examine the alleged violations, link the petition to an existing case and urge the European Commission to initiate infringement proceedings against Greece for non-compliance with Directive 93/13/EEC.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=1812%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 1812/2026</a></p>",
     "summary": "The petitioner alleges systemic breaches of Directive 93/13/EEC on unfair terms in consumer contracts in connection with a Swiss franc-denominated mortgage loan granted in Greece in 2007. According to…",
@@ -119654,7 +119658,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Petitioner",
@@ -119668,7 +119672,7 @@
       "Unfair",
       "Swiss"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1823-2026": {
     "slug": "1823-2026",
@@ -119704,7 +119708,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Petitioner",
@@ -119718,7 +119722,7 @@
       "Authorisation",
       "Requirements"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1835-2026": {
     "slug": "1835-2026",
@@ -119726,7 +119730,7 @@
     "signatures_history": [],
     "title": "Petition 1835/2026: alleged violation of EU environmental legislation concerning the river Biała in Bielsk Podlaski, Poland",
     "started_by": "Urszula Kaczmarek (Polish)",
-    "category": "Institutions",
+    "category": "Environment - Water",
     "country": "Poland",
     "description_full": "<p>The petitioner denounces alleged systematic failure and institutional paralysis in Poland in enforcing EU environmental norms and protection procedures as well as the Water Framework Directive. The petitioner refers to the case of Biała River in Bielsk Podlaski (Podlaskie Voivodeship, Poland) between 2023 and 2026 and the allegedly persistent, intentional, and long-term pollution of it by a local industrial dairy production plant. According to the petitioner, the administrative process to stop this practice took nearly three years despite the alleged plant&#39;s exceedance of emission norms, falsification of automatic discharge system reports, and avoidance of cooperation with inspections. Although a decision was finally issued on 1 July 2026 to shut down the plant&#39;s main production line, allegedly due to public protests and biological evidence provided by the public, the years of inaction by the authorities allegedly led to severe degradation of the Biała River ecosystem on a section protected by the Natura 2000 program.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=1835%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 1835/2026</a></p>",
     "summary": "The petitioner denounces alleged systematic failure and institutional paralysis in Poland in enforcing EU environmental norms and protection procedures as well as the Water Framework Directive. The pe…",
@@ -119754,7 +119758,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Petitioner",
@@ -119768,7 +119772,7 @@
       "Institutional",
       "Procedures"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1860-2026": {
     "slug": "1860-2026",
@@ -119926,8 +119930,8 @@
     "signatures_history": [],
     "title": "Petition 1937/2026: the compatibility of EU law with the proposed acquisition of the Czech airline Smartwings by the Turkish airline Pegasus",
     "started_by": "Tomasz Obremski (Polish), on behalf of LOT Polish Airlines,",
-    "category": "External Relations",
-    "country": "Hungary",
+    "category": "Property Rights",
+    "country": "Germany",
     "description_full": "<p>The petitioner notes that in December 2025 Pegasus, a Turkish lowcost carrier, signed an agreement to acquire full control of České Aerolinie (CSA) and its subsidiary Smartwings, a group operating scheduled, charter and ACMI services in the Czech Republic, Poland, Slovakia, Hungary, Germany and other Member States, and generating approximately €1 billion in annual revenue. The acquisition, to be carried out through Pegasus Europe B.V., remains subject to a number of regulatory approvals. Between January and April 2026 mergercontrol filings were submitted in Germany, Poland, Slovakia, Türkiye, the Czech Republic and Hungary, while parallel submissions concerning Communitycarrier status and Air Operator Certificate (AOC) requirements were made to national civilaviation authorities and to the European Commission&#39;s DG MOVE. Foreigndirectinvestment notifications were also submitted to the Slovak and Czech authorities, and a filing made in March invoked the EU ForeignSubsidies Regulation (Regulation EU 2022/2560), alleging that Pegasus may have received statelinked subsidies exceeding the EU thresholds. The petitioner alleged that there are four interlinked concerns. First, the petitioner questions whether the transaction would comply with Regulation EC 1008/2008 arguing that, although Pegasus Europe is EUincorporated, ultimate ownership and decisionmaking remain with Turkish nationals, thereby raising questions regarding the “effective control” requirement and referring to the CJEU&#39;s judgement in Case C181/23. Second, the petitioner considers that publicly disclosed Turkish tax incentives and airportcharge reductions amounting to more than €400 million could constitute a foreign subsidy, potentially distorting competition in the internal market. Third, the petitioner raises concerns about possible regulatory asymmetries, arguing that non-EU carriers may not be subject to the same range of EU passenger-rights, labour, social and environmental requirements, including EU ETS, Fit for 55 and ReFuelEU measures, potentially resulting in competitive advantages and high combined market shares on certain routes to Türkiye, in some cases allegedly approaching 90%. Fourth, the petitioner raises concerns that the acquisition would give a nonEUcontrolled entity access to strategic aviation assets (including airport slots, AOCs and sensitive passenger and operational data) potentially rise to security, publicorder and dataprotection considerations Consequently, the petitioner asks the European Parliament to examine whether current EU aviation, competition and foreignsubsidy rules adequately safeguard Communitycarrier status, effective control and the integrity of the internal aviation market, to request Commission to provide observations on these matters, and to consider a coordinated EUwide review addressing competition, strategicasset protection and foreigndirectinvestment screening.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=1937%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 1937/2026</a></p>",
     "summary": "The petitioner notes that in December 2025 Pegasus, a Turkish lowcost carrier, signed an agreement to acquire full control of České Aerolinie (CSA) and its subsidiary Smartwings, a group operating sch…",
     "recipient": "Committee on Petitions of the European Parliament (PETI)",
@@ -119954,7 +119958,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Petitioner",
@@ -119968,7 +119972,7 @@
       "Regulation",
       "Smartwings"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1936-2026": {
     "slug": "1936-2026",
@@ -119976,7 +119980,7 @@
     "signatures_history": [],
     "title": "Petition 1936/2026: environmental pollution and the quality of drinking water in the overseas French territories of Martinique and Guadeloupe",
     "started_by": "Sandra Boulogne (French), on behalf of Alliance Caraïbes Souveraine,",
-    "category": "Environment - Pollution",
+    "category": "Environment - Water",
     "country": "France",
     "description_full": "<p>The petitioner raises concerns about serious and persistent public health and environmental problems in Martinique and Guadeloupe, outermost regions of the EU. The petitioner highlights widespread contamination by chlordecone, a pesticide formerly used in banana plantations, allegedly affecting over 90% of the population and posing long-term health risks, including cancer and reproductive disorders. The petitioner also denounces the recurrent accumulation of sargassum seaweed, which releases toxic gases and affects public health and living conditions, as well as persistent problems with access to safe drinking water in connection with which the petitioner reports having lodged a complaint with the European Commission concerning France&#39;s alleged failure to comply with Directive (EU) 2020/2184 on the quality of water intended for human consumption in Guadeloupe. Referring to findings of the European Committee of Social Rights and the extension of the European Social Charter to French overseas territories, the petitioner argues that residents of these regions have historically received a lower level of protection than those in mainland France. The petitioner therefore calls on the European Commission to assess France&#39;s compliance with applicable EU environmental and drinking water legislation, and recommend measures to ensure safe drinking water, environmental decontamination, effective management of sargassum, enhanced health monitoring and compensation for affected populations. The petitioner also calls for Article 349 TFEU to be applied in a manner that ensures equal protection for residents of the EU&#39;s outermost regions.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=1936%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 1936/2026</a></p>",
     "summary": "The petitioner raises concerns about serious and persistent public health and environmental problems in Martinique and Guadeloupe, outermost regions of the EU. The petitioner highlights widespread con…",
@@ -120004,7 +120008,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Petitioner",
@@ -120018,7 +120022,7 @@
       "Martinique",
       "Persistent"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1998-2026": {
     "slug": "1998-2026",
@@ -120076,8 +120080,8 @@
     "signatures_history": [],
     "title": "Petition 1966/2026: accessibility and transparency in digital financial services",
     "started_by": "Denim Katana (German)",
-    "category": "Consumer Rights",
-    "country": "Germany",
+    "category": "Disability Issues",
+    "country": "Luxembourg",
     "description_full": "<p>The petitioner invokes Article 9 of the UN Convention on the Rights of Persons with Disabilities, which obliges the contracting states to ensure that persons with disabilities have equal access to information and communication technologies as well as systems and services. The petitioner claims that major online payment service providers such as PayPal are increasingly blocking accounts of citizens through purely automated, AI-based algorithms. According to the petitioner, these verification procedures (often justified with KYC – Know Your Customer and AML – Anti-Money Laundering) are rigid and inflexible. When affected persons lodge an objection, they are dealt with by customer service using standardized, generic text modules. A human, individual examination does not take place in practice. In view of the petitioner this leads to massive, systemic discrimination against persons with disabilities, particularly persons with autism. The digital barriers and the rigid handling by customer service make it impossible for persons with impairments to communicate without barriers and on an equal footing. The petitioner therefore calls on the European Parliament and the Petitions Committee to revise the existing EU directives for financial service providers in order to eliminate serious deficiencies in the digital financial sector. The petitioner particularly demands the relaxation and flexibilization of internal verification rules, the right to human verification, full transparency regarding the specific reasons for a block, and the strengthening of supervisory authorities so that consumer complaints are no longer ignored or rejected due to bureaucracy.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=1966%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 1966/2026</a></p>",
     "summary": "The petitioner invokes Article 9 of the UN Convention on the Rights of Persons with Disabilities, which obliges the contracting states to ensure that persons with disabilities have equal access to inf…",
     "recipient": "Committee on Petitions of the European Parliament (PETI)",
@@ -120104,7 +120108,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Persons",
@@ -120118,7 +120122,7 @@
       "Particularly",
       "Transparency"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1967-2026": {
     "slug": "1967-2026",
@@ -120126,7 +120130,7 @@
     "signatures_history": [],
     "title": "Petition 1967/2026: alleged breach of EU environmental legislation in the La Feuillie landfill in Seine-Maritime,, France",
     "started_by": "P. M. (French)",
-    "category": "Environment",
+    "category": "Environment - Water",
     "country": "France",
     "description_full": "<p>The petitioner raises concerns about potential groundwater contamination linked to the former landfill site of La Feuillie, in the Manche department of France, which operated from 1974 to 2003 and reportedly received approximately 250,000 tonnes of waste annually. According to the petitioner, the landfill is located within the protection perimeter of the Hotot-Créances drinking water abstraction site, designated as a priority site in 2009, and above the aquifer supplying it. The petitioner reports having observed indications of possible pollution and having alerted the competent French authorities. The petitioner therefore calls on the European Parliament to examine the situation and assess whether EU legislation on the protection of water intended for human consumption is being correctly implemented.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=1967%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 1967/2026</a></p>",
     "summary": "The petitioner raises concerns about potential groundwater contamination linked to the former landfill site of La Feuillie, in the Manche department of France, which operated from 1974 to 2003 and rep…",
@@ -120154,7 +120158,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Petitioner",
@@ -120168,7 +120172,7 @@
       "Department",
       "Protection"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1955-2026": {
     "slug": "1955-2026",
@@ -120176,7 +120180,7 @@
     "signatures_history": [],
     "title": "Petition 1955/2026: allegedly illegal dumping of waste in Kalithea settlement, Thermaikos, Greece",
     "started_by": "Panayiotis Georgiades (Greek)",
-    "category": "Environment - Impact Assessments",
+    "category": "Environment - Waste",
     "country": "Greece",
     "description_full": "<p>The petitioner alleges that the Kalithea settlement in Thermaikos Municipality, Greece, suffers from severe, long-standing environmental degradation, including illegal waste dumping, asbestos contamination, and uncontrolled pollution. Despite repeated complaints, official reports, and legal obligations, the authorities, including police, regional administration, municipal government, and environmental inspectors, allegedly fail to act. According to the petitioner, public health is endangered by repeated fires, while illegal dumping continues unpunished. The petitioner argues the settlement should be declared a restricted zone until decontamination and requests an investigation into systemic failures in environmental protection and law enforcement.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=1955%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 1955/2026</a></p>",
     "summary": "The petitioner alleges that the Kalithea settlement in Thermaikos Municipality, Greece, suffers from severe, long-standing environmental degradation, including illegal waste dumping, asbestos contamin…",
@@ -120204,7 +120208,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Environmental",
@@ -120218,7 +120222,7 @@
       "Greece",
       "Waste"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1970-2026": {
     "slug": "1970-2026",
@@ -120226,7 +120230,7 @@
     "signatures_history": [],
     "title": "Petition 1970/2026: the Gronda Est project and its incompatibility with European sustainability and conservation obligations in Italy",
     "started_by": "Alessandro Lovito (Italian)",
-    "category": "Environment - Protection and Preservation",
+    "category": "Environment - Impact Assessments",
     "country": "Italy",
     "description_full": "<p>The petitioner raises concerns about the proposed Gronda Est project (Turin Eastern Bypass), which would involve the construction of approximately 20 km of road infrastructure in the municipality of Pavarolo and the surrounding area, within the CollinaPo UNESCO Man and the Biosphere (MAB) Biosphere Reserve. The petitioner argues that the project would cause significant and potentially irreversible damage to the area&#39;s landscape, biodiversity and environmental quality, as well as adversely local tourism, property values and public health. The petitioner alleges that the project would be incompatible with the objectives of the UNESCO MAB Biosphere Reserve, the Italian Code of Cultural Heritage and Landscape, the EU Habitats Directive, the Environmental Impact Assessment Directive, the European Green Deal, the EU Biodiversity Strategy for 2030 and the European Climate Law. The petitioner further claims that the project would increase land take, road traffic, air pollution and noise, and expresses concern that the current feasibility study does not adequately assess less harmful alternatives, including improvements to rail transport and the development of cycling infrastructure. The petitioner calls on the European Commission to investigate the alleged breaches of EU environmental legislation and, if appropriate, initiate infringement proceedings against Italy. The petitioner also asks the European Parliament to discuss the project, calls on the Italian Government and the Piedmont Region to suspend it pending a comprehensive environmental assessment, and requests stronger landscape protection measures and a public debate on alternative mobility solutions.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=1970%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 1970/2026</a></p>",
     "summary": "The petitioner raises concerns about the proposed Gronda Est project (Turin Eastern Bypass), which would involve the construction of approximately 20 km of road infrastructure in the municipality of P…",
@@ -120254,7 +120258,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Petitioner",
@@ -120268,7 +120272,7 @@
       "Road",
       "Approximately"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "1974-2026": {
     "slug": "1974-2026",
@@ -120276,7 +120280,7 @@
     "signatures_history": [],
     "title": "Petition 1974/2026: alleged non-compliance with EU law by the Netherlands regarding temporary and migrant workers​",
     "started_by": "D. N. (Polish) signed by one other person,",
-    "category": "Employment",
+    "category": "Internal Market",
     "country": "Netherlands",
     "description_full": "<p>The petitioner, a Polish citizen who worked in the Netherlands through a temporary work agency, argues that the experience described in the petition highlights broader concerns regarding the possible non-compliance with, incorrect application and ineffective enforcement of EU legislation protecting temporary and migrant workers in the Netherlands. The petitioner raises several concerns regarding the employment conditions and practices of the agency. In particular, the employment contracts allegedly guaranteed 32 working hours per week, whereas the corresponding payslips (loonstroken) recorded only one contractual working hour per week, raising concerns about the transparency and predictability of the employment relationship. The petitioner also reports unclear deductions from wages for accommodation and health insurance, as well as debts allegedly accumulated and deducted from wages without adequate explanation. Furthermore, the agency is accused of failing to provide complete and transparent wage calculations and proper final settlements. The petitioner also highlights the workers’ dependence on the agency for accommodation, documentation and access to information, which allegedly placed them in a vulnerable position and made it difficult for them to assert their employment rights. Despite attempts to obtain assistance from the Dutch authorities and legal representatives, the petitioner considers that the complaints have not been adequately investigated and that the enforcement of the workers’ rights has been ineffective. The petitioner considers that these practices may infringe fundamental workers’ rights, including the right to fair and just working conditions, the right to an effective remedy and the right to free movement within the European Union. In particular, the petitioner refers to possible breaches of Directive (EU) 2019/1152 on transparent and predictable working conditions, Directive 2008/104/EC on temporary agency work, Article 45 TFEU and Regulation (EU) No 492/2011 on the free movement of workers, as well as Directive 2014/54/EU on measures facilitating the exercise of rights conferred on workers in the context of freedom of movement. The petitioner also invokes Articles 31 and 47 of the Charter of Fundamental Rights of the European Union, concerning fair and just working conditions and the right to an effective remedy and to a fair trial, and Article 19(1) TEU, in connection with the obligation to ensure effective judicial protection. As regards the steps taken to address the alleged shortcomings, the petitioner states that advice was sought from Your Europe Advice, which reportedly considered that the circumstances raised potentially significant issues under EU law. The petitioner also lodged a complaint with the European Commission and contacted several Dutch organisations and authorities, including the Netherlands Labour Authority (Nederlandse Arbeidsinspectie, SZW), FairWork, SNCU, SNF and NBBU. Furthermore, the petitioner sought legal representation and initiated court proceedings. However, the petitioner alleges that the temporary work agency has not fully complied with the court ruling, and that the matter therefore remains unresolved.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=1974%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 1974/2026</a></p>",
     "summary": "The petitioner, a Polish citizen who worked in the Netherlands through a temporary work agency, argues that the experience described in the petition highlights broader concerns regarding the possible …",
@@ -120304,7 +120308,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-11-29T16:33:02-06:00",
+    "last_seen": "2026-12-03T11:45:02-06:00",
     "offline_since": null,
     "tags": [
       "Petitioner",
@@ -120318,7 +120322,7 @@
       "Employment",
       "Regarding"
     ],
-    "last_checked": "2026-11-29T16:33:02-06:00"
+    "last_checked": "2026-12-03T11:45:02-06:00"
   },
   "2048-2026": {
     "slug": "2048-2026",
@@ -121419,5 +121423,155 @@
       "Enforcement"
     ],
     "last_checked": "2026-12-02T07:43:15-06:00"
+  },
+  "2094-2026": {
+    "slug": "2094-2026",
+    "first_seen": "2026-12-03T11:45:02-06:00",
+    "signatures_history": [],
+    "title": "Petition 2094/2026: the migration crisis in Ceuta, Spain in July 2026 and respect of fundamental rights",
+    "started_by": "Ikram Alimousa Saidi (Spanish)",
+    "category": "Fundamental Rights",
+    "country": "Spain",
+    "description_full": "<p>The petitioner calls on the European Parliament to promote a coordinated European response to the migration situation in Ceuta, combining effective management of the EU&#39;s external borders with the protection of fundamental rights and human dignity. The petitioner highlights the humanitarian challenges faced by migrants attempting to reach EU territory, including loss of life and dangerous conditions, and stresses that migration is a shared European responsibility requiring solidarity among Member States. The petitioner also underlines the importance of effective integration policies, including access to education, language courses, vocational training, healthcare, housing and employment. Finally, the petitioner calls for stronger cooperation among Member States, independent monitoring and accountability regarding incidents at the EU&#39;s external borders, and long-term European strategies to prevent deaths and human rights violations while ensuring the social inclusion of migrants and refugees.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2094%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2094/2026</a></p>",
+    "summary": "The petitioner calls on the European Parliament to promote a coordinated European response to the migration situation in Ceuta, combining effective management of the EU's external borders with the pro…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2094-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2094%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-03T11:48:17",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2094/2026: zur Migrationskrise in Ceuta (Spanien) im Juli 2026 und zur Achtung der Grundrechte",
+        "summary": "Der Petent fordert das Europäische Parlament auf, sich für eine koordinierte europäische Reaktion auf die Migrationslage in Ceuta einzusetzen, bei der sowohl ein wirksames Management der EU-Außengrenz…",
+        "description_full": "<p>Der Petent fordert das Europäische Parlament auf, sich für eine koordinierte europäische Reaktion auf die Migrationslage in Ceuta einzusetzen, bei der sowohl ein wirksames Management der EU-Außengrenzen als auch der Schutz der Grundrechte und der Menschenwürde sichergestellt werden. Der Petent hebt die humanitären Herausforderungen hervor, mit denen Migranten bei dem Versuch, das Gebiet der EU zu erreichen, konfrontiert seien, wozu unter anderem Lebensgefahr und gefährliche Bedingungen zählen würden. Er betont, dass Migration eine gemeinsame europäische Verantwortung sei, die Solidarität zwischen den Mitgliedstaaten erfordere. Der Petent betont ferner die Bedeutung wirksamer Integrationsmaßnahmen, was etwa den Zugang zu Bildung, Sprachkursen, Berufsausbildung, Gesundheitsversorgung, Wohnraum und Beschäftigung einschließen würde. Schließlich fordert der Petent eine engere Zusammenarbeit zwischen den Mitgliedstaaten, eine unabhängige Überwachung und Rechenschaftspflicht in Bezug auf Vorfälle an den EU-Außengrenzen sowie langfristige europäische Strategien zur Verhinderung von Todesfällen und Menschenrechtsverletzungen, wobei gleichzeitig die soziale Inklusion von Migranten und Flüchtlingen sicherzustellen sei.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2094%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2094/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2094%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-03T11:45:02-06:00",
+    "offline_since": null,
+    "tags": [
+      "European",
+      "Petitioner",
+      "Migration",
+      "Effective",
+      "External",
+      "Borders",
+      "Rights",
+      "Calls",
+      "Ceuta",
+      "Coordinated"
+    ],
+    "last_checked": "2026-12-03T11:45:02-06:00"
+  },
+  "2092-2026": {
+    "slug": "2092-2026",
+    "first_seen": "2026-12-03T11:45:02-06:00",
+    "signatures_history": [],
+    "title": "Petition 2092/2026: the European Union's response to the migration crisis in Ceuta, Spain in July 2026",
+    "started_by": "Ana Isabel Delgado (Spanish)",
+    "category": "Regional Policy",
+    "country": "Spain",
+    "description_full": "<p>The petitioner requests the European Parliament to ask the European Commission to provide comprehensive information and transparency concerning the recent events at the external border in Ceuta, Spain, including actions taken, coordination measures, legal instruments and steps to strengthen border protection. The petitioner states that the events have generated considerable concern among European citizens due to their implications for migration management, security and public confidence in EU institutions. The petitioner highlights that, as an EU external border, the situation in Ceuta extends beyond the national sphere and directly concerns the Union as a whole. The petitioner points out that institutional transparency, cooperation between states and clear public communication are essential to maintain citizens’ trust in situations of particular gravity. The petitioner urges the European Commission to inform citizens of its current knowledge of the events and of the actions undertaken to date. The petitioner requests information on the coordination measures implemented between EU institutions, the Kingdom of Spain and the Kingdom of Morocco to address the situation and prevent similar incidents. The petitioner asks for clarification of the legal and diplomatic instruments the EU intends to use to ensure effective protection of its external borders while respecting international law and fundamental rights. The petitioner claims that, should any breaches of obligations arising from existing agreements with third countries be identified, the appropriate mechanisms provided for under the Treaties and EU law should be applied. The petitioner urges the European Commission to inform citizens of the measures it considers necessary to strengthen cooperation and prevent recurrence of such situations. The petitioner highlights the importance of reinforcing accountability and public communication mechanisms by providing accurate, verifiable, up‑to‑date and accessible information to all EU citizens. The petitioner points out that European citizens have the right to know how the common external borders are protected, how authorities coordinate, and what decisions are taken in exceptional circumstances. According to the petitioner, the purpose of the submission is not to foster political confrontation but to responsibly exercise the right to participate as a European citizen by requesting transparency, access to information and stronger democratic accountability.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2092%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2092/2026</a></p>",
+    "summary": "The petitioner requests the European Parliament to ask the European Commission to provide comprehensive information and transparency concerning the recent events at the external border in Ceuta, Spain…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2092-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2092%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-03T11:48:23",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2092/2026: zur Reaktion der Europäischen Union auf die Migrationskrise in Ceuta (Spanien) im Juli 2026",
+        "summary": "Die Petentin fordert das Europäische Parlament auf, die Kommission um umfassende Informationen und Transparenz in Bezug auf die jüngsten Ereignisse an der Außengrenze in Ceuta (Spanien) zu ersuchen, a…",
+        "description_full": "<p>Die Petentin fordert das Europäische Parlament auf, die Kommission um umfassende Informationen und Transparenz in Bezug auf die jüngsten Ereignisse an der Außengrenze in Ceuta (Spanien) zu ersuchen, auch in Bezug auf ergriffene Maßnahmen, Koordinierungsmaßnahmen, Rechtsinstrumente und Maßnahmen zur Stärkung des Grenzschutzes. Die Petentin gibt an, dass die Ereignisse aufgrund ihrer Auswirkungen hinsichtlich der Migrationssteuerung, der Sicherheit und des Vertrauens der Öffentlichkeit in die EU-Organe bei den europäischen Bürgerinnen und Bürgern zu großer Besorgnis geführt hätten. Die Petentin betont, dass die Lage in Ceuta – d. h. an der Außengrenze der EU – nicht nur eine Angelegenheit nationalen Interesses sei und unmittelbar die Union als Ganzes betreffe. Sie weist darauf hin, dass institutionelle Transparenz, Zusammenarbeit zwischen Staaten und eine klare öffentliche Kommunikation von wesentlicher Bedeutung dafür seien, das Vertrauen der Bürgerinnen und Bürger in besonders ernsten Situationen aufrechtzuerhalten. Die Petentin fordert die Kommission nachdrücklich auf, die Bürgerinnen und Bürger über ihren aktuellen Kenntnisstand in Bezug auf die Ereignisse und die bisher ergriffenen Maßnahmen zu informieren. Die Petentin ersucht um Informationen über die Koordinierungsmaßnahmen, die zwischen den EU-Organen, dem Königreich Spanien und dem Königreich Marokko ergriffen wurden, um auf die Lage zu reagieren und ähnliche Vorfälle zu verhindern. Die Petentin bittet um eine Klarstellung hinsichtlich der rechtlichen und diplomatischen Instrumente, die die EU einzusetzen gedenkt, um unter Achtung des Völkerrechts und der Grundrechte einen wirksamen Schutz ihrer Außengrenzen zu gewährleisten. Die Petentin macht geltend, dass bei Feststellung von Verstößen gegen sich aus bestehenden Abkommen mit Drittländern ergebende Verpflichtungen die in den Verträgen und im EU-Recht vorgesehenen geeigneten Mechanismen angewandt werden sollten. Die Petentin fordert die Kommission nachdrücklich auf, die Bürgerinnen und Bürger über die Maßnahmen zu informieren, die ihrer Ansicht nach erforderlich sind, um die Zusammenarbeit zu stärken und ein erneutes Auftreten solcher Situationen zu verhindern. Die Petentin betont, dass es wichtig sei, die Mechanismen der Rechenschaftspflicht und der öffentlichen Kommunikation zu stärken, indem allen EU-Bürgerinnen und -Bürgern genaue, überprüfbare und aktuelle Informationen zugänglich gemacht werden. Die Petentin weist darauf hin, dass die europäischen Bürgerinnen und Bürger das Recht hätten, zu erfahren, wie die gemeinsamen Außengrenzen geschützt werden, wie die Koordinierung zwischen Behörden erfolgt und welche Entscheidungen unter außergewöhnlichen Umständen getroffen werden. Mit ihrer Petition wolle die Petentin keine politische Konfrontation erreichen, sondern vielmehr um Transparenz, Zugang zu Informationen und eine stärkere demokratische Rechenschaftspflicht ersuchen und so auf verantwortungsvolle Weise von ihrem Recht auf Teilhabe als europäische Bürgerin Gebrauch machen.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2092%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2092/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2092%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-03T11:45:02-06:00",
+    "offline_since": null,
+    "tags": [
+      "Petitioner",
+      "European",
+      "Citizens",
+      "Information",
+      "External",
+      "Transparency",
+      "Commission",
+      "Border",
+      "Events",
+      "Ceuta"
+    ],
+    "last_checked": "2026-12-03T11:45:02-06:00"
+  },
+  "2080-2026": {
+    "slug": "2080-2026",
+    "first_seen": "2026-12-03T11:45:02-06:00",
+    "signatures_history": [],
+    "title": "Petition 2080/2026: the Vrakunská Skládka landfill in Bratislava, Slovakia and its environmental impact",
+    "started_by": "Rudolf Brídzik (Slovak)",
+    "category": "Environment - Pollution",
+    "country": "Slovakia",
+    "description_full": "<p>The petitioner calls on the European Union to investigate the Slovak Republic’s approach regarding the Vrakunská landfill site in Bratislava. The petitioner alleges that the landfill site was established in the past without adequate protective measures and contains hazardous chemicals that may contaminate groundwater. The petitioner alleges that according to publicly available information, this landfill site was included among the cases taken into account by the European Commission when it initiated proceedings against the Slovak Republic in connection with the inadequate management of environmental liabilities and landfill sites. The petitioner is concerned that prolonged delays or inadequate remediation efforts may lead to a further deterioration in the condition of groundwater and pose a threat to public health. The petitioner calls on the European Parliament to examine the situation regarding the Vrakun landfill site, seek the opinion of the European Commission and the relevant authorities of the Slovak Republic, verify whether the Slovak Republic is fulfilling its obligations under European Union law in the field of water and environmental protection, monitor the progress of the preparation and implementation of the remediation of this environmental liability, and support the adoption of measures to protect groundwater and the health of the population.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2080%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2080/2026</a></p>",
+    "summary": "The petitioner calls on the European Union to investigate the Slovak Republic’s approach regarding the Vrakunská landfill site in Bratislava. The petitioner alleges that the landfill site was establis…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2080-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2080%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-03T11:48:30",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2080/2026: zur Deponie Vrakunská Skládka in Bratislava (Slowakei) und ihren Umweltauswirkungen",
+        "summary": "Der Petent fordert die Europäische Union auf, den Umgang mit er Slowakischen Republik mit der Deponie Vrakunská in Bratislava zu untersuchen. Der Petent macht führt an, dass die Deponie in der Vergang…",
+        "description_full": "<p>Der Petent fordert die Europäische Union auf, den Umgang mit er Slowakischen Republik mit der Deponie Vrakunská in Bratislava zu untersuchen. Der Petent macht führt an, dass die Deponie in der Vergangenheit ohne angemessene Schutzmaßnahmen eingerichtet worden sei und gefährliche Chemikalien enthalte, die das Grundwasser verunreinigen könnten. Nach den Angaben des Petenten gehörte diese Deponie nach öffentlich zugänglichen Informationen zu den Fällen, die die Kommission berücksichtigt hat, als sie ein Verfahren gegen die Slowakische Republik wegen der unzureichenden Handhabung der Umwelthaftung und von Deponien eingeleitet habe. Der Petent ist besorgt darüber, dass lange Verzögerungen oder unzureichende Sanierungsmaßnahmen zu einer weiteren Verschlechterung des Zustands des Grundwassers führen und eine Gefahr für die öffentliche Gesundheit darstellen könnten. Der Petent fordert das Europäische Parlament auf, die Lage in Bezug auf die Deponie Vrakun zu prüfen, die Kommission und die zuständigen Behörden der Slowakischen Republik um Stellungnahme zu ersuchen, zu überprüfen, ob die Slowakische Republik ihren Verpflichtungen gemäß den Rechtsvorschriften der Europäischen Union im Bereich Wasser- und Umweltschutz nachkommt, die Fortschritte bei der Vorbereitung und Umsetzung der Sanierung dieser Umwelthaftung zu überwachen und das Ergreifen von Maßnahmen zum Schutz des Grundwassers und der Gesundheit der Bevölkerung zu unterstützen.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2080%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2080/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2080%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-03T11:45:02-06:00",
+    "offline_since": null,
+    "tags": [
+      "Landfill",
+      "Petitioner",
+      "European",
+      "Site",
+      "Republic",
+      "Slovak",
+      "Environmental",
+      "Groundwater",
+      "Bratislava",
+      "Regarding"
+    ],
+    "last_checked": "2026-12-03T11:45:02-06:00"
   }
 }
