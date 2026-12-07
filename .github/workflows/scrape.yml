@@ -91,7 +91,9 @@ jobs:
     timeout-minutes: 350
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      # ⚠️ Beide Versuche abfragen — sonst bleibt die Adresse leer, wenn erst
+      # der zweite durchkommt (siehe Kommentar am Deploy-Schritt unten).
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
@@ -530,8 +532,31 @@ jobs:
         with:
           path: webapp
 
+      # ⚠️ Zweiter Versuch, weil dieser Schritt zweimal ohne eigenes Zutun
+      # ausgefallen ist: am 24./25.11.2026 vier Läufe in Folge und am
+      # 3.12.2026 Lauf #241. Immer dieselbe Meldung „No artifacts named
+      # github-pages were found", immer nach 0–1 Sekunde — und das Artefakt
+      # EXISTIERTE jedes Mal (bei #225 mit 93.897.843 B und expired: false).
+      # Die Aktion gibt in diesem Zweig ohne jede Wiederholung auf: ihre
+      # Eingaben `timeout`/`error_count` regeln erst die Statusabfrage NACH
+      # dem Anlegen des Deployments, der Fehler fällt davor in
+      # getArtifactMetadata. Darum die Wiederholung hier im Workflow.
+      # Dass es an der Laufdauer liegt, ist widerlegt: #231 (3 h 53) und
+      # #236 (5 h 16) liefen länger als das rote #241 (3 h 50) und waren grün.
+      # Scheitern BEIDE Versuche, färbt sich der Lauf weiter rot — der Alarm
+      # bleibt also erhalten, nur das Grundrauschen verschwindet.
       - name: Auf GitHub Pages veröffentlichen
         id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128  # v5
+
+      - name: Warten vor dem zweiten Veröffentlichungsversuch
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+
+      - name: Auf GitHub Pages veröffentlichen (zweiter Versuch)
+        id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128  # v5
 
   # ---------------------------------------------------------------------------
