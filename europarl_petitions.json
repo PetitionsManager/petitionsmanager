@@ -31,14 +31,16 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-07T21:37:47-06:00",
-    "petition_count": 2002,
-    "available": 1930,
-    "new_petitions_last_run": [],
+    "generated_at": "2026-12-08T13:00:54-06:00",
+    "petition_count": 2003,
+    "available": 1931,
+    "new_petitions_last_run": [
+      "1553-2026"
+    ],
     "bilanz": {
-      "stand": "2026-12-07T21:37:47-06:00",
-      "gefunden": 1930,
-      "im_bestand": 1930,
+      "stand": "2026-12-08T13:00:53-06:00",
+      "gefunden": 1931,
+      "im_bestand": 1931,
       "unbrauchbar": 0,
       "verworfen": 0,
       "dublette": 0,
@@ -46,14 +48,14 @@
       "zurueckgestellt": 0,
       "offen": 0,
       "offene_beispiele": [],
-      "bestand_gesamt": 2002,
+      "bestand_gesamt": 2003,
       "bestand_ausserhalb": 72
     },
     "lauf_verlauf": [
       {
-        "zeit": "2026-12-07T11:52:01-06:00",
-        "gesamt": 2002,
-        "online": 2002,
+        "zeit": "2026-12-08T13:00:53-06:00",
+        "gesamt": 2003,
+        "online": 2003,
         "offline": 0,
         "ohne_titel": 0,
         "platzhalter": 0,
@@ -66,29 +68,12 @@
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
         "neu": 1
-      },
-      {
-        "zeit": "2026-12-07T21:37:47-06:00",
-        "gesamt": 2002,
-        "online": 2002,
-        "offline": 0,
-        "ohne_titel": 0,
-        "platzhalter": 0,
-        "nicht_ausgeliefert": 0,
-        "torsi": 0,
-        "dubletten": 0,
-        "mit_start": 1014,
-        "juengstes_start": "2026-10-27",
-        "mit_code_im_text": 0,
-        "mit_ballast_in_kurzfassung": 0,
-        "herkunft": "lokal_cron",
-        "neu": 0
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-07T21:37:47-06:00",
-      "gesamt": 2002,
-      "online": 2002,
+      "zeit": "2026-12-08T13:00:53-06:00",
+      "gesamt": 2003,
+      "online": 2003,
       "offline": 0,
       "ohne_titel": 0,
       "platzhalter": 0,
@@ -100,19 +85,19 @@
       "mit_code_im_text": 0,
       "mit_ballast_in_kurzfassung": 0
     },
-    "verlauf_felder_ab": "2026-12-07T11:52:01-06:00",
+    "verlauf_felder_ab": "2026-12-08T13:00:53-06:00",
     "befunde": [
       {
         "stufe": "hinweis",
         "thema": "Startdatum ist ein Verfahrensdatum",
-        "text": "Tagesgenaues Datum bei 1014 von 2002 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 41 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
-        "zeit": "2026-12-07T21:37:47-06:00",
+        "text": "Tagesgenaues Datum bei 1014 von 2003 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 42 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
+        "zeit": "2026-12-08T13:00:53-06:00",
         "thema_en": "Start date is a procedural date",
-        "text_en": "Day-exact date on 1014 of 2002 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 41 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
+        "text_en": "Day-exact date on 1014 of 2003 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 42 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
       }
     ],
     "health_warning": null,
-    "online_count": 2002
+    "online_count": 2003
   },
   "0474-2026": {
     "slug": "0474-2026",
@@ -121649,5 +121634,55 @@
       "Specifically"
     ],
     "last_checked": "2026-12-07T08:43:43-06:00"
+  },
+  "1553-2026": {
+    "slug": "1553-2026",
+    "first_seen": "2026-12-08T12:59:31-06:00",
+    "signatures_history": [],
+    "title": "Petition 1553/2026: alleged breach of EU environmental law because of administrative delays concerning the use of Los Peñascales dam in Spain",
+    "started_by": "G. B. G. (Spanish)",
+    "category": "Environment - Protection and Preservation",
+    "country": "Spain",
+    "description_full": "<p>The petitioner requests the European Parliament to seek information from the European Commission on whether prolonged administrative delays in national procedures linked to the application of EU environmental law may undermine the effectiveness of European regulatory objectives, and to request information from the competent Spanish authorities on the current status of file C-0260/2023 concerning the water concession application for the Los Peñascales dam and reservoir. The petitioner alleges that in September 2023, the Torrelodones Municipality submitted a water concession request to the Confederación Hidrográfica del Tajo, aimed at regularising various public-interest uses of the Los Peñascales dam and reservoir, including water supply for forest fire suppression, irrigation of municipal green areas, and compatible recreational uses. The petitioner claims that more than two and a half years later, the administrative procedure remains unresolved, creating legal uncertainty for both the local authority and affected citizens. The petitioner believes that this prolonged inaction prevents determining, within a reasonable timeframe, the legal and environmental regime applicable to the infrastructure, including whether it should be maintained, adapted, environmentally conditioned, modified, or dismantled. The petitioner points out that the delay affects sustainable water management, investment planning, environmental improvement measures, and the conservation of the Special Area of Conservation (SAC) &quot;Cuenca del río Manzanares,&quot; which forms part of the Natura 2000 network. The petitioner argues that the administrative delay compromises the effective application of EU law, particularly Directive 2000/60/EC (Water Framework Directive), as it blocks the practical implementation of its objectives by preventing decisions on water use regimes, environmental conditions, volume controls, water quality, and necessary protection or restoration measures.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=1553%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 1553/2026</a></p>",
+    "summary": "The petitioner requests the European Parliament to seek information from the European Commission on whether prolonged administrative delays in national procedures linked to the application of EU envir…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:1553-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=1553%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-08T13:00:47",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 1553/2026: zu einem mutmaßlichen Verstoß gegen das EU-Umweltrecht aufgrund administrativer Verzögerungen bezüglich der Nutzung des Staudamms Los Peñascales in Spanien",
+        "summary": "Der Petent fordert das Europäische Parlament auf, die Kommission um Informationen darüber zu ersuchen, ob längere administrative Verzögerungen bei nationalen Verfahren im Zusammenhang mit der Anwendun…",
+        "description_full": "<p>Der Petent fordert das Europäische Parlament auf, die Kommission um Informationen darüber zu ersuchen, ob längere administrative Verzögerungen bei nationalen Verfahren im Zusammenhang mit der Anwendung des EU-Umweltrechts die Wirksamkeit der europäischen Regulierungsziele untergraben könnten, und die zuständigen spanischen Behörden um Informationen über den aktuellen Stand des Dossiers C-0260/2023 betreffend den Antrag auf Erteilung einer Wasserkonzession für den Staudamm und den Stausee Los Peñascales zu ersuchen. Der Petent macht geltend, dass die Gemeinde Torrelodones im September 2023 bei der Confederación Hidrográfica del Tajo einen Antrag auf Erteilung einer Wasserkonzession gestellt habe, um die Regelung verschiedener im öffentlichen Interesse liegender Nutzungsarten des Staudamms und des Stausees von Los Peñascales zu erwirken, einschließlich der Wasserversorgung zur Bekämpfung von Waldbränden, der Bewässerung städtischer Grünflächen und kompatibler Freizeitnutzung. Der Petent gibt an, dass das Verwaltungsverfahren über zweieinhalb Jahre später immer noch nicht abgeschlossen sei, was zu Rechtsunsicherheit sowohl für die lokale Behörde als auch für die betroffenen Bürgerinnen und Bürger führe. Der Petent ist der Ansicht, dass diese fortdauernde Untätigkeit verhindert, dass innerhalb eines angemessenen Zeitrahmens die für die Anlage geltenden Rechts- und Umweltvorschriften festgelegt werden, was auch die Frage einschließt, ob sie erhalten, angepasst, Umweltauflagen unterworfen, verändert oder rückgebaut werden sollte. Der Petent weist darauf hin, dass die Verzögerung Auswirkungen auf die nachhaltige Wasserbewirtschaftung, die Investitionsplanung, Maßnahmen zur Verbesserung der Umwelt und die Erhaltung des besonderen Schutzgebiets „Cuenca del río Manzanares“, das zum Natura-2000-Netz gehört, habe. Der Petent macht geltend, dass die wirksame Anwendung des EU-Rechts, insbesondere der Richtlinie 2000/60/EG (Wasserrahmenrichtlinie), durch die administrative Verzögerung beeinträchtigt werde, da die praktische Umsetzung der entsprechenden Ziele behindert werde, indem eine Beschlussfassung über Wassernutzungsregelungen, Umweltbedingungen, Volumenkontrollen, Wasserqualität und notwendige Schutz- oder Wiederherstellungsmaßnahmen verhindert würde.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=1553%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 1553/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=1553%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-08T12:59:31-06:00",
+    "offline_since": null,
+    "tags": [
+      "Petitioner",
+      "Water",
+      "Administrative",
+      "Environmental",
+      "European",
+      "Application",
+      "Information",
+      "Peñascales",
+      "Prolonged",
+      "Whether"
+    ],
+    "last_checked": "2026-12-08T12:59:31-06:00"
   }
 }
