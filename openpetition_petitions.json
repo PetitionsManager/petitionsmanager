@@ -31,26 +31,16 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-07T12:27:27-06:00",
-    "petition_count": 3042,
-    "available": 1684,
+    "generated_at": "2026-12-07T21:45:47-06:00",
+    "petition_count": 3043,
+    "available": 1676,
     "new_petitions_last_run": [
-      "uebergangsfrist-beim-hilfsmittelerlass-fuer-die-steuerberaterpruefung-2027",
-      "petition-gegen-den-bau-eines-schnellrestaurants-an-der-waldkolonie-seemannsiedlung-in-putzbrunn",
-      "stellvertretender-schulleiter-michael-bruhn-verdient-die-chance-im-schulleiterwahlausschuss",
-      "rettet-die-buslinie-426-sichere-und-direkte-schulwege-fuer-kinder-aus-spreenhagen-und-umgebung",
-      "kempen-haelt-zusammen",
-      "erhalt-des-barbetriebs-im-jazzclub-domicile",
-      "die-regenbogen-ranch-braucht-mehr-zeit",
-      "fynn-muss-bleiben-gemeinsam-weiter-bei-gruen-weiss-eimsbuettel",
-      "ein-niddapark-fuer-alle-freilaufmoeglichkeiten-fuer-hunde-erhalten-und-schaffen-2",
-      "legalisierung-des-kontrollierten-vorbeifahrens-fuer-motorraeder-im-stau-lane-filtering",
-      "wir-sind-streikbereit"
+      "30er-zonen-visuell-besser-darstellen"
     ],
     "bilanz": {
-      "stand": "2026-12-07T12:27:25-06:00",
-      "gefunden": 1684,
-      "im_bestand": 1684,
+      "stand": "2026-12-07T21:45:45-06:00",
+      "gefunden": 1676,
+      "im_bestand": 1676,
       "unbrauchbar": 0,
       "verworfen": 0,
       "dublette": 0,
@@ -58,47 +48,47 @@
       "zurueckgestellt": 0,
       "offen": 0,
       "offene_beispiele": [],
-      "bestand_gesamt": 3042,
-      "bestand_ausserhalb": 1358
+      "bestand_gesamt": 3043,
+      "bestand_ausserhalb": 1367
     },
     "lauf_verlauf": [
       {
-        "zeit": "2026-12-07T12:27:25-06:00",
-        "gesamt": 3042,
-        "online": 3042,
+        "zeit": "2026-12-07T21:45:45-06:00",
+        "gesamt": 3043,
+        "online": 3043,
         "offline": 0,
         "ohne_titel": 0,
         "platzhalter": 0,
         "nicht_ausgeliefert": 0,
         "torsi": 0,
         "dubletten": 0,
-        "mit_start": 3027,
+        "mit_start": 3028,
         "juengstes_start": "2026-12-05",
         "mit_code_im_text": 0,
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
-        "neu": 11
+        "neu": 1
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-07T12:27:25-06:00",
-      "gesamt": 3042,
-      "online": 3042,
+      "zeit": "2026-12-07T21:45:45-06:00",
+      "gesamt": 3043,
+      "online": 3043,
       "offline": 0,
       "ohne_titel": 0,
       "platzhalter": 0,
       "nicht_ausgeliefert": 0,
       "torsi": 0,
       "dubletten": 0,
-      "mit_start": 3027,
+      "mit_start": 3028,
       "juengstes_start": "2026-12-05",
       "mit_code_im_text": 0,
       "mit_ballast_in_kurzfassung": 0
     },
-    "verlauf_felder_ab": "2026-12-07T12:27:25-06:00",
+    "verlauf_felder_ab": "2026-12-07T21:45:45-06:00",
     "befunde": [],
     "health_warning": null,
-    "online_count": 3042
+    "online_count": 3043
   },
   "fuer-den-erhalt-einer-sicheren-individuellen-geburtshilfe-stoppt-den-neuen-hebammenhilfevertrag-2": {
     "slug": "fuer-den-erhalt-einer-sicheren-individuellen-geburtshilfe-stoppt-den-neuen-hebammenhilfevertrag-2",
@@ -19754,6 +19744,10 @@
       {
         "checked_at": "2026-11-17T06:58:44-06:00",
         "count": 1911
+      },
+      {
+        "checked_at": "2026-12-07T21:38:02-06:00",
+        "count": 1912
       }
     ],
     "title": "Keine Windkraftanlage in Köln-Stammheim",
@@ -19765,11 +19759,11 @@
     "started_by": "Bürgerinitiative GEGENWIND, Köln-Stammheim",
     "category": "Energie",
     "category_url": "https://www.openpetition.de/petitionen?category=50#petitionen",
-    "signatures": 1911,
+    "signatures": 1912,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:keine-windkraftanlage-in-koeln-stammheim",
     "i18n_state": {
@@ -31567,9 +31561,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "signatures": 980,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:fuer-den-erhalt-der-stadtteilbibliotheken-von-hohen-neuendorf",
     "i18n_state": {
@@ -33837,9 +33831,9 @@
     "signatures": 873,
     "start_date": "2026-02-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:moebliertes-wohnen-auf-zeit-erhalten-realitaetsnahe-regeln-statt-standortnachteile",
     "i18n_state": {
@@ -35363,6 +35357,10 @@
       {
         "checked_at": "2026-11-24T11:50:42-06:00",
         "count": 814
+      },
+      {
+        "checked_at": "2026-12-07T21:38:02-06:00",
+        "count": 816
       }
     ],
     "title": "Offener Appell für Verhältnismäßigkeit und Transparenz",
@@ -35374,11 +35372,11 @@
     "started_by": "Tilman Schubert",
     "category": "Kultur",
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
-    "signatures": 814,
+    "signatures": 816,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:offener-appell-fuer-verhaeltnismaessigkeit-und-transparenz",
     "i18n_state": {
@@ -35993,6 +35991,10 @@
       {
         "checked_at": "2026-11-17T06:58:44-06:00",
         "count": 734
+      },
+      {
+        "checked_at": "2026-12-07T21:38:02-06:00",
+        "count": 735
       }
     ],
     "title": "Grundschule Wilgartswiesen erhalten – unsere Kinder brauchen kurze Wege und Verlässlichkeit",
@@ -36004,11 +36006,11 @@
     "started_by": "Alexander Utech",
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
-    "signatures": 734,
+    "signatures": 735,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:grundschule-wilgartswiesen-erhalten-unsere-kinder-brauchen-kurze-wege-und-verlaesslichkeit",
     "i18n_state": {
@@ -38352,9 +38354,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "signatures": 611,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:bezahlbare-schuelerbefoerderung-in-oberhavel-keine-erhoehung-des-eltern-eigenanteils-ab-dem-schuljah",
     "i18n_state": {
@@ -40402,9 +40404,9 @@
     "signatures": 534,
     "start_date": "2025-08-01",
     "status": "online",
-    "last_seen": "2026-12-04T17:23:24-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-04T17:23:24-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:barrierefreiheit-fuer-deutschland",
     "i18n_state": {
@@ -42834,9 +42836,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "signatures": 517,
     "status": "online",
-    "last_seen": "2026-12-04T17:23:24-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-04T17:23:24-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:fuer-den-erhalt-der-grundschule-siemerode",
     "i18n_state": {
@@ -49017,9 +49019,9 @@
     "signatures": 558,
     "goal": 310,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:schutz-vor-dem-eichenprozessionsspinner-in-schwuelper-papenteich-praeventionskonzept-2027",
     "i18n_state": {
@@ -54510,9 +54512,9 @@
     "goal": 1200,
     "start_date": "2026-01-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:stoppt-die-wiederinbetriebnahme-des-fliegerhorstes-jever",
     "i18n_state": {
@@ -54960,9 +54962,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "signatures": 264,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "start_date": "2026-04-01",
     "lang": "de",
     "campaign_id": "openpetition:kostenlose-fahrradmitnahme-bei-db-und-oertl-verkehrsbetrieben-max-10-euro-mon",
@@ -56717,9 +56719,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
     "signatures": 241,
     "status": "online",
-    "last_seen": "2026-12-04T17:23:24-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-04T17:23:24-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:versorgung-statt-mangel-massnahmen-gegen-lieferengpaesse-im-gesundheitswesen",
     "i18n_state": {
@@ -58408,9 +58410,9 @@
     "signatures": 233,
     "goal": 200,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:dirtpark-pumptrack-in-auenwald",
     "i18n_state": {
@@ -62701,9 +62703,9 @@
     "signatures": 183,
     "goal": 1000,
     "status": "online",
-    "last_seen": "2026-12-04T17:23:24-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-04T17:23:24-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:windkraft-heidelberg-erst-die-wissenschaftlichen-fakten-dann-die-entscheidung",
     "i18n_state": {
@@ -66532,9 +66534,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=16#petitionen",
     "signatures": 258,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:gegen-die-rueckwirkende-grundsteuererhoehung-der-stadt-alsdorf-2026",
     "i18n_state": {
@@ -68398,6 +68400,10 @@
       {
         "checked_at": "2026-11-17T06:58:44-06:00",
         "count": 107
+      },
+      {
+        "checked_at": "2026-12-07T21:38:02-06:00",
+        "count": 109
       }
     ],
     "title": "Späterer Unterrichtsbeginn an weiterführenden Schulen und bessere Klimatisierung der Klassenräume",
@@ -68409,11 +68415,11 @@
     "started_by": "Hendrik Thomßen",
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
-    "signatures": 107,
+    "signatures": 109,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:spaeterer-unterrichtsbeginn-an-weiterfuehrenden-schulen-und-bessere-klimatisierung-der-klassenraeume",
     "i18n_state": {
@@ -68645,9 +68651,9 @@
     "signatures": 110,
     "start_date": "2026-01-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:neuer-badesteg-in-untergoehren-am-fleesensee-ein-treffpunkt-fuer-generationen",
     "i18n_state": {
@@ -70043,9 +70049,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "signatures": 398,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:inclusion-must-not-depend-on-place-of-residence-equal-blind-allowance-fair-assistance-for-the-vis",
     "i18n_state": {
@@ -72141,9 +72147,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=42#petitionen",
     "signatures": 134,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:massnahmen-zur-verbesserung-von-ruhe-ordnung-und-sicherheit-im-bereich-obere-strasse-grossweitzschen",
     "i18n_state": {
@@ -73060,6 +73066,10 @@
       {
         "checked_at": "2026-11-17T06:58:44-06:00",
         "count": 163
+      },
+      {
+        "checked_at": "2026-12-07T21:38:02-06:00",
+        "count": 165
       }
     ],
     "title": "Sichere Schwimmbahnen in Berliner Bädern durch klare Geschwindigkeitsregelung",
@@ -73071,12 +73081,12 @@
     "started_by": "Ori Raz",
     "category": "Sport",
     "category_url": "https://www.openpetition.de/petitionen?category=44#petitionen",
-    "signatures": 163,
+    "signatures": 165,
     "goal": 300,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:safe-swimming-lanes-at-the-public-pool-kreuzberg-prinzenbad-thanks-to-clear-speed-limits",
     "i18n_state": {
@@ -73339,9 +73349,9 @@
     "signatures": 92,
     "start_date": "2026-02-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:schluss-mit-der-parteienherrschaft-fuer-eine-echte-buergerdemokratie",
     "i18n_state": {
@@ -75324,9 +75334,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
     "signatures": 68,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "start_date": "2026-05-01",
     "lang": "de",
     "campaign_id": "openpetition:trennung-der-finanzierung-von-gesundheitsleistungen-nach-beitragsleistung",
@@ -77793,9 +77803,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=16#petitionen",
     "signatures": 66,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:steuern-auf-windeln-abschaffen",
     "i18n_state": {
@@ -78763,9 +78773,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
     "signatures": 144,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:sicherung-der-alltagsassistenz-und-barrierefreier-und-zeitnaher-zugang-zur-gesundheitsversorgung",
     "i18n_state": {
@@ -80155,6 +80165,10 @@
       {
         "checked_at": "2026-11-17T06:58:44-06:00",
         "count": 125
+      },
+      {
+        "checked_at": "2026-12-07T21:38:02-06:00",
+        "count": 126
       }
     ],
     "title": "Spielplatz für unser Dorf",
@@ -80166,11 +80180,11 @@
     "started_by": "Spielplatz für unser Dorf",
     "category": "Familie",
     "category_url": "https://www.openpetition.de/petitionen?category=14#petitionen",
-    "signatures": 125,
+    "signatures": 126,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:spielplatz-fuer-unser-dorf",
     "i18n_state": {
@@ -81230,9 +81244,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "signatures": 98,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:verkehrsberuhigte-bereiche-fuer-caecilia-pichler-ring-catharina-ligsalz-str-und-berta-ploetz-str",
     "i18n_state": {
@@ -85506,9 +85520,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "signatures": 45,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:dienstradleasing-bundeseinheitliche-regelung-fuer-bundesdienst-schaffen",
     "i18n_state": {
@@ -86921,9 +86935,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
     "signatures": 39,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:ganzjaehriges-hissen-der-deutschlandflagge-an-oeffentlichen-gebaeuden",
     "i18n_state": {
@@ -88094,9 +88108,9 @@
     "signatures": 39,
     "goal": 170,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:gleiche-rechte-fuer-kinder-in-patchworkfamilien-unterhaltsvorschuss-auch-bei-wiederheirat-erhalten",
     "i18n_state": {
@@ -91233,9 +91247,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=16#petitionen",
     "signatures": 23,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:fuer-eine-gerechtere-und-differenziertere-festsetzung-von-bodenrichtwerten",
     "i18n_state": {
@@ -91488,9 +91502,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "signatures": 25,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:digital-paradox-stoppen-uber-erstattung-zurueck-in-die-mobilitaetsgarantie-nrw-bring-uber-back",
     "i18n_state": {
@@ -95287,9 +95301,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=1#petitionen",
     "signatures": 20,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:no-war-saxony",
     "i18n_state": {
@@ -96232,9 +96246,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=58#petitionen",
     "signatures": 67,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:verpflichtenden-aerztlichen-arbeitsunfaehigkeitsbescheinigung-fuer-mitglieder-des-deutschen-bundesta",
     "i18n_state": {
@@ -96510,9 +96524,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
     "signatures": 27,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:einfuehrung-eines-bundesweiten-gesundheitsberufsregisters-zur-patientensicherheit",
     "i18n_state": {
@@ -103974,9 +103988,9 @@
     "signatures": 752,
     "start_date": "2026-01-01",
     "status": "online",
-    "last_seen": "2026-12-04T17:23:24-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-04T17:23:24-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:oeffnung-der-sporthallen",
     "i18n_state": {
@@ -113387,9 +113401,9 @@
     "category_url": "https://www.openpetition.de/at/petitionen?category=7#petitionen",
     "signatures": 29,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:hitzeschutz-jetzt-fuer-sichere-und-lernfreundliche-schulen-in-oesterreich",
     "i18n_state": {
@@ -114062,6 +114076,10 @@
       {
         "checked_at": "2026-11-24T11:50:42-06:00",
         "count": 30
+      },
+      {
+        "checked_at": "2026-12-07T21:38:02-06:00",
+        "count": 35
       }
     ],
     "title": "Sicherung von Arbeitsplätzen im Zeitalter der Künstlichen Intelligenz",
@@ -114073,12 +114091,12 @@
     "started_by": "Roland Eichel",
     "category": "Bürgerrechte",
     "category_url": "https://www.openpetition.de/petitionen?category=58#petitionen",
-    "signatures": 30,
+    "signatures": 35,
     "goal": 500,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "start_date": "2026-04-01",
     "lang": "de",
     "campaign_id": "openpetition:sicherung-von-arbeitsplaetzen-im-zeitalter-der-kuenstlichen-intelligenz",
@@ -114485,9 +114503,9 @@
     "category_url": "https://www.openpetition.de/at/petitionen?category=7#petitionen",
     "signatures": 51,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:sommerferien-modernisieren-fuer-familien-bildung-und-die-zukunft-oesterreichs",
     "i18n_state": {
@@ -115241,9 +115259,9 @@
     "signatures": 11,
     "goal": 150,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:sos-movie-stoppt-das-sterben-guter-geschichten",
     "i18n_state": {
@@ -118312,9 +118330,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=44#petitionen",
     "signatures": 67,
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:kein-motorsport-rennen-mehr-auf-auf-dem-ehemaligen-reichsparteitags-gelaende",
     "i18n_state": {
@@ -122978,7 +122996,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Familien",
@@ -122992,7 +123010,7 @@
       "Dialog",
       "Fragen"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -123928,7 +123946,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-04T17:23:24-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Einsiedel",
@@ -123942,7 +123960,7 @@
       "Landesamt",
       "Chemnitz"
     ],
-    "last_checked": "2026-12-04T17:23:24-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -125251,7 +125269,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-04T17:23:24-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Tierschutz",
@@ -125265,7 +125283,7 @@
       "Ehrenamtlichen",
       "Privathaltung"
     ],
-    "last_checked": "2026-12-04T17:23:24-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -125979,7 +125997,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-04T17:23:24-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Landkreis",
@@ -125993,7 +126011,7 @@
       "Welt",
       "Industriegeländen"
     ],
-    "last_checked": "2026-12-04T17:23:24-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "country": "DE",
     "start_date": "2026-08-01"
   },
@@ -126016,6 +126034,10 @@
       {
         "checked_at": "2026-11-17T06:58:44-06:00",
         "count": 386
+      },
+      {
+        "checked_at": "2026-12-07T21:38:02-06:00",
+        "count": 387
       }
     ],
     "title": "Pro Encanto",
@@ -126026,14 +126048,14 @@
     "started_by": "Alexandros Velikis",
     "category": "Kultur",
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
-    "signatures": 386,
+    "signatures": 387,
     "lang": "de",
     "campaign_id": "openpetition:pro-encanto",
     "i18n_state": {
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Encanto",
@@ -126047,7 +126069,7 @@
       "Nachbarinnen",
       "Gemütlichen"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -126088,7 +126110,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-04T17:23:24-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Summerty",
@@ -126102,7 +126124,7 @@
       "Unterzeichnerinnen",
       "Finanziellen"
     ],
-    "last_checked": "2026-12-04T17:23:24-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -126865,7 +126887,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Infantino",
@@ -126879,7 +126901,7 @@
       "Geschichte",
       "Vorgesetzt"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -130433,7 +130455,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Chronisch",
@@ -130447,7 +130469,7 @@
       "Bewertungsmaßstab",
       "Bundesausschuss"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -131298,7 +131320,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Abgeordnete",
@@ -131312,7 +131334,7 @@
       "Ärztliche",
       "Landtage"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -131700,7 +131722,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Rente",
@@ -131714,7 +131736,7 @@
       "Gearbeitet",
       "Gepflegt"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "country": "DE",
     "start_date": "2026-08-01"
   },
@@ -132853,7 +132875,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Verbraucher",
@@ -132867,7 +132889,7 @@
       "Toyota",
       "Relax"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -133719,6 +133741,10 @@
       {
         "checked_at": "2026-12-04T17:23:24-06:00",
         "count": 1556
+      },
+      {
+        "checked_at": "2026-12-07T21:38:02-06:00",
+        "count": 1560
       }
     ],
     "title": "Petition zur Sanierung des Gailstegs Unterschütt",
@@ -133729,14 +133755,14 @@
     "started_by": "Anrainer:innen der Schütt, Erlendorf & SPÖ Villach",
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/at/petitionen?category=47#petitionen",
-    "signatures": 1556,
+    "signatures": 1560,
     "lang": "de",
     "campaign_id": "openpetition:petition-zur-sanierung-des-gailstegs-unterschuett",
     "i18n_state": {
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-04T17:23:24-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Arnoldstein",
@@ -133750,7 +133776,7 @@
       "Finanzierung",
       "Umzusetzen"
     ],
-    "last_checked": "2026-12-04T17:23:24-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "country": "AT",
     "start_date": "2026-07-01"
   },
@@ -141572,7 +141598,7 @@
     "signatures": 686,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-12-04T17:23:24-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Bergfelde",
@@ -141586,7 +141612,7 @@
       "Weiterführenden",
       "ÖPNV-Verbindung"
     ],
-    "last_checked": "2026-12-04T17:23:24-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:buslinie-822-als-schulbus-erhalten-schulweg-fuer-kinder-aus-bergfelde-sichern",
     "i18n_state": {
@@ -141638,7 +141664,7 @@
     "signatures": 678,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Seite",
@@ -141652,7 +141678,7 @@
       "Verkehr",
       "Klare"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:kein-baumhaus-komplex-am-sonnenbachsee-ruhe-natur-und-idylle-erhalten",
     "i18n_state": {
@@ -141682,6 +141708,10 @@
       {
         "checked_at": "2026-11-17T06:58:44-06:00",
         "count": 688
+      },
+      {
+        "checked_at": "2026-12-07T21:38:02-06:00",
+        "count": 690
       }
     ],
     "title": "Kieslich & Fröhlich in Gransee muss bleiben – Kinderarztversorgung sichern!",
@@ -141693,10 +141723,10 @@
     "category": "Familie",
     "category_url": "https://www.openpetition.de/petitionen?category=14#petitionen",
     "country": "DE",
-    "signatures": 688,
+    "signatures": 690,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Gransee",
@@ -141710,7 +141740,7 @@
       "Kinderarzt",
       "Ländlichen"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:kieslich-froehlich-in-gransee-muss-bleiben-kinderarztversorgung-sichern",
     "i18n_state": {
@@ -146154,7 +146184,7 @@
     "signatures": 294,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Waldheim",
@@ -146168,7 +146198,7 @@
       "Erhalten",
       "Gebäude"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:ferienwaldheim-st-antonius-in-zuffenhausen-erhalten",
     "i18n_state": {
@@ -147701,7 +147731,7 @@
     "goal": 500,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-12-04T17:23:24-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Rosenheim",
@@ -147715,7 +147745,7 @@
       "Außerhalb",
       "Verwiesen"
     ],
-    "last_checked": "2026-12-04T17:23:24-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:24-7-tieraerztliche-notfallversorgung-fuer-rosenheim-kein-tier-darf-nachts-ohne-hilfe-bleiben",
     "i18n_state": {
@@ -147751,7 +147781,7 @@
     "signatures": 210,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Sperrung",
@@ -147765,7 +147795,7 @@
       "Geschäfte",
       "Praktisch"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:gegen-die-sperrung-fuer-den-motorisierten-individualverkehr-in-der-grossen-bleiche-in-mainz",
     "i18n_state": {
@@ -148525,7 +148555,7 @@
     "signatures": 180,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Frankfurt",
@@ -148539,7 +148569,7 @@
       "Ausreichend",
       "Bürgerinnen"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:volle-transparenz-zur-kunstinstallation-a-sky-full-of-hope-und-politische-konsequenzen-bei-der-sta",
     "i18n_state": {
@@ -149958,7 +149988,7 @@
     "signatures": 107,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Straßen",
@@ -149972,7 +150002,7 @@
       "Schwere",
       "Schwerverkehr"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:tempo-30-fuer-schwere-fahrzeuge-und-sanierung-der-vierlaender-binnendeichstrassen",
     "i18n_state": {
@@ -151089,6 +151119,10 @@
       {
         "checked_at": "2026-11-17T06:58:44-06:00",
         "count": 163
+      },
+      {
+        "checked_at": "2026-12-07T21:38:02-06:00",
+        "count": 165
       }
     ],
     "title": "Sichere Schwimmbahnen in Berliner Bädern durch klare Geschwindigkeitsregelung",
@@ -151100,11 +151134,11 @@
     "category": "Sport",
     "category_url": "https://www.openpetition.de/petitionen?category=44#petitionen",
     "country": "DE",
-    "signatures": 163,
+    "signatures": 165,
     "goal": 300,
     "start_date": "2026-06-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Innen",
@@ -151118,7 +151152,7 @@
       "Hallenbäder",
       "Sommerbäder"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:safe-swimming-lanes-at-the-public-pool-kreuzberg-prinzenbad-thanks-to-clear-speed-limits",
     "i18n_state": {
@@ -151942,7 +151976,7 @@
     "signatures": 65,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Ulmenstraße",
@@ -151956,7 +151990,7 @@
       "Kurzfristig",
       "Kontrollen"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:ulmenstrasse-parkraum-erhalten-verkehrssicherheit-gewaehrleisten",
     "i18n_state": {
@@ -153082,7 +153116,7 @@
     "goal": 500,
     "start_date": "2026-09-15",
     "status": "online",
-    "last_seen": "2026-12-04T17:23:24-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Unmittelbar",
@@ -153096,7 +153130,7 @@
       "Großbatteriespeicher",
       "Transformatoren"
     ],
-    "last_checked": "2026-12-04T17:23:24-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:grossbatteriespeicher-an-der-randersweide-stoppen-sicherheit-und-nachbarschutz-zuerst",
     "i18n_state": {
@@ -153165,6 +153199,10 @@
       {
         "checked_at": "2026-11-17T06:58:44-06:00",
         "count": 66
+      },
+      {
+        "checked_at": "2026-12-07T21:38:02-06:00",
+        "count": 68
       }
     ],
     "title": "Kinderschutz vor Denkmalschutz: Hitzeschutz an NRW-Schulen sofort ermöglichen!",
@@ -153176,10 +153214,10 @@
     "category": "Bauen",
     "category_url": "https://www.openpetition.de/petitionen?category=6#petitionen",
     "country": "DE",
-    "signatures": 66,
+    "signatures": 68,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Schulen",
@@ -153193,7 +153231,7 @@
       "Jalousien",
       "Erlaubt"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:kinderschutz-vor-denkmalschutz-hitzeschutz-an-nrw-schulen-sofort-ermoeglichen",
     "i18n_state": {
@@ -153227,9 +153265,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
     "country": "DE",
     "signatures": 45,
-    "start_date": "2026-09-07",
+    "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Elektronische",
@@ -153243,7 +153281,7 @@
       "Mindestabstand",
       "Dezibelgrenze"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:fuer-faire-regeln-bei-der-strassenmusik-in-heilbronn-lautstaerke-statt-technik-verbieten",
     "i18n_state": {
@@ -154473,7 +154511,7 @@
     "signatures": 50,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Studie",
@@ -154487,7 +154525,7 @@
       "Studienteilnahme",
       "Transparenz"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "goal": 1000,
     "lang": "de",
     "campaign_id": "openpetition:fuer-mehr-transparenz-und-nachvollziehbarkeit-bei-den-aerztekammern-im-umgang-mit-patientenbeschwerd",
@@ -160725,6 +160763,10 @@
       {
         "checked_at": "2026-11-24T11:50:42-06:00",
         "count": 82
+      },
+      {
+        "checked_at": "2026-12-07T21:38:02-06:00",
+        "count": 84
       }
     ],
     "title": "Freiheit für Luna! Holt sie endlich aus dem TierQuarTier Wien!",
@@ -160736,10 +160778,10 @@
     "category": "Tierschutz",
     "category_url": "https://www.openpetition.de/at/petitionen?category=45#petitionen",
     "country": "AT",
-    "signatures": 82,
+    "signatures": 84,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Luna",
@@ -160753,7 +160795,7 @@
       "Familienmitglied",
       "Bürokratische"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:freiheit-fuer-luna-holt-sie-endlich-aus-dem-tierquartier-wien-2",
     "i18n_state": {
@@ -161291,9 +161333,9 @@
     "category_url": "https://www.openpetition.de/at/petitionen?category=55#petitionen",
     "country": "AT",
     "signatures": 36,
-    "start_date": "2026-09-05",
+    "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Schulweg",
@@ -161307,7 +161349,7 @@
       "Situation",
       "Kinder"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:fuer-einen-sicheren-schulweg-unserer-kinder-in-zistersdorf-neustiftgasse-grosserinzersdorferstrasse",
     "i18n_state": {
@@ -161341,6 +161383,10 @@
       {
         "checked_at": "2026-11-17T06:58:44-06:00",
         "count": 30
+      },
+      {
+        "checked_at": "2026-12-07T21:38:02-06:00",
+        "count": 31
       }
     ],
     "title": "Gewalttätige linksextremistische Antifa-Strukturen in der Schweiz verbieten",
@@ -161352,11 +161398,11 @@
     "category": "Sicherheit",
     "category_url": "https://www.openpetition.de/ch/petitionen?category=55#petitionen",
     "country": "CH",
-    "signatures": 30,
+    "signatures": 31,
     "goal": 500,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Antifaschismus",
@@ -161370,7 +161416,7 @@
       "Konkrete",
       "Politische"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:gewalttaetige-linksextremistische-antifa-strukturen-in-der-schweiz-verbieten",
     "i18n_state": {
@@ -163860,7 +163906,7 @@
     "signatures": 44,
     "start_date": "2026-09-18",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Behinderung",
@@ -163874,7 +163920,7 @@
       "Beschäftigt",
       "Bekommen"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:mindestlohn-jetzt-und-aussen-arbeitsplaetze-40-stunden-arbeit-moeglich-machen-2",
     "i18n_state": {
@@ -165955,7 +166001,7 @@
     "goal": 100,
     "start_date": "2026-09-21",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Bundeskanzler",
@@ -165969,7 +166015,7 @@
       "Ergebnisse",
       "Politische"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:change-of-course-now-resignation-of-federal-chancellor-merz-respect-the-will-of-the-citizens-end",
     "i18n_state": {
@@ -168824,7 +168870,7 @@
     "goal": 100,
     "start_date": "2026-09-25",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Familien",
@@ -168838,7 +168884,7 @@
       "Unserer",
       "Gärten"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:gemeinsam-statt-allein-ein-spiel-und-begegnungsort-fuer-den-stephansberg",
     "i18n_state": {
@@ -169387,7 +169433,7 @@
     "goal": 100,
     "start_date": "2026-09-23",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Land",
@@ -169401,7 +169447,7 @@
       "Halben",
       "Wohnen"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:deutschlandticket-zum-halben-preis-fuer-die-bevoelkerung-auf-dem-land",
     "i18n_state": {
@@ -169717,7 +169763,7 @@
     "signatures": 50,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Studie",
@@ -169731,7 +169777,7 @@
       "Studienteilnahme",
       "Transparenz"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "goal": 1000,
     "lang": "de",
     "campaign_id": "openpetition:transparenz-und-nachvollziehbarkeit-bei-den-aerztekammern-im-umgang-mit-patientenbeschwerden",
@@ -171074,7 +171120,7 @@
     "signatures": 16,
     "start_date": "2026-09-27",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Bundesbürger",
@@ -171088,7 +171134,7 @@
       "Berlin",
       "Schwerstgeschädigten"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:schwersterkrankten-sehr-engagierten-bundesbuerger-baldmoeglichst-wirklich-ernsthaft-unterstuetzen",
     "i18n_state": {
@@ -173498,7 +173544,7 @@
     "goal": 100,
     "start_date": "2026-09-21",
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Bundeskanzler",
@@ -173512,7 +173558,7 @@
       "Ergebnisse",
       "Politische"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00",
+    "last_checked": "2026-12-07T21:38:02-06:00",
     "lang": "de",
     "campaign_id": "openpetition:change-of-course-now-resignation-of-federal-chancellor-merz-respect-the-will-of-the-citizens-end",
     "i18n_state": {
@@ -178884,7 +178930,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Kernzeitbetreuung",
@@ -178898,7 +178944,7 @@
       "Weniger",
       "Lösung"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00"
+    "last_checked": "2026-12-07T21:38:02-06:00"
   },
   "tempo-30-oettingenstrasse-muenchen-durchsetzen": {
     "slug": "tempo-30-oettingenstrasse-muenchen-durchsetzen",
@@ -188192,7 +188238,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Kino",
@@ -188206,7 +188252,7 @@
       "Wirtschaftlich",
       "Altersgruppen"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00"
+    "last_checked": "2026-12-07T21:38:02-06:00"
   },
   "zusaetzliche-gesicherte-hundeauslaufzone-in-hard": {
     "slug": "zusaetzliche-gesicherte-hundeauslaufzone-in-hard",
@@ -199696,7 +199742,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Basiskonto",
@@ -199710,7 +199756,7 @@
       "Kreditinstituten",
       "Diskriminierung"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00"
+    "last_checked": "2026-12-07T21:38:02-06:00"
   },
   "hilfe-statt-huerden-psychotherapie-fuer-alle-die-sie-brauchen": {
     "slug": "hilfe-statt-huerden-psychotherapie-fuer-alle-die-sie-brauchen",
@@ -200125,7 +200171,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Obwalden",
@@ -200139,7 +200185,7 @@
       "Sozialhilfe",
       "Überprüfung"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00"
+    "last_checked": "2026-12-07T21:38:02-06:00"
   },
   "rettet-das-oder-spree-krankenhaus-beeskow": {
     "slug": "rettet-das-oder-spree-krankenhaus-beeskow",
@@ -205661,7 +205707,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-11-30T17:03:15-06:00",
+    "last_seen": "2026-12-07T21:38:02-06:00",
     "offline_since": null,
     "tags": [
       "Bevölkerung",
@@ -205675,7 +205721,7 @@
       "Innenbeteiligung",
       "Planungsworkshop"
     ],
-    "last_checked": "2026-11-30T17:03:15-06:00"
+    "last_checked": "2026-12-07T21:38:02-06:00"
   },
   "unser-krankenhaus-braucht-eine-zukunft-orthopaedische-versorgung-am-kav-ehringshausen-erhalten": {
     "slug": "unser-krankenhaus-braucht-eine-zukunft-orthopaedische-versorgung-am-kav-ehringshausen-erhalten",
@@ -216586,5 +216632,47 @@
       "Lehrangebots"
     ],
     "last_checked": "2026-12-07T11:52:26-06:00"
+  },
+  "30er-zonen-visuell-besser-darstellen": {
+    "slug": "30er-zonen-visuell-besser-darstellen",
+    "first_seen": "2026-12-07T21:38:02-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-07T21:38:02-06:00",
+        "count": 5
+      }
+    ],
+    "title": "30er Zonen visuell besser darstellen!",
+    "summary": "Zahlreiche 30er Beschilderungen sind verblichen bzw. sind so angebracht, dass der Kfz- Verkehrsteilnehmer diese nicht sieht. Zudem habe ich des Öfteren erlebt, dass auswärtige Verkehrsteilnehmer nicht auf die 30er-Geschwindigkeits-Regelung achten. In Hüttigweiler ist z.B. die Talstrasse zur 3.Hauptstrasse im Ort geworden. Um dies zu ändern, sollten die 30er-Zonen-Schilder versetzt werden. Zusätzlich sollten 30er-Schilder in langen Strassen angebracht werden, um mehr Sicherheit zu erlangen. Im Id",
+    "image_url": "https://www.openpetition.de/images/petition/30er-zonen-visuell-besser-darstellen_1795699309_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/30er-zonen-visuell-besser-darstellen",
+    "description_full": "<!--marker--><p>Zahlreiche 30er Beschilderungen sind verblichen bzw. sind so angebracht, dass der Kfz- Verkehrsteilnehmer diese nicht sieht. Zudem habe ich des Öfteren erlebt, dass auswärtige Verkehrsteilnehmer nicht auf die 30er-Geschwindigkeits-Regelung achten. In Hüttigweiler ist z.B. die Talstrasse zur 3.Hauptstrasse im Ort geworden. Um dies zu ändern, sollten die 30er-Zonen-Schilder versetzt werden. Zusätzlich sollten 30er-Schilder in langen Strassen angebracht werden, um mehr Sicherheit zu erlangen. Im Idealfall sollten auf den Strassen Farbmarkierungen verwendet werden. </p>\n<h3>Begründung</h3>\n<!--marker--><p>Wenn man Sicherheit erlangen möchte, muss man sich die Örtlichkeiten genauer ansehen. Sicherheit ist vor allem wichtig für unsere Kinder.</p>",
+    "started_by": "Werner Siffrin",
+    "category": "Verkehr",
+    "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
+    "country": "DE",
+    "signatures": 5,
+    "start_date": "2026-11-26",
+    "lang": "de",
+    "campaign_id": "openpetition:30er-zonen-visuell-besser-darstellen",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-07T21:38:02-06:00",
+    "offline_since": null,
+    "tags": [
+      "Sollten",
+      "Verkehrsteilnehmer",
+      "Angebracht",
+      "Sicherheit",
+      "Erlangen",
+      "Strassen",
+      "Beschilderungen",
+      "Hauptstrasse",
+      "Hüttigweiler",
+      "Er-Schilder"
+    ],
+    "last_checked": "2026-12-07T21:38:02-06:00"
   }
 }
