@@ -31,18 +31,12 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-09T11:02:59-06:00",
+    "generated_at": "2026-12-09T16:08:38-06:00",
     "petition_count": 3066,
     "available": 1680,
-    "new_petitions_last_run": [
-      "grundschule-hamminkeln-zu-ende-bringen-was-versaeumt-wurde",
-      "me-cfs-in-nrw-warten-ist-keine-versorgung",
-      "verbot-von-privaten-boellern-und-silvesterfeuerwerken-in-freiburg",
-      "keine-buehne-in-koeln-berlin-und-frankfurt-fuer-instasamka",
-      "damit-inklusion-gelingt-ausreichend-personal-fuer-inklusive-schwerpunktschulen"
-    ],
+    "new_petitions_last_run": [],
     "bilanz": {
-      "stand": "2026-12-09T11:02:58-06:00",
+      "stand": "2026-12-09T16:08:37-06:00",
       "gefunden": 1680,
       "im_bestand": 1680,
       "unbrauchbar": 0,
@@ -57,7 +51,7 @@
     },
     "lauf_verlauf": [
       {
-        "zeit": "2026-12-09T11:02:58-06:00",
+        "zeit": "2026-12-09T16:08:37-06:00",
         "gesamt": 3066,
         "online": 3066,
         "offline": 0,
@@ -71,11 +65,11 @@
         "mit_code_im_text": 0,
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
-        "neu": 5
+        "neu": 0
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-09T11:02:58-06:00",
+      "zeit": "2026-12-09T16:08:37-06:00",
       "gesamt": 3066,
       "online": 3066,
       "offline": 0,
@@ -89,7 +83,7 @@
       "mit_code_im_text": 0,
       "mit_ballast_in_kurzfassung": 0
     },
-    "verlauf_felder_ab": "2026-12-09T11:02:58-06:00",
+    "verlauf_felder_ab": "2026-12-09T16:08:37-06:00",
     "befunde": [],
     "health_warning": null,
     "online_count": 3066
@@ -88364,6 +88358,10 @@
       {
         "checked_at": "2026-11-26T06:46:23-06:00",
         "count": 30
+      },
+      {
+        "checked_at": "2026-12-09T16:03:58-06:00",
+        "count": 31
       }
     ],
     "title": "Für eine bezahlbare und stabile digitale Infrastruktur im ländlichen Bereich",
@@ -88375,12 +88373,12 @@
     "started_by": "Hanjo Merkle",
     "category": "Verbraucherschutz",
     "category_url": "https://www.openpetition.de/petitionen?category=59#petitionen",
-    "signatures": 30,
+    "signatures": 31,
     "goal": 420,
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-02T12:52:44-06:00",
+    "last_checked": "2026-12-09T16:03:58-06:00",
     "lang": "de",
     "campaign_id": "openpetition:fuer-eine-bezahlbare-und-stabile-digitale-infrastruktur-im-laendlichen-bereich",
     "i18n_state": {
@@ -123111,6 +123109,10 @@
       {
         "checked_at": "2026-11-25T15:46:42-06:00",
         "count": 1144
+      },
+      {
+        "checked_at": "2026-12-09T16:03:58-06:00",
+        "count": 1147
       }
     ],
     "title": "NEIN zur Grundsteuererhöhung",
@@ -123121,14 +123123,14 @@
     "started_by": "Andreas Kuhn-Kliem",
     "category": "Steuern",
     "category_url": "https://www.openpetition.de/petitionen?category=16#petitionen",
-    "signatures": 1144,
+    "signatures": 1147,
     "lang": "de",
     "campaign_id": "openpetition:nein-zur-grundsteuererhoehung",
     "i18n_state": {
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Bürger",
@@ -123142,7 +123144,7 @@
       "Dürfen",
       "NEIN"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00",
+    "last_checked": "2026-12-09T16:03:58-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -129141,6 +129143,10 @@
       {
         "checked_at": "2026-11-25T15:46:42-06:00",
         "count": 387
+      },
+      {
+        "checked_at": "2026-12-09T16:03:58-06:00",
+        "count": 389
       }
     ],
     "title": "Verschönerung des Parks am Wasserturm Zernsdorf",
@@ -129151,14 +129157,14 @@
     "started_by": "Sascha Heuer",
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
-    "signatures": 387,
+    "signatures": 389,
     "lang": "de",
     "campaign_id": "openpetition:begruenung-des-parks-am-wasserturm-zernsdorf",
     "i18n_state": {
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Spielplatzes",
@@ -129172,7 +129178,7 @@
       "Verschattung",
       "Wohngebiets"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00",
+    "last_checked": "2026-12-09T16:03:58-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -146946,6 +146952,10 @@
       {
         "checked_at": "2026-11-25T15:46:42-06:00",
         "count": 387
+      },
+      {
+        "checked_at": "2026-12-09T16:03:58-06:00",
+        "count": 389
       }
     ],
     "title": "Verschönerung des Parks am Wasserturm Zernsdorf",
@@ -146957,10 +146967,10 @@
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
     "country": "DE",
-    "signatures": 387,
+    "signatures": 389,
     "start_date": "2026-07-01",
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Spielplatzes",
@@ -146974,7 +146984,7 @@
       "Verschattung",
       "Wohngebiets"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00",
+    "last_checked": "2026-12-09T16:03:58-06:00",
     "lang": "de",
     "campaign_id": "openpetition:verschoenerung-des-parks-am-wasserturm-zernsdorf",
     "i18n_state": {
@@ -148221,7 +148231,7 @@
     "signatures": 234,
     "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Umschreibung",
@@ -148235,7 +148245,7 @@
       "Anforderungen",
       "Fahrprüfung"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00",
+    "last_checked": "2026-12-09T16:03:58-06:00",
     "lang": "de",
     "campaign_id": "openpetition:fuehrerschein-umschreibung-fuer-spaetaussiedler-vereinfachen-gleichbehandlung-schaffen",
     "i18n_state": {
@@ -148379,6 +148389,10 @@
       {
         "checked_at": "2026-11-25T15:46:42-06:00",
         "count": 461
+      },
+      {
+        "checked_at": "2026-12-09T16:03:58-06:00",
+        "count": 465
       }
     ],
     "title": "Ganztägiges Tempo 30 in der Sierichstrasse/Herbert-Weichmann-Strasse in Hamburg-Winterhude",
@@ -148390,10 +148404,10 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 461,
+    "signatures": 465,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Unserem",
@@ -148407,7 +148421,7 @@
       "Niemand",
       "Direkt"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00",
+    "last_checked": "2026-12-09T16:03:58-06:00",
     "lang": "de",
     "campaign_id": "openpetition:ganztaegiges-tempo-30-in-der-sierichstrasse-herbert-weichmann-strasse-in-hamburg-winterhude",
     "i18n_state": {
@@ -153244,7 +153258,7 @@
     "signatures": 68,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "PKW-Maut",
@@ -153258,7 +153272,7 @@
       "Unverständlich",
       "Bekanntlich"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00",
+    "last_checked": "2026-12-09T16:03:58-06:00",
     "lang": "de",
     "campaign_id": "openpetition:einfuehrung-einer-pkw-autobahnmaut-nach-oesterreichischem-muster",
     "i18n_state": {
@@ -153310,7 +153324,7 @@
     "signatures": 66,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Peine",
@@ -153324,7 +153338,7 @@
       "Ruhestörungen",
       "Anwohnende"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00",
+    "last_checked": "2026-12-09T16:03:58-06:00",
     "lang": "de",
     "campaign_id": "openpetition:videoueberwachung-von-problem-wertstoffinseln-in-peine",
     "i18n_state": {
@@ -154685,7 +154699,7 @@
     "signatures": 66,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Erhöhung",
@@ -154699,7 +154713,7 @@
       "Einnahmen",
       "Unterzeichnerinnen"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00",
+    "last_checked": "2026-12-09T16:03:58-06:00",
     "lang": "de",
     "campaign_id": "openpetition:gegen-die-drastische-erhoehung-der-gebuehren-fuer-bewohnerparkausweise-in-rostock",
     "i18n_state": {
@@ -162220,6 +162234,10 @@
       {
         "checked_at": "2026-11-25T15:46:42-06:00",
         "count": 75
+      },
+      {
+        "checked_at": "2026-12-09T16:03:58-06:00",
+        "count": 78
       }
     ],
     "title": "Für mehr Betreuungsplätze in der SEB Aumatten!",
@@ -162231,11 +162249,11 @@
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/ch/petitionen?category=7#petitionen",
     "country": "CH",
-    "signatures": 75,
+    "signatures": 78,
     "goal": 100,
     "start_date": "2026-09-16",
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Aumatten",
@@ -162249,7 +162267,7 @@
       "Tatsächliche",
       "Zusätzliche"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00",
+    "last_checked": "2026-12-09T16:03:58-06:00",
     "lang": "de",
     "campaign_id": "openpetition:fuer-mehr-betreuungsplaetze-in-der-seb-aumatten-2",
     "i18n_state": {
@@ -162637,6 +162655,10 @@
       {
         "checked_at": "2026-11-26T11:08:01-06:00",
         "count": 20
+      },
+      {
+        "checked_at": "2026-12-09T16:03:58-06:00",
+        "count": 23
       }
     ],
     "title": "Windenergieausbau aussetzen bis zur Klärung der tatsächlichen Auswirkungen",
@@ -162648,11 +162670,11 @@
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
     "country": "DE",
-    "signatures": 20,
+    "signatures": 23,
     "goal": 500,
     "start_date": "2026-09-12",
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Europäischen",
@@ -162666,7 +162688,7 @@
       "Wissenschaftliche",
       "Gesamtbestandes"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00",
+    "last_checked": "2026-12-09T16:03:58-06:00",
     "lang": "de",
     "campaign_id": "openpetition:windenergieausbau-aussetzen-bis-zur-klaerung-der-tatsaechlichen-auswirkungen",
     "i18n_state": {
@@ -165009,7 +165031,7 @@
     "goal": 100,
     "start_date": "2026-09-13",
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Drohnen",
@@ -165023,7 +165045,7 @@
       "Politische",
       "Russischen"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00",
+    "last_checked": "2026-12-09T16:03:58-06:00",
     "lang": "de",
     "campaign_id": "openpetition:transparente-pruefung-des-drohnenvorfalls-am-flughafen-leipzig-halle",
     "i18n_state": {
@@ -169623,7 +169645,7 @@
     "goal": 500,
     "start_date": "2026-09-27",
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Kinder",
@@ -169637,7 +169659,7 @@
       "Bleiben",
       "Teppich"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00",
+    "last_checked": "2026-12-09T16:03:58-06:00",
     "lang": "de",
     "campaign_id": "openpetition:wuerdige-klassenraeume-fuer-unsere-hoerbehinderten-und-tauben-kinder-und-schuelerinnen",
     "i18n_state": {
@@ -169777,7 +169799,7 @@
     "goal": 300,
     "start_date": "2026-09-28",
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Studierende",
@@ -169791,7 +169813,7 @@
       "Tauschpartner",
       "Nachträglich"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00",
+    "last_checked": "2026-12-09T16:03:58-06:00",
     "lang": "de",
     "campaign_id": "openpetition:petition-zur-sicherung-des-studienplatztausches-fuer-bereits-eingeschriebene-studierende-uni-hamburg",
     "i18n_state": {
@@ -183167,7 +183189,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Gebührensatzung",
@@ -183181,7 +183203,7 @@
       "Änderung",
       "Besuch"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00"
+    "last_checked": "2026-12-09T16:03:58-06:00"
   },
   "der-staat-bestimmt-nicht-wann-ich-mein-kind-abgebe": {
     "slug": "der-staat-bestimmt-nicht-wann-ich-mein-kind-abgebe",
@@ -184763,7 +184785,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Trinkbrunnen",
@@ -184777,7 +184799,7 @@
       "Sommer",
       "Tragen"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00"
+    "last_checked": "2026-12-09T16:03:58-06:00"
   },
   "maipark-fuer-ein-sicheres-ruhiges-und-lebenswertes-viertel": {
     "slug": "maipark-fuer-ein-sicheres-ruhiges-und-lebenswertes-viertel",
@@ -185111,7 +185133,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Netzausbau",
@@ -185125,7 +185147,7 @@
       "Zuverlässige",
       "Anhaltenden"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00"
+    "last_checked": "2026-12-09T16:03:58-06:00"
   },
   "fuer-mehr-hausaerzte-in-zerbst-anhalt": {
     "slug": "fuer-mehr-hausaerzte-in-zerbst-anhalt",
@@ -186010,7 +186032,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Rickenbach",
@@ -186024,7 +186046,7 @@
       "Ausweichen",
       "Geeignete"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00"
+    "last_checked": "2026-12-09T16:03:58-06:00"
   },
   "keine-elternbeitraege-fuer-kita-und-ogs-in-monheim-am-rhein": {
     "slug": "keine-elternbeitraege-fuer-kita-und-ogs-in-monheim-am-rhein",
@@ -193851,7 +193873,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Polizeiinspektion",
@@ -193865,7 +193887,7 @@
       "Eurasburg",
       "Münsing"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00"
+    "last_checked": "2026-12-09T16:03:58-06:00"
   },
   "schluss-mit-laschen-strafen-bei-kindesmissbrauch-unsere-kinder-verdienen-echten-schutz": {
     "slug": "schluss-mit-laschen-strafen-bei-kindesmissbrauch-unsere-kinder-verdienen-echten-schutz",
@@ -195666,7 +195688,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Taschenlampen",
@@ -195680,7 +195702,7 @@
       "Grundschulkinder",
       "Taschenlampe"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00"
+    "last_checked": "2026-12-09T16:03:58-06:00"
   },
   "glutenfreie-burger-fuer-alle-mcdonalds-burger-king-und-kfc-sollen-mitziehen": {
     "slug": "glutenfreie-burger-fuer-alle-mcdonalds-burger-king-und-kfc-sollen-mitziehen",
@@ -196335,7 +196357,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Holzminden",
@@ -196349,7 +196371,7 @@
       "Geschichte",
       "Jüdischen"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00"
+    "last_checked": "2026-12-09T16:03:58-06:00"
   },
   "parkplaetze-fuer-lichtenreuth": {
     "slug": "parkplaetze-fuer-lichtenreuth",
@@ -197273,7 +197295,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Hund",
@@ -197287,7 +197309,7 @@
       "Haushaltskonsolidierung",
       "Hundehalterinnen"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00"
+    "last_checked": "2026-12-09T16:03:58-06:00"
   },
   "eine-sichere-querungsmoeglichkeit-an-der-l43-k2-in-uelsen": {
     "slug": "eine-sichere-querungsmoeglichkeit-an-der-l43-k2-in-uelsen",
@@ -198748,7 +198770,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Stadt",
@@ -198762,7 +198784,7 @@
       "Kriegsstraße",
       "Umbenennung"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00"
+    "last_checked": "2026-12-09T16:03:58-06:00"
   },
   "keine-grundsteuererhoehung-um-fast-70-prozent": {
     "slug": "keine-grundsteuererhoehung-um-fast-70-prozent",
@@ -200132,7 +200154,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Gehrden",
@@ -200146,7 +200168,7 @@
       "Einzusetzen",
       "Freundliche"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00"
+    "last_checked": "2026-12-09T16:03:58-06:00"
   },
   "unterschriftensammlung-gegen-die-schliessung-der-volksbankfiliale-in-bispingen": {
     "slug": "unterschriftensammlung-gegen-die-schliessung-der-volksbankfiliale-in-bispingen",
@@ -200663,7 +200685,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Gefahrenstelle",
@@ -200677,7 +200699,7 @@
       "Winsen",
       "Stadt"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00"
+    "last_checked": "2026-12-09T16:03:58-06:00"
   },
   "nrw-den-freien-pfingstdienstag-wieder-einfuehren": {
     "slug": "nrw-den-freien-pfingstdienstag-wieder-einfuehren",
@@ -205570,7 +205592,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Gemeinde",
@@ -205584,7 +205606,7 @@
       "Melanchthon-Gemeinde",
       "Auflösung"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00",
+    "last_checked": "2026-12-09T16:03:58-06:00",
     "goal": 350
   },
   "hindenburg-ist-kein-vorbild-fuer-bergisch-gladbach-benennt-den-platz-in-wilhelm-marx-platz-um": {
@@ -208314,7 +208336,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Abschiebung",
@@ -208328,7 +208350,7 @@
       "Danken",
       "Erfolg"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00"
+    "last_checked": "2026-12-09T16:03:58-06:00"
   },
   "gegen-behoerdenwillkuer-neuvergabe-der-hamburger-integrationszentren-jetzt-auf-den-pruefstand-stelle": {
     "slug": "gegen-behoerdenwillkuer-neuvergabe-der-hamburger-integrationszentren-jetzt-auf-den-pruefstand-stelle",
@@ -212799,7 +212821,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Tennisschule",
@@ -212813,7 +212835,7 @@
       "Bestehender",
       "Fortführung"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00"
+    "last_checked": "2026-12-09T16:03:58-06:00"
   },
   "schrittweise-einfuehrung-der-beitragsfreiheit-fuer-kindertagesstaetten-in-schleswig-holstein": {
     "slug": "schrittweise-einfuehrung-der-beitragsfreiheit-fuer-kindertagesstaetten-in-schleswig-holstein",
@@ -212926,18 +212948,22 @@
       {
         "checked_at": "2026-11-26T06:46:23-06:00",
         "count": 20
+      },
+      {
+        "checked_at": "2026-12-09T16:03:58-06:00",
+        "count": 22
       }
     ],
     "title": "Ückesdorf entlasten: Publikumsverkehr des Generalkonsulats von Afghanistan verlagern/reduzieren",
     "summary": "Wir fordern die zuständigen behördlichen und diplomatischen Stellen auf, den Publikumsverkehr zeitnah an einen verkehrstechnisch und infrastrukturell geeigneten Standort zu verlegen bzw. Maßnahmen zu ergreifen, um den Andrang im Liebfrauenweg 1A zu reduzieren. Zudem muss das Konsulat dringend ein verbindliches, flächendeckendes Terminvergabesystem einführen, um Warteschlangen im Wohngebiet zu vermeiden.",
     "image_url": "https://www.openpetition.de/images/default_petition.jpg",
     "url": "https://www.openpetition.de/petition/online/ueckesdorf-entlasten-publikumsverkehr-des-generalkonsulats-von-afghanistan-verlagern-reduzieren",
-    "description_full": "<!--marker--><p>Wir fordern die zuständigen behördlichen und diplomatischen Stellen auf, den Publikumsverkehr zeitnah an einen verkehrstechnisch und infrastrukturell geeigneten Standort zu verlegen bzw. Maßnahmen zu ergreifen, um den Andrang im Liebfrauenweg 1A zu reduzieren. Zudem muss das Konsulat dringend ein verbindliches, flächendeckendes Terminvergabesystem einführen, um Warteschlangen im Wohngebiet zu vermeiden.</p>\n<h3>Begründung</h3>\n<!--marker--><p><b>Liebe Nachbarinnen und Nachbarn in Ückesdorf und Umgebung,</b></p><p>der Publikumsverkehr des Generalkonsulats der Islamischen Republik Afghanistan in der engen Einbahnstraße Liebfrauenweg 1A in Ückesdorf führt seit geraumer Zeit zu erheblichen und wachsenden Belastungen für die Nachbarschaft, die Schulkinder des nahegelegenen Gymnasiums sowie für die Besucherinnen und Besucher des Konsulats selbst.</p><p>Die derzeitige Situation vor Ort ist strukturell ungeeignet und organisatorisch überlastet:</p><ul><li><b>Fehlende Besuchersteuerung:</b> Da das Konsulat für viele Dienstleistungen keine festen Online-Termine vergibt, müssen zahlreiche Antragstellende ohne Termin zu den regulären Öffnungszeiten vorstellig werden. Dies führt zu unkontrollierbarem Andrang und stundenlangen Wartezeiten im öffentlichen Raum.</li><li><b>Verkehrs- und Parksituation:</b> Die schmale Einbahnstraße und auch umliegenden Straßen sind dem hohen Aufkommen anreisender Fahrzeuge nicht gewachsen. Es kommt regelmäßig zu Blockaden beim Ein- und Aussteigen, und private Einfahrten werden wiederholt zugeparkt.</li><li><b>Fehlende Infrastruktur:</b> Für die vielen Wartenden stehen im Wohngebiet keinerlei öffentliche Sanitäranlagen oder Aufenthaltsmöglichkeiten zur Verfügung. Dies führt zwangsläufig zu unhaltbaren, unhygienischen Zuständen am Straßenrand und auf Privatgrundstücken.</li><li><b>Schulweg und Sicherheit:</b> Durch die unübersichtliche Lage und die starke Frequenz an der Bushaltestelle, entsteht auf dem Schulweg zum Gymnasium eine angespannte Situation für Kinder und Jugendliche.</li><li><b>Überlastung für Besucher:</b> Auch für die oft weit angereisten Gäste - darunter Familien mit kleinen Kindern und ältere Menschen - ist das stundenlange Warten im Freien an einem dezentralen Standort ohne Infrastruktur unzumutbar.</li></ul><br/><p>Wir lehnen jede Form von Fremdenfeindlichkeit ab! Es ist uns wichtig, dass diese Petition im Sinne aller, sowohl für die Nachbarinnen und Nachbarn als auch für die Besucherinnen und Besucher, durchgeführt wird!</p><p><b>Unterstützen Sie unser Anliegen jetzt hier mit Ihrer Online-Unterschrift!</b></p><p><i>Hinweis: Wer bereits auf einer Papierliste – etwa in der German-Apotheke, Hubertusstraße 54, 53125 Bonn oder bei unseren Unterschriftensammlerinnen und -sammlern vor Ort – unterschrieben hat, bitte hier nicht noch einmal unterschreiben, damit jede Stimme einfach zählt.</i></p><p>Vielen Dank für Ihre Unterstützung für ein sicheres und lebenswertes Ückesdorf!</p><p><b>Initiative Bürgerinteressen Bonn-Ückesdorf</b></p>",
+    "description_full": "<!--marker--><p>Wir fordern die zuständigen behördlichen und diplomatischen Stellen auf, den Publikumsverkehr zeitnah an einen verkehrstechnisch und infrastrukturell geeigneten Standort zu verlegen bzw. Maßnahmen zu ergreifen, um den Andrang im Liebfrauenweg 1A zu reduzieren. Zudem muss das Konsulat dringend ein verbindliches, flächendeckendes Terminvergabesystem einführen, um Warteschlangen im Wohngebiet zu vermeiden.</p>\n<h3>Begründung</h3>\n<!--marker--><p><b>Liebe Nachbarinnen und Nachbarn in Ückesdorf und Umgebung,</b></p><p>der Publikumsverkehr des Generalkonsulats der Islamischen Republik Afghanistan in der engen Einbahnstraße Liebfrauenweg 1A in Ückesdorf führt seit geraumer Zeit zu erheblichen und wachsenden Belastungen für die Nachbarschaft, die Schulkinder des nahegelegenen Gymnasiums sowie für die Besucherinnen und Besucher des Konsulats selbst.</p><p>Die derzeitige Situation vor Ort ist strukturell ungeeignet und organisatorisch überlastet:</p><ul><li><b>Fehlende Besuchersteuerung:</b> Da das Konsulat für viele Dienstleistungen keine festen Online-Termine vergibt, müssen zahlreiche Antragstellende ohne Termin zu den regulären Öffnungszeiten vorstellig werden. Dies führt zu unkontrollierbarem Andrang und stundenlangen Wartezeiten im öffentlichen Raum.</li><li><b>Verkehrs- und Parksituation:</b> Die schmale Einbahnstraße und auch umliegenden Straßen sind dem hohen Aufkommen anreisender Fahrzeuge nicht gewachsen. Es kommt regelmäßig zu Blockaden beim Ein- und Aussteigen, und private Einfahrten werden wiederholt zugeparkt.</li><li><b>Fehlende Infrastruktur:</b> Für die vielen Wartenden stehen im Wohngebiet keinerlei öffentliche Sanitäranlagen oder Aufenthaltsmöglichkeiten zur Verfügung. Dies führt zwangsläufig zu unhaltbaren, unhygienischen Zuständen am Straßenrand und auf Privatgrundstücken.</li><li><b>Schulweg und Sicherheit:</b> Durch die unübersichtliche Lage und die starke Frequenz an der Bushaltestelle, entsteht auf dem Schulweg zum Gymnasium eine angespannte Situation für Kinder und Jugendliche.</li><li><b>Überlastung für Besucher:</b> Auch für die oft weit angereisten Gäste - darunter Familien mit kleinen Kindern und ältere Menschen - ist das stundenlange Warten im Freien an einem dezentralen Standort ohne Infrastruktur unzumutbar.</li></ul><br/><p>Wir lehnen jede Form von Fremdenfeindlichkeit ab! Es ist uns wichtig, dass diese Petition im Sinne aller, sowohl für die Nachbarinnen und Nachbarn als auch für die Besucherinnen und Besucher, durchgeführt wird!</p><p><b>Unterstützen Sie unser Anliegen jetzt hier mit Ihrer Online-Unterschrift! (Es liegen auch schon ca 400 in Papierform vor)</b></p><p><i>Hinweis: Wer bereits auf einer Papierliste – etwa in der German-Apotheke, Hubertusstraße 54, 53125 Bonn oder bei unseren Unterschriftensammlerinnen und -sammlern vor Ort – unterschrieben hat, bitte hier nicht noch einmal unterschreiben, damit jede Stimme einfach zählt.</i></p><p>Vielen Dank für Ihre Unterstützung für ein sicheres und lebenswertes Ückesdorf!</p><p><b>Initiative Bürgerinteressen Bonn-Ückesdorf</b></p>",
     "started_by": "Cornelia Laubach",
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 20,
+    "signatures": 22,
     "goal": 500,
     "start_date": "2026-11-21",
     "lang": "de",
@@ -212946,7 +212972,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-02T12:52:44-06:00",
+    "last_seen": "2026-12-09T16:03:58-06:00",
     "offline_since": null,
     "tags": [
       "Publikumsverkehr",
@@ -212960,7 +212986,7 @@
       "Andrang",
       "Führt"
     ],
-    "last_checked": "2026-12-02T12:52:44-06:00"
+    "last_checked": "2026-12-09T16:03:58-06:00"
   },
   "foerdermittel-zur-bekaempfung-asiatische-hornisse": {
     "slug": "foerdermittel-zur-bekaempfung-asiatische-hornisse",
