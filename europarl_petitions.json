@@ -31,14 +31,16 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-13T16:51:35-06:00",
-    "petition_count": 2004,
-    "available": 1932,
-    "new_petitions_last_run": [],
+    "generated_at": "2026-12-14T10:04:43-06:00",
+    "petition_count": 2005,
+    "available": 1933,
+    "new_petitions_last_run": [
+      "2171-2026"
+    ],
     "bilanz": {
-      "stand": "2026-12-13T16:51:35-06:00",
-      "gefunden": 1932,
-      "im_bestand": 1932,
+      "stand": "2026-12-14T10:04:43-06:00",
+      "gefunden": 1933,
+      "im_bestand": 1933,
       "unbrauchbar": 0,
       "verworfen": 0,
       "dublette": 0,
@@ -46,14 +48,14 @@
       "zurueckgestellt": 0,
       "offen": 0,
       "offene_beispiele": [],
-      "bestand_gesamt": 2004,
+      "bestand_gesamt": 2005,
       "bestand_ausserhalb": 72
     },
     "lauf_verlauf": [
       {
-        "zeit": "2026-12-13T16:51:35-06:00",
-        "gesamt": 2004,
-        "online": 2004,
+        "zeit": "2026-12-14T10:04:43-06:00",
+        "gesamt": 2005,
+        "online": 2005,
         "offline": 0,
         "ohne_titel": 0,
         "platzhalter": 0,
@@ -65,13 +67,13 @@
         "mit_code_im_text": 0,
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
-        "neu": 0
+        "neu": 1
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-13T16:51:35-06:00",
-      "gesamt": 2004,
-      "online": 2004,
+      "zeit": "2026-12-14T10:04:43-06:00",
+      "gesamt": 2005,
+      "online": 2005,
       "offline": 0,
       "ohne_titel": 0,
       "platzhalter": 0,
@@ -83,19 +85,19 @@
       "mit_code_im_text": 0,
       "mit_ballast_in_kurzfassung": 0
     },
-    "verlauf_felder_ab": "2026-12-13T16:51:35-06:00",
+    "verlauf_felder_ab": "2026-12-14T10:04:43-06:00",
     "befunde": [
       {
         "stufe": "hinweis",
         "thema": "Startdatum ist ein Verfahrensdatum",
-        "text": "Tagesgenaues Datum bei 1020 von 2004 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 47 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
-        "zeit": "2026-12-13T16:51:35-06:00",
+        "text": "Tagesgenaues Datum bei 1020 von 2005 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 48 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
+        "zeit": "2026-12-14T10:04:43-06:00",
         "thema_en": "Start date is a procedural date",
-        "text_en": "Day-exact date on 1020 of 2004 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 47 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
+        "text_en": "Day-exact date on 1020 of 2005 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 48 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
       }
     ],
     "health_warning": null,
-    "online_count": 2004
+    "online_count": 2005
   },
   "0474-2026": {
     "slug": "0474-2026",
@@ -121750,5 +121752,55 @@
       "Attack"
     ],
     "last_checked": "2026-12-12T10:59:05-06:00"
+  },
+  "2171-2026": {
+    "slug": "2171-2026",
+    "first_seen": "2026-12-14T10:03:17-06:00",
+    "signatures_history": [],
+    "title": "Petition 2171/2026: the deinstitutionalization process in Romania and violation of rights of people with disabilities",
+    "started_by": "Elena Georgiana Pascu (Romanian), on behalf of Advocate for Dignity - Centre for Monitoring and Social Justice,",
+    "category": "Justice",
+    "country": "Romania",
+    "description_full": "<p>The petitioner raises concerns about the deinstitutionalisation of persons with disabilities in Romania. The petitioner argues that a proposed model of clustering houses under common management would replicate institutional care, reverse progress towards independent living and breach Romania’s obligations under EU law. The petitioner alleges systemic shortcomings in Romania’s monitoring of compliance with the Charter of Fundamental Rights of the European Union and the UN Convention on the Rights of Persons with Disabilities. The petitioner links these concerns to the horizontal enabling conditions for EU cohesion policy funding and the milestones and targets of Romania’s recovery and resilience plan. The petitioner also refers to the Digital Services Act, a code of conduct and Directive 2011/36/EU on combating trafficking in human beings and protecting its victims. As an example of alleged oversight failures, the petitioner cites a network of unlicensed care centres in Bihor County that reportedly accommodated more than 3,300 vulnerable people over 17 years, during which more than 1,000 deaths were reported. The petitioner claims that the Ministry of Labour’s oversight body knew of the situation by June 2025 and that effective action came only when criminal investigators carried out searches on 30 June 2026. The petitioner also cites alleged trafficking of persons with disabilities in Ilfov and Mureș counties, arguing that failures in licensing and monitoring allow harm to occur before criminal investigators intervene. The petitioner calls on the European Commission to intervene urgently to prevent further harm and safeguard progress towards independent living for persons with disabilities in Romania.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2171%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2171/2026</a></p>",
+    "summary": "The petitioner raises concerns about the deinstitutionalisation of persons with disabilities in Romania. The petitioner argues that a proposed model of clustering houses under common management would …",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2171-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2171%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-14T10:04:36",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2171/2026: zum Deinstitutionalisierungsprozess in Rumänien und zur Verletzung der Rechte von Menschen mit Behinderungen",
+        "summary": "Die Petentin äußert Bedenken hinsichtlich der Deinstitutionalisierung von Menschen mit Behinderungen in Rumänien. Sie macht geltend, dass das vorgeschlagene Modell der Cluster-Wohnungen unter gemeinsa…",
+        "description_full": "<p>Die Petentin äußert Bedenken hinsichtlich der Deinstitutionalisierung von Menschen mit Behinderungen in Rumänien. Sie macht geltend, dass das vorgeschlagene Modell der Cluster-Wohnungen unter gemeinsamer Verwaltung einer Heimunterbringung gleichkäme, die Fortschritte auf dem Weg zu einem selbstbestimmten Leben zunichte mache und gegen die Verpflichtungen Rumäniens nach EU-Recht verstoße. Die Petentin macht systemische Mängel bei der Überwachung der Einhaltung der Charta der Grundrechte der Europäischen Union und des Übereinkommens der Behindertenrechtskonvention der Vereinten Nationen durch Rumänien geltend. Sie knüpft diese Bedenken an die zielübergreifenden grundlegenden Voraussetzungen für kohäsionspolitische Mittel sowie die Etappenziele und Zielwerte des rumänischen Aufbau- und Resilienzplans. Die Petentin verweist ferner auf das Gesetz über digitale Dienste, einen Verhaltenskodex und die Richtlinie 2011/36/EU zur Bekämpfung des Menschenhandels und zum Schutz seiner Opfer. Als Beispiel für mutmaßliche Versäumnisse bei der Aufsicht führt sie ein Netzwerk nicht zugelassener Pflegeeinrichtungen im Kreis Bihor an, in denen Berichten zufolge über 3 300 schutzbedürftige Personen über einen Zeitraum von 17 Jahren untergebracht gewesen seien und in denen in dieser Zeit mehr als 1 000 Todesfälle gemeldet worden seien. Sie macht geltend, dass die Aufsichtsstelle des Arbeitsministeriums bereits im Juni 2025 Kenntnis von der Situation gehabt habe und wirksame Maßnahmen erst im Zuge der kriminalpolizeilichen Durchsuchungen am 30. Juni 2026 ergriffen worden seien. Sie führt auch den mutmaßlichen Menschenhandel mit Menschen mit Behinderungen in den Kreisen Ilfov und Mureș an und weist darauf hin, dass es durch Versäumnisse bei der Genehmigung und Überwachung zu Leid komme, bevor strafrechtliche Ermittler eingreifen würden. Die Petentin fordert die Kommission auf, dringend einzugreifen, um weiteres Leid zu verhindern und Fortschritte auf dem Weg zu einem selbstbestimmten Leben für Menschen mit Behinderungen in Rumänien sicherzustellen.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2171%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2171/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2171%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-14T10:03:17-06:00",
+    "offline_since": null,
+    "tags": [
+      "Petitioner",
+      "Romania",
+      "Disabilities",
+      "Persons",
+      "Concerns",
+      "Rights",
+      "Under",
+      "Deinstitutionalisation",
+      "Investigators",
+      "Independent"
+    ],
+    "last_checked": "2026-12-14T10:03:17-06:00"
   }
 }
