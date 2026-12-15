@@ -31,16 +31,19 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-14T10:04:43-06:00",
-    "petition_count": 2005,
-    "available": 1933,
+    "generated_at": "2026-12-15T09:23:42-06:00",
+    "petition_count": 2009,
+    "available": 1937,
     "new_petitions_last_run": [
-      "2171-2026"
+      "2199-2026",
+      "2183-2026",
+      "2176-2026",
+      "2194-2026"
     ],
     "bilanz": {
-      "stand": "2026-12-14T10:04:43-06:00",
-      "gefunden": 1933,
-      "im_bestand": 1933,
+      "stand": "2026-12-15T09:23:41-06:00",
+      "gefunden": 1937,
+      "im_bestand": 1937,
       "unbrauchbar": 0,
       "verworfen": 0,
       "dublette": 0,
@@ -48,14 +51,14 @@
       "zurueckgestellt": 0,
       "offen": 0,
       "offene_beispiele": [],
-      "bestand_gesamt": 2005,
+      "bestand_gesamt": 2009,
       "bestand_ausserhalb": 72
     },
     "lauf_verlauf": [
       {
-        "zeit": "2026-12-14T10:04:43-06:00",
-        "gesamt": 2005,
-        "online": 2005,
+        "zeit": "2026-12-15T09:23:41-06:00",
+        "gesamt": 2009,
+        "online": 2009,
         "offline": 0,
         "ohne_titel": 0,
         "platzhalter": 0,
@@ -67,13 +70,13 @@
         "mit_code_im_text": 0,
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
-        "neu": 1
+        "neu": 4
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-14T10:04:43-06:00",
-      "gesamt": 2005,
-      "online": 2005,
+      "zeit": "2026-12-15T09:23:41-06:00",
+      "gesamt": 2009,
+      "online": 2009,
       "offline": 0,
       "ohne_titel": 0,
       "platzhalter": 0,
@@ -85,19 +88,19 @@
       "mit_code_im_text": 0,
       "mit_ballast_in_kurzfassung": 0
     },
-    "verlauf_felder_ab": "2026-12-14T10:04:43-06:00",
+    "verlauf_felder_ab": "2026-12-15T09:23:41-06:00",
     "befunde": [
       {
         "stufe": "hinweis",
         "thema": "Startdatum ist ein Verfahrensdatum",
-        "text": "Tagesgenaues Datum bei 1020 von 2005 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 48 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
-        "zeit": "2026-12-14T10:04:43-06:00",
+        "text": "Tagesgenaues Datum bei 1020 von 2009 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 49 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
+        "zeit": "2026-12-15T09:23:41-06:00",
         "thema_en": "Start date is a procedural date",
-        "text_en": "Day-exact date on 1020 of 2005 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 48 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
+        "text_en": "Day-exact date on 1020 of 2009 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 49 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
       }
     ],
     "health_warning": null,
-    "online_count": 2005
+    "online_count": 2009
   },
   "0474-2026": {
     "slug": "0474-2026",
@@ -121659,7 +121662,7 @@
     "signatures_history": [],
     "title": "Petition 1553/2026: alleged breach of EU environmental law because of administrative delays concerning the use of Los Peñascales dam in Spain",
     "started_by": "G. B. G. (Spanish)",
-    "category": "Environment - Protection and Preservation",
+    "category": "Environment - Water",
     "country": "Spain",
     "description_full": "<p>The petitioner requests the European Parliament to seek information from the European Commission on whether prolonged administrative delays in national procedures linked to the application of EU environmental law may undermine the effectiveness of European regulatory objectives, and to request information from the competent Spanish authorities on the current status of file C-0260/2023 concerning the water concession application for the Los Peñascales dam and reservoir. The petitioner alleges that in September 2023, the Torrelodones Municipality submitted a water concession request to the Confederación Hidrográfica del Tajo, aimed at regularising various public-interest uses of the Los Peñascales dam and reservoir, including water supply for forest fire suppression, irrigation of municipal green areas, and compatible recreational uses. The petitioner claims that more than two and a half years later, the administrative procedure remains unresolved, creating legal uncertainty for both the local authority and affected citizens. The petitioner believes that this prolonged inaction prevents determining, within a reasonable timeframe, the legal and environmental regime applicable to the infrastructure, including whether it should be maintained, adapted, environmentally conditioned, modified, or dismantled. The petitioner points out that the delay affects sustainable water management, investment planning, environmental improvement measures, and the conservation of the Special Area of Conservation (SAC) &quot;Cuenca del río Manzanares,&quot; which forms part of the Natura 2000 network. The petitioner argues that the administrative delay compromises the effective application of EU law, particularly Directive 2000/60/EC (Water Framework Directive), as it blocks the practical implementation of its objectives by preventing decisions on water use regimes, environmental conditions, volume controls, water quality, and necessary protection or restoration measures.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=1553%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 1553/2026</a></p>",
     "summary": "The petitioner requests the European Parliament to seek information from the European Commission on whether prolonged administrative delays in national procedures linked to the application of EU envir…",
@@ -121687,7 +121690,7 @@
       "de": "vorhanden"
     },
     "status": "online",
-    "last_seen": "2026-12-11T13:23:19-06:00",
+    "last_seen": "2026-12-15T09:21:29-06:00",
     "offline_since": null,
     "tags": [
       "Petitioner",
@@ -121701,7 +121704,7 @@
       "Prolonged",
       "Whether"
     ],
-    "last_checked": "2026-12-11T13:23:19-06:00"
+    "last_checked": "2026-12-15T09:21:29-06:00"
   },
   "1893-2026": {
     "slug": "1893-2026",
@@ -121802,5 +121805,205 @@
       "Independent"
     ],
     "last_checked": "2026-12-14T10:03:17-06:00"
+  },
+  "2199-2026": {
+    "slug": "2199-2026",
+    "first_seen": "2026-12-15T09:21:29-06:00",
+    "signatures_history": [],
+    "title": "Petition 2199/2026: alleged linguistic discrimination by streaming service providers in the EU",
+    "started_by": "Attila Pecsi (Hungarian)",
+    "category": "Research and Innovation",
+    "country": "Germany",
+    "description_full": "<p>The petitioner raises concerns about alleged cultural and linguistic discrimination by major streaming service providers. According to the petitioner, some providers deliberately restrict access to existing Hungarian audio and subtitle tracks in certain EU Member States, although the same content is available in Hungarian in Hungary. The petitioner argues that this results in unequal services for EU citizens residing in other Member States, despite paying the same subscription fees. The petitioner claims that these practices violate the principles of non-discrimination, cultural and linguistic diversity, and freedom of movement enshrined in the EU Treaties and the Charter of Fundamental Rights. Referring to Regulation (EU) 2018/302 on geo-blocking, the petitioner argues that territorial restrictions should not result in unequal treatment of EU consumers, even though audiovisual services are currently excluded from its scope. The petitioner therefore calls on the European Parliament to initiate legislation requiring streaming providers to make existing Hungarian audio and subtitle tracks available in all EU Member States.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2199%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2199/2026</a></p>",
+    "summary": "The petitioner raises concerns about alleged cultural and linguistic discrimination by major streaming service providers. According to the petitioner, some providers deliberately restrict access to ex…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2199-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2199%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-15T09:23:11",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2199/2026: zur mutmaßlichen sprachlichen Diskriminierung durch Anbieter von Streaming-Diensten in der EU",
+        "summary": "Der Petent äußert Bedenken hinsichtlich der mutmaßlichen kulturellen und sprachlichen Diskriminierung durch große Anbieter von Streaming-Diensten. Dem Petenten zufolge beschränkten einige Anbieter in …",
+        "description_full": "<p>Der Petent äußert Bedenken hinsichtlich der mutmaßlichen kulturellen und sprachlichen Diskriminierung durch große Anbieter von Streaming-Diensten. Dem Petenten zufolge beschränkten einige Anbieter in bestimmten EU-Mitgliedstaaten bewusst den Zugang zu bestehenden ungarischen Ton- und Untertitelspuren, obwohl dieselben Inhalte in Ungarn auf Ungarisch verfügbar seien. Der Petent führt an, dass dies zu ungleichen Dienstleistungen für EU-Bürgerinnen und -Bürger mit Wohnsitz in anderen Mitgliedstaaten führe, obwohl diese dieselben Abonnementgebühren zahlten. Er macht geltend, dass dies gegen die in den EU-Verträgen und der Charta der Grundrechte verankerten Grundsätze der Nichtdiskriminierung, der kulturellen und sprachlichen Vielfalt und der Freizügigkeit verstoße. Unter Bezugnahme auf die Verordnung (EU) 2018/302 über Geoblocking argumentiert der Petent, dass territoriale Beschränkungen nicht zu einer Ungleichbehandlung von Verbrauchern in der EU führen sollten, obwohl audiovisuelle Dienste derzeit vom Anwendungsbereich der Verordnung ausgenommen seien. Der Petent fordert das Parlament daher auf, die Erarbeitung von Rechtsvorschriften einzuleiten, mit denen Streaming-Anbieter verpflichtet werden, bestehende ungarische Ton- und Untertitelspuren in allen EU-Mitgliedstaaten zur Verfügung zu stellen.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2199%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2199/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2199%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-15T09:21:29-06:00",
+    "offline_since": null,
+    "tags": [
+      "Petitioner",
+      "Providers",
+      "Linguistic",
+      "Streaming",
+      "Discrimination",
+      "Hungarian",
+      "Cultural",
+      "Alleged",
+      "Service",
+      "Member"
+    ],
+    "last_checked": "2026-12-15T09:21:29-06:00"
+  },
+  "2183-2026": {
+    "slug": "2183-2026",
+    "first_seen": "2026-12-15T09:21:29-06:00",
+    "signatures_history": [],
+    "title": "Petition 2183/2026: the alleged incompatibility with EU law of Spain's Draft Organic Law on Public Integrity",
+    "started_by": "Luis Enrique Mayorga Alcázar (Spanish)",
+    "category": "Justice",
+    "country": "Spain",
+    "description_full": "<p>The petition concerns Spain’s Draft Organic Law on Public Integrity (PLOIP), transmitted to the Spanish Congress on 30 July 2026, which would allow transfers of shares in private limited companies to be affected by privately signed electronic instruments, replacing the current requirement for a notarial deed. The petitioner considers that the reform risks weakening the verification of identity, capacity, entitlement and beneficial ownership, thereby undermining the effectiveness of the EU anti-money laundering framework. The petition raises concerns regarding compliance with the standstill obligation under Regulation (EU) 2024/1624 and Directive (EU) 2024/1640, the legal equivalence of qualified electronic signatures and authentic instruments, and the absence of an EU requirement to abolish preventive notarial control. It also highlights the unanimous negative opinions of several Spanish advisory bodies, including the Council of State. The petitioner calls to refer the petition to the European Commission for assessment of compatibility with EU law and consideration in the Spain chapter of the annual Rule of Law Report.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2183%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2183/2026</a></p>",
+    "summary": "The petition concerns Spain’s Draft Organic Law on Public Integrity (PLOIP), transmitted to the Spanish Congress on 30 July 2026, which would allow transfers of shares in private limited companies to …",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2183-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2183%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-15T09:23:22",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2183/2026: zur angeblichen Unvereinbarkeit des spanischen Entwurfs eines Organgesetzes über die Integrität in öffentlichen Ämtern mit dem EU-Recht",
+        "summary": "Die Petition betrifft den Entwurf des spanischen Organgesetzes über die Integrität in öffentlichen Ämtern (Proyecto de Ley Orgánica de Integridad Pública), der dem spanischen Kongress am 30. Juli 2026…",
+        "description_full": "<p>Die Petition betrifft den Entwurf des spanischen Organgesetzes über die Integrität in öffentlichen Ämtern (Proyecto de Ley Orgánica de Integridad Pública), der dem spanischen Kongress am 30. Juli 2026 vorgelegt wurde und es ermöglichen würde, dass Anteile an Gesellschaften mit beschränkter Haftung mithilfe privat unterzeichneter elektronischer Dokumente übertragen werden können, wodurch die derzeitige Anforderung einer notariellen Urkunde ersetzt würde. Der Petent ist der Ansicht, dass mit dieser Reform die Überprüfung der Identität, der Fähigkeiten, der Berechtigung und des wirtschaftlichen Eigentums geschwächt werden und damit die Wirksamkeit des EU-Rechtsrahmens zur Bekämpfung der Geldwäsche untergraben werden könnte. In der Petition werden Bedenken hinsichtlich der Einhaltung der Stillhalteverpflichtung gemäß der Verordnung (EU) 2024/1624 und der Richtlinie (EU) 2024/1640, der rechtlichen Gleichwertigkeit von qualifizierten elektronischen Signaturen und öffentlichen Urkunden und des Fehlens einer EU-Anforderung zur Abschaffung der vorbeugenden notariellen Kontrolle geäußert. Es wird auch hervorgehoben, dass mehrere spanische Beratungsgremien, darunter der Staatsrat, einstimmig negative Stellungnahmen abgegeben haben. Der Petent fordert, die Petition zur Prüfung der Vereinbarkeit mit dem Unionsrecht an die Kommission zu verweisen und sie im Kapitel über Spanien des jährlichen Berichts über die Rechtsstaatlichkeit zu berücksichtigen.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2183%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2183/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2183%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-15T09:21:29-06:00",
+    "offline_since": null,
+    "tags": [
+      "Spain",
+      "Integrity",
+      "Concerns",
+      "Organic",
+      "Spanish",
+      "Public",
+      "Draft",
+      "Instruments",
+      "Requirement",
+      "Transmitted"
+    ],
+    "last_checked": "2026-12-15T09:21:29-06:00"
+  },
+  "2176-2026": {
+    "slug": "2176-2026",
+    "first_seen": "2026-12-15T09:21:29-06:00",
+    "signatures_history": [],
+    "title": "Petition 2176/2026: the potential infringement of free movement of workers by Spain’s ‘two payers’ tax rule affecting recipients of French pensions",
+    "started_by": "Antonio Manuel Cardona Payarés (Spanish)",
+    "category": "Fundamental Rights",
+    "country": "Spain",
+    "description_full": "<p>The petitioner requests the European Parliament to examine the alleged infringement of Article 45 TFEU by Spain’s application of the “two payers” tax rule and to take the necessary measures to ensure compliance with EU law. The petitioner states that, after working in France for 38 years and returning to Spain, the Spanish tax authorities apply this rule to pension income received from France, resulting in a higher personal income tax burden. The petitioner argues that the rule applies because the pensions originate in France, although the income is equivalent to that of pensioners in Spain receiving income from a single payer. The petitioner considers that this constitutes indirect discrimination contrary to the free movement of workers under Article 45 TFEU. The petitioner points out that, according to the case-law of the Court of Justice of the European Union, national measures that penalise or discourage the exercise of free movement of workers are incompatible with EU law. The petitioner claims that the SOLVIT network has indicated that the practice may infringe the free movement of workers but has not provided a solution.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2176%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2176/2026</a></p>",
+    "summary": "The petitioner requests the European Parliament to examine the alleged infringement of Article 45 TFEU by Spain’s application of the “two payers” tax rule and to take the necessary measures to ensure …",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2176-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2176%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-15T09:23:29",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2176/2026: zum möglichen Verstoß gegen die Arbeitnehmerfreizügigkeit durch die spanische „Zwei-Zahler“-Steuervorschrift, die Empfänger französischer Renten betrifft",
+        "summary": "Der Petent fordert das Parlament auf, den mutmaßlichen Verstoß Spaniens gegen Artikel 45 AEUV aufgrund der Anwendung der „Zwei-Zahler“-Steuervorschrift zu prüfen und die erforderlichen Maßnahmen zu er…",
+        "description_full": "<p>Der Petent fordert das Parlament auf, den mutmaßlichen Verstoß Spaniens gegen Artikel 45 AEUV aufgrund der Anwendung der „Zwei-Zahler“-Steuervorschrift zu prüfen und die erforderlichen Maßnahmen zu ergreifen, um die Einhaltung des Unionsrechts sicherzustellen. Der Petent führt aus, dass er 38 Jahre lang in Frankreich gearbeitet habe, anschließend nach Spanien zurückgekehrt sei und die spanischen Steuerbehörden diese Vorschrift auf sein Renteneinkommen aus Frankreich anwendeten, was zu einer höheren Einkommensteuerlast führe. Der Petent macht geltend, die Vorschrift sei anwendbar, da die Renten aus Frankreich stammten, obwohl die Einkünfte denen von Rentnern in Spanien entsprächen, die ihr Einkommen von einem einzigen Zahler bezögen. Der Petent ist der Ansicht, dass dies eine indirekte Diskriminierung darstelle, die gegen die Freizügigkeit der Arbeitnehmer gemäß Artikel 45 AEUV verstoße. Er weist darauf hin, dass nach der Rechtsprechung des Gerichtshofs der Europäischen Union nationale Maßnahmen, durch die die Ausübung der Arbeitnehmerfreizügigkeit weniger attraktiv gemacht oder behindert wird, nicht mit dem EU-Recht vereinbar seien. Der Petent macht geltend, dass vom SOLVIT-Netz zwar darauf hingewiesen worden sei, dass diese Vorgehensweise möglicherweise gegen die Arbeitnehmerfreizügigkeit verstoße, aber kein Lösungsvorschlag unterbreitet worden sei.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2176%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2176/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2176%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-15T09:21:29-06:00",
+    "offline_since": null,
+    "tags": [
+      "Petitioner",
+      "Spain",
+      "Rule",
+      "Movement",
+      "Workers",
+      "Income",
+      "Free",
+      "Infringement",
+      "European",
+      "Measures"
+    ],
+    "last_checked": "2026-12-15T09:21:29-06:00"
+  },
+  "2194-2026": {
+    "slug": "2194-2026",
+    "first_seen": "2026-12-15T09:21:29-06:00",
+    "signatures_history": [],
+    "title": "Petition 2194/2026: the classification and continuity of the A2/S2 corridor in Warsaw, Poland under TEN-T requirements",
+    "started_by": "M. T. (Polish)",
+    "category": "Urban Development",
+    "country": "Poland",
+    "description_full": "<p>The petitioner highlights a alleged structural and administrative discontinuity in the Trans-European Transport Network (TEN-T) within the Warsaw Metropolitan Area. Specifically, according to the petitioner, the A2 motorway—a critical East-West transit artery—is interrupted between the Konotopa and Lubelska interchanges, where it is reclassified as the S2 expressway (Southern Bypass of Warsaw). The petitioner therefore points at potential regulatory non-compliance as the transition from motorway (A2) to expressway (S2) may conflict with Regulation (EU) 2024/1679, which requires uniform high-level standards for Core Network corridors. Moreover, the classification shift allegedly creates fractured routing, inconsistent traffic management, and a conflict between heavy international freight and local suburban traffic. The petitioner therefore requests to investigate if the current A2/S2 classification complies with EU TEN-T objectives for continuity and standardization, to recommend that Polish authorities (Ministry of Infrastructure and GDDKiA) reclassify the S2 section as part of the A2 motorway to create a unified corridor and to ensure that international transit along the North Sea–Baltic axis is supported by seamless, integrated motorway infrastructure through Warsaw.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2194%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2194/2026</a></p>",
+    "summary": "The petitioner highlights a alleged structural and administrative discontinuity in the Trans-European Transport Network (TEN-T) within the Warsaw Metropolitan Area. Specifically, according to the peti…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2194-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2194%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-15T09:23:37",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2194/2026: zur Einstufung und Kontinuität des A2/S2-Korridors in Warschau (Polen) im Rahmen der TEN-V-Anforderungen",
+        "summary": "Die Petentin weist auf eine mutmaßliche strukturelle und administrative Unterbrechung im Transeuropäischen Verkehrsnetz (TEN-V) innerhalb der Metropolregion Warschau hin. Konkret werde die Autobahn A2…",
+        "description_full": "<p>Die Petentin weist auf eine mutmaßliche strukturelle und administrative Unterbrechung im Transeuropäischen Verkehrsnetz (TEN-V) innerhalb der Metropolregion Warschau hin. Konkret werde die Autobahn A2 – eine wichtige Ost-West-Transitstraße – zwischen den Autobahnknoten Konotopa und Lubelska unterbrochen, wo sie als Schnellstraße S2 (südliche Umgehungsstraße von Warschau) neu eingestuft werde. Die Petentin weist daher auf eine mögliche Nichteinhaltung der Rechtsvorschriften hin, da die Neueinstufung der Autobahn (A2) als Schnellstraße (S2) im Widerspruch zur Verordnung (EU) 2024/1679 stehen könnte, in der einheitliche hohe Standards für Kernnetzkorridore vorgeschrieben seien. Darüber hinaus führe die Neueinstufung mutmaßlich zu einer unterbrochenen Streckenführung, einem uneinheitlichen Verkehrsmanagement und einem Konflikt zwischen dem internationalen Güterverkehr und dem lokalen Vorortverkehr. Die Petentin fordert daher, zu untersuchen, ob die derzeitige Einstufung der A2/S2 mit den TEN-V-Zielen der EU für Kontinuität und Standardisierung im Einklang steht, und den polnischen Behörden (Ministerium für Infrastruktur und GDDKiA) zu empfehlen, den Abschnitt S2 als Teil der Autobahn A2 neu einzustufen, um einen einheitlichen Korridor zu schaffen und sicherzustellen, dass der internationale Transitverkehr entlang der Nordsee-Ostsee-Achse durch eine nahtlose, integrierte Autobahninfrastruktur durch Warschau unterstützt wird.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2194%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2194/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2194%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-15T09:21:29-06:00",
+    "offline_since": null,
+    "tags": [
+      "Petitioner",
+      "Warsaw",
+      "Motorway",
+      "TEN-T",
+      "Classification",
+      "Network",
+      "Administrative",
+      "Infrastructure",
+      "Trans-European",
+      "Discontinuity"
+    ],
+    "last_checked": "2026-12-15T09:21:29-06:00"
   }
 }
