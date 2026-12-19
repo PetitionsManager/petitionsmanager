@@ -31,12 +31,12 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-18T18:16:35-06:00",
+    "generated_at": "2026-12-18T23:25:29-06:00",
     "petition_count": 3181,
     "available": 1653,
     "new_petitions_last_run": [],
     "bilanz": {
-      "stand": "2026-12-18T18:16:34-06:00",
+      "stand": "2026-12-18T23:25:28-06:00",
       "gefunden": 1653,
       "im_bestand": 1653,
       "unbrauchbar": 0,
@@ -51,7 +51,7 @@
     },
     "lauf_verlauf": [
       {
-        "zeit": "2026-12-18T18:16:34-06:00",
+        "zeit": "2026-12-18T23:25:28-06:00",
         "gesamt": 3181,
         "online": 3181,
         "offline": 0,
@@ -69,7 +69,7 @@
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-18T18:16:34-06:00",
+      "zeit": "2026-12-18T23:25:28-06:00",
       "gesamt": 3181,
       "online": 3181,
       "offline": 0,
@@ -83,7 +83,7 @@
       "mit_code_im_text": 0,
       "mit_ballast_in_kurzfassung": 0
     },
-    "verlauf_felder_ab": "2026-12-18T18:16:34-06:00",
+    "verlauf_felder_ab": "2026-12-18T23:25:28-06:00",
     "befunde": [],
     "health_warning": null,
     "online_count": 3181
@@ -3287,9 +3287,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
     "signatures": 11781,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:rettet-das-hallenfreibad-hoentrop-10-jahre-stillstand-sind-genug-10",
     "i18n_state": {
@@ -7800,6 +7800,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 5309
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 5310
       }
     ],
     "title": "Schluss mit Schleichfahrt – Tempo 30 in Wangen abschaffen!",
@@ -7811,11 +7815,11 @@
     "started_by": "Simon Werdich",
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
-    "signatures": 5309,
+    "signatures": 5310,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:schluss-mit-schleichfahrt-tempo-30-in-wangen-abschaffen",
     "i18n_state": {
@@ -19017,9 +19021,9 @@
     "goal": 10000,
     "start_date": "2026-03-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:landwirtschaft-braucht-fairness",
     "i18n_state": {
@@ -23531,6 +23535,10 @@
       {
         "checked_at": "2026-12-12T16:34:29-06:00",
         "count": 2837
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 2842
       }
     ],
     "title": "Kiel braucht eine Skatehalle!",
@@ -23542,11 +23550,11 @@
     "started_by": "Skate Kiel e.V.",
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
-    "signatures": 2837,
+    "signatures": 2842,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:kiel-braucht-eine-skatehalle",
     "i18n_state": {
@@ -23960,6 +23968,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 1919
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 1922
       }
     ],
     "title": "Stoppt Flughafenparker im Wohngebiet Nürnberg Nord",
@@ -23971,13 +23983,13 @@
     "started_by": "Initiative Stopp-Flughafenparker",
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
-    "signatures": 1919,
+    "signatures": 1922,
     "goal": 5000,
     "start_date": "2026-01-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:stoppt-flughafenparker-im-wohngebiet-nuernberg-nord",
     "i18n_state": {
@@ -25182,9 +25194,9 @@
     "goal": 1500,
     "start_date": "2024-11-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:kein-buergerhaus-am-moosacher-st-martinsplatz-keine-bebauung-des-botanikums-moosach",
     "i18n_state": {
@@ -27619,6 +27631,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 1490
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 1494
       }
     ],
     "title": "Bahnhalt Neermoor vollenden: Den RE 1 für  23.000 Moormerländer*innen anhalten!",
@@ -27630,11 +27646,11 @@
     "started_by": "Melanie Karlshaus",
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
-    "signatures": 1490,
+    "signatures": 1494,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "start_date": "2026-05-01",
     "lang": "de",
     "campaign_id": "openpetition:bahnhalt-neermoor-vollenden-den-re-1-fuer-23-000-moormerlaenderinnen-anhalten",
@@ -29474,9 +29490,9 @@
     "signatures": 1200,
     "start_date": "2026-02-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:rettet-das-badezentrum-sindelfingen-dachtragwerk-und-50m-becken",
     "i18n_state": {
@@ -45190,9 +45206,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=6#petitionen",
     "signatures": 542,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:stoppt-die-rodungen-im-deurag-nerag-wald-rettet-unser-biotop-in-misburg-anderten",
     "i18n_state": {
@@ -47135,6 +47151,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 519
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 521
       }
     ],
     "title": "Kronthaler Weiher Erding: Naturidylle statt Müllkippe!",
@@ -47146,11 +47166,11 @@
     "started_by": "Sebastian Binder",
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
-    "signatures": 519,
+    "signatures": 521,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:kronthaler-weiher-erding-naturidylle-statt-muellkippe",
     "i18n_state": {
@@ -53896,6 +53916,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 762
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 772
       }
     ],
     "title": "Großwale in der Ostsee: Früher erkennen, bevor es zu spät ist.",
@@ -53907,12 +53931,12 @@
     "started_by": "Nadja Sander",
     "category": "Tierschutz",
     "category_url": "https://www.openpetition.de/petitionen?category=45#petitionen",
-    "signatures": 762,
+    "signatures": 772,
     "goal": 20000,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:schuetzt-wale-vor-der-todesfalle-ostsee-jetzt-handeln",
     "i18n_state": {
@@ -54176,9 +54200,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
     "signatures": 902,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:mietergaerten-bewahren-statt-befahren",
     "i18n_state": {
@@ -55780,6 +55804,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 1344
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 1356
       }
     ],
     "title": "Magdeburg: Abpflastern statt Hitzschlag",
@@ -55791,11 +55819,11 @@
     "started_by": "Madeleine Linke",
     "category": "Gesundheit",
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
-    "signatures": 1344,
+    "signatures": 1356,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:magdeburg-abpflastern-statt-hitzschlag",
     "i18n_state": {
@@ -58732,9 +58760,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "signatures": 272,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:tempo-30-auf-der-trompeter-strasse-in-duisburg-bergheim-fuer-mehr-sicherheit-fuer-kinder-radfahrer",
     "i18n_state": {
@@ -61644,6 +61672,10 @@
       {
         "checked_at": "2026-12-12T16:34:29-06:00",
         "count": 197
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 198
       }
     ],
     "title": "Universität Münster: Akademische Komplizenschaft beenden!",
@@ -61655,13 +61687,13 @@
     "started_by": "Arbeitskreis End Academic Complicity Münster",
     "category": "Wissenschaft",
     "category_url": "https://www.openpetition.de/petitionen?category=19#petitionen",
-    "signatures": 197,
+    "signatures": 198,
     "goal": 2500,
     "start_date": "2025-11-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:universitaet-muenster-akademische-komplizenschaft-beenden",
     "i18n_state": {
@@ -62671,9 +62703,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
     "signatures": 198,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:kraehen-und-rabenplage-in-veldhausen",
     "i18n_state": {
@@ -67302,9 +67334,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "signatures": 255,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:starke-schulen-fuer-europa-verlaessliche-rahmenbedingungen-fuer-erasmus",
     "i18n_state": {
@@ -77802,6 +77834,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 156
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 158
       }
     ],
     "title": "Bayern: Bessere Verfolgung von Sexualstraftaten und Ausbau spezialisierter Fachstellen",
@@ -77813,11 +77849,11 @@
     "started_by": "Robin Putz",
     "category": "Sicherheit",
     "category_url": "https://www.openpetition.de/petitionen?category=55#petitionen",
-    "signatures": 156,
+    "signatures": 158,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:bayern-bessere-verfolgung-von-sexualstraftaten-und-ausbau-spezialisierter-fachstellen",
     "i18n_state": {
@@ -82850,6 +82886,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 119
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 120
       }
     ],
     "title": "Verlässliche Bahn statt tägliche Ausfälle - Qualitätsgarantien und Sanktionen für die Deutsche Bahn",
@@ -82861,12 +82901,12 @@
     "started_by": "Stefanie Sander-Sawatzki",
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
-    "signatures": 119,
+    "signatures": 120,
     "goal": 100,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:verlaessliche-bahn-statt-taegliche-ausfaelle-qualitaetsgarantien-und-sanktionen-fuer-die-deutsche-ba",
     "i18n_state": {
@@ -90052,9 +90092,9 @@
     "signatures": 32,
     "goal": 420,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:fuer-eine-bezahlbare-und-stabile-digitale-infrastruktur-im-laendlichen-bereich",
     "i18n_state": {
@@ -92336,6 +92376,10 @@
       {
         "checked_at": "2026-12-12T16:34:29-06:00",
         "count": 465
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 468
       }
     ],
     "title": "Stoppt die Überhitzung unserer Stadt! Bäume schützen! Statt Versiegeln: Entsiegeln und Begrünen!",
@@ -92347,11 +92391,11 @@
     "started_by": "Verein \"Klimabündnis Castrop-Rauxel\"",
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
-    "signatures": 465,
+    "signatures": 468,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:stoppt-die-ueberhitzung-unserer-stadt-baeume-schuetzen-statt-versiegeln-entsiegeln-und-begruenen",
     "i18n_state": {
@@ -115908,6 +115952,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 34
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 35
       }
     ],
     "title": "Bessere Rechte für Familien in Verfahren mit der Kinder- und Jugendhilfe!",
@@ -115919,11 +115967,11 @@
     "started_by": "Simone Ibrahim",
     "category": "Familie",
     "category_url": "https://www.openpetition.de/at/petitionen?category=14#petitionen",
-    "signatures": 34,
+    "signatures": 35,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:bessere-rechte-fuer-familien-in-verfahren-mit-der-kinder-und-jugendhilfe",
     "i18n_state": {
@@ -119053,9 +119101,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
     "signatures": 1043,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:stoppt-die-tiefengeothermie-in-neuhofen-im-naherholungs-und-landschaftsschutzgebiet",
     "i18n_state": {
@@ -121722,9 +121770,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=58#petitionen",
     "signatures": 253,
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:wir-fordern-praevention-von-gewalt-gegen-frauen",
     "i18n_state": {
@@ -124764,6 +124812,10 @@
       {
         "checked_at": "2026-12-12T16:34:29-06:00",
         "count": 2332
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 2334
       }
     ],
     "title": "Freibad Bädle  - Sicherung und Erhalt des Freibads in Unterrombach-Hofherrnweiler",
@@ -124774,14 +124826,14 @@
     "started_by": "Förderverein Bädle e.V.",
     "category": "Gesundheit",
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
-    "signatures": 2332,
+    "signatures": 2334,
     "lang": "de",
     "campaign_id": "openpetition:freibad-baedle-sicherung-und-erhalt-des-freibads-in-unterrombach-hofherrnweiler",
     "i18n_state": {
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Bädle",
@@ -124795,7 +124847,7 @@
       "Freundschaft",
       "Persönlichen"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -125666,7 +125718,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Bürger",
@@ -125680,7 +125732,7 @@
       "Dürfen",
       "NEIN"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -127701,7 +127753,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Stadt",
@@ -127715,7 +127767,7 @@
       "Kindergärten",
       "Grundschule"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "country": "DE",
     "start_date": "2026-08-01"
   },
@@ -127791,7 +127843,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Dingden",
@@ -127805,7 +127857,7 @@
       "Bestehende",
       "Sportplatz"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -128215,7 +128267,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Geburtstag",
@@ -128229,7 +128281,7 @@
       "Endet",
       "Zahlt"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -128272,6 +128324,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 469
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 470
       }
     ],
     "title": "19 Jahre Einsatz für unser Dorf - Herr Mingers soll bleiben!",
@@ -128282,14 +128338,14 @@
     "started_by": "Miriam Koch",
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
-    "signatures": 469,
+    "signatures": 470,
     "lang": "de",
     "campaign_id": "openpetition:19-jahre-einsatz-fuer-unser-dorf-herr-mingers-soll-bleiben",
     "i18n_state": {
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Mingers",
@@ -128303,7 +128359,7 @@
       "Eindringlich",
       "Unterschrift"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -129971,7 +130027,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Bahnhof",
@@ -129985,7 +130041,7 @@
       "Fertigstellung",
       "Bahnsteigdach"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "country": "DE",
     "start_date": "2026-08-01"
   },
@@ -131956,7 +132012,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Spielplatzes",
@@ -131970,7 +132026,7 @@
       "Verschattung",
       "Wohngebiets"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -132111,6 +132167,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 272
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 274
       }
     ],
     "title": "Kein Riesenrad vor dem Kurtheater – Bad Wörishofens Ortsbild bewahren",
@@ -132121,14 +132181,14 @@
     "started_by": "Eduard Kinas",
     "category": "Bauen",
     "category_url": "https://www.openpetition.de/petitionen?category=6#petitionen",
-    "signatures": 272,
+    "signatures": 274,
     "lang": "de",
     "campaign_id": "openpetition:kein-riesenrad-vor-dem-kurtheater-bad-woerishofens-ortsbild-bewahren",
     "i18n_state": {
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Veranstaltungen",
@@ -132142,7 +132202,7 @@
       "Stadtzentrums",
       "Auswirkungen"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -139104,7 +139164,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Bevölkerung",
@@ -139118,7 +139178,7 @@
       "Anliegen",
       "Öffentliche"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "country": "AT",
     "start_date": "2026-07-01"
   },
@@ -144920,6 +144980,10 @@
       {
         "checked_at": "2026-12-12T16:34:29-06:00",
         "count": 912
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 916
       }
     ],
     "title": "Für eine faire und lebendige Gastro in Reutlingen: Umdenken der Sperrzeiten zur Außenbewirtschaftung",
@@ -144931,11 +144995,11 @@
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "country": "DE",
-    "signatures": 912,
+    "signatures": 916,
     "goal": 1500,
     "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Reutlingen",
@@ -144949,7 +145013,7 @@
       "Welt",
       "Miteinander"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:fuer-eine-faire-und-lebendige-gastro-in-reutlingen-umdenken-der-sperrzeiten-zur-aussenbewirtschaftun",
     "i18n_state": {
@@ -145197,6 +145261,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 2254
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 2256
       }
     ],
     "title": "Stendal nicht abhängen – Fernverkehr für die Altmark auch während der Bahnsanierung sichern!",
@@ -145208,11 +145276,11 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 2254,
+    "signatures": 2256,
     "goal": 2250,
     "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Altmark",
@@ -145226,7 +145294,7 @@
       "Fernverkehrs",
       "Verlässliche"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:stendal-nicht-abhaengen-fernverkehr-fuer-die-altmark-auch-waehrend-der-bahnsanierung-sichern",
     "i18n_state": {
@@ -146076,6 +146144,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 762
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 772
       }
     ],
     "title": "Großwale in der Ostsee: Früher erkennen, bevor es zu spät ist.",
@@ -146087,11 +146159,11 @@
     "category": "Tierschutz",
     "category_url": "https://www.openpetition.de/petitionen?category=45#petitionen",
     "country": "DE",
-    "signatures": 762,
+    "signatures": 772,
     "goal": 20000,
     "start_date": "2026-05-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Großwale",
@@ -146105,7 +146177,7 @@
       "Erforschen",
       "Untersucht"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:grosswale-in-der-ostsee-frueher-erkennen-bevor-es-zu-spaet-ist",
     "i18n_state": {
@@ -146637,6 +146709,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 738
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 739
       }
     ],
     "title": "Für eine sichere und lebenswerte Möllner Altstadt!",
@@ -146648,10 +146724,10 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 738,
+    "signatures": 739,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Altstadt",
@@ -146665,7 +146741,7 @@
       "Stadt",
       "Aufenthaltsqualität"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:fuer-eine-sichere-und-lebenswerte-moellner-altstadt",
     "i18n_state": {
@@ -147795,6 +147871,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 947
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 957
       }
     ],
     "title": "Stoppt die Abrissbirne – Für den Erhalt der Siedlung Lerchenstraße/Boverstraße!",
@@ -147806,10 +147886,10 @@
     "category": "Wohnen",
     "category_url": "https://www.openpetition.de/petitionen?category=42#petitionen",
     "country": "DE",
-    "signatures": 947,
+    "signatures": 957,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Lerchenstraße",
@@ -147823,7 +147903,7 @@
       "Neubau",
       "Architects"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:stoppt-die-abrissbirne-fuer-den-erhalt-der-siedlung-lerchenstrasse-boverstrasse",
     "i18n_state": {
@@ -148964,7 +149044,7 @@
     "signatures": 406,
     "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Hütte",
@@ -148978,7 +149058,7 @@
       "Finden",
       "Hinaus"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:rettet-siggis-huette-auf-dem-ettelsberg-sie-muss-bleiben-2",
     "i18n_state": {
@@ -149764,6 +149844,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 407
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 409
       }
     ],
     "title": "Katzenleid beenden- Erlass Katzenschutzverordnung in der Gemeinde Rasdorf",
@@ -149775,10 +149859,10 @@
     "category": "Tierschutz",
     "category_url": "https://www.openpetition.de/petitionen?category=45#petitionen",
     "country": "DE",
-    "signatures": 407,
+    "signatures": 409,
     "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Rasdorf",
@@ -149792,7 +149876,7 @@
       "Verordnung",
       "Kosten"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:katzenleid-beenden-erlass-katzenschutzverordnung-in-der-gemeinde-rasdorf",
     "i18n_state": {
@@ -150498,7 +150582,7 @@
     "signatures": 390,
     "start_date": "2026-07-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Spielplatzes",
@@ -150512,7 +150596,7 @@
       "Verschattung",
       "Wohngebiets"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:verschoenerung-des-parks-am-wasserturm-zernsdorf",
     "i18n_state": {
@@ -151557,6 +151641,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 629
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 630
       }
     ],
     "title": "Unser Viertel und unser Dorf bewahren – Neubauquartier in Ückerath stoppen",
@@ -151568,10 +151656,10 @@
     "category": "Bauen",
     "category_url": "https://www.openpetition.de/petitionen?category=6#petitionen",
     "country": "DE",
-    "signatures": 629,
+    "signatures": 630,
     "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Ückerath",
@@ -151585,7 +151673,7 @@
       "Feldern",
       "Flächen"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:unser-viertel-und-unser-dorf-bewahren-neubauquartier-in-ueckerath-stoppen",
     "i18n_state": {
@@ -153808,7 +153896,7 @@
     "signatures": 325,
     "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Skatepark",
@@ -153822,7 +153910,7 @@
       "Scooter-Fahrer",
       "Altersgruppen"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:rettet-unseren-skatepark-keine-halbierung-der-flaeche-in-schwedt-oder-erhalt-der-vollen-1500-qm-uvm",
     "i18n_state": {
@@ -155139,7 +155227,7 @@
     "signatures": 244,
     "start_date": "2026-07-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Sexual",
@@ -155153,7 +155241,7 @@
       "Modernisierung",
       "Gesamtreform"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:isis-petition-initiative-schaf-im-schutzmantel-wolfspelz-gesamtreform-des-sexual-gewaltstrafrec-2",
     "i18n_state": {
@@ -158173,6 +158261,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 391
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 411
       }
     ],
     "title": "UNSERE FORDERUNG - 70 km/h auf der B 65 von der Kreuzung \"Drei Steine\" bis zur Erlengrundbrücke",
@@ -158184,10 +158276,10 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 391,
+    "signatures": 411,
     "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Lärmbelästigung",
@@ -158201,7 +158293,7 @@
       "Wohnbereiche",
       "Geckswinkel"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:unsere-forderung-70-km-h-auf-der-b-65-von-der-kreuzung-drei-steine-bis-zur-erlengrundbruecke",
     "i18n_state": {
@@ -158737,7 +158829,7 @@
     "goal": 100,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Berlin",
@@ -158751,7 +158843,7 @@
       "Drohungen",
       "Rechter"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:gegen-rassismus-und-rechte-hetze-konsequenter-schutz-fuer-diskriminierungsfreie-raeume-am-volksbad",
     "i18n_state": {
@@ -158935,7 +159027,7 @@
     "signatures": 47,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Haustiere",
@@ -158949,7 +159041,7 @@
       "Artgerechter",
       "Ausgesetzt"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:durchsetzung-artgerechter-haustierhaltung",
     "i18n_state": {
@@ -163455,7 +163547,7 @@
     "goal": 2000,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Rosswald",
@@ -163469,7 +163561,7 @@
       "Langfristigen",
       "Spielplatz"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:rettet-den-familienpark-auf-dem-rosswald-vs",
     "i18n_state": {
@@ -164776,6 +164868,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 352
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 353
       }
     ],
     "title": "Hände weg vom Weihnachtsbonus! Weihnachtsgutscheine für KAGes- und Landesbedienstete erhalten!",
@@ -164787,10 +164883,10 @@
     "category": "Familie",
     "category_url": "https://www.openpetition.de/at/petitionen?category=14#petitionen",
     "country": "AT",
-    "signatures": 352,
+    "signatures": 353,
     "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Weihnachtsbonus",
@@ -164804,7 +164900,7 @@
       "Mitarbeiter",
       "Steirische"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:haende-weg-vom-weihnachtsbonus-weihnachtsgutscheine-fuer-kages-und-landesbedienstete-erhalten",
     "i18n_state": {
@@ -165486,6 +165582,10 @@
       {
         "checked_at": "2026-12-12T16:34:29-06:00",
         "count": 96
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 97
       }
     ],
     "title": "Radfahrverbot auf der B179 Fernpassstraße",
@@ -165497,10 +165597,10 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/at/petitionen?category=47#petitionen",
     "country": "AT",
-    "signatures": 96,
+    "signatures": 97,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Abschnitten",
@@ -165514,7 +165614,7 @@
       "Staus",
       "Verkehrsaufkommens"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:radfahrverbot-auf-der-b179-fernpassstrasse",
     "i18n_state": {
@@ -166671,6 +166771,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 25
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 28
       }
     ],
     "title": "Windenergieausbau aussetzen bis zur Klärung der tatsächlichen Auswirkungen",
@@ -166682,11 +166786,11 @@
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
     "country": "DE",
-    "signatures": 25,
+    "signatures": 28,
     "goal": 500,
     "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Europäischen",
@@ -166700,7 +166804,7 @@
       "Wissenschaftliche",
       "Gesamtbestandes"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:windenergieausbau-aussetzen-bis-zur-klaerung-der-tatsaechlichen-auswirkungen",
     "i18n_state": {
@@ -167617,6 +167721,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 1240
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 1241
       }
     ],
     "title": "Erhalt des Hannah-Arendt-Gymnasiums in Krefeld – Nein zur Schließung dieses Startchancengymnasiums",
@@ -167628,10 +167736,10 @@
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "country": "DE",
-    "signatures": 1240,
+    "signatures": 1241,
     "start_date": "2026-09-21",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Schülerinnen",
@@ -167645,7 +167753,7 @@
       "Erhalt",
       "Jahren"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:erhalt-des-hannah-arendt-gymnasiums-in-krefeld-nein-zur-schliessung-dieses-startchancengymnasiums",
     "i18n_state": {
@@ -168889,6 +168997,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 466
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 472
       }
     ],
     "title": "Tutschfelder Streuobstwiese erhalten und nicht bebauen - #SchörliBleibt",
@@ -168900,10 +169012,10 @@
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
     "country": "DE",
-    "signatures": 466,
+    "signatures": 472,
     "start_date": "2026-09-20",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Schörlinsmatten",
@@ -168917,7 +169029,7 @@
       "Landschaft",
       "Dauerhaft"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:tutschfelder-streuobstwiese-erhalten-und-nicht-bebauen-schoerlibleibt",
     "i18n_state": {
@@ -169738,6 +169850,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 576
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 595
       }
     ],
     "title": "Leben retten! Verpflichtende Vitamin-B6-/B12-Kontrollen bei Parkinson als reguläre Kassenleistung!",
@@ -169749,11 +169865,11 @@
     "category": "Gesundheit",
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
     "country": "DE",
-    "signatures": 576,
+    "signatures": 595,
     "goal": 10000,
     "start_date": "2026-09-20",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Vitamin",
@@ -169767,7 +169883,7 @@
       "Parkinson-Patienten",
       "Sollte-Empfehlung"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:leben-retten-verpflichtende-vitamin-b6-b12-kontrollen-bei-parkinson-als-regulaere-kassenleistung",
     "i18n_state": {
@@ -170070,7 +170186,7 @@
     "signatures": 98,
     "start_date": "2026-09-21",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Ungerechtigkeit",
@@ -170084,7 +170200,7 @@
       "Arbeitgeber",
       "Besteuerung"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:ein-rententopf-fuer-alle-keine-privilegien-mehr-rente-nach-45-jahren-arbeit-muss-moeglich-bleiben",
     "i18n_state": {
@@ -170677,6 +170793,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 350
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 351
       }
     ],
     "title": "Bus RETTUNG für 19 Kinder aus Welver.  Bitte helfen Sie den KINDERN!",
@@ -170688,10 +170808,10 @@
     "category": "Sicherheit",
     "category_url": "https://www.openpetition.de/petitionen?category=55#petitionen",
     "country": "DE",
-    "signatures": 350,
+    "signatures": 351,
     "start_date": "2026-09-22",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Kinder",
@@ -170705,7 +170825,7 @@
       "Gemeinde",
       "Dörfern"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:bus-rettung-fuer-19-kinder-aus-welver-bitte-helfen-sie-den-kindern-2",
     "i18n_state": {
@@ -171612,9 +171732,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "country": "DE",
     "signatures": 23,
-    "start_date": "2026-09-17",
+    "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Elsdorf",
@@ -171628,7 +171748,7 @@
       "Belange",
       "Bürgermeister"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:inklusion-und-die-belange-von-menschen-in-elsdorf",
     "i18n_state": {
@@ -173226,7 +173346,7 @@
     "signatures": 501,
     "start_date": "2025-09-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Gaskraftwerke",
@@ -173240,7 +173360,7 @@
       "Grundlastfähige",
       "Klimabelastende"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:keine-neuen-gaskraftwerke-frau-reiche-hoeren-sie-auf-die-klimaforschung-stop-all-fossil-fuels",
     "i18n_state": {
@@ -174625,9 +174745,9 @@
     "country": "DE",
     "signatures": 176,
     "goal": 1000,
-    "start_date": "2026-09-18",
+    "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Unseren",
@@ -174641,7 +174761,7 @@
       "Lieferdienste",
       "Lebensgefahr"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:zone-30-oettingenstrasse-muenchen-durchsetzen",
     "i18n_state": {
@@ -177238,6 +177358,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 482
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 485
       }
     ],
     "title": "GS Legefeld muss bleiben",
@@ -177249,10 +177373,10 @@
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "country": "DE",
-    "signatures": 482,
+    "signatures": 485,
     "start_date": "2026-09-29",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Legefeld",
@@ -177266,7 +177390,7 @@
       "Ortsverein",
       "Angedacht"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:gs-legefeld-muss-bleiben",
     "i18n_state": {
@@ -178821,7 +178945,7 @@
     "goal": 500,
     "start_date": "2026-10-01",
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Kinder",
@@ -178835,7 +178959,7 @@
       "Kanton",
       "Weder"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00",
+    "last_checked": "2026-12-18T23:18:52-06:00",
     "lang": "de",
     "campaign_id": "openpetition:faire-besteuerung-von-alleinerziehenden-ohne-unterhalt-im-kanton-zuerich",
     "i18n_state": {
@@ -220340,6 +220464,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 25
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 28
       }
     ],
     "title": "Ückesdorf entlasten: Publikumsverkehr des Generalkonsulats von Afghanistan verlagern/reduzieren",
@@ -220351,7 +220479,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 25,
+    "signatures": 28,
     "goal": 500,
     "start_date": "2026-11-21",
     "lang": "de",
@@ -220360,7 +220488,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Publikumsverkehr",
@@ -220374,7 +220502,7 @@
       "Andrang",
       "Führt"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00"
+    "last_checked": "2026-12-18T23:18:52-06:00"
   },
   "foerdermittel-zur-bekaempfung-asiatische-hornisse": {
     "slug": "foerdermittel-zur-bekaempfung-asiatische-hornisse",
@@ -232379,6 +232507,10 @@
       {
         "checked_at": "2026-12-15T18:23:40-06:00",
         "count": 102
+      },
+      {
+        "checked_at": "2026-12-18T23:18:52-06:00",
+        "count": 347
       }
     ],
     "title": "Schulweg statt Umsteigechaos – Linie 429 für unsere Kinder!",
@@ -232390,7 +232522,7 @@
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "country": "DE",
-    "signatures": 102,
+    "signatures": 347,
     "goal": 200,
     "start_date": "2026-12-14",
     "lang": "de",
@@ -232399,7 +232531,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-15T18:23:40-06:00",
+    "last_seen": "2026-12-18T23:18:52-06:00",
     "offline_since": null,
     "tags": [
       "Schülerinnen",
@@ -232413,7 +232545,7 @@
       "Umstiege",
       "Schülerbeförderung"
     ],
-    "last_checked": "2026-12-15T18:23:40-06:00"
+    "last_checked": "2026-12-18T23:18:52-06:00"
   },
   "rettet-die-frauenhaeuser-in-sachsen-anhalt": {
     "slug": "rettet-die-frauenhaeuser-in-sachsen-anhalt",
