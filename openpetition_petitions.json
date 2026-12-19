@@ -31,12 +31,12 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-19T09:32:20-06:00",
+    "generated_at": "2026-12-19T14:42:25-06:00",
     "petition_count": 3182,
     "available": 1654,
     "new_petitions_last_run": [],
     "bilanz": {
-      "stand": "2026-12-19T09:32:19-06:00",
+      "stand": "2026-12-19T14:42:24-06:00",
       "gefunden": 1654,
       "im_bestand": 1654,
       "unbrauchbar": 0,
@@ -51,24 +51,7 @@
     },
     "lauf_verlauf": [
       {
-        "zeit": "2026-12-19T04:29:05-06:00",
-        "gesamt": 3182,
-        "online": 3182,
-        "offline": 0,
-        "ohne_titel": 0,
-        "platzhalter": 0,
-        "nicht_ausgeliefert": 0,
-        "torsi": 0,
-        "dubletten": 0,
-        "mit_start": 3167,
-        "juengstes_start": "2026-12-18",
-        "mit_code_im_text": 0,
-        "mit_ballast_in_kurzfassung": 0,
-        "herkunft": "lokal_cron",
-        "neu": 1
-      },
-      {
-        "zeit": "2026-12-19T09:32:19-06:00",
+        "zeit": "2026-12-19T14:42:24-06:00",
         "gesamt": 3182,
         "online": 3182,
         "offline": 0,
@@ -86,7 +69,7 @@
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-19T09:32:19-06:00",
+      "zeit": "2026-12-19T14:42:24-06:00",
       "gesamt": 3182,
       "online": 3182,
       "offline": 0,
@@ -100,7 +83,7 @@
       "mit_code_im_text": 0,
       "mit_ballast_in_kurzfassung": 0
     },
-    "verlauf_felder_ab": "2026-12-19T04:29:05-06:00",
+    "verlauf_felder_ab": "2026-12-19T14:42:24-06:00",
     "befunde": [],
     "health_warning": null,
     "online_count": 3182
@@ -5155,6 +5138,10 @@
       {
         "checked_at": "2026-12-05T13:12:00-06:00",
         "count": 7844
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 7847
       }
     ],
     "title": "Unser Recht auf Sonne – Stopp riskanter Geoengineering‑Experimente",
@@ -5166,12 +5153,12 @@
     "started_by": "Marie Snesar",
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
-    "signatures": 7844,
+    "signatures": 7847,
     "start_date": "2025-12-01",
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:unser-recht-auf-sonne-stopp-riskanter-geoengineering-experimente-2",
     "i18n_state": {
@@ -16814,9 +16801,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=45#petitionen",
     "signatures": 13884,
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:schutz-aller-tiere-vor-tierquaelerei",
     "i18n_state": {
@@ -26545,9 +26532,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=45#petitionen",
     "signatures": 1726,
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:nachtfahrverbot-fuer-maehroboter-im-kreis-gross-gerau-zum-schutz-der-igel",
     "i18n_state": {
@@ -28772,9 +28759,9 @@
     "signatures": 1359,
     "start_date": "2025-11-01",
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:artenvielfalt-und-klimaschutz-in-muenster-bedroht-nein-zum-bebauungsplan-st-mauritz-maikottenweg",
     "i18n_state": {
@@ -31197,9 +31184,9 @@
     "signatures": 1092,
     "start_date": "2025-02-01",
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:rettet-die-gruenflaeche-in-meerbusch-lank-fuer-natur-baeume-und-unsere-zukunft",
     "i18n_state": {
@@ -35591,9 +35578,9 @@
     "signatures": 914,
     "start_date": "2024-12-01",
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:geltendmachung-der-baumschutzverordnung-fuer-oeffentliche-gruenanlagen-und-friedhoefe-in-muenchen",
     "i18n_state": {
@@ -36306,6 +36293,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 1035
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 1036
       }
     ],
     "title": "Wohnraum und Grün gemeinsam denken – Kleingartenanlage „Am Habichtweg“ erhalten",
@@ -36317,11 +36308,11 @@
     "started_by": "Bürgerinitiative Feldflur",
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
-    "signatures": 1035,
+    "signatures": 1036,
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:wohnraum-und-gruen-gemeinsam-denken-kleingartenanlage-am-habichtweg-erhalten",
     "i18n_state": {
@@ -41967,6 +41958,10 @@
       {
         "checked_at": "2026-12-05T13:12:00-06:00",
         "count": 802
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 803
       }
     ],
     "title": "Seelsorge bleibt zivil - Nein zur Militarisierung kirchlicher und diakonischer Dienste!",
@@ -41978,12 +41973,12 @@
     "started_by": "pax christi - Deutsche Sektion e.V.",
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
-    "signatures": 802,
+    "signatures": 803,
     "goal": 500,
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "start_date": "2026-05-01",
     "lang": "de",
     "campaign_id": "openpetition:seelsorge-bleibt-zivil-nein-zur-militarisierung-kirchlicher-und-diakonischer-dienste",
@@ -46297,9 +46292,9 @@
     "signatures": 457,
     "start_date": "2026-02-01",
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:erhaltung-des-familienzentrums-schoepfkelle-auf-der-silberhoehe-in-halle-saale",
     "i18n_state": {
@@ -51026,9 +51021,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "signatures": 441,
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:ja-zum-neubau-der-bickenalbtalgrundschule-in-medelsheim",
     "i18n_state": {
@@ -55466,9 +55461,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "signatures": 477,
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:pflege-staerken-statt-schwaechen-tariftreue-erhalten-angehoerige-schuetzen-familien-entlasten",
     "i18n_state": {
@@ -65240,9 +65235,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=58#petitionen",
     "signatures": 170,
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:der-bundespraesident-muss-der-praesident-aller-buerger-sein",
     "i18n_state": {
@@ -70024,9 +70019,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "signatures": 140,
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:haende-weg-vom-minijob-fuer-erwerbsminderungsrentner-keine-abgabe-bei-krankheitsbedingtem-zuverdiens",
     "i18n_state": {
@@ -74256,9 +74251,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=42#petitionen",
     "signatures": 843,
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "start_date": "2026-04-01",
     "lang": "de",
     "campaign_id": "openpetition:naturnahe-lebensraeume-in-bonn-erhalten",
@@ -82557,9 +82552,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "signatures": 125,
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:gegen-den-einschulungszwang-fuer-juni-kinder-in-schleswig-holstein",
     "i18n_state": {
@@ -109403,9 +109398,9 @@
     "signatures": 320,
     "goal": 500,
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:haende-weg-von-der-lazag-freier-zugang-und-keine-strafen-fuer-einheimische-an-der-passer-in-mer-2",
     "i18n_state": {
@@ -110743,9 +110738,9 @@
     "signatures": 231,
     "goal": 500,
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:transparente-schulzuteilung-und-keine-geschwistertrennung-im-kanton-zuerich",
     "i18n_state": {
@@ -113350,9 +113345,9 @@
     "signatures": 94,
     "goal": 500,
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:die-schweiz-sollte-frauen-und-maedchen-in-afghanistan-staerker-unterstuetzen",
     "i18n_state": {
@@ -113830,9 +113825,9 @@
     "category_url": "https://www.openpetition.de/at/petitionen?category=7#petitionen",
     "signatures": 95,
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:mentale-fitness-gehoert-auf-den-stundenplan",
     "i18n_state": {
@@ -127594,7 +127589,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Dunlop",
@@ -127608,7 +127603,7 @@
       "Alternativen",
       "Überteuerter"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -128157,6 +128152,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 870
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 871
       }
     ],
     "title": "Erhaltet die 30er Zone Gerresheimer Straße Hilden*",
@@ -128167,14 +128166,14 @@
     "started_by": "Bürgerinitiative lebenswertes Hilden",
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
-    "signatures": 870,
+    "signatures": 871,
     "lang": "de",
     "campaign_id": "openpetition:erhaltet-die-30er-zone-gerresheimer-strasse-hilden-2",
     "i18n_state": {
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Straße",
@@ -128188,7 +128187,7 @@
       "Massiv",
       "Dringlichkeitsantrag"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -129221,7 +129220,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Schulen",
@@ -129235,7 +129234,7 @@
       "Temperaturen",
       "Bedingungen"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -130218,6 +130217,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 319
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 320
       }
     ],
     "title": "Gemeinsam für mehr Sicherheit und Sauberkeit am Willy-Brandt-Platz und ganz Ulm",
@@ -130228,14 +130231,14 @@
     "started_by": "Dzenana Seckin",
     "category": "Sicherheit",
     "category_url": "https://www.openpetition.de/petitionen?category=55#petitionen",
-    "signatures": 319,
+    "signatures": 320,
     "lang": "de",
     "campaign_id": "openpetition:gemeinsam-fuer-mehr-sicherheit-und-sauberkeit-am-willy-brandt-platz-und-ganz-ulm",
     "i18n_state": {
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Ulmer",
@@ -130249,7 +130252,7 @@
       "Anwohnerschaft",
       "Anwohnerinnen"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -131856,7 +131859,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Lauterbach",
@@ -131870,7 +131873,7 @@
       "Fachwerkhäuser",
       "Böllerverbot"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -137069,7 +137072,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Personen",
@@ -137083,7 +137086,7 @@
       "Weiterbildung",
       "Arbeitgeber"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -139119,7 +139122,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Multicheck",
@@ -139133,7 +139136,7 @@
       "Standardisierten",
       "Öffentlichen"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "country": "CH",
     "start_date": "2026-07-01"
   },
@@ -148820,6 +148823,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 737
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 738
       }
     ],
     "title": "Rettet den Hasse See!",
@@ -148831,10 +148838,10 @@
     "category": "Bürgerrechte",
     "category_url": "https://www.openpetition.de/petitionen?category=58#petitionen",
     "country": "DE",
-    "signatures": 737,
+    "signatures": 738,
     "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Jahr",
@@ -148848,7 +148855,7 @@
       "Verliert",
       "Roßbach"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:rettet-den-hasse-see-2",
     "i18n_state": {
@@ -176585,6 +176592,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 266
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 267
       }
     ],
     "title": "Mehr Sicherheit für die Kreuzung L602",
@@ -176596,10 +176607,10 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 266,
+    "signatures": 267,
     "start_date": "2026-09-30",
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Kreuzung",
@@ -176613,7 +176624,7 @@
       "Bergerfurther",
       "Vöckingsweg"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-19T14:34:53-06:00",
     "lang": "de",
     "campaign_id": "openpetition:mehr-sicherheit-fuer-die-kreuzung-l602",
     "i18n_state": {
@@ -179752,7 +179763,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Kita",
@@ -179766,7 +179777,7 @@
       "Einrichtung",
       "Polzenberg"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "kein-asphaltierter-ausbau-des-waldweges-zwischen-zippendorf-und-muess": {
     "slug": "kein-asphaltierter-ausbau-des-waldweges-zwischen-zippendorf-und-muess",
@@ -183158,6 +183169,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 25
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 26
       }
     ],
     "title": "Strafrechtliche Lücke schließen: Psychische Gewalt unter Strafe stellen!",
@@ -183169,7 +183184,7 @@
     "category": "Familie",
     "category_url": "https://www.openpetition.de/petitionen?category=14#petitionen",
     "country": "DE",
-    "signatures": 25,
+    "signatures": 26,
     "start_date": "2026-06-01",
     "lang": "de",
     "campaign_id": "openpetition:strafrechtliche-luecke-schliessen-psychische-gewalt-unter-strafe-stellen",
@@ -183177,7 +183192,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Gewalt",
@@ -183191,7 +183206,7 @@
       "Straftatbestand",
       "Eigenständiger"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "mehr-sicherheit-und-weniger-verkehr-auf-dem-im-muehlengrunde-in-28844-weyhe": {
     "slug": "mehr-sicherheit-und-weniger-verkehr-auf-dem-im-muehlengrunde-in-28844-weyhe",
@@ -184087,7 +184102,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Münster-Albachten",
@@ -184101,7 +184116,7 @@
       "Verkehrsanbindung",
       "Unterschrift"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "stopp-der-geplanten-legehennen-grossanlage-im-altenburger-land": {
     "slug": "stopp-der-geplanten-legehennen-grossanlage-im-altenburger-land",
@@ -187080,7 +187095,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Erhöhung",
@@ -187094,7 +187109,7 @@
       "Hamburgische",
       "Finanzielle"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "lasst-leano-an-seiner-vertrauten-foerderschule-bleiben-autistische-kinder-brauchen-stabilitaet-2": {
     "slug": "lasst-leano-an-seiner-vertrauten-foerderschule-bleiben-autistische-kinder-brauchen-stabilitaet-2",
@@ -188640,6 +188655,10 @@
       {
         "checked_at": "2026-12-06T10:14:58-06:00",
         "count": 1622
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 1624
       }
     ],
     "title": "Gegen das Insektensterben: Ausbreitung der Asiatischen Hornisse in Deutschland eindämmen!",
@@ -188651,7 +188670,7 @@
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
     "country": "DE",
-    "signatures": 1622,
+    "signatures": 1624,
     "start_date": "2026-05-01",
     "lang": "de",
     "campaign_id": "openpetition:gegen-das-insektensterben-ausbreitung-der-asiatischen-hornisse-in-deutschland-eindaemmen",
@@ -188659,7 +188678,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Hornisse",
@@ -188673,7 +188692,7 @@
       "Kommunikation",
       "Dokumentiert"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "mehr-sicherheit-fuer-kinder-und-jugendliche-am-unterislinger-weg-grundschule-am-napoleonstein": {
     "slug": "mehr-sicherheit-fuer-kinder-und-jugendliche-am-unterislinger-weg-grundschule-am-napoleonstein",
@@ -188971,7 +188990,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Einsatz",
@@ -188985,7 +189004,7 @@
       "Vorgesehenen",
       "Prorektorat"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "gegen-die-schliessung-der-jakobusschule": {
     "slug": "gegen-die-schliessung-der-jakobusschule",
@@ -189365,7 +189384,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Unterstützung",
@@ -189379,7 +189398,7 @@
       "Einzelne",
       "Familien"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "das-siekerfelde-erhalten-als-ort-der-begegnung-wichtigen-sozialen-bezugsraum-und-biergarten": {
     "slug": "das-siekerfelde-erhalten-als-ort-der-begegnung-wichtigen-sozialen-bezugsraum-und-biergarten",
@@ -190247,7 +190266,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Solidarität",
@@ -190261,7 +190280,7 @@
       "Eralp",
       "Elif"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "vodafone-muss-handeln-unterschriftenaktion-fuer-bad-herrenalb-und-umgebung": {
     "slug": "vodafone-muss-handeln-unterschriftenaktion-fuer-bad-herrenalb-und-umgebung",
@@ -192018,7 +192037,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Huntlosen",
@@ -192032,7 +192051,7 @@
       "Künftig",
       "Bürger"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "eine-gemeinschaftstoilette-in-den-baumwegen-muss-auch-im-winter-geoeffnet-bleiben": {
     "slug": "eine-gemeinschaftstoilette-in-den-baumwegen-muss-auch-im-winter-geoeffnet-bleiben",
@@ -192143,6 +192162,10 @@
       {
         "checked_at": "2026-12-06T10:14:58-06:00",
         "count": 187
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 198
       }
     ],
     "title": "Frühstart Rente für alle minderjährigen Kinder",
@@ -192154,7 +192177,7 @@
     "category": "Wirtschaft",
     "category_url": "https://www.openpetition.de/petitionen?category=48#petitionen",
     "country": "DE",
-    "signatures": 187,
+    "signatures": 198,
     "start_date": "2026-10-18",
     "lang": "de",
     "campaign_id": "openpetition:fruehstart-rente-fuer-alle-minderjaehrigen-kinder",
@@ -192162,7 +192185,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Kinder",
@@ -192176,7 +192199,7 @@
       "Gleichberechtigte",
       "Frühstart-Rente"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "fuer-den-erhalt-der-kirchenmusik-ausbildung-in-der-landeskirche-wuerttemberg": {
     "slug": "fuer-den-erhalt-der-kirchenmusik-ausbildung-in-der-landeskirche-wuerttemberg",
@@ -195575,7 +195598,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Rasselisten",
@@ -195589,7 +195612,7 @@
       "Rassen",
       "Hunde"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "aufruf-zur-koalitionsbildung-in-berlin-von-rot-rot-gruen": {
     "slug": "aufruf-zur-koalitionsbildung-in-berlin-von-rot-rot-gruen",
@@ -195645,7 +195668,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Berlin",
@@ -195659,7 +195682,7 @@
       "Gesellschaft",
       "Weiterhin"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "nicht-auf-dem-ruecken-unserer-kinder-unsere-schule-ist-die-vs-bregenz-stadt": {
     "slug": "nicht-auf-dem-ruecken-unserer-kinder-unsere-schule-ist-die-vs-bregenz-stadt",
@@ -197618,6 +197641,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 227
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 231
       }
     ],
     "title": "Lasst unsere Pflegebedürftigen nicht allein! – Stoppt die geplanten Leistungskürzungen",
@@ -197629,7 +197656,7 @@
     "category": "Gesundheit",
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
     "country": "DE",
-    "signatures": 227,
+    "signatures": 231,
     "start_date": "2026-10-27",
     "lang": "de",
     "campaign_id": "openpetition:lasst-unsere-pflegebeduerftigen-nicht-allein-stoppt-die-geplanten-leistungskuerzungen",
@@ -197637,7 +197664,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Finanzierung",
@@ -197651,7 +197678,7 @@
       "Geplanten",
       "Pflege"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "fuer-eine-gesunde-entwicklung-unser-kinder-qualitaet-statt-sparzwang-100-euro-kita-zuschuss": {
     "slug": "fuer-eine-gesunde-entwicklung-unser-kinder-qualitaet-statt-sparzwang-100-euro-kita-zuschuss",
@@ -198420,6 +198447,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 65
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 66
       }
     ],
     "title": "Prüfung der verfassungsrechtlichen Voraussetzungen eines Parteiverbotsverfahrens gegen Die Linke",
@@ -198431,7 +198462,7 @@
     "category": "Bürgerrechte",
     "category_url": "https://www.openpetition.de/petitionen?category=58#petitionen",
     "country": "DE",
-    "signatures": 65,
+    "signatures": 66,
     "goal": 30000,
     "start_date": "2026-10-22",
     "lang": "de",
@@ -198440,7 +198471,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Prüfung",
@@ -198454,7 +198485,7 @@
       "Tatsächliches",
       "Aufarbeitung"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "pflege-braucht-fuersorge-schluss-mit-den-strukturellen-fehlentwicklungen-im-pflegesystem": {
     "slug": "pflege-braucht-fuersorge-schluss-mit-den-strukturellen-fehlentwicklungen-im-pflegesystem",
@@ -199644,7 +199675,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Jahren",
@@ -199658,7 +199689,7 @@
       "Aktuelles",
       "Strafen"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "petition-fuer-einen-gesicherten-kindesunterhalt": {
     "slug": "petition-fuer-einen-gesicherten-kindesunterhalt",
@@ -199981,7 +200012,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Geförderter",
@@ -199995,7 +200026,7 @@
       "Infrastruktur",
       "Geförderten"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "keine-kuerzungen-beim-landesbeauftragen-fuer-datenschutz-und-informationsfreiheit-in-baden-wuerttemb": {
     "slug": "keine-kuerzungen-beim-landesbeauftragen-fuer-datenschutz-und-informationsfreiheit-in-baden-wuerttemb",
@@ -200448,7 +200479,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Brachtal-Schlierbach",
@@ -200462,7 +200493,7 @@
       "Aufgehoben",
       "Berichtet"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "verkehrschaos-und-laerm-stoppt-den-durchgangsverkehr-in-der-mittenwalder-fuerbringerstrasse": {
     "slug": "verkehrschaos-und-laerm-stoppt-den-durchgangsverkehr-in-der-mittenwalder-fuerbringerstrasse",
@@ -202773,7 +202804,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Soveltra",
@@ -202787,7 +202818,7 @@
       "Nachhaltigkeit",
       "Leventinatal"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "schliessung-der-kantonalen-asylunterkunft-in-stein-ag-pruefen": {
     "slug": "schliessung-der-kantonalen-asylunterkunft-in-stein-ag-pruefen",
@@ -203534,7 +203565,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Straße",
@@ -203548,7 +203579,7 @@
       "Jugendliche",
       "Mittelinsel"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "besserer-kinder-und-jugendschutz-beim-vapen-gefordert": {
     "slug": "besserer-kinder-und-jugendschutz-beim-vapen-gefordert",
@@ -203850,7 +203881,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Euro",
@@ -203864,7 +203895,7 @@
       "Staatsregierung",
       "Doppelhaushalt"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "keine-demokratie-mit-doppelten-massstaeben-politische-ausgrenzung-in-der-iran-debatte-stoppen": {
     "slug": "keine-demokratie-mit-doppelten-massstaeben-politische-ausgrenzung-in-der-iran-debatte-stoppen",
@@ -204861,7 +204892,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Ausgaben",
@@ -204875,7 +204906,7 @@
       "Leistungen",
       "Kosten"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "nein-zum-windindustriegebiet-im-natur-und-erholungsraum-leobendorf-harmannsdorf": {
     "slug": "nein-zum-windindustriegebiet-im-natur-und-erholungsraum-leobendorf-harmannsdorf",
@@ -205354,7 +205385,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Versorgung",
@@ -205368,7 +205399,7 @@
       "Zusätzliche",
       "Pflegegrad"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "staedtischer-klimaschutz-kein-kasernenausbau-im-kaltluftentstehungs-hochwasserschutzgebiet": {
     "slug": "staedtischer-klimaschutz-kein-kasernenausbau-im-kaltluftentstehungs-hochwasserschutzgebiet",
@@ -207947,7 +207978,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Geburten",
@@ -207961,7 +207992,7 @@
       "Kitas",
       "Erziehungsleistung"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "nein-zu-den-geplanten-windenergieanlagen-im-zuercher-weinland": {
     "slug": "nein-zu-den-geplanten-windenergieanlagen-im-zuercher-weinland",
@@ -208428,7 +208459,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Erfahrungsfeld",
@@ -208442,7 +208473,7 @@
       "Wöhrderwiese",
       "Entfaltung"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "rettet-die-tanzzentrale-ohne-proberaeume-keine-freie-tanzszene": {
     "slug": "rettet-die-tanzzentrale-ohne-proberaeume-keine-freie-tanzszene",
@@ -211120,6 +211151,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 9
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 10
       }
     ],
     "title": "Glasfaserausbau jetzt! – Für eine zukunftssichere digitale Infrastruktur in unserer Gemeinde",
@@ -211131,7 +211166,7 @@
     "category": "Internet",
     "category_url": "https://www.openpetition.de/petitionen?category=35#petitionen",
     "country": "DE",
-    "signatures": 9,
+    "signatures": 10,
     "start_date": "2026-11-11",
     "lang": "de",
     "campaign_id": "openpetition:glasfaserausbau-jetzt-fuer-eine-zukunftssichere-digitale-infrastruktur-in-unserer-gemeinde",
@@ -211139,7 +211174,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Gemeinde",
@@ -211153,7 +211188,7 @@
       "Möchten",
       "Mbit"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "feuerwerk-hochheimer-markt-kuenftig-verbieten-zum-schutz-der-wildtiere-sowie-viehmarkt-2": {
     "slug": "feuerwerk-hochheimer-markt-kuenftig-verbieten-zum-schutz-der-wildtiere-sowie-viehmarkt-2",
@@ -212712,7 +212747,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Franzberg",
@@ -212726,7 +212761,7 @@
       "Stellen",
       "Kinder"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "tim-ticket-kostenlos-fuer-schueler-innen-in-oldenburg-unabhaengig-von-ihrem-wohnort-oder-alter": {
     "slug": "tim-ticket-kostenlos-fuer-schueler-innen-in-oldenburg-unabhaengig-von-ihrem-wohnort-oder-alter",
@@ -213944,7 +213979,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Unterschriften",
@@ -213958,7 +213993,7 @@
       "Klassenräume",
       "Splitternden"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "pro-bargeld-anahme-am-kiosk-frybad-im-thermalbad-heidelberg": {
     "slug": "pro-bargeld-anahme-am-kiosk-frybad-im-thermalbad-heidelberg",
@@ -215251,7 +215286,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Station",
@@ -215265,7 +215300,7 @@
       "Verantwortlichen",
       "Möglichkeit"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "kontinuitaet-stabilitaet-und-genuegend-ressourcen-fuer-die-schule-goenhard": {
     "slug": "kontinuitaet-stabilitaet-und-genuegend-ressourcen-fuer-die-schule-goenhard",
@@ -215829,6 +215864,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 252
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 256
       }
     ],
     "title": "KulturCampus - So nicht!",
@@ -215840,7 +215879,7 @@
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "country": "DE",
-    "signatures": 252,
+    "signatures": 256,
     "start_date": "2026-11-18",
     "lang": "de",
     "campaign_id": "openpetition:kulturcampus-so-nicht",
@@ -215848,7 +215887,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Wiesbaden",
@@ -215862,7 +215901,7 @@
       "KulturCampus",
       "Vogeltränke"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "fuer-eine-bessere-hausaerztliche-versorgung-in-beckum": {
     "slug": "fuer-eine-bessere-hausaerztliche-versorgung-in-beckum",
@@ -217329,6 +217368,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 243
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 245
       }
     ],
     "title": "Schadstoffe an der Ellerbachschule Bad Kreuznach",
@@ -217340,7 +217383,7 @@
     "category": "Gesundheit",
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
     "country": "DE",
-    "signatures": 243,
+    "signatures": 245,
     "start_date": "2026-11-20",
     "lang": "de",
     "campaign_id": "openpetition:schadstoffe-an-der-ellerbachschule-bad-kreuznach",
@@ -217348,7 +217391,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Festgestellten",
@@ -217362,7 +217405,7 @@
       "Festgestellt",
       "Schadstoffen"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "schuelerbefoerderung-breisgau-hochschwarzwald-kuerzungen-zum-01-01-2027-zuruecknehmen": {
     "slug": "schuelerbefoerderung-breisgau-hochschwarzwald-kuerzungen-zum-01-01-2027-zuruecknehmen",
@@ -217694,7 +217737,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Schulgemeinschaft",
@@ -217708,7 +217751,7 @@
       "Gestaltung",
       "Geehrte"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "philipps-universitaet-marburg-stoppt-die-israel-reise-keine-komplizenschaft-am-genozid-in-gaza": {
     "slug": "philipps-universitaet-marburg-stoppt-die-israel-reise-keine-komplizenschaft-am-genozid-in-gaza",
@@ -217947,7 +217990,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Standort",
@@ -217961,7 +218004,7 @@
       "Ausgesprochen",
       "Mobilfunkmast"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "hundefreilaufflaeche-in-ebelsberg": {
     "slug": "hundefreilaufflaeche-in-ebelsberg",
@@ -218192,7 +218235,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Bürgerhaus",
@@ -218206,7 +218249,7 @@
       "Betriebsfinanzierung",
       "Rochus-Kirche"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "verbot-von-zuckerzusaetzen-in-vogelfutter-klare-warnhinweise-und-bessere-tierarzt-standards": {
     "slug": "verbot-von-zuckerzusaetzen-in-vogelfutter-klare-warnhinweise-und-bessere-tierarzt-standards",
@@ -219166,6 +219209,10 @@
       {
         "checked_at": "2026-12-06T10:14:58-06:00",
         "count": 318
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 319
       }
     ],
     "title": "Noch 3 Sommer für den Camper Udo",
@@ -219177,7 +219224,7 @@
     "category": "Bürgerrechte",
     "category_url": "https://www.openpetition.de/petitionen?category=58#petitionen",
     "country": "DE",
-    "signatures": 318,
+    "signatures": 319,
     "goal": 500,
     "start_date": "2026-11-25",
     "lang": "de",
@@ -219186,7 +219233,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Sommer",
@@ -219200,7 +219247,7 @@
       "Drei",
       "Unterschriften"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "sicherheit-in-bottrop-wiederherstellen-schutzmassnahmen-fuer-zob-und-brennpunkte-sofort": {
     "slug": "sicherheit-in-bottrop-wiederherstellen-schutzmassnahmen-fuer-zob-und-brennpunkte-sofort",
@@ -219782,7 +219829,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Haldensleben",
@@ -219796,7 +219843,7 @@
       "Sanierungskonzept",
       "Zukunftssicherung"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "erhalt-der-kita-lackstoeckchen": {
     "slug": "erhalt-der-kita-lackstoeckchen",
@@ -220148,6 +220195,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 36
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 37
       }
     ],
     "title": "Abschiebung von Fjolla Berisha stoppen",
@@ -220159,7 +220210,7 @@
     "category": "Migration",
     "category_url": "https://www.openpetition.de/petitionen?category=56#petitionen",
     "country": "DE",
-    "signatures": 36,
+    "signatures": 37,
     "start_date": "2026-11-20",
     "lang": "de",
     "campaign_id": "openpetition:abschiebung-von-fjolla-berisha-stoppen",
@@ -220167,7 +220218,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Fjolla",
@@ -220181,7 +220232,7 @@
       "Abgelehnt",
       "Eingelegt"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "tempo-30-auf-der-berliner-strasse-in-wickenrode-schutz-fuer-unsere-kinder-und-fussgaenger": {
     "slug": "tempo-30-auf-der-berliner-strasse-in-wickenrode-schutz-fuer-unsere-kinder-und-fussgaenger",
@@ -220672,7 +220723,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Kostenlose",
@@ -220686,7 +220737,7 @@
       "Erzieherinnen",
       "Öffentlicher"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "rundfunkbeitrag-abschaffen-finanzierung-ueber-steuern": {
     "slug": "rundfunkbeitrag-abschaffen-finanzierung-ueber-steuern",
@@ -220864,7 +220915,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Reparaturkosten",
@@ -220878,7 +220929,7 @@
       "Autohändler",
       "Eindeutig"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "ein-musiksender-fuer-ganz-deutschland-der-einfach-nur-musik-spielt": {
     "slug": "ein-musiksender-fuer-ganz-deutschland-der-einfach-nur-musik-spielt",
@@ -225394,6 +225445,10 @@
       {
         "checked_at": "2026-12-06T10:14:58-06:00",
         "count": 9
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 11
       }
     ],
     "title": "Verbindliche Entscheidungen für das Gesundheitszentrum in Riedlingen treffen!",
@@ -225405,7 +225460,7 @@
     "category": "Gesundheit",
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
     "country": "DE",
-    "signatures": 9,
+    "signatures": 11,
     "start_date": "2026-12-01",
     "lang": "de",
     "campaign_id": "openpetition:verbindliche-entscheidungen-fuer-das-gesundheitszentrum-in-riedlingen-treffen",
@@ -225413,7 +225468,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Riedlingen",
@@ -225427,7 +225482,7 @@
       "Gesundheitsversorgung",
       "Gesundheitszentrums"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "jetzt-nachverhandeln-faire-naechtigungsabgabe": {
     "slug": "jetzt-nachverhandeln-faire-naechtigungsabgabe",
@@ -225573,6 +225628,10 @@
       {
         "checked_at": "2026-12-06T10:14:58-06:00",
         "count": 31
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 32
       }
     ],
     "title": "Antrag auf befristete Erweiterung der bestehenden Tempo-30-Strecke bis zur Ortseingangstafel",
@@ -225584,7 +225643,7 @@
     "category": "Sicherheit",
     "category_url": "https://www.openpetition.de/ch/petitionen?category=55#petitionen",
     "country": "CH",
-    "signatures": 31,
+    "signatures": 32,
     "goal": 500,
     "start_date": "2026-12-02",
     "lang": "de",
@@ -225593,7 +225652,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-12T11:01:48-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Oberurdorf",
@@ -225607,7 +225666,7 @@
       "Verkehrsanordnung",
       "Vorübergehende"
     ],
-    "last_checked": "2026-12-12T11:01:48-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "rettet-den-manner-nikolo-krampus": {
     "slug": "rettet-den-manner-nikolo-krampus",
@@ -232571,19 +232630,23 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 46326
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 156252
       }
     ],
     "title": "Rettet die Frauenhäuser in Sachsen-Anhalt!",
-    "summary": "Ich fordere die Landesregierung Sachsen-Anhalts auf, die Finanzierung aller 19 Frauenhäuser für 2027 sofort zu sichern, die Haushaltssperre aufzuheben und das bedarfsgerechte Schutzangebot zu erhalten. Die AfD-Landesregierung Sachsen-Anhalt hat am 10.12.2026 eine Haushaltssperre angeordnet und Ministerpräsident Ulrich Siegmund hat Sparmaßnahmen bei den Frauenhäusern und Gewaltschutzeinrichtungen angekündigt. Beide Entscheidungen gefährden aktuell die Zukunft der Gewaltschutzstrukturen in Sachsen",
+    "summary": "Update (18.12.): Teilerfolg! Es wurde schriftlich von der Landesregierung in Sachsen-Anhalt bestätigt, dass die Frauenhäuser von der Haushaltssperre ausgenommen sind - damit ist die Finanzierung vorübergehend gesichert. Offen bleibt der Umfang der Förderung für 2027, der im Rahmen der Haushaltsverhandlungen noch entschieden wird. Da es in Zukunft trotzdem zu Kürzungen kommen kann, bleibt die Petition auch weiterhin zum Unterschreiben offen. Update (17.12.): Ministerpräsident Siegmund hat sich in",
     "image_url": "https://www.openpetition.de/images/petition/rettet-die-frauenhaeuser-in-sachsen-anhalt_1797411176_desktop.jpg",
     "url": "https://www.openpetition.de/petition/online/rettet-die-frauenhaeuser-in-sachsen-anhalt",
-    "description_full": "<!--marker--><p><b>Ich fordere die Landesregierung Sachsen-Anhalts auf, die Finanzierung aller 19 Frauenhäuser für 2027 sofort zu sichern, die Haushaltssperre aufzuheben und das bedarfsgerechte Schutzangebot zu erhalten. </b></p><p>Die AfD-Landesregierung Sachsen-Anhalt hat am 10.12.2026 eine Haushaltssperre angeordnet und Ministerpräsident Ulrich Siegmund hat Sparmaßnahmen bei den Frauenhäusern und Gewaltschutzeinrichtungen angekündigt.</p><p>Beide Entscheidungen gefährden aktuell die Zukunft der Gewaltschutzstrukturen in Sachsen-Anhalt! Das dürfen wir nicht hinnehmen. </p>\n<h3>Begründung</h3>\n<!--marker--><p>Was sagen wir einer Frau, die mit ihren Kindern vor häuslicher Gewalt flieht und vor der verschlossenen Tür eines Frauenhauses steht? Dass für ihre Sicherheit gerade kein Geld da ist?</p><p>Allein in <a href=\"https://www.volksstimme.de/panorama/hunderte-frauen-und-kinder-suchen-zuflucht-in-frauenhausern-3952381\" rel=\"noopener\" target=\"_blank\">2024</a> fanden 496 Frauen und 455 Kinder Schutz in den 19 Frauenhäusern Sachsen-Anhalts. <b>Fällt auch nur eines weg, fehlt gewaltbetroffenen Menschen in dem Moment, in dem es um ihre Sicherheit geht, ein erreichbarer Platz.</b> Die Häuser dürfen der Haushaltssperre nicht zum Opfer fallen.</p><p><b>Frauenhäuser sind keine freiwilligen Wohltätigkeitseinrichtungen. Sie sind für viele Frauen und Kinder der einzige sichere Zufluchtsort. Ihr Wegfall kann Menschenleben gefährden.</b></p><p>Ab dem 1. Januar 2027, nur Wochen nach Beginn der Haushaltssperre, verpflichtet das Bundes-Gewalthilfegesetz die Länder zudem, flächendeckend ein bedarfsgerechtes Netz an Schutzangeboten vorzuhalten. Eine Kürzung von Frauenhausplätzen in Sachsen-Anhalt wäre damit nicht nur gefährlich, sondern auch rechtlich fragwürdig.</p><p>Deswegen: Frauenhäuser schützen!</p>",
+    "description_full": "<!--marker--><p><b><i>Update (18.12.): </i>Teilerfolg! Es wurde schriftlich von der Landesregierung in Sachsen-Anhalt bestätigt, dass die Frauenhäuser von der Haushaltssperre ausgenommen sind - damit ist die Finanzierung vorübergehend gesichert. Offen bleibt der Umfang der Förderung für 2027, der im Rahmen der Haushaltsverhandlungen noch entschieden wird. Da es in Zukunft trotzdem zu Kürzungen kommen kann, bleibt die Petition auch weiterhin zum Unterschreiben offen.</b></p><p><i>Update (17.12.): </i>Ministerpräsident Siegmund hat sich in einem Videostatement zur weiteren Finanzierung der Frauenhäuser in Sachsen-Anhalt bekannt. Doch noch gibt es keine verbindlichen Finanzierungsbescheide. Deswegen bleibt die Forderung deutlich: Bis zum 31.12. muss eine verbindliche Sicherung der Frauenhäuser stattfinden.</p><p><b>Ich fordere die Landesregierung Sachsen-Anhalts auf, die Finanzierung aller 19 Frauenhäuser für 2027 sofort zu sichern und das bedarfsgerechte Schutzangebot zu erhalten. </b></p><p>Die AfD-Landesregierung Sachsen-Anhalt hat am 10.12.2026 eine Haushaltssperre angeordnet und Ministerpräsident Ulrich Siegmund hat Sparmaßnahmen bei den Frauenhäusern und Gewaltschutzeinrichtungen angekündigt.</p><p>Beide Entscheidungen gefährden aktuell die Zukunft der Gewaltschutzstrukturen in Sachsen-Anhalt! Das dürfen wir nicht hinnehmen.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Was sagen wir einer Frau, die mit ihren Kindern vor häuslicher Gewalt flieht und vor der verschlossenen Tür eines Frauenhauses steht? Dass für ihre Sicherheit gerade kein Geld da ist?</p><p>Allein in <a href=\"https://www.volksstimme.de/panorama/hunderte-frauen-und-kinder-suchen-zuflucht-in-frauenhausern-3952381\" rel=\"noopener\" target=\"_blank\">2024</a> fanden 496 Frauen und 455 Kinder Schutz in den 19 Frauenhäusern Sachsen-Anhalts. <b>Fällt auch nur eines weg, fehlt gewaltbetroffenen Menschen in dem Moment, in dem es um ihre Sicherheit geht, ein erreichbarer Platz.</b> Die Häuser dürfen der Haushaltssperre nicht zum Opfer fallen.</p><p><b>Frauenhäuser sind keine freiwilligen Wohltätigkeitseinrichtungen. Sie sind für viele Frauen und Kinder der einzige sichere Zufluchtsort. Ihr Wegfall kann Menschenleben gefährden.</b></p><p>Ab dem 1. Januar 2027, nur Wochen nach Beginn der Haushaltssperre, verpflichtet das Bundes-Gewalthilfegesetz die Länder zudem, flächendeckend ein bedarfsgerechtes Netz an Schutzangeboten vorzuhalten. Eine Kürzung von Frauenhausplätzen in Sachsen-Anhalt wäre damit nicht nur gefährlich, sondern auch rechtlich fragwürdig.</p><p>Deswegen: Frauenhäuser schützen!</p><p><b>Erstunterzeichnende (alphabetisch): </b></p><ul><li>Dr. Julia Dokara, Rechtsantwältin</li><li>Ricarda Lang, MdB Die Grünen</li><li>Marie Nasemann, Aktivistin und Schauspielerin</li><li>One Billion Rising e.V.</li><li>Ulle Schauws, Frauenpolitische Sprecherin von Bündnis 90/Die Grünen im Deutschen Bundestag</li><li>Romy Stangl, Referentin für geschlechtsspezifische Gewalt</li><li>Kianusch Stender, MdL SPD</li><li>Susan Sziborra-Seidlitz, MdL Die Grünen</li><li>Delara Burkhardt, MdEP SPD </li></ul>",
     "started_by": "Simone Lange-Jansen",
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "country": "DE",
-    "signatures": 46326,
-    "goal": 50000,
+    "signatures": 156252,
+    "goal": 175000,
     "start_date": "2026-12-15",
     "lang": "de",
     "campaign_id": "openpetition:rettet-die-frauenhaeuser-in-sachsen-anhalt",
@@ -232591,21 +232654,21 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
-      "Haushaltssperre",
-      "Sachsen-Anhalt",
       "Frauenhäuser",
-      "Sachsen-Anhalts",
-      "Frauenhäusern",
-      "Gefährden",
-      "Gewaltschutzstrukturen",
-      "AfD-Landesregierung",
+      "Sachsen-Anhalt",
+      "Haushaltssperre",
+      "Bleibt",
+      "Finanzierung",
+      "Update",
+      "Offen",
       "Ministerpräsident",
-      "Bedarfsgerechte"
+      "Landesregierung",
+      "Siegmund"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "diederich-muss-zurueck-patienten-fordern-seinen-verbleib-am-st-vincenz-krankenhaus-paderborn": {
     "slug": "diederich-muss-zurueck-patienten-fordern-seinen-verbleib-am-st-vincenz-krankenhaus-paderborn",
@@ -232614,6 +232677,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 289
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 1016
       }
     ],
     "title": "Diederich muss zurück! – Patienten fordern seinen Verbleib am St. Vincenz-Krankenhaus Paderborn",
@@ -232625,7 +232692,7 @@
     "category": "Gesundheit",
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
     "country": "DE",
-    "signatures": 289,
+    "signatures": 1016,
     "goal": 100,
     "start_date": "2026-12-15",
     "lang": "de",
@@ -232634,7 +232701,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Patienten",
@@ -232648,7 +232715,7 @@
       "Vincenz-Krankenhauses",
       "Vincenz-Krankenhaus"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "kinderbetreuung-bezahlbar-halten-familien-in-laaber-entlasten": {
     "slug": "kinderbetreuung-bezahlbar-halten-familien-in-laaber-entlasten",
@@ -232657,6 +232724,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 138
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 225
       }
     ],
     "title": "Kinderbetreuung bezahlbar halten – Familien in Laaber entlasten!",
@@ -232668,7 +232739,7 @@
     "category": "Familie",
     "category_url": "https://www.openpetition.de/petitionen?category=14#petitionen",
     "country": "DE",
-    "signatures": 138,
+    "signatures": 225,
     "start_date": "2026-12-15",
     "lang": "de",
     "campaign_id": "openpetition:kinderbetreuung-bezahlbar-halten-familien-in-laaber-entlasten",
@@ -232676,7 +232747,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Familien",
@@ -232690,7 +232761,7 @@
       "Betreuung",
       "Mehreren"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "novo-beenden-innenstadt-neu-denken": {
     "slug": "novo-beenden-innenstadt-neu-denken",
@@ -232699,6 +232770,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 112
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 963
       }
     ],
     "title": "NOVO beenden. Innenstadt neu denken.",
@@ -232710,7 +232785,7 @@
     "category": "Bauen",
     "category_url": "https://www.openpetition.de/petitionen?category=6#petitionen",
     "country": "DE",
-    "signatures": 112,
+    "signatures": 963,
     "start_date": "2026-12-15",
     "lang": "de",
     "campaign_id": "openpetition:novo-beenden-innenstadt-neu-denken",
@@ -232718,7 +232793,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Beenden",
@@ -232732,7 +232807,7 @@
       "Ehemaligen",
       "Entwickeln"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "schulstrasse-am-schulzentrum-neusaess-zwei-stunden-fuer-mehr-sicherheit": {
     "slug": "schulstrasse-am-schulzentrum-neusaess-zwei-stunden-fuer-mehr-sicherheit",
@@ -232741,6 +232816,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 100
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 211
       }
     ],
     "title": "Schulstraße am Schulzentrum Neusäß - Zwei Stunden für mehr Sicherheit",
@@ -232752,7 +232831,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 100,
+    "signatures": 211,
     "goal": 500,
     "start_date": "2026-12-14",
     "lang": "de",
@@ -232761,7 +232840,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Neusäß",
@@ -232775,7 +232854,7 @@
       "Sicherheit",
       "Kreuzung"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "kindergartenstandort-reuth-erhalten-sicherheit-gewaehrleisten-zukunft-sichern": {
     "slug": "kindergartenstandort-reuth-erhalten-sicherheit-gewaehrleisten-zukunft-sichern",
@@ -232784,6 +232863,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 70
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 382
       }
     ],
     "title": "Kindergartenstandort Reuth erhalten – Sicherheit gewährleisten, Zukunft sichern",
@@ -232795,7 +232878,7 @@
     "category": "Familie",
     "category_url": "https://www.openpetition.de/petitionen?category=14#petitionen",
     "country": "DE",
-    "signatures": 70,
+    "signatures": 382,
     "start_date": "2026-12-16",
     "lang": "de",
     "campaign_id": "openpetition:kindergartenstandort-reuth-erhalten-sicherheit-gewaehrleisten-zukunft-sichern",
@@ -232803,7 +232886,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Reuth",
@@ -232817,7 +232900,7 @@
       "Eltern",
       "Erhalt"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "kommunen-am-limit-wer-bestellt-muss-bezahlen": {
     "slug": "kommunen-am-limit-wer-bestellt-muss-bezahlen",
@@ -232826,6 +232909,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 49
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 73
       }
     ],
     "title": "Kommunen am Limit! Wer bestellt, muss bezahlen.",
@@ -232837,7 +232924,7 @@
     "category": "Steuern",
     "category_url": "https://www.openpetition.de/petitionen?category=16#petitionen",
     "country": "DE",
-    "signatures": 49,
+    "signatures": 73,
     "goal": 100,
     "start_date": "2026-12-08",
     "lang": "de",
@@ -232846,7 +232933,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Zusätzliche",
@@ -232860,7 +232947,7 @@
       "Mehrbelastungen",
       "Ausreichende"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "gemeinsam-fuer-verena-heinke-lieske-fuer-den-erhalt-unserer-erzieherin-in-kita-und-hort": {
     "slug": "gemeinsam-fuer-verena-heinke-lieske-fuer-den-erhalt-unserer-erzieherin-in-kita-und-hort",
@@ -232869,6 +232956,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 39
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 66
       }
     ],
     "title": "Gemeinsam für Verena Heinke Lieske – Für den Erhalt unserer Erzieherin in Kita und Hort!",
@@ -232880,7 +232971,7 @@
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "country": "DE",
-    "signatures": 39,
+    "signatures": 66,
     "goal": 100,
     "start_date": "2026-12-15",
     "lang": "de",
@@ -232889,7 +232980,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Verena",
@@ -232903,7 +232994,7 @@
       "Eltern",
       "Kündigung"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "feuerwerks-schutzzone-rund-um-den-zoologischen-stadtgarten-karlsruhe-bis-silvester-2027-28": {
     "slug": "feuerwerks-schutzzone-rund-um-den-zoologischen-stadtgarten-karlsruhe-bis-silvester-2027-28",
@@ -232912,6 +233003,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 38
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 52
       }
     ],
     "title": "Feuerwerks-Schutzzone rund um den Zoologischen Stadtgarten Karlsruhe bis Silvester 2027/28",
@@ -232923,7 +233018,7 @@
     "category": "Tierschutz",
     "category_url": "https://www.openpetition.de/petitionen?category=45#petitionen",
     "country": "DE",
-    "signatures": 38,
+    "signatures": 52,
     "start_date": "2026-12-15",
     "lang": "de",
     "campaign_id": "openpetition:feuerwerks-schutzzone-rund-um-den-zoologischen-stadtgarten-karlsruhe-bis-silvester-2027-28",
@@ -232931,7 +233026,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Silvester",
@@ -232945,7 +233040,7 @@
       "Beiertheimer",
       "Südendstraße"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "gegen-die-verpflichtende-trennung-von-krautigem-und-holzigem-gruengut-auf-den-gruengutplaetzen-im-la": {
     "slug": "gegen-die-verpflichtende-trennung-von-krautigem-und-holzigem-gruengut-auf-den-gruengutplaetzen-im-la",
@@ -232954,18 +233049,22 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 25
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 213
       }
     ],
     "title": "Gegen die verpflichtende Trennung von krautigem und holzigem Grüngut auf den Grüngutplätzen im Landk",
     "summary": "Wir fordern den Kreistag des Landkreises Göppingen und den AWB Göppingen auf, die verpflichtende Trennung von krautigem (Gras, Laub, Stauden) und holzigem Grüngut (Äste, Strauchschnitt) auf den Grüngutplätzen zurückzunehmen bzw. weiterhin eine unkomplizierte Annahme von gemischtem Grüngut aus Privathaushalten zu ermöglichen.",
-    "image_url": "https://www.openpetition.de/images/default_petition.jpg",
+    "image_url": "https://www.openpetition.de/images/petition/gegen-die-verpflichtende-trennung-von-krautigem-und-holzigem-gruengut-auf-den-gruengutplaetzen-im-la_1797501916_desktop.jpg",
     "url": "https://www.openpetition.de/petition/online/gegen-die-verpflichtende-trennung-von-krautigem-und-holzigem-gruengut-auf-den-gruengutplaetzen-im-la",
     "description_full": "<!--marker--><p>Wir fordern den Kreistag des Landkreises Göppingen und den AWB Göppingen auf, die verpflichtende Trennung von krautigem (Gras, Laub, Stauden) und holzigem Grüngut (Äste, Strauchschnitt) auf den Grüngutplätzen zurückzunehmen bzw. weiterhin eine unkomplizierte Annahme von gemischtem Grüngut aus Privathaushalten zu ermöglichen.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Bei der normalen Garten- und Landschaftspflege fallen Pflanzenreste, Laub, Gras und dünne Zweige zwangsläufig gemischt an (z. B. beim Heckenschnitt, Rückschnitt von Sträuchern oder beim Abräumen von Beeten). Eine saubere Trennung ist weder im privaten Garten noch im Arbeitsalltag von Fachbetrieben realistisch umsetzbar.<br/>Die neue Regelung führt zu folgenden konkreten Problemen:</p><ol><li><b>Steigende Kosten für Kunden durch Mehraufwand im GaLaBau:</b> Auch für regionale Garten- und Landschaftsbaubetriebe (GaLaBau) bedeutet die getrennte Erfassung, Beladung und Entladung einen erheblichen zeitlichen und logistischen Mehraufwand. Diese zusätzlichen Arbeits- und Transportkosten müssen die Betriebe zwangsläufig an ihre privaten und kommunalen Auftraggeber weitergeben – die Gartenpflege wird für die Bürgerinnen und Bürger im Landkreis dadurch spürbar teurer.</li><li><b>Lange Staus und Wartezeiten:</b> Weil das Entladen auf den Plätzen (wie z. B. in Deggingen) deutlich länger dauert, bilden sich lange Warteschlangen und gefährliche Rückstaus bis auf die Zufahrtsstraßen.</li><li><b>Unzumutbare Belastung für Privatpersonen:</b> Besonders für ältere Menschen oder Bürger ohne großen Anhänger ist das mühsame Auseinandersortieren vor Ort kaum leistbar.</li><li><b>Gefahr illegaler Ablagerungen:</b> Wenn die Entsorgung zu kompliziert und zu teuer wird, steigt das Risiko, dass Grünabfälle illegal am Waldrand oder in der freien Landschaft entsorgt werden.</li></ol><p>Ein bürger- und wirtschaftsfreundliches Entsorgungssystem lebt davon, dass es im Alltag praktikabel bleibt und keine unnötigen Preistreiber schafft. Wir bitten die Kreisrätinnen und Kreisräte daher, diese Regelung im Sinne der Bürgerinnen, Bürger und lokalen Betriebe zu korrigieren.</p>",
     "started_by": "Ga-La-Bau Zagora",
     "category": "Wirtschaft",
     "category_url": "https://www.openpetition.de/petitionen?category=48#petitionen",
     "country": "DE",
-    "signatures": 25,
+    "signatures": 213,
     "start_date": "2026-12-15",
     "lang": "de",
     "campaign_id": "openpetition:gegen-die-verpflichtende-trennung-von-krautigem-und-holzigem-gruengut-auf-den-gruengutplaetzen-im-la",
@@ -232973,7 +233072,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Grüngut",
@@ -232987,7 +233086,7 @@
       "Garten",
       "Gras"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "better-bus-connections-to-hochschule-darmstadt-campus-dieburg-2": {
     "slug": "better-bus-connections-to-hochschule-darmstadt-campus-dieburg-2",
@@ -232996,6 +233095,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 16
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 23
       }
     ],
     "title": "Better Bus Connections to Hochschule Darmstadt – Campus Dieburg",
@@ -233007,7 +233110,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 16,
+    "signatures": 23,
     "start_date": "2026-12-16",
     "lang": "de",
     "campaign_id": "openpetition:better-bus-connections-to-hochschule-darmstadt-campus-dieburg-2",
@@ -233015,7 +233118,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Campus",
@@ -233029,7 +233132,7 @@
       "Hochschule",
       "Commuting"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "freiwasserschwimmen-muss-olympisch-bleiben-kein-streichen-bei-olympia-2032-in-brisbane": {
     "slug": "freiwasserschwimmen-muss-olympisch-bleiben-kein-streichen-bei-olympia-2032-in-brisbane",
@@ -233038,6 +233141,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 16
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 22
       }
     ],
     "title": "Freiwasserschwimmen muss olympisch bleiben – Kein Streichen bei Olympia 2032 in Brisbane!",
@@ -233049,7 +233156,7 @@
     "category": "Sport",
     "category_url": "https://www.openpetition.de/petitionen?category=44#petitionen",
     "country": "DE",
-    "signatures": 16,
+    "signatures": 22,
     "goal": 100,
     "start_date": "2026-12-16",
     "lang": "de",
@@ -233058,7 +233165,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Olympischen",
@@ -233072,7 +233179,7 @@
       "Spiele",
       "Traditionsreichen"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "weniger-smartphones-im-bundestag-mehr-aufmerksamkeit-fuer-die-demokratie": {
     "slug": "weniger-smartphones-im-bundestag-mehr-aufmerksamkeit-fuer-die-demokratie",
@@ -233081,18 +233188,22 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 11
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 22
       }
     ],
     "title": "Weniger Smartphones im Bundestag – mehr Aufmerksamkeit für die Demokratie!",
     "summary": "Unsere Forderung: Smartphones während der Redebeiträge im Deutschen Bundestag weglegen! Der Deutsche Bundestag ist das Herzstück unserer Demokratie. Hier werden Gesetze diskutiert, wichtige Entscheidungen für unser Land getroffen und die Weichen für die Zukunft Deutschlands gestellt. Doch immer wieder entsteht bei der Betrachtung von Plenarsitzungen der Eindruck, dass manche Abgeordnete mehr Aufmerksamkeit ihrem Smartphone als den Rednerinnen und Rednern schenken. Während vorne am Rednerpult wic",
     "image_url": "https://www.openpetition.de/images/petition/weniger-smartphone-im-bundestag-mehr-aufmerksamkeit-fuer-die-demokratie_1797321119_desktop.jpg",
     "url": "https://www.openpetition.de/petition/online/weniger-smartphones-im-bundestag-mehr-aufmerksamkeit-fuer-die-demokratie",
-    "description_full": "<!--marker--><p><b>Unsere Forderung: Smartphones während der Redebeiträge im Deutschen Bundestag weglegen!</b></p><p>Der Deutsche Bundestag ist das Herzstück unserer Demokratie. Hier werden Gesetze diskutiert, wichtige Entscheidungen für unser Land getroffen und die Weichen für die Zukunft Deutschlands gestellt.</p><p>Doch immer wieder entsteht bei der Betrachtung von Plenarsitzungen der Eindruck, dass manche Abgeordnete mehr Aufmerksamkeit ihrem Smartphone als den Rednerinnen und Rednern schenken. Während vorne am Rednerpult wichtige Themen angesprochen werden, wird an den Plätzen getippt, gewischt und auf Bildschirme geschaut.</p><p>Ist das wirklich der Anspruch, den wir an unser höchstes demokratisches Parlament haben sollten?</p><p>Wir Bürgerinnen und Bürger erwarten Respekt, Aufmerksamkeit und Ernsthaftigkeit.</p><p>Wer ein öffentliches Mandat übernimmt, trägt eine besondere Verantwortung. Abgeordnete werden dafür gewählt, die Interessen der Bürgerinnen und Bürger zu vertreten, sich mit Argumenten auseinanderzusetzen und verantwortungsvolle Entscheidungen zu treffen.</p><p>Dazu gehört auch, anderen Rednern zuzuhören. Denn Demokratie lebt nicht nur davon, dass Menschen sprechen dürfen, sondern auch davon, dass ihnen zugehört wird.</p>\n<h3>Begründung</h3>\n<!--marker--><p><i>Warum sollten Smartphones im Plenarsaal eingeschränkt werden?</i><br/><i></i><br/><b>1. Respekt gegenüber den Rednerinnen und Rednern</b></p><p>Jeder Abgeordnete, der am Rednerpult steht, hat das Recht, dass seine Argumente die Aufmerksamkeit seiner Kolleginnen und Kollegen erhalten. Das gilt unabhängig von Partei, politischer Richtung oder persönlicher Überzeugung.</p><p><b>2. Vorbildfunktion gegenüber unseren Kindern und Jugendlichen</b></p><p>In vielen Schulen gibt es inzwischen Einschränkungen oder Verbote der privaten Smartphone-Nutzung während des Unterrichts. Kindern und Jugendlichen wird vermittelt, dass Konzentration, Aufmerksamkeit</p><p>In Baden-Württemberg hat der Gesetzgeber mit § 23 Absatz 2b des Schulgesetzes eine klare gesetzliche Grundlage geschaffen, damit Schulen die private Nutzung von Smartphones und anderen mobilen digitalen Geräten einschränken oder untersagen können.</p><p>Das Ziel ist, die Ordnung des Schulbetriebs sowie die unterrichtlichen und erzieherischen Aufgaben sicherzustellen.</p><p>Damit wird deutlich: Konzentration, Aufmerksamkeit und ein störungsfreier Ablauf sind wichtige Voraussetzungen für eine erfolgreiche gemeinsame Arbeit.</p><p>Wir stellen deshalb eine berechtigte Frage:</p><p>Wenn Schülerinnen und Schüler während des Unterrichts ihr Smartphone weglegen sollen, warum sollte das nicht auch für unsere Abgeordneten während der Plenardebatten gelten?</p><p>Der Deutsche Bundestag sollte ebenfalls mit gutem Beispiel vorangehen.</p><p>Wir fordern keine Abschaffung digitaler Arbeitsmittel. Wir fordern lediglich, dass private Smartphone-Nutzung während der Redebeiträge unterbleibt.</p><p>Wer von Kindern und Jugendlichen Aufmerksamkeit und Disziplin erwartet, sollte diese Werte auch selbst vorleben.</p><p><b>Respekt ist keine Einbahnstraße – auch im Deutschen Bundestag sollte Zuhören selbstverständlich sein.</b></p><p><b>3. Demokratie verdient volle Aufmerksamkeit</b></p><p>Parlamentarische Debatten sind kein nebensächliches Pflichtprogramm. Hier werden Argumente ausgetauscht, Probleme angesprochen und Entscheidungen vorbereitet, die Millionen Menschen betreffen können.</p><p>Wer während einer Rede ständig auf sein Smartphone schaut, riskiert, wichtige Argumente und Zusammenhänge zu verpassen.</p><p><b>4. Ein Zeichen für mehr Verantwortungsbewusstsein</b></p><p>Ein Smartphone-freier Plenarsaal wäre ein sichtbares Zeichen dafür, dass parlamentarische Debatten ernst genommen werden. Es geht nicht darum, Abgeordneten ihre Arbeit zu erschweren, sondern darum, den gemeinsamen Beratungen den Stellenwert zu geben, den sie verdienen.</p><p><b>Unsere konkrete Forderung</b></p><p>Wir fordern den Deutschen Bundestag auf, verbindliche Regeln für die private Smartphone-Nutzung während der Plenardebatten einzuführen.</p><p>- Während der Redebeiträge sollen Smartphones grundsätzlich nicht privat genutzt werden.<br/>- Private Nachrichten, soziale Medien, Spiele und sonstige private Aktivitäten sollen während der Debatten unterbleiben.<br/>- Ausnahmen sollen für notwendige parlamentarische Arbeit, dringende dienstliche Angelegenheiten und Notfälle möglich bleiben.<br/>- Die Einhaltung der Regeln soll durch eine angemessene Regelung des Bundestages sichergestellt werden.</p><p>Demokratie bedeutet auch Zuhören!</p><p>Wir möchten einen Bundestag, in dem Redebeiträge ernst genommen werden, in dem gegenseitiger Respekt sichtbar ist und in dem die Aufmerksamkeit den Themen gilt, die unser Land bewegen.</p><p><i>Unterstützen Sie diese Petition und setzen Sie gemeinsam mit uns ein Zeichen für mehr Aufmerksamkeit, Respekt und Verantwortung im Deutschen Bundestag.</i></p><p><i>Unterschreiben Sie jetzt – für mehr Aufmerksamkeit in unserem Parlament und für eine respektvolle politische Debattenkultur!</i></p>",
+    "description_full": "<!--marker--><p><b>Unsere Forderung: Smartphones während der Redebeiträge im Deutschen Bundestag weglegen!</b></p><p>Der Deutsche Bundestag ist das Herzstück unserer Demokratie. Hier werden Gesetze diskutiert, wichtige Entscheidungen für unser Land getroffen und die Weichen für die Zukunft Deutschlands gestellt.</p><p>Doch immer wieder entsteht bei der Betrachtung von Plenarsitzungen der Eindruck, dass manche Abgeordnete mehr Aufmerksamkeit ihrem Smartphone als den Rednerinnen und Rednern schenken. Während vorne am Rednerpult wichtige Themen angesprochen werden, wird an den Plätzen getippt, gewischt und auf Bildschirme geschaut.</p><p>Ist das wirklich der Anspruch, den wir an unser höchstes demokratisches Parlament haben sollten?</p><p>Wir Bürgerinnen und Bürger erwarten Respekt, Aufmerksamkeit und Ernsthaftigkeit.</p><p>Wer ein öffentliches Mandat übernimmt, trägt eine besondere Verantwortung. Abgeordnete werden dafür gewählt, die Interessen der Bürgerinnen und Bürger zu vertreten, sich mit Argumenten auseinanderzusetzen und verantwortungsvolle Entscheidungen zu treffen.</p><p>Dazu gehört auch, anderen Rednern zuzuhören. Denn Demokratie lebt nicht nur davon, dass Menschen sprechen dürfen, sondern auch davon, dass ihnen zugehört wird.</p>\n<h3>Begründung</h3>\n<!--marker--><p><i>Warum sollten Smartphones im Plenarsaal eingeschränkt werden?</i></p><p><b>1. Respekt gegenüber den Rednerinnen und Rednern</b></p><p>Jeder Abgeordnete, der am Rednerpult steht, hat das Recht, dass seine Argumente die Aufmerksamkeit seiner Kolleginnen und Kollegen erhalten. Das gilt unabhängig von Partei, politischer Richtung oder persönlicher Überzeugung.</p><p><b>2. Vorbildfunktion gegenüber unseren Kindern und Jugendlichen</b></p><p>In vielen Schulen gibt es inzwischen Einschränkungen oder Verbote der privaten Smartphone-Nutzung während des Unterrichts. Kindern und Jugendlichen wird vermittelt, dass Konzentration, Aufmerksamkeit</p><p>In Baden-Württemberg hat der Gesetzgeber mit § 23 Absatz 2b des Schulgesetzes eine klare gesetzliche Grundlage geschaffen, damit Schulen die private Nutzung von Smartphones und anderen mobilen digitalen Geräten einschränken oder untersagen können.</p><p>Das Ziel ist, die Ordnung des Schulbetriebs sowie die unterrichtlichen und erzieherischen Aufgaben sicherzustellen.</p><p>Damit wird deutlich: Konzentration, Aufmerksamkeit und ein störungsfreier Ablauf sind wichtige Voraussetzungen für eine erfolgreiche gemeinsame Arbeit.</p><p>Wir stellen deshalb eine berechtigte Frage:</p><p>Wenn Schülerinnen und Schüler während des Unterrichts ihr Smartphone weglegen sollen, warum sollte das nicht auch für unsere Abgeordneten während der Plenardebatten gelten?</p><p>Der Deutsche Bundestag sollte ebenfalls mit gutem Beispiel vorangehen.</p><p>Wir fordern keine Abschaffung digitaler Arbeitsmittel. Wir fordern lediglich, dass private Smartphone-Nutzung während der Redebeiträge unterbleibt.</p><p>Wer von Kindern und Jugendlichen Aufmerksamkeit und Disziplin erwartet, sollte diese Werte auch selbst vorleben.</p><p><b>Respekt ist keine Einbahnstraße – auch im Deutschen Bundestag sollte Zuhören selbstverständlich sein.</b></p><p><b>3. Demokratie verdient volle Aufmerksamkeit</b></p><p>Parlamentarische Debatten sind kein nebensächliches Pflichtprogramm. Hier werden Argumente ausgetauscht, Probleme angesprochen und Entscheidungen vorbereitet, die Millionen Menschen betreffen können.</p><p>Wer während einer Rede ständig auf sein Smartphone schaut, riskiert, wichtige Argumente und Zusammenhänge zu verpassen.</p><p><b>4. Ein Zeichen für mehr Verantwortungsbewusstsein</b></p><p>Ein Smartphone-freier Plenarsaal wäre ein sichtbares Zeichen dafür, dass parlamentarische Debatten ernst genommen werden. Es geht nicht darum, Abgeordneten ihre Arbeit zu erschweren, sondern darum, den gemeinsamen Beratungen den Stellenwert zu geben, den sie verdienen.</p><p><b>Unsere konkrete Forderung</b></p><p>Wir fordern den Deutschen Bundestag auf, verbindliche Regeln für die private Smartphone-Nutzung während der Plenardebatten einzuführen.</p><p>- Während der Redebeiträge sollen Smartphones grundsätzlich nicht privat genutzt werden.<br/>- Private Nachrichten, soziale Medien, Spiele und sonstige private Aktivitäten sollen während der Debatten unterbleiben.<br/>- Ausnahmen sollen für notwendige parlamentarische Arbeit, dringende dienstliche Angelegenheiten und Notfälle möglich bleiben.<br/>- Die Einhaltung der Regeln soll durch eine angemessene Regelung des Bundestages sichergestellt werden.</p><p>Demokratie bedeutet auch Zuhören!</p><p>Wir möchten einen Bundestag, in dem Redebeiträge ernst genommen werden, in dem gegenseitiger Respekt sichtbar ist und in dem die Aufmerksamkeit den Themen gilt, die unser Land bewegen.</p><p><i>Unterstützen Sie diese Petition und setzen Sie gemeinsam mit uns ein Zeichen für mehr Aufmerksamkeit, Respekt und Verantwortung im Deutschen Bundestag.</i></p><p><i>Unterschreiben Sie jetzt – für mehr Aufmerksamkeit in unserem Parlament und für eine respektvolle politische Debattenkultur!</i></p><p>-&gt; Teilen Sie den Link auf den sozialen Medien oder Ihrem WhatsApp Status, um die Aufmerksamkeit zu erzielen, die es braucht! Gemeinsam verschaffen wir uns Gehör.<br/>Ich danke jedem, der sich anschließt für das Vertrauen und die Courage!<br/>N.F.</p>",
     "started_by": "Nina Fath",
     "category": "Außenpolitik",
     "category_url": "https://www.openpetition.de/petitionen?category=1#petitionen",
     "country": "DE",
-    "signatures": 11,
+    "signatures": 22,
     "start_date": "2026-12-15",
     "lang": "de",
     "campaign_id": "openpetition:weniger-smartphones-im-bundestag-mehr-aufmerksamkeit-fuer-die-demokratie",
@@ -233100,7 +233211,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Aufmerksamkeit",
@@ -233114,7 +233225,7 @@
       "Entscheidungen",
       "Abgeordnete"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "kesb-und-familiengerichte-im-kanton-aargau-trennen": {
     "slug": "kesb-und-familiengerichte-im-kanton-aargau-trennen",
@@ -233123,18 +233234,22 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 34
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 108
       }
     ],
     "title": "KESB und Familiengerichte im Kanton Aargau trennen",
     "summary": "1. Organisatorische Trennung der KESB von den Familiengerichten Die KESB soll im Kanton Aargau als eigenständige, interdisziplinäre Fachbehörde organisiert werden, unabhängig von den Familiengerichten. 2. Menschlichkeit statt übermässiger Bürokratie Der Schutz und die Unterstützung der betroffenen Menschen sollen im Mittelpunkt stehen. Sozialarbeiterische, psychologische und pädagogische Fachkompetenzen müssen angemessen berücksichtigt werden. 3. Verständliche Auskünfte ohne Anwaltszwang Betroff",
     "image_url": "https://www.openpetition.eu/images/petition/kesb-und-familiengerichte-im-kanton-aargau-trennen_1797410788_desktop.jpg",
     "url": "https://www.openpetition.de/petition/online/kesb-und-familiengerichte-im-kanton-aargau-trennen",
-    "description_full": "<!--marker--><p><b>1. Organisatorische Trennung der KESB von den Familiengerichten</b><br/>Die KESB soll im Kanton Aargau als eigenständige, interdisziplinäre Fachbehörde organisiert werden, unabhängig von den Familiengerichten.<br/><b>2. Menschlichkeit statt übermässiger Bürokratie</b><br/>Der Schutz und die Unterstützung der betroffenen Menschen sollen im Mittelpunkt stehen. Sozialarbeiterische, psychologische und pädagogische Fachkompetenzen müssen angemessen berücksichtigt werden.<br/><b>3. Verständliche Auskünfte ohne Anwaltszwang</b><br/>Betroffene und berechtigte Angehörige sollen verständliche Informationen über Verfahren, Zuständigkeiten und ihre Rechte erhalten, ohne dafür grundsätzlich einen Anwalt beiziehen zu müssen. Gesetzliche Datenschutz- und Geheimhaltungspflichten bleiben gewahrt.<br/><b>4. Mehr Unterstützung und Prävention</b><br/>Bevor einschneidende Massnahmen angeordnet werden, sollen geeignete freiwillige Unterstützungsangebote geprüft werden, soweit der Schutz der betroffenen Personen dies zulässt.<br/><b>5. Unabhängige Kontrolle und Beschwerdemöglichkeiten</b><br/>Wir fordern transparente Entscheidungsprozesse, wirksame Kontrollmechanismen und niederschwellige Möglichkeiten, auf Missstände aufmerksam zu machen.<br/><b>6. Beteiligung betroffener Menschen</b><br/>Bei einer Reform sollen Betroffene, Angehörige und Fachpersonen aktiv einbezogen werden.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Der Kindes- und Erwachsenenschutz soll Menschen in schwierigen Lebenssituationen schützen, begleiten und unterstützen.</p><p>Im Kanton Aargau ist die Kindes- und Erwachsenenschutzbehörde (KESB) organisatorisch in die Familiengerichte integriert.</p><p>Wir sind der Ansicht, dass diese Struktur überprüft und grundlegend verändert werden muss.</p><p>Betroffene berichten von Verfahren, die sie als stark juristisch geprägt, schwer verständlich und wenig unterstützend erleben.</p><p>Viele fühlen sich mit rechtlichen Fragen, behördlichen Abläufen und weitreichenden Entscheidungen alleingelassen.</p><p>Der Zugang zu verständlichen Informationen und die Möglichkeit, eigene Anliegen ohne anwaltliche Unterstützung vorzubringen, müssen gewährleistet sein.</p><p>Wir fordern den Kanton Aargau auf, eine organisatorische Trennung der KESB von den Familiengerichten zu prüfen und die dafür notwendigen gesetzlichen Änderungen vorzubereiten.</p><p><b>Kindes- und Erwachsenenschutz soll in erster Linie Schutz, Hilfe und Unterstützung bedeuten, nicht das Gefühl vermitteln, vor Gericht zu stehen.</b></p>",
+    "description_full": "<!--marker--><p><b>1. Organisatorische Trennung der KESB von den Familiengerichten</b><br/>Die KESB soll im Kanton Aargau als eigenständige, interdisziplinäre Fachbehörde organisiert werden, unabhängig von den Familiengerichten.<br/><b>2. Menschlichkeit statt übermässiger Bürokratie</b><br/>Der Schutz und die Unterstützung der betroffenen Menschen sollen im Mittelpunkt stehen. Sozialarbeiterische, psychologische und pädagogische Fachkompetenzen müssen angemessen berücksichtigt werden.<br/><b>3. Verständliche Auskünfte ohne Anwaltszwang</b><br/>Betroffene und berechtigte Angehörige sollen verständliche Informationen über Verfahren, Zuständigkeiten und ihre Rechte erhalten, ohne dafür grundsätzlich einen Anwalt beiziehen zu müssen. Gesetzliche Datenschutz- und Geheimhaltungspflichten bleiben gewahrt.<br/><b>4. Mehr Unterstützung und Prävention</b><br/>Bevor einschneidende Massnahmen angeordnet werden, sollen geeignete freiwillige Unterstützungsangebote geprüft werden, soweit der Schutz der betroffenen Personen dies zulässt.<br/><b>5. Unabhängige Kontrolle und Beschwerdemöglichkeiten</b><br/>Wir fordern transparente Entscheidungsprozesse, wirksame Kontrollmechanismen und niederschwellige Möglichkeiten, auf Missstände aufmerksam zu machen.<br/><b>6. Beteiligung betroffener Menschen</b><br/>Bei einer Reform sollen Betroffene, Angehörige und Fachpersonen aktiv einbezogen werden.<br/><b>7. Wirtschaftlichkeit, Bürokratieabbau und Entlastung der Gerichte</b><br/>Bürokratische Abläufe, aufwendige schriftliche Kommunikation und langwierige Verfahren binden wertvolle Ressourcen und verursachen hohe Kosten. Durch persönliche Kommunikation, frühzeitige Unterstützung und konsequente Deeskalation sollen unnötige Verfahren und kostspielige Folgekonflikte vermieden werden.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Der Kindes- und Erwachsenenschutz soll Menschen in schwierigen Lebenssituationen schützen, begleiten und unterstützen.</p><p>Im Kanton Aargau ist die Kindes- und Erwachsenenschutzbehörde (KESB) organisatorisch in die Familiengerichte integriert.</p><p>Wir sind der Ansicht, dass diese Struktur überprüft und grundlegend verändert werden muss.</p><p>Betroffene berichten von Verfahren, die sie als stark juristisch geprägt, schwer verständlich und wenig unterstützend erleben.</p><p>Viele fühlen sich mit rechtlichen Fragen, behördlichen Abläufen und weitreichenden Entscheidungen alleingelassen.</p><p>Der Zugang zu verständlichen Informationen und die Möglichkeit, eigene Anliegen ohne anwaltliche Unterstützung vorzubringen, müssen gewährleistet sein.</p><p>Wir fordern den Kanton Aargau auf, eine organisatorische Trennung der KESB von den Familiengerichten zu prüfen und die dafür notwendigen gesetzlichen Änderungen vorzubereiten.</p><p><b>Kindes- und Erwachsenenschutz soll in erster Linie Schutz, Hilfe und Unterstützung bedeuten, nicht das Gefühl vermitteln, vor Gericht zu stehen.</b></p><p>Auf Instagram unter «Anderscht aber starch» sowie auf Spotify und Apple Podcasts erhalten Sie Einblicke in erschütternde Schicksale und erfahren, welches Leid betroffene Familien erleben müssen.</p>",
     "started_by": "Anderscht aber starch",
     "category": "Familie",
     "category_url": "https://www.openpetition.de/ch/petitionen?category=14#petitionen",
     "country": "CH",
-    "signatures": 34,
+    "signatures": 108,
     "goal": 3000,
     "start_date": "2026-12-16",
     "lang": "de",
@@ -233143,21 +233258,21 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "KESB",
-      "Familiengerichten",
       "Unterstützung",
+      "Familiengerichten",
       "Aargau",
       "Kanton",
+      "Betroffene",
+      "Verfahren",
       "Schutz",
       "Organisatorische",
-      "Verständliche",
-      "Betroffenen",
-      "Betroffene"
+      "Verständliche"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "gegen-tempo-80-vor-der-volksschule-jetzt-handeln-bevor-etwas-passiert": {
     "slug": "gegen-tempo-80-vor-der-volksschule-jetzt-handeln-bevor-etwas-passiert",
@@ -233166,9 +233281,13 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 7
+      },
+      {
+        "checked_at": "2026-12-19T14:34:53-06:00",
+        "count": 139
       }
     ],
-    "title": "Gegen Tempo 80 vor der Volksschule: Jetzt handeln, bevor etwas passiert!",
+    "title": "Gegen Tempo 80 vor der Volksschule Schwaighofen: Jetzt handeln, bevor etwas passiert!",
     "summary": "Wir fordern von Land Salzburg, Bezirkshauptmannschaft Salzburg-Umgebung und Gemeinde Eugendorf einen sicheren Schulweg zur Volksschule Schwaighofen: 1. Tempo 50 auf der L 245 im Bereich der Volksschule 2. Einen gesicherten Schutzweg an der Querungsstelle 3. Erforderliche bauliche Maßnahmen, damit Fahrzeuge langsamer fahren und querende Kinder rechtzeitig gesehen werden. Die Maßnahmen sollen so schnell wie möglich umgesetzt werden. Der Landtag hat bereits einstimmig eine Prüfung beschlossen. Jetz",
     "image_url": "https://www.openpetition.eu/images/petition/gegen-tempo-80-vor-der-volksschule-jetzt-handeln-bevor-etwas-passiert_1793192004_desktop.jpg",
     "url": "https://www.openpetition.de/petition/online/gegen-tempo-80-vor-der-volksschule-jetzt-handeln-bevor-etwas-passiert",
@@ -233177,7 +233296,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/at/petitionen?category=47#petitionen",
     "country": "AT",
-    "signatures": 7,
+    "signatures": 139,
     "start_date": "2026-10-20",
     "lang": "de",
     "campaign_id": "openpetition:gegen-tempo-80-vor-der-volksschule-jetzt-handeln-bevor-etwas-passiert",
@@ -233185,21 +233304,21 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-19T14:34:53-06:00",
     "offline_since": null,
     "tags": [
       "Volksschule",
       "Maßnahmen",
       "Kinder",
+      "Schwaighofen",
       "Bereich",
       "Tempo",
       "Bezirkshauptmannschaft",
-      "Schwaighofen",
       "Beschlossen",
       "Einstimmig",
       "Eugendorf"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00"
+    "last_checked": "2026-12-19T14:34:53-06:00"
   },
   "unsere-gelben-tonnen-sollen-bleiben-fuer-eine-faire-und-nachhaltige-loesung-im-kreis-bergstrasse": {
     "slug": "unsere-gelben-tonnen-sollen-bleiben-fuer-eine-faire-und-nachhaltige-loesung-im-kreis-bergstrasse",
