@@ -31,14 +31,12 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-20T09:17:54-06:00",
+    "generated_at": "2026-12-20T14:25:27-06:00",
     "petition_count": 3183,
     "available": 1646,
-    "new_petitions_last_run": [
-      "mindestlohn-jetzt-auch-bei-aussen-arbeitsplaetzen"
-    ],
+    "new_petitions_last_run": [],
     "bilanz": {
-      "stand": "2026-12-20T09:17:53-06:00",
+      "stand": "2026-12-20T14:25:26-06:00",
       "gefunden": 1646,
       "im_bestand": 1646,
       "unbrauchbar": 0,
@@ -53,7 +51,7 @@
     },
     "lauf_verlauf": [
       {
-        "zeit": "2026-12-20T09:17:53-06:00",
+        "zeit": "2026-12-20T14:25:26-06:00",
         "gesamt": 3183,
         "online": 3183,
         "offline": 0,
@@ -67,11 +65,11 @@
         "mit_code_im_text": 0,
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
-        "neu": 1
+        "neu": 0
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-20T09:17:53-06:00",
+      "zeit": "2026-12-20T14:25:26-06:00",
       "gesamt": 3183,
       "online": 3183,
       "offline": 0,
@@ -85,7 +83,7 @@
       "mit_code_im_text": 0,
       "mit_ballast_in_kurzfassung": 0
     },
-    "verlauf_felder_ab": "2026-12-20T09:17:53-06:00",
+    "verlauf_felder_ab": "2026-12-20T14:25:26-06:00",
     "befunde": [],
     "health_warning": null,
     "online_count": 3183
@@ -233869,6 +233867,10 @@
       {
         "checked_at": "2026-12-17T09:32:12-06:00",
         "count": 546
+      },
+      {
+        "checked_at": "2026-12-20T14:21:52-06:00",
+        "count": 2062
       }
     ],
     "title": "Unsere Gelben Tonnen sollen bleiben! – Für eine faire und nachhaltige Lösung im Kreis Bergstraße",
@@ -233880,7 +233882,7 @@
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
     "country": "DE",
-    "signatures": 546,
+    "signatures": 2062,
     "start_date": "2026-12-16",
     "lang": "de",
     "campaign_id": "openpetition:unsere-gelben-tonnen-sollen-bleiben-fuer-eine-faire-und-nachhaltige-loesung-im-kreis-bergstrasse",
@@ -233888,7 +233890,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-17T09:32:12-06:00",
+    "last_seen": "2026-12-20T14:21:52-06:00",
     "offline_since": null,
     "tags": [
       "Bürger",
@@ -233902,7 +233904,7 @@
       "Erneut",
       "Tonne"
     ],
-    "last_checked": "2026-12-17T09:32:12-06:00"
+    "last_checked": "2026-12-20T14:21:52-06:00"
   },
   "gegen-die-begrenzung-der-medienvielfalt-in-hessen": {
     "slug": "gegen-die-begrenzung-der-medienvielfalt-in-hessen",
@@ -233911,6 +233913,10 @@
       {
         "checked_at": "2026-12-17T09:32:12-06:00",
         "count": 380
+      },
+      {
+        "checked_at": "2026-12-20T14:21:52-06:00",
+        "count": 416
       }
     ],
     "title": "Gegen die Begrenzung der Medienvielfalt in Hessen",
@@ -233922,7 +233928,7 @@
     "category": "Medien",
     "category_url": "https://www.openpetition.de/petitionen?category=32#petitionen",
     "country": "DE",
-    "signatures": 380,
+    "signatures": 416,
     "start_date": "2026-12-07",
     "lang": "de",
     "campaign_id": "openpetition:gegen-die-begrenzung-der-medienvielfalt-in-hessen",
@@ -233930,7 +233936,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-17T09:32:12-06:00",
+    "last_seen": "2026-12-20T14:21:52-06:00",
     "offline_since": null,
     "tags": [
       "Hessen",
@@ -233944,7 +233950,7 @@
       "Drei",
       "Öffentlich-rechtlichen"
     ],
-    "last_checked": "2026-12-17T09:32:12-06:00"
+    "last_checked": "2026-12-20T14:21:52-06:00"
   },
   "erhalt-der-grundschulen-in-spexard": {
     "slug": "erhalt-der-grundschulen-in-spexard",
@@ -233953,6 +233959,10 @@
       {
         "checked_at": "2026-12-17T09:32:12-06:00",
         "count": 337
+      },
+      {
+        "checked_at": "2026-12-20T14:21:52-06:00",
+        "count": 748
       }
     ],
     "title": "Erhalt der Grundschulen in Spexard",
@@ -233964,7 +233974,7 @@
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "country": "DE",
-    "signatures": 337,
+    "signatures": 748,
     "start_date": "2026-12-16",
     "lang": "de",
     "campaign_id": "openpetition:erhalt-der-grundschulen-in-spexard",
@@ -233972,7 +233982,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-17T09:32:12-06:00",
+    "last_seen": "2026-12-20T14:21:52-06:00",
     "offline_since": null,
     "tags": [
       "Spexard",
@@ -233986,7 +233996,7 @@
       "Grundschule",
       "Schließung"
     ],
-    "last_checked": "2026-12-17T09:32:12-06:00"
+    "last_checked": "2026-12-20T14:21:52-06:00"
   },
   "kein-pokal-fuer-den-schwersten-toten-fuchs-nie-wieder-wettbewerbsjagd-in-wassenberg": {
     "slug": "kein-pokal-fuer-den-schwersten-toten-fuchs-nie-wieder-wettbewerbsjagd-in-wassenberg",
@@ -233995,6 +234005,10 @@
       {
         "checked_at": "2026-12-17T09:32:12-06:00",
         "count": 169
+      },
+      {
+        "checked_at": "2026-12-20T14:21:52-06:00",
+        "count": 583
       }
     ],
     "title": "Kein Pokal für den schwersten toten Fuchs – Nie wieder Wettbewerbsjagd in Wassenberg",
@@ -234006,7 +234020,7 @@
     "category": "Tierschutz",
     "category_url": "https://www.openpetition.de/petitionen?category=45#petitionen",
     "country": "DE",
-    "signatures": 169,
+    "signatures": 583,
     "start_date": "2026-12-16",
     "lang": "de",
     "campaign_id": "openpetition:kein-pokal-fuer-den-schwersten-toten-fuchs-nie-wieder-wettbewerbsjagd-in-wassenberg",
@@ -234014,7 +234028,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-17T09:32:12-06:00",
+    "last_seen": "2026-12-20T14:21:52-06:00",
     "offline_since": null,
     "tags": [
       "Wassenberg",
@@ -234028,7 +234042,7 @@
       "Sonderaktion",
       "Wettbewerbe"
     ],
-    "last_checked": "2026-12-17T09:32:12-06:00"
+    "last_checked": "2026-12-20T14:21:52-06:00"
   },
   "pferdewohl-zuerst-lpo-mit-verantwortung-gestalten-keine-stangen-hebelgebisse-ab-klasse-a": {
     "slug": "pferdewohl-zuerst-lpo-mit-verantwortung-gestalten-keine-stangen-hebelgebisse-ab-klasse-a",
@@ -234037,6 +234051,10 @@
       {
         "checked_at": "2026-12-17T09:32:12-06:00",
         "count": 134
+      },
+      {
+        "checked_at": "2026-12-20T14:21:52-06:00",
+        "count": 200
       }
     ],
     "title": "Pferdewohl zuerst - LPO mit Verantwortung gestalten! Keine Stangen-, Hebelgebisse ab Klasse A!",
@@ -234048,7 +234066,7 @@
     "category": "Tierschutz",
     "category_url": "https://www.openpetition.de/petitionen?category=45#petitionen",
     "country": "DE",
-    "signatures": 134,
+    "signatures": 200,
     "goal": 1000,
     "start_date": "2026-12-16",
     "lang": "de",
@@ -234057,7 +234075,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-17T09:32:12-06:00",
+    "last_seen": "2026-12-20T14:21:52-06:00",
     "offline_since": null,
     "tags": [
       "Stangen",
@@ -234071,7 +234089,7 @@
       "Ausrüstungsregeln",
       "Zäumungsvarianten"
     ],
-    "last_checked": "2026-12-17T09:32:12-06:00"
+    "last_checked": "2026-12-20T14:21:52-06:00"
   },
   "wir-sagen-stopp-keine-100-euro-mehrkosten-fuer-die-kitas-in-vierkirchen": {
     "slug": "wir-sagen-stopp-keine-100-euro-mehrkosten-fuer-die-kitas-in-vierkirchen",
@@ -234080,6 +234098,10 @@
       {
         "checked_at": "2026-12-17T09:32:12-06:00",
         "count": 75
+      },
+      {
+        "checked_at": "2026-12-20T14:21:52-06:00",
+        "count": 150
       }
     ],
     "title": "WIR SAGEN STOPP! Keine 100 Euro Mehrkosten für die Kitas in Vierkirchen!",
@@ -234091,7 +234113,7 @@
     "category": "Familie",
     "category_url": "https://www.openpetition.de/petitionen?category=14#petitionen",
     "country": "DE",
-    "signatures": 75,
+    "signatures": 150,
     "start_date": "2026-12-16",
     "lang": "de",
     "campaign_id": "openpetition:wir-sagen-stopp-keine-100-euro-mehrkosten-fuer-die-kitas-in-vierkirchen",
@@ -234099,7 +234121,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-17T09:32:12-06:00",
+    "last_seen": "2026-12-20T14:21:52-06:00",
     "offline_since": null,
     "tags": [
       "Vierkirchen",
@@ -234113,7 +234135,7 @@
       "Bayern",
       "Direkt"
     ],
-    "last_checked": "2026-12-17T09:32:12-06:00"
+    "last_checked": "2026-12-20T14:21:52-06:00"
   },
   "streckenbezogenes-tempo-30-vor-der-evangelischen-kita-kompass": {
     "slug": "streckenbezogenes-tempo-30-vor-der-evangelischen-kita-kompass",
@@ -234122,6 +234144,10 @@
       {
         "checked_at": "2026-12-17T09:32:12-06:00",
         "count": 24
+      },
+      {
+        "checked_at": "2026-12-20T14:21:52-06:00",
+        "count": 28
       }
     ],
     "title": "Streckenbezogenes Tempo 30 vor der Evangelischen Kita „Kompass“",
@@ -234133,7 +234159,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 24,
+    "signatures": 28,
     "start_date": "2026-12-16",
     "lang": "de",
     "campaign_id": "openpetition:streckenbezogenes-tempo-30-vor-der-evangelischen-kita-kompass",
@@ -234141,7 +234167,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-17T09:32:12-06:00",
+    "last_seen": "2026-12-20T14:21:52-06:00",
     "offline_since": null,
     "tags": [
       "Kompass",
@@ -234155,7 +234181,7 @@
       "Montag",
       "Streckenbezogenen"
     ],
-    "last_checked": "2026-12-17T09:32:12-06:00"
+    "last_checked": "2026-12-20T14:21:52-06:00"
   },
   "linie-189-der-infra-in-fuerth-taktverlaengerung-und-spaeterer-start-der-1-fahrt": {
     "slug": "linie-189-der-infra-in-fuerth-taktverlaengerung-und-spaeterer-start-der-1-fahrt",
@@ -234164,6 +234190,10 @@
       {
         "checked_at": "2026-12-17T09:32:12-06:00",
         "count": 11
+      },
+      {
+        "checked_at": "2026-12-20T14:21:52-06:00",
+        "count": 24
       }
     ],
     "title": "Linie 189 der Infra in Fürth: Taktverlängerung und späterer Start der 1. Fahrt",
@@ -234175,7 +234205,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 11,
+    "signatures": 24,
     "start_date": "2026-12-16",
     "lang": "de",
     "campaign_id": "openpetition:linie-189-der-infra-in-fuerth-taktverlaengerung-und-spaeterer-start-der-1-fahrt",
@@ -234183,7 +234213,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-17T09:32:12-06:00",
+    "last_seen": "2026-12-20T14:21:52-06:00",
     "offline_since": null,
     "tags": [
       "Taktung",
@@ -234197,7 +234227,7 @@
       "Busstation",
       "Ubahn-oder"
     ],
-    "last_checked": "2026-12-17T09:32:12-06:00"
+    "last_checked": "2026-12-20T14:21:52-06:00"
   },
   "gegen-tempo-80-vor-der-volksschule-schwaighofen-jetzt-handeln-bevor-etwas-passiert": {
     "slug": "gegen-tempo-80-vor-der-volksschule-schwaighofen-jetzt-handeln-bevor-etwas-passiert",
@@ -234206,6 +234236,10 @@
       {
         "checked_at": "2026-12-17T09:32:12-06:00",
         "count": 101
+      },
+      {
+        "checked_at": "2026-12-20T14:21:52-06:00",
+        "count": 171
       }
     ],
     "title": "Gegen Tempo 80 vor der Volksschule Schwaighofen: Jetzt handeln, bevor etwas passiert!",
@@ -234217,7 +234251,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/at/petitionen?category=47#petitionen",
     "country": "AT",
-    "signatures": 101,
+    "signatures": 171,
     "start_date": "2026-10-20",
     "lang": "de",
     "campaign_id": "openpetition:gegen-tempo-80-vor-der-volksschule-schwaighofen-jetzt-handeln-bevor-etwas-passiert",
@@ -234225,7 +234259,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-17T09:32:12-06:00",
+    "last_seen": "2026-12-20T14:21:52-06:00",
     "offline_since": null,
     "tags": [
       "Volksschule",
@@ -234239,7 +234273,7 @@
       "Einstimmig",
       "Eugendorf"
     ],
-    "last_checked": "2026-12-17T09:32:12-06:00"
+    "last_checked": "2026-12-20T14:21:52-06:00"
   },
   "jobcenter-solingen-inkl-but-schluss-mit-monatelangem-warten": {
     "slug": "jobcenter-solingen-inkl-but-schluss-mit-monatelangem-warten",
