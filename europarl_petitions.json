@@ -31,14 +31,22 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-21T05:43:05-06:00",
-    "petition_count": 2010,
-    "available": 1938,
-    "new_petitions_last_run": [],
+    "generated_at": "2026-12-21T10:50:03-06:00",
+    "petition_count": 2017,
+    "available": 1945,
+    "new_petitions_last_run": [
+      "2253-2026",
+      "2255-2026",
+      "2084-2026",
+      "2008-2026",
+      "2016-2026",
+      "2010-2026",
+      "2096-2026"
+    ],
     "bilanz": {
-      "stand": "2026-12-21T05:43:05-06:00",
-      "gefunden": 1938,
-      "im_bestand": 1938,
+      "stand": "2026-12-21T10:50:02-06:00",
+      "gefunden": 1945,
+      "im_bestand": 1945,
       "unbrauchbar": 0,
       "verworfen": 0,
       "dublette": 0,
@@ -46,14 +54,14 @@
       "zurueckgestellt": 0,
       "offen": 0,
       "offene_beispiele": [],
-      "bestand_gesamt": 2010,
+      "bestand_gesamt": 2017,
       "bestand_ausserhalb": 72
     },
     "lauf_verlauf": [
       {
-        "zeit": "2026-12-20T19:26:24-06:00",
-        "gesamt": 2010,
-        "online": 2010,
+        "zeit": "2026-12-21T10:50:02-06:00",
+        "gesamt": 2017,
+        "online": 2017,
         "offline": 0,
         "ohne_titel": 0,
         "platzhalter": 0,
@@ -65,47 +73,13 @@
         "mit_code_im_text": 0,
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
-        "neu": 0
-      },
-      {
-        "zeit": "2026-12-21T00:37:04-06:00",
-        "gesamt": 2010,
-        "online": 2010,
-        "offline": 0,
-        "ohne_titel": 0,
-        "platzhalter": 0,
-        "nicht_ausgeliefert": 0,
-        "torsi": 0,
-        "dubletten": 0,
-        "mit_start": 1024,
-        "juengstes_start": "2026-10-27",
-        "mit_code_im_text": 0,
-        "mit_ballast_in_kurzfassung": 0,
-        "herkunft": "lokal_cron",
-        "neu": 0
-      },
-      {
-        "zeit": "2026-12-21T05:43:05-06:00",
-        "gesamt": 2010,
-        "online": 2010,
-        "offline": 0,
-        "ohne_titel": 0,
-        "platzhalter": 0,
-        "nicht_ausgeliefert": 0,
-        "torsi": 0,
-        "dubletten": 0,
-        "mit_start": 1024,
-        "juengstes_start": "2026-10-27",
-        "mit_code_im_text": 0,
-        "mit_ballast_in_kurzfassung": 0,
-        "herkunft": "lokal_cron",
-        "neu": 0
+        "neu": 7
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-21T05:43:05-06:00",
-      "gesamt": 2010,
-      "online": 2010,
+      "zeit": "2026-12-21T10:50:02-06:00",
+      "gesamt": 2017,
+      "online": 2017,
       "offline": 0,
       "ohne_titel": 0,
       "platzhalter": 0,
@@ -117,19 +91,19 @@
       "mit_code_im_text": 0,
       "mit_ballast_in_kurzfassung": 0
     },
-    "verlauf_felder_ab": "2026-12-20T19:26:24-06:00",
+    "verlauf_felder_ab": "2026-12-21T10:50:02-06:00",
     "befunde": [
       {
         "stufe": "hinweis",
         "thema": "Startdatum ist ein Verfahrensdatum",
-        "text": "Tagesgenaues Datum bei 1024 von 2010 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 55 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
-        "zeit": "2026-12-21T05:43:05-06:00",
+        "text": "Tagesgenaues Datum bei 1024 von 2017 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 55 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
+        "zeit": "2026-12-21T10:50:02-06:00",
         "thema_en": "Start date is a procedural date",
-        "text_en": "Day-exact date on 1024 of 2010 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 55 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
+        "text_en": "Day-exact date on 1024 of 2017 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 55 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
       }
     ],
     "health_warning": null,
-    "online_count": 2010
+    "online_count": 2017
   },
   "0474-2026": {
     "slug": "0474-2026",
@@ -122117,5 +122091,355 @@
       "Management"
     ],
     "last_checked": "2026-12-20T14:20:20-06:00"
+  },
+  "2253-2026": {
+    "slug": "2253-2026",
+    "first_seen": "2026-12-21T10:47:59-06:00",
+    "signatures_history": [],
+    "title": "Petition 2253/2026: the cremation of domestic animals",
+    "started_by": "U. R. (German)",
+    "category": "Animal Welfare",
+    "country": "European Union",
+    "description_full": "<p>The petitioner calls for the legal permission of the cremation of livestock. The primary justification provided by the  petitioner is that there is a right to a dignified farewell for livestock. In many cases, livestock find loving homes as pets with owners who care for them. However, cremation is currently not possible in the EU after the death of these animals.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2253%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2253/2026</a></p>",
+    "summary": "The petitioner calls for the legal permission of the cremation of livestock. The primary justification provided by the  petitioner is that there is a right to a dignified farewell for livestock. In ma…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2253-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2253%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-21T10:49:14",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2253/2026: zur Einäscherung von Haustieren",
+        "summary": "Der Petent fordert, die Einäscherung von Nutztieren rechtlich zuzulassen. Zur Begründung führt er vor allem an, dass auch für Nutztiere ein Recht auf einen würdevollen Abschied bestehe. In vielen Fäll…",
+        "description_full": "<p>Der Petent fordert, die Einäscherung von Nutztieren rechtlich zuzulassen. Zur Begründung führt er vor allem an, dass auch für Nutztiere ein Recht auf einen würdevollen Abschied bestehe. In vielen Fällen fänden Nutztiere ein liebevolles Zuhause als Haustiere bei Menschen, die sich um sie kümmerten. Eine Einäscherung dieser Tiere nach ihrem Tod sei in der EU derzeit jedoch nicht möglich.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2253%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2253/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2253%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:47:59-06:00",
+    "offline_since": null,
+    "tags": [
+      "Livestock",
+      "Petitioner",
+      "Cremation",
+      "Justification",
+      "Permission",
+      "Dignified",
+      "Farewell",
+      "Provided",
+      "Animals",
+      "Primary"
+    ],
+    "last_checked": "2026-12-21T10:47:59-06:00"
+  },
+  "2255-2026": {
+    "slug": "2255-2026",
+    "first_seen": "2026-12-21T10:47:59-06:00",
+    "signatures_history": [],
+    "title": "Petition 2255/2026: the protection of the EU’s external borders and irregular migration in Ceuta, Spain",
+    "started_by": "J. M. H. (Spanish)",
+    "category": "Immigration",
+    "country": "Spain",
+    "description_full": "<p>The petitioner expresses concern about irregular migration at the EU’s external borders, particularly in Ceuta, and considers that the Spanish Government has not taken sufficient measures to address the situation or adequately supported EU initiatives aimed at strengthening border protection. The petitioner argues that irregular migration may have implications for public services, public finances, social cohesion and security, and calls for a coordinated European response and the consistent implementation of EU migration and border management policies. The petitioner calls on the European Parliament to encourage stronger protection of the EU’s external borders, assess the situation in Ceuta and the need for additional EU support, promote cooperation with neighbouring countries in compliance with international law and fundamental rights, and monitor Member States’ implementation of their European commitments.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2255%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2255/2026</a></p>",
+    "summary": "The petitioner expresses concern about irregular migration at the EU’s external borders, particularly in Ceuta, and considers that the Spanish Government has not taken sufficient measures to address t…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2255-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2255%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-21T10:49:21",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2255/2026: zum Schutz der EU-Außengrenzen und zur irregulären Migration in Ceuta, Spanien",
+        "summary": "Der Petent bringt seine Besorgnis über die irreguläre Migration an den EU-Außengrenzen, insbesondere in Ceuta, zum Ausdruck. Seiner Ansicht nach habe die spanische Regierung keine ausreichenden Maßnah…",
+        "description_full": "<p>Der Petent bringt seine Besorgnis über die irreguläre Migration an den EU-Außengrenzen, insbesondere in Ceuta, zum Ausdruck. Seiner Ansicht nach habe die spanische Regierung keine ausreichenden Maßnahmen zur Bewältigung der Situation ergriffen und auch EU-Initiativen zur Stärkung des Grenzschutzes nicht angemessen unterstützt. Er argumentiert, dass die irreguläre Migration Auswirkungen auf die öffentlichen Dienstleistungen, die öffentlichen Finanzen, den sozialen Zusammenhalt und die Sicherheit haben könne, und fordert eine koordinierte europäische Reaktion sowie die konsequente Umsetzung der EU-Politik in den Bereichen Migration und Grenzverwaltung. Das Europäische Parlament fordert er auf, einen stärkeren Schutz der EU-Außengrenzen zu fördern, die Lage in Ceuta und den Bedarf an zusätzlicher Unterstützung durch die EU zu bewerten, die Zusammenarbeit mit Nachbarländern im Einklang mit dem Völkerrecht und den Grundrechten voranzubringen und die Umsetzung der europäischen Verpflichtungen durch die Mitgliedstaaten zu überwachen.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2255%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2255/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2255%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:47:59-06:00",
+    "offline_since": null,
+    "tags": [
+      "Migration",
+      "Petitioner",
+      "Irregular",
+      "External",
+      "Borders",
+      "Ceuta",
+      "Protection",
+      "European",
+      "Implementation",
+      "Particularly"
+    ],
+    "last_checked": "2026-12-21T10:47:59-06:00"
+  },
+  "2084-2026": {
+    "slug": "2084-2026",
+    "first_seen": "2026-12-21T10:47:59-06:00",
+    "signatures_history": [],
+    "title": "Petition 2084/2026: rule of law in Spain",
+    "started_by": "J. J. B. P. (Spanish)",
+    "category": "Constitutional Affairs",
+    "country": "Spain",
+    "description_full": "<p>The petitioner expresses concern about the state of the rule of law and public confidence in Spain’s institutions, referring to alleged corruption, questions regarding institutional independence, and perceived restrictions on freedom of expression, freedom of the press and media pluralism. The petitioner also raises concerns about the potential institutional and electoral implications of recent migration and nationality reforms. The petitioner calls on the European Parliament to examine the situation in Spain, request information from the Spanish authorities, encourage the European Commission to monitor compliance with EU rule of law standards where appropriate, and assess whether relevant legislation and institutional practices comply with EU values and fundamental rights under Article 2 TEU.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2084%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2084/2026</a></p>",
+    "summary": "The petitioner expresses concern about the state of the rule of law and public confidence in Spain’s institutions, referring to alleged corruption, questions regarding institutional independence, and …",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2084-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2084%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-21T10:49:27",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2084/2026: zur Rechtsstaatlichkeit in Spanien",
+        "summary": "Die Person, die die Petition eingereicht hat, ist besorgt über den Zustand der Rechtsstaatlichkeit und das Vertrauen der Öffentlichkeit in die Institutionen Spaniens und berichtet von mutmaßlicher Kor…",
+        "description_full": "<p>Die Person, die die Petition eingereicht hat, ist besorgt über den Zustand der Rechtsstaatlichkeit und das Vertrauen der Öffentlichkeit in die Institutionen Spaniens und berichtet von mutmaßlicher Korruption, Zweifeln an der institutionellen Unabhängigkeit sowie wahrgenommenen Einschränkungen der Meinungsfreiheit, der Pressefreiheit und des Medienpluralismus. Die Person, die die Petition eingereicht hat, äußert zudem Bedenken hinsichtlich der möglichen institutionellen und wahlpolitischen Auswirkungen der jüngsten Reformen im Bereich Migration und Staatsangehörigkeit. Die Person, die die Petition eingereicht hat, fordert das Europäische Parlament auf, die Lage in Spanien zu prüfen, Informationen von den Behörden Spaniens anzufordern, die Europäische Kommission dazu anzuhalten, gegebenenfalls die Einhaltung der EU-Rechtsstaatlichkeitsstandards zu überwachen, und zu beurteilen, ob die einschlägigen Rechtsvorschriften und institutionellen Praktiken mit den Werten der EU und den Grundrechten gemäß Artikel 2 EUV im Einklang stehen.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2084%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2084/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2084%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:47:59-06:00",
+    "offline_since": null,
+    "tags": [
+      "Institutional",
+      "Petitioner",
+      "Spain",
+      "Rule",
+      "Independence",
+      "Institutions",
+      "Confidence",
+      "Corruption",
+      "Expresses",
+      "Questions"
+    ],
+    "last_checked": "2026-12-21T10:47:59-06:00"
+  },
+  "2008-2026": {
+    "slug": "2008-2026",
+    "first_seen": "2026-12-21T10:47:59-06:00",
+    "signatures_history": [],
+    "title": "Petition 2008/2026: alleged irregularities in the granting of Spanish nationality under the Democratic Memory Law and risks to electoral integrity",
+    "started_by": "B. N. (Spanish)",
+    "category": "External Relations",
+    "country": "Spain",
+    "description_full": "<p>The petitioner calls for an independent investigation into the implementation of Additional Provision Eight of Spain’s Democratic Memory Law (Law 20/2022), which provides a route to Spanish nationality for descendants of Spaniards abroad. The petitioner raises concerns about the verification of applications, alleged irregularities in the outsourcing of processing to INECO (Spain’s state-owned engineering and consultancy company), and potential risks to the integrity of electoral rolls and external voting. The petitioner argues that inadequate safeguards could undermine the rule of law, democratic trust and the integrity of EU citizenship. The petitioner asks to investigate the procedures and contracts involved, ensure transparency, recommend stronger safeguards and independent oversight of electoral processes, and consider suspending the effects of pending nationality grants until adequate verification is guaranteed.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2008%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2008/2026</a></p>",
+    "summary": "The petitioner calls for an independent investigation into the implementation of Additional Provision Eight of Spain’s Democratic Memory Law (Law 20/2022), which provides a route to Spanish nationalit…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2008-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2008%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-21T10:49:34",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2008/2026: zu mutmaßlichen Unregelmäßigkeiten bei der Zuerkennung der spanischen Staatsangehörigkeit nach dem Gesetz über das demokratische Gedächtnis und zu Risiken für die Integrität von Wahlen",
+        "summary": "Die Petentin fordert eine unabhängige Untersuchung der Umsetzung der achten Zusatzbestimmung des spanischen Gesetzes über das demokratische Gedächtnis (Gesetz Nr. 20/2022), der zufolge ein Weg zur spa…",
+        "description_full": "<p>Die Petentin fordert eine unabhängige Untersuchung der Umsetzung der achten Zusatzbestimmung des spanischen Gesetzes über das demokratische Gedächtnis (Gesetz Nr. 20/2022), der zufolge ein Weg zur spanischen Staatsangehörigkeit für Nachkommen von Spaniern im Ausland vorgesehen ist. Sie ist besorgt über die Prüfung von Anträgen, mutmaßliche Unregelmäßigkeiten bei der Auslagerung der Verarbeitung an INECO (staatliches Ingenieur- und Beratungsunternehmen Spaniens) und mögliche Gefahren für die Integrität von Wählerverzeichnissen und Auslandswahlen. Unangemessene Schutzmaßnahmen könnten die Rechtsstaatlichkeit, das demokratische Vertrauen und die Integrität der Unionsbürgerschaft untergraben. Die Petentin fordert, dass die betreffenden Verfahren und Verträge untersucht werden, für Transparenz gesorgt wird, stärkere Schutzmaßnahmen und eine unabhängige Aufsicht über Wahlprozesse empfohlen werden und in Betracht gezogen wird, anhängige Verfahren auf Zuerkennung der Staatsangehörigkeit auszusetzen, bis eine entsprechende Prüfung gewährleistet ist.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2008%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2008/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2008%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:47:59-06:00",
+    "offline_since": null,
+    "tags": [
+      "Petitioner",
+      "Democratic",
+      "Independent",
+      "Nationality",
+      "Electoral",
+      "Integrity",
+      "Spanish",
+      "Memory",
+      "Spain",
+      "Implementation"
+    ],
+    "last_checked": "2026-12-21T10:47:59-06:00"
+  },
+  "2016-2026": {
+    "slug": "2016-2026",
+    "first_seen": "2026-12-21T10:47:59-06:00",
+    "signatures_history": [],
+    "title": "Petition 2016/2026: the welfare of companion animals during air travel at Union's airports",
+    "started_by": "Panagiota Georgia Stavridi (Greek)",
+    "category": "Animal Welfare",
+    "country": "Greece",
+    "description_full": "<p>The petitioner alleges that security screening procedures for companion animals at EU airports may compromise animal welfare and safety. In particular, the petitioner claims that animals are sometimes required to pass through X-ray baggage scanners, potentially exposing them to harmful radiation, or undergo manual inspections in open and crowded areas, increasing the risk of escape, injury and distress. The petitioner argues that these practices may be incompatible with Article 13 TFEU, Regulation (EC) No 1/2005 on the protection of animals during transport and the EU Consumer Rights Directive. The petitioner therefore calls on the European Parliament to examine the compatibility of existing airport security screening procedures with applicable EU legislation, prohibit the use of X-ray baggage scanners for live animals, require designated secure and enclosed areas for manual inspections of companion animals, and promote harmonised EU rules to ensure their safe and appropriate handling at airports across the Union.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2016%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2016/2026</a></p>",
+    "summary": "The petitioner alleges that security screening procedures for companion animals at EU airports may compromise animal welfare and safety. In particular, the petitioner claims that animals are sometimes…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2016-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2016%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-21T10:49:42",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2016/2026: zum Wohlergehen von Heimtieren bei Flugreisen auf Flughäfen in der Union",
+        "summary": "Die Petentin macht geltend, dass Sicherheitskontrollen für Heimtiere auf EU-Flughäfen das Wohlergehen und die Sicherheit der Tiere beeinträchtigen könnten. Insbesondere führt sie an, dass Tiere mitunt…",
+        "description_full": "<p>Die Petentin macht geltend, dass Sicherheitskontrollen für Heimtiere auf EU-Flughäfen das Wohlergehen und die Sicherheit der Tiere beeinträchtigen könnten. Insbesondere führt sie an, dass Tiere mitunter Röntgengeräte passieren müssten, die für die Gepäckkontrolle bestimmt seien, wodurch sie möglicherweise schädlicher Strahlung ausgesetzt seien, oder in offenen und stark frequentierten Bereichen manuellen Kontrollen unterzogen würden, was das Flucht-, Verletzungs- und Stressrisiko erhöhe. Nach Auffassung der Petentin könnten diese Praktiken mit Artikel 13 AEUV, der Verordnung (EG) Nr. 1/2005 über den Schutz von Tieren beim Transport und der EU-Richtlinie über die Rechte der Verbraucher unvereinbar sein. Sie fordert das Europäische Parlament daher auf, die Vereinbarkeit der bestehenden Verfahren zur Sicherheitskontrolle an Flughäfen mit den geltenden EU-Rechtsvorschriften zu prüfen, den Einsatz von für Gepäckstücke bestimmten Röntgengeräten bei lebenden Tieren zu verbieten, ausgewiesene sichere und geschlossene Bereiche für manuelle Kontrollen von Heimtieren vorzuschreiben sowie sich für harmonisierte EU-Vorschriften einzusetzen, um für einen sicheren und angemessenen Umgang mit Tieren auf Flughäfen in der gesamten Union zu sorgen.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2016%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2016/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2016%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:47:59-06:00",
+    "offline_since": null,
+    "tags": [
+      "Animals",
+      "Petitioner",
+      "Companion",
+      "Airports",
+      "Procedures",
+      "Screening",
+      "Security",
+      "Welfare",
+      "Inspections",
+      "Compromise"
+    ],
+    "last_checked": "2026-12-21T10:47:59-06:00"
+  },
+  "2010-2026": {
+    "slug": "2010-2026",
+    "first_seen": "2026-12-21T10:47:59-06:00",
+    "signatures_history": [],
+    "title": "Petition 2010/2026: alleged breach of Directive 2008/94/EC on the protection of employees in the event insolvency in Ireland",
+    "started_by": "John Tebay (Irish)",
+    "category": "Fundamental Rights",
+    "country": "Ireland",
+    "description_full": "<p>The petitioner calls for an immediate investigation into Ireland’s alleged failure to maintain a robust, independent regulatory framework to protect occupational pension benefits, specifically concerning the 1990–1992 Waterford Crystal redundancies. The petitioner argues that the Irish State&#39;s claim that these redundancies were a closed &quot;private agreement&quot; is invalid, presenting new evidence that the State allegedly allowed a commercial employer to use its internal payroll system to liquidate protected pension trust assets to offset corporate redundancy tax exemptions, thereby violating EU law. The Irish Government has consistently refused to grant access or remediation to the affected workers under the 2014 &quot;Hogan Case&quot; framework (Directive 2008/94/EC). The Department of Social Protection asserts that workers who signed a corporate &quot;Discharge Form&quot; and accepted a short-service refund of their contributions ceased to be members of the scheme and hold no &quot;preserved benefits.&quot; The petitioner contends that these discharges are legally void due to systemic regulatory failures, including the lack of mandatory &quot;Statement of Options on Leaving Service&quot; letters, the processing of pension trust liquidations as line items on corporate redundancy payout receipts, and the absence of independent trustee authorisation for these payouts. The petitioner alleges violations of EU law, particularly Breach of Article 8 of Directive 2008/94/EC (Insolvency Protection) and the failure to maintain effective regulatory safeguards by permitting the blending of ring-fenced trust funds with corporate redundancy payouts to maximise company tax profiles. The petitioner requests that the Committee on Petitions launch a formal inquiry to audit the Irish State&#39;s practices, compel the production of historic tax remittance records, and instruct the Irish State to reopen the Waterford Crystal pension settlement framework to include the 1990–1992 cohort.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2010%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2010/2026</a></p>",
+    "summary": "The petitioner calls for an immediate investigation into Ireland’s alleged failure to maintain a robust, independent regulatory framework to protect occupational pension benefits, specifically concern…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2010-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2010%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-21T10:49:49",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2010/2026: zu dem mutmaßlichen Verstoß gegen die Richtlinie 2008/94/EG über den Schutz der Arbeitnehmer bei Zahlungsunfähigkeit des Arbeitgebers in Irland",
+        "summary": "Der Petent fordert, dass umgehend untersucht wird, dass Irland mutmaßlich keinen tragfähigen, unabhängigen Regelungsrahmen zum Schutz von Betriebsrentenleistungen beibehalten hat, konkret in Bezug auf…",
+        "description_full": "<p>Der Petent fordert, dass umgehend untersucht wird, dass Irland mutmaßlich keinen tragfähigen, unabhängigen Regelungsrahmen zum Schutz von Betriebsrentenleistungen beibehalten hat, konkret in Bezug auf die Entlassungen bei Waterford Crystal im Zeitraum 1990-1992. Nach Angaben des Petenten ist die Behauptung des irischen Staates, dass diese Entlassungen eine geschlossene „private Vereinbarung“ gewesen seien, ungültig, und er legt neue Beweise dafür vor, dass der Staat einem gewerblichen Arbeitgeber erlaubt haben soll, sein internes Gehaltsabrechnungssystem zu nutzen, um geschütztes Vermögen des Pensionsfonds zu liquidieren und damit Steuerbefreiungen bei betriebsbedingten Entlassungen auszugleichen, was gegen das Unionsrecht verstoße. Die irische Regierung hat den betroffenen Arbeitnehmern im Rahmen der Rechtssache Hogan von 2014 (Richtlinie 2008/94/EG) beharrlich den Zugang oder Abhilfemaßnahmen verweigert. Das Ministerium für Sozialschutz führt an, dass Arbeitnehmer, die ein Unternehmens-„Entlassungsformular“ unterzeichnet und eine Rückerstattung ihrer Beiträge bei vorzeitigem Ausscheiden erhalten haben, keine Versorgungsanwärter des Systems mehr seien und keine „angesammelten Ansprüche“ hätten. Dem Petenten zufolge sind diese Entlassungen aufgrund systematischer Regelungsversagen gesetzlich nichtig, u. a. aufgrund des Fehlens der vorgeschriebenen Schreiben zur „Erklärung zu den Optionen bei Ausscheiden aus dem Dienst“, der Verarbeitung von Liquidationen von Pensionsfonds als Einzelposten in den Belegen über Abfindungszahlungen des Unternehmens und des Umstands, dass für diese Auszahlungen keine Genehmigung durch einen unabhängigen Treuhänder vorliegt. Der Petent macht Verstöße gegen das Unionsrecht, insbesondere gegen Artikel 8 der Richtlinie 2008/94/EG (Schutz bei Zahlungsunfähigkeit), und das Fehlen wirksamer gesetzlicher Schutzmaßnahmen geltend, da zugelassen worden sei, dass zweckgebundene Treuhandfonds mit Abfindungszahlungen von Unternehmen vermischt werden, um die Unternehmenssteuerprofile zu maximieren. Er fordert den Petitionsausschuss auf, eine förmliche Untersuchung einzuleiten, damit die Praktiken des irischen Staates geprüft werden, die Vorlage historischer Steuerabführungsunterlagen angeordnet wird und der irische Staat angewiesen wird, das Rahmenabkommen zur Pensionsregelung bei Waterford Crystal wieder aufzugreifen, um die Kohorte von 1990–1992 einzubeziehen.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2010%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2010/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2010%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:47:59-06:00",
+    "offline_since": null,
+    "tags": [
+      "Petitioner",
+      "Pension",
+      "Regulatory",
+      "Corporate",
+      "Framework",
+      "Irish",
+      "State",
+      "Independent",
+      "Protection",
+      "Redundancy"
+    ],
+    "last_checked": "2026-12-21T10:47:59-06:00"
+  },
+  "2096-2026": {
+    "slug": "2096-2026",
+    "first_seen": "2026-12-21T10:47:59-06:00",
+    "signatures_history": [],
+    "title": "Petition 2096/2026: aiding Italy to guard the Union’s external borders and deal with irregular migration",
+    "started_by": "Andrius Ilgunas (Lithuanian), on behalf of ‘Tyki Klaida’,",
+    "category": "Justice",
+    "country": "European Union",
+    "description_full": "<p>The petitioner urges the European Parliament and  Commission to implement additional legal, effective, and practical measures to address Italy’s burden from irregular migration, strengthen EU external border security, dismantle human trafficking networks, and ensure real solidarity among Member States. According to the petitioner, Italy faces significant challenges due to its geographical position, as it is a primary entry point for irregular arrivals via the Central Mediterranean route. This places immense pressure on its border control, search-and-rescue (SAR), healthcare, asylum, police, and municipal systems, particularly in islands, coastal cities, southern regions, and smaller communities, which often lack the infrastructure to manage large inflows of people. The petitioner emphasizes that EU solidarity requires operational, financial, technical, and procedural support when migration pressure exceeds a country’s capacity to respond. The petitioner stresses the need for a balanced approach that upholds human rights while ensuring controlled and effective border management. While rejecting the exploitation of rescue operations by human traffickers, the petitioner underscores that irregular border crossings cannot be tolerated and returns of those without legal stay rights must be conducted in a humane, efficient, and legally compliant manner. A key focus is on combating human trafficking and smuggling networks, with calls to strengthen Europol, Eurojust, Frontex, and national agencies to dismantle these criminal operations. The petitioner also calls for targeted EU funding to assist Italian regions and municipalities most affected by migration pressures, ensuring transparency in fund allocation and combating corruption. Finally, the petitioner highlights the need for clear, factual public communication to avoid misinformation that fuels division or discrimination. Additionally, the petitioner encourages Lithuania to actively support Italy through EU solidarity mechanisms and to share its experience in managing instrumentalized migration pressures.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2096%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2096/2026</a></p>",
+    "summary": "The petitioner urges the European Parliament and  Commission to implement additional legal, effective, and practical measures to address Italy’s burden from irregular migration, strengthen EU external…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2096-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2096%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-21T10:49:56",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2096/2026: zur Unterstützung Italiens beim Schutz der Außengrenzen der Union und beim Umgang mit irregulärer Migration",
+        "summary": "Der Petent fordert das Europäische Parlament und die Kommission nachdrücklich auf, zusätzliche rechtliche, wirksame und praktische Maßnahmen zu ergreifen, um die Belastung Italiens durch irreguläre Mi…",
+        "description_full": "<p>Der Petent fordert das Europäische Parlament und die Kommission nachdrücklich auf, zusätzliche rechtliche, wirksame und praktische Maßnahmen zu ergreifen, um die Belastung Italiens durch irreguläre Migration zu mindern, die Sicherheit der EU-Außengrenzen zu stärken, Menschenhändlernetze zu zerschlagen und für echte Solidarität zwischen den Mitgliedstaaten zu sorgen. Dem Petenten zufolge steht Italien vor erheblichen Herausforderungen, da es aufgrund seiner geografischen Lage eine Haupteinreisestelle für irreguläre Einreisen über die zentrale Mittelmeerroute sei. In der Folge stünden die Grenzkontrolle, die Such- und Rettungsdienste, das Gesundheitswesen, das Asylwesen, die Polizei und die kommunalen Systeme des Landes unter enormen Druck, insbesondere auf Inseln sowie in Küstenstädten, südlichen Regionen und kleineren Gemeinden, welche häufig nicht über die Infrastruktur verfügen, um einen großen Zustrom von Menschen zu bewältigen. Der Petent betont, dass die Solidarität der EU operative, finanzielle, technische und verfahrenstechnische Unterstützung gebiete, wenn der Migrationsdruck die Reaktionsfähigkeit eines Landes übersteige. Der Petent betont, dass es eines ausgewogenen Ansatzes bedürfe, bei dem die Menschenrechte gewahrt und gleichzeitig ein kontrolliertes und wirksames Grenzmanagement sichergestellt würden. Der Petent lehnt die Ausnutzung von Rettungseinsätzen durch Menschenhändler ab, betont jedoch auch, dass irreguläre Grenzübertritte nicht toleriert werden könnten und dass die Rückführung von Personen ohne Recht auf rechtmäßigen Aufenthalt auf humane, effiziente und rechtskonforme Weise erfolgen müsse. Ein Schwerpunkt liege auf der Bekämpfung von Menschenhändler- und Schleusernetzen, wobei Europol, Eurojust, Frontex und die nationalen Agenturen gestärkt werden müssten, um solche kriminellen Operationen zu unterbinden. Der Petent fordert ferner gezielte EU-Mittel zur Unterstützung der am stärksten vom Migrationsdruck betroffenen italienischen Regionen und Gemeinden, damit für Transparenz bei der Mittelzuweisung gesorgt und Korruption bekämpft werde. Schließlich betont der Petent, dass eine klare und sachliche öffentliche Kommunikation erforderlich sei, um Fehlinformationen entgegenzuwirken, welche Spaltung oder Diskriminierung schüren würden. Darüber hinaus fordert der Petent Litauen auf, Italien im Rahmen der EU-Solidaritätsmechanismen aktiv zu unterstützen und seine Erfahrungen bei der Bewältigung des instrumentalisierten Migrationsdrucks weiterzugeben.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2096%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2096/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2096%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:47:59-06:00",
+    "offline_since": null,
+    "tags": [
+      "Petitioner",
+      "Migration",
+      "Irregular",
+      "Italy",
+      "Border",
+      "Human",
+      "Solidarity",
+      "Strengthen",
+      "Effective",
+      "External"
+    ],
+    "last_checked": "2026-12-21T10:47:59-06:00"
   }
 }

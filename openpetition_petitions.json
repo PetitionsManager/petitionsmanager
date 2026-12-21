@@ -31,21 +31,33 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-21T05:46:46-06:00",
-    "petition_count": 3189,
-    "available": 1644,
+    "generated_at": "2026-12-21T10:55:14-06:00",
+    "petition_count": 3207,
+    "available": 1662,
     "new_petitions_last_run": [
-      "drohende-schliessung-des-christlichen-kindergartens-sonnenschein-zella-mehlis",
-      "unsere-kinder-brauchen-ihre-kita-st-marien-darf-nicht-schliessen",
-      "sexualstraftaeter-register-einfuehren-fuer-ganz-deutschland",
-      "eine-schule-ein-standort-eine-zukunft-luitpoldschule-jetzt-erweitern",
-      "erhalt-der-denkmalgeschuetzten-altwulsdorfer-grundschule",
-      "stoppt-lkw-anschlaege-notbremsung-in-menschenmengen-erzwingen-gps-u-geofencing-nutzen"
+      "keine-abfallanlage-mit-gefaehrlichen-stoffen-nahe-ulmer-wohngebieten",
+      "erhaltet-die-kita-hummelburg",
+      "wir-unterstuetzen-die-entnahme-des-hornisgrinde-wolfs-gw2672m",
+      "musikunterricht-muss-bezahlbar-bleiben-vg-jockgrim-soll-sich-am-zweckverband-beteiligen",
+      "die-sauna-gladiatoren-muessen-weiter-im-wellness-hof-hahn-aufgiessen",
+      "zum-umgang-des-abgewaehlten-senats-mit-dem-baeumeplus-gesetz-und-der-nachverdichtungsoffensive",
+      "sicherheit-an-der-tram-50-guyotstrasse-wir-fordern-einen-sicheren-fussgaengerueberweg",
+      "gemeinsam-fuer-stadttauben-in-dueren",
+      "kein-mega-stall-fuer-21-000-legehennen-in-bergham-gemeinde-fraunberg",
+      "mehr-sicherheit-auf-dem-schulweg-geschwindigkeitsanzeigen-und-zebrastreifen-an-der-peigertinger-str",
+      "keine-tempo-30-zone-an-der-hauptstrasse-in-handeloh",
+      "tierschutz-in-nrw-wirksam-durchsetzen",
+      "gemeinsam-fuer-den-erhalt-der-stadtteilbuecherei-friedrichsgabe-2",
+      "abschaffung-der-5-euro-bagatellgrenze-der-fahrtkosten-fuer-gefoerderten-weiterbildung-und-umschulung",
+      "fuer-lebendige-stadtteile-freiwillige-sonntagsoeffnung-fuer-inhabergefuehrte-laeden-in-nrw",
+      "leitplanken-fuer-den-odenwald",
+      "winterthur-schutz-vor-laermerzeugendem-feuerwerk-bereits-ab-silvester-2026-2027",
+      "gesetzliche-pflicht-fuer-personaldienstleister-zur-offenlegung-des-auftraggebers"
     ],
     "bilanz": {
-      "stand": "2026-12-21T05:46:45-06:00",
-      "gefunden": 1644,
-      "im_bestand": 1644,
+      "stand": "2026-12-21T10:55:13-06:00",
+      "gefunden": 1662,
+      "im_bestand": 1662,
       "unbrauchbar": 0,
       "verworfen": 0,
       "dublette": 0,
@@ -53,47 +65,47 @@
       "zurueckgestellt": 0,
       "offen": 0,
       "offene_beispiele": [],
-      "bestand_gesamt": 3189,
+      "bestand_gesamt": 3207,
       "bestand_ausserhalb": 1545
     },
     "lauf_verlauf": [
       {
-        "zeit": "2026-12-21T05:46:45-06:00",
-        "gesamt": 3189,
-        "online": 3189,
+        "zeit": "2026-12-21T10:55:13-06:00",
+        "gesamt": 3207,
+        "online": 3207,
         "offline": 0,
         "ohne_titel": 0,
         "platzhalter": 0,
         "nicht_ausgeliefert": 0,
         "torsi": 0,
         "dubletten": 0,
-        "mit_start": 3174,
-        "juengstes_start": "2026-12-19",
+        "mit_start": 3192,
+        "juengstes_start": "2026-12-21",
         "mit_code_im_text": 0,
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
-        "neu": 6
+        "neu": 18
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-21T05:46:45-06:00",
-      "gesamt": 3189,
-      "online": 3189,
+      "zeit": "2026-12-21T10:55:13-06:00",
+      "gesamt": 3207,
+      "online": 3207,
       "offline": 0,
       "ohne_titel": 0,
       "platzhalter": 0,
       "nicht_ausgeliefert": 0,
       "torsi": 0,
       "dubletten": 0,
-      "mit_start": 3174,
-      "juengstes_start": "2026-12-19",
+      "mit_start": 3192,
+      "juengstes_start": "2026-12-21",
       "mit_code_im_text": 0,
       "mit_ballast_in_kurzfassung": 0
     },
-    "verlauf_felder_ab": "2026-12-21T05:46:45-06:00",
+    "verlauf_felder_ab": "2026-12-21T10:55:13-06:00",
     "befunde": [],
     "health_warning": null,
-    "online_count": 3189
+    "online_count": 3207
   },
   "fuer-den-erhalt-einer-sicheren-individuellen-geburtshilfe-stoppt-den-neuen-hebammenhilfevertrag-2": {
     "slug": "fuer-den-erhalt-einer-sicheren-individuellen-geburtshilfe-stoppt-den-neuen-hebammenhilfevertrag-2",
@@ -20625,6 +20637,10 @@
       {
         "checked_at": "2026-12-07T21:38:02-06:00",
         "count": 1912
+      },
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 1913
       }
     ],
     "title": "Keine Windkraftanlage in Köln-Stammheim",
@@ -20636,11 +20652,11 @@
     "started_by": "Bürgerinitiative GEGENWIND, Köln-Stammheim",
     "category": "Energie",
     "category_url": "https://www.openpetition.de/petitionen?category=50#petitionen",
-    "signatures": 1912,
+    "signatures": 1913,
     "status": "online",
-    "last_seen": "2026-12-14T10:05:01-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-14T10:05:01-06:00",
+    "last_checked": "2026-12-21T10:50:14-06:00",
     "lang": "de",
     "campaign_id": "openpetition:keine-windkraftanlage-in-koeln-stammheim",
     "i18n_state": {
@@ -36627,9 +36643,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
     "signatures": 816,
     "status": "online",
-    "last_seen": "2026-12-14T10:05:01-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-14T10:05:01-06:00",
+    "last_checked": "2026-12-21T10:50:14-06:00",
     "lang": "de",
     "campaign_id": "openpetition:offener-appell-fuer-verhaeltnismaessigkeit-und-transparenz",
     "i18n_state": {
@@ -37265,9 +37281,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "signatures": 735,
     "status": "online",
-    "last_seen": "2026-12-14T10:05:01-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-14T10:05:01-06:00",
+    "last_checked": "2026-12-21T10:50:14-06:00",
     "lang": "de",
     "campaign_id": "openpetition:grundschule-wilgartswiesen-erhalten-unsere-kinder-brauchen-kurze-wege-und-verlaesslichkeit",
     "i18n_state": {
@@ -70370,9 +70386,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "signatures": 109,
     "status": "online",
-    "last_seen": "2026-12-14T10:05:01-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-14T10:05:01-06:00",
+    "last_checked": "2026-12-21T10:50:14-06:00",
     "lang": "de",
     "campaign_id": "openpetition:spaeterer-unterrichtsbeginn-an-weiterfuehrenden-schulen-und-bessere-klimatisierung-der-klassenraeume",
     "i18n_state": {
@@ -75145,9 +75161,9 @@
     "signatures": 165,
     "goal": 300,
     "status": "online",
-    "last_seen": "2026-12-14T10:05:01-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-14T10:05:01-06:00",
+    "last_checked": "2026-12-21T10:50:14-06:00",
     "lang": "de",
     "campaign_id": "openpetition:safe-swimming-lanes-at-the-public-pool-kreuzberg-prinzenbad-thanks-to-clear-speed-limits",
     "i18n_state": {
@@ -82327,9 +82343,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=14#petitionen",
     "signatures": 126,
     "status": "online",
-    "last_seen": "2026-12-14T10:05:01-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-14T10:05:01-06:00",
+    "last_checked": "2026-12-21T10:50:14-06:00",
     "lang": "de",
     "campaign_id": "openpetition:spielplatz-fuer-unser-dorf",
     "i18n_state": {
@@ -129707,6 +129723,10 @@
       {
         "checked_at": "2026-12-07T21:38:02-06:00",
         "count": 387
+      },
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 388
       }
     ],
     "title": "Pro Encanto",
@@ -129717,14 +129737,14 @@
     "started_by": "Alexandros Velikis",
     "category": "Kultur",
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
-    "signatures": 387,
+    "signatures": 388,
     "lang": "de",
     "campaign_id": "openpetition:pro-encanto",
     "i18n_state": {
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-14T10:05:01-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
     "tags": [
       "Encanto",
@@ -129738,7 +129758,7 @@
       "Nachbarinnen",
       "Gemütlichen"
     ],
-    "last_checked": "2026-12-14T10:05:01-06:00",
+    "last_checked": "2026-12-21T10:50:14-06:00",
     "country": "DE",
     "start_date": "2026-07-01"
   },
@@ -156131,7 +156151,7 @@
     "goal": 300,
     "start_date": "2026-06-01",
     "status": "online",
-    "last_seen": "2026-12-14T10:05:01-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
     "tags": [
       "Innen",
@@ -156145,7 +156165,7 @@
       "Hallenbäder",
       "Sommerbäder"
     ],
-    "last_checked": "2026-12-14T10:05:01-06:00",
+    "last_checked": "2026-12-21T10:50:14-06:00",
     "lang": "de",
     "campaign_id": "openpetition:safe-swimming-lanes-at-the-public-pool-kreuzberg-prinzenbad-thanks-to-clear-speed-limits",
     "i18n_state": {
@@ -158242,7 +158262,7 @@
     "signatures": 68,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-12-14T10:05:01-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
     "tags": [
       "Schulen",
@@ -158256,7 +158276,7 @@
       "Jalousien",
       "Erlaubt"
     ],
-    "last_checked": "2026-12-14T10:05:01-06:00",
+    "last_checked": "2026-12-21T10:50:14-06:00",
     "lang": "de",
     "campaign_id": "openpetition:kinderschutz-vor-denkmalschutz-hitzeschutz-an-nrw-schulen-sofort-ermoeglichen",
     "i18n_state": {
@@ -228173,6 +228193,10 @@
       {
         "checked_at": "2026-12-07T21:38:02-06:00",
         "count": 5
+      },
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 13
       }
     ],
     "title": "30er Zonen visuell besser darstellen!",
@@ -228184,7 +228208,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 5,
+    "signatures": 13,
     "start_date": "2026-11-26",
     "lang": "de",
     "campaign_id": "openpetition:30er-zonen-visuell-besser-darstellen",
@@ -228192,7 +228216,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-14T10:05:01-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
     "tags": [
       "Sollten",
@@ -228206,7 +228230,7 @@
       "Hüttigweiler",
       "Er-Schilder"
     ],
-    "last_checked": "2026-12-14T10:05:01-06:00"
+    "last_checked": "2026-12-21T10:50:14-06:00"
   },
   "theaterhaus-rudi-muss-staedtisch-bleiben": {
     "slug": "theaterhaus-rudi-muss-staedtisch-bleiben",
@@ -234533,6 +234557,10 @@
       {
         "checked_at": "2026-12-18T07:18:55-06:00",
         "count": 81
+      },
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 109
       }
     ],
     "title": "Jobcenter Solingen (inkl. BuT): Schluss mit monatelangem Warten!",
@@ -234544,7 +234572,7 @@
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "country": "DE",
-    "signatures": 81,
+    "signatures": 109,
     "start_date": "2026-12-17",
     "lang": "de",
     "campaign_id": "openpetition:jobcenter-solingen-inkl-but-schluss-mit-monatelangem-warten",
@@ -234552,7 +234580,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-18T07:18:55-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
     "tags": [
       "Jobcenter",
@@ -234566,7 +234594,7 @@
       "Stadt",
       "Eingangsbestätigungen"
     ],
-    "last_checked": "2026-12-18T07:18:55-06:00"
+    "last_checked": "2026-12-21T10:50:14-06:00"
   },
   "neuer-sichtschutz-zaun-fuer-die-grundschule-b9": {
     "slug": "neuer-sichtschutz-zaun-fuer-die-grundschule-b9",
@@ -234575,6 +234603,10 @@
       {
         "checked_at": "2026-12-18T07:18:55-06:00",
         "count": 46
+      },
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 52
       }
     ],
     "title": "Neuer Sichtschutz Zaun für die Grundschule (B9)",
@@ -234586,7 +234618,7 @@
     "category": "Sicherheit",
     "category_url": "https://www.openpetition.de/petitionen?category=55#petitionen",
     "country": "DE",
-    "signatures": 46,
+    "signatures": 52,
     "start_date": "2026-12-17",
     "lang": "de",
     "campaign_id": "openpetition:neuer-sichtschutz-zaun-fuer-die-grundschule-b9",
@@ -234594,7 +234626,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-18T07:18:55-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
     "tags": [
       "Kinder",
@@ -234608,7 +234640,7 @@
       "Zaun",
       "Grundschulkinder"
     ],
-    "last_checked": "2026-12-18T07:18:55-06:00"
+    "last_checked": "2026-12-21T10:50:14-06:00"
   },
   "rettet-studio-8-rettet-die-hoerspielqualitaet": {
     "slug": "rettet-studio-8-rettet-die-hoerspielqualitaet",
@@ -234617,6 +234649,10 @@
       {
         "checked_at": "2026-12-18T07:18:55-06:00",
         "count": 44
+      },
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 408
       }
     ],
     "title": "Rettet Studio 8 – rettet die Hörspielqualität!",
@@ -234628,7 +234664,7 @@
     "category": "Kultur",
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
     "country": "DE",
-    "signatures": 44,
+    "signatures": 408,
     "goal": 2000,
     "start_date": "2026-12-18",
     "lang": "de",
@@ -234637,7 +234673,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-18T07:18:55-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
     "tags": [
       "Studio",
@@ -234651,7 +234687,7 @@
       "Hörspielstandort",
       "Hörspielstudio"
     ],
-    "last_checked": "2026-12-18T07:18:55-06:00"
+    "last_checked": "2026-12-21T10:50:14-06:00"
   },
   "wahlrecht-ab-geburt-eltern-vertreten-ihre-kinder": {
     "slug": "wahlrecht-ab-geburt-eltern-vertreten-ihre-kinder",
@@ -234660,6 +234696,10 @@
       {
         "checked_at": "2026-12-18T07:18:55-06:00",
         "count": 42
+      },
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 44
       }
     ],
     "title": "Wahlrecht ab Geburt,  Eltern vertreten ihre Kinder",
@@ -234671,7 +234711,7 @@
     "category": "Bürgerrechte",
     "category_url": "https://www.openpetition.de/petitionen?category=58#petitionen",
     "country": "DE",
-    "signatures": 42,
+    "signatures": 44,
     "start_date": "2026-12-01",
     "lang": "de",
     "campaign_id": "openpetition:wahlrecht-ab-geburt-eltern-vertreten-ihre-kinder",
@@ -234679,7 +234719,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-18T07:18:55-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
     "tags": [
       "Millionen",
@@ -234693,7 +234733,7 @@
       "Sollten",
       "Jungen"
     ],
-    "last_checked": "2026-12-18T07:18:55-06:00"
+    "last_checked": "2026-12-21T10:50:14-06:00"
   },
   "kein-kind-darf-in-der-schule-ausgegrenzt-werden-mehr-verstaendnis-fuer-adhs-ads-und-autismus": {
     "slug": "kein-kind-darf-in-der-schule-ausgegrenzt-werden-mehr-verstaendnis-fuer-adhs-ads-und-autismus",
@@ -234702,6 +234742,10 @@
       {
         "checked_at": "2026-12-18T07:18:55-06:00",
         "count": 10
+      },
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 52
       }
     ],
     "title": "Kein Kind darf in der Schule ausgegrenzt werden – mehr Verständnis für ADHS, ADS und Autismus!",
@@ -234713,7 +234757,7 @@
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "country": "DE",
-    "signatures": 10,
+    "signatures": 52,
     "goal": 1500,
     "start_date": "2026-12-16",
     "lang": "de",
@@ -234722,7 +234766,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-18T07:18:55-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
     "tags": [
       "Kinder",
@@ -234736,7 +234780,7 @@
       "Lehrkräfte",
       "Verstehen"
     ],
-    "last_checked": "2026-12-18T07:18:55-06:00"
+    "last_checked": "2026-12-21T10:50:14-06:00"
   },
   "abschaffung-der-rasseliste-in-bw-steuerbefreiung-fuer-tierheimhunde": {
     "slug": "abschaffung-der-rasseliste-in-bw-steuerbefreiung-fuer-tierheimhunde",
@@ -234745,6 +234789,10 @@
       {
         "checked_at": "2026-12-18T07:18:55-06:00",
         "count": 7
+      },
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 15
       }
     ],
     "title": "Abschaffung der Rasseliste in BW & Steuerbefreiung für Tierheimhunde",
@@ -234756,7 +234804,7 @@
     "category": "Tierschutz",
     "category_url": "https://www.openpetition.de/petitionen?category=45#petitionen",
     "country": "DE",
-    "signatures": 7,
+    "signatures": 15,
     "start_date": "2026-12-17",
     "lang": "de",
     "campaign_id": "openpetition:abschaffung-der-rasseliste-in-bw-steuerbefreiung-fuer-tierheimhunde",
@@ -234764,7 +234812,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-18T07:18:55-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
     "tags": [
       "Baden-Württemberg",
@@ -234778,7 +234826,7 @@
       "Tierheimhunde",
       "Gefährlicher"
     ],
-    "last_checked": "2026-12-18T07:18:55-06:00"
+    "last_checked": "2026-12-21T10:50:14-06:00"
   },
   "erhalt-der-haltestelle-rotenberg-ost-in-hameln": {
     "slug": "erhalt-der-haltestelle-rotenberg-ost-in-hameln",
@@ -234787,6 +234835,10 @@
       {
         "checked_at": "2026-12-18T07:18:55-06:00",
         "count": 5
+      },
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 19
       }
     ],
     "title": "Erhalt der Haltestelle Rotenberg Ost in Hameln",
@@ -234798,7 +234850,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 5,
+    "signatures": 19,
     "start_date": "2026-12-16",
     "lang": "de",
     "campaign_id": "openpetition:erhalt-der-haltestelle-rotenberg-ost-in-hameln",
@@ -234806,7 +234858,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-18T07:18:55-06:00",
+    "last_seen": "2026-12-21T10:50:14-06:00",
     "offline_since": null,
     "tags": [
       "Haltestelle",
@@ -234820,7 +234872,7 @@
       "Unverzichtbar",
       "Gleichnamige"
     ],
-    "last_checked": "2026-12-18T07:18:55-06:00"
+    "last_checked": "2026-12-21T10:50:14-06:00"
   },
   "verlaesslicher-digitaler-zugang-zu-unterrichtsmaterialien-und-hausaufgaben": {
     "slug": "verlaesslicher-digitaler-zugang-zu-unterrichtsmaterialien-und-hausaufgaben",
@@ -235287,5 +235339,766 @@
       "Verpflichtend"
     ],
     "last_checked": "2026-12-21T05:43:17-06:00"
+  },
+  "keine-abfallanlage-mit-gefaehrlichen-stoffen-nahe-ulmer-wohngebieten": {
+    "slug": "keine-abfallanlage-mit-gefaehrlichen-stoffen-nahe-ulmer-wohngebieten",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 188
+      }
+    ],
+    "title": "Keine Abfallanlage mit gefährlichen Stoffen nahe Ulmer Wohngebieten!",
+    "summary": "Keine Abfallanlage mit gefährlichen Stoffen nahe Ulmer Wohngebieten! Schützt unsere Gesundheit, unsere Umwelt und unsere Lebensqualität! An den Oberbürgermeister und den Gemeinderat der Stadt Ulm Wir Bürgerinnen und Bürger wenden uns gegen die geplante Abfallanlage der Firma Bühler im Bereich Erbacher Straße – Daimlerstraße in Ulm. Dort soll eine Anlage entstehen, in der jährlich rund 285.000 Tonnen Abfälle angenommen beziehungsweise umgeschlagen werden können. Außerdem ist die gleichzeitige Lag",
+    "image_url": "https://www.openpetition.de/images/petition/keine-abfallanlage-mit-gefaehrlichen-stoffen-nahe-ulmer-wohngebieten_1797606816_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/keine-abfallanlage-mit-gefaehrlichen-stoffen-nahe-ulmer-wohngebieten",
+    "description_full": "<!--marker--><p>Keine Abfallanlage mit gefährlichen Stoffen nahe Ulmer Wohngebieten! Schützt unsere Gesundheit, unsere Umwelt und unsere Lebensqualität!</p><p><b>An den Oberbürgermeister und den Gemeinderat der Stadt Ulm</b></p><p>Wir Bürgerinnen und Bürger wenden uns gegen die geplante Abfallanlage der Firma Bühler im Bereich Erbacher Straße – Daimlerstraße in Ulm. Dort soll eine Anlage entstehen, in der jährlich rund <b>285.000 Tonnen Abfälle</b> angenommen beziehungsweise umgeschlagen werden können. Außerdem ist die gleichzeitige Lagerung von mehr als <b>2.000 Tonnen gefährlicher Abfälle</b> vorgesehen, darunter kontaminierte Böden und asbesthaltige Materialien. Der Betrieb soll an bis zu sechs Tagen in der Woche stattfinden. Mit Lkw-Verkehr, Materialumschlag sowie Brech- und Siebarbeiten sind zusätzliche Staub- und Lärmemissionen verbunden.</p><p><b>Und das in räumlicher Nähe zum Wohngebiet Ulm-Lindenhöhe, in dem Menschen leben, Kinder aufwachsen und Familien ihre Freizeit verbringen.</b></p><p><b>Was bedeutet das für unsere Nachbarschaft?</b></p><p>Wir befürchten, dass unsere Wohn- und Lebensqualität durch zusätzliche Staub- und Lärmbelastungen erheblich beeinträchtigt werden könnte. Wir möchten weiterhin unsere Fenster öffnen, unsere Gärten nutzen und uns im Freien aufhalten können, ohne uns ständig Gedanken über industrielle Emissionen machen zu müssen. Besonders besorgt uns die geplante Lagerung gefährlicher Abfälle.</p><p>Wir wollen wissen, welche Stoffe dort gelagert werden, wie sie gesichert sind und wie verhindert wird, dass gesundheitsgefährdende Stoffe in die Umgebung gelangen.</p><p><b>Warum wir die bisherigen Untersuchungen kritisch sehen</b></p><p>Die vorliegenden Gutachten prognostizieren zwar die Einhaltung der jeweils herangezogenen Grenzwerte. Allerdings bestehen aus unserer Sicht wichtige offene Fragen:</p><ul><li>Sind die verwendeten Wetterdaten für den Standort tatsächlich repräsentativ?</li><li>Wurden alle nahegelegenen Wohngebäude ausreichend berücksichtigt?</li><li>Wie hoch können die Belastungen bei Trockenheit und ungünstigen Windverhältnissen sein?</li><li>Was passiert bei technischen Störungen der Staubminderung?</li><li>Wie werden besonders lärmintensive Arbeiten begrenzt?</li><li>Wie wird die sichere Lagerung gefährlicher Abfälle gewährleistet?</li><li>Wurden alternative Standorte ausreichend untersucht?</li></ul><br/><p>Auch der Ortschaftsrat Grimmelfingen hat bereits konkrete Fragen zu den vorgelegten Untersuchungen aufgeworfen.</p><p><b>Wir finden: Solche Fragen müssen vor einer Entscheidung beantwortet werden und nicht erst, wenn die Anlage bereits gebaut ist.</b></p><p>Unsere Forderungen:</p><p>Wir fordern die Stadt Ulm und die zuständigen Genehmigungsbehörden auf:</p><p><b>1. Stoppt die Planung in ihrer derzeitigen Form!</b><br/>Der Bebauungsplan darf nicht beschlossen werden, solange wesentliche Fragen zu den Auswirkungen auf die Nachbarschaft ungeklärt sind.</p><p><b>2. Lasst die Umweltgutachten unabhängig überprüfen!</b><br/>Insbesondere die Staub- und Lärmprognosen müssen auf ihre Plausibilität und Vollständigkeit geprüft werden.</p><p><b>3. Schafft vollständige Transparenz über gefährliche Abfälle!</b><br/>Die vorgesehenen Abfallarten, Lagerorte, Schutzmaßnahmen und Kontrollen müssen öffentlich nachvollziehbar sein.</p><p><b>4. Prüft alternative Standorte!</b><br/>Eine industrielle Abfallanlage dieser Größenordnung gehört an einen Standort, an dem mögliche Konflikte mit Wohngebieten so weit wie möglich vermieden werden.</p><p><b>5. Beteiligt die betroffenen Bürgerinnen und Bürger ernsthaft!</b><br/>Unsere Sorgen müssen vor einer endgültigen Entscheidung berücksichtigt werden.</p><p><b>Warum auch Menschen außerhalb der direkten Nachbarschaft unterschreiben sollten</b><br/>Heute geht es um die Wohngebiete rund um die geplante Anlage. Morgen könnte eine vergleichbare Entscheidung auch andere Stadtteile betreffen. Die Frage ist deshalb größer als dieses einzelne Bauvorhaben.</p><p><b>Wie viel Schutz verdienen die Menschen, die in unserer Stadt leben?</b><br/>Wir alle sind auf eine funktionierende Abfallwirtschaft angewiesen. Aber wir sollten ebenso darauf bestehen, dass industrielle Anlagen sorgfältig geplant werden und der Schutz von Gesundheit, Umwelt und Wohnqualität einen hohen Stellenwert erhält. Wirtschaftliche Interessen dürfen nicht dazu führen, dass berechtigte Sorgen der Bevölkerung übergangen werden.</p><p><b>Jetzt unterschreiben!</b></p><p><b>Unterstütze unsere Forderung, die geplante Abfallanlage am vorgesehenen Standort nicht zuzulassen.</b><br/>Setze mit deiner Unterschrift ein Zeichen für:</p><ul><li>den Schutz unserer Gesundheit,</li><li>saubere Luft,</li><li>weniger Lärmbelastung,</li><li>sichere Wohngebiete,</li><li>transparente Entscheidungen,</li><li>und eine verantwortungsvolle Stadtentwicklung.</li></ul><br/><p><b>Unsere Stadt. Unsere Gesundheit. Unsere Zukunft. Unterschreibe jetzt und teile diese Petition mit Familie, Freunden und Bekannten!</b></p>\n<h3>Begründung</h3>\n<!--marker--><p>Sämtliche Fakten zu diesem Bauvorhaben sind hier veröffentlicht:</p><p><b>Vorhabenbezogener Bebauungsplan Erbacher Strasse - Daimlerstrasse </b></p><p><a href=\"https://www.ulm.de/leben-in-ulm/bauen-und-wohnen/rund-ums-bauen/bebauungsplan/oeffentliche-auslegung\" rel=\"noopener\" target=\"_blank\">https://www.ulm.de/leben-in-ulm/bauen-und-wohnen/rund-ums-bauen/bebauungsplan/oeffentliche-auslegung</a></p>",
+    "started_by": "Thomas Müller",
+    "category": "Umwelt",
+    "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
+    "country": "DE",
+    "signatures": 188,
+    "start_date": "2026-12-18",
+    "lang": "de",
+    "campaign_id": "openpetition:keine-abfallanlage-mit-gefaehrlichen-stoffen-nahe-ulmer-wohngebieten",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Abfallanlage",
+      "Abfälle",
+      "Gesundheit",
+      "Geplante",
+      "Stadt",
+      "Wohngebieten",
+      "Anlage",
+      "Fragen",
+      "Lebensqualität",
+      "Nachbarschaft"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "erhaltet-die-kita-hummelburg": {
+    "slug": "erhaltet-die-kita-hummelburg",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 127
+      }
+    ],
+    "title": "Erhaltet die Kita Hummelburg",
+    "summary": "Die zertifizierte Kneipp Kita Hummelburg soll mit einer anderen Kita in einem Neubau zusammen gelegt werden. Wegen der Wirtschaftlichkeit und dem Einsparpotential. Ein historisches Gebäude mit einem wunderbaren naturbelassenen Garten soll gegen einen moderne Neubau getauscht werden. Das Konzept geht gänzlich verloren. Was eine Schande ist. Denn der Grundstein für ein gesundes Leben, fängt in der Kindheit an. Auch ein Stück von Großpösnas Wahrzeichen wird verschwinden. Helft mit eurer Unterschrif",
+    "image_url": "https://www.openpetition.de/images/petition/erhaltet-die-kita-hummelburg_1797854229_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/erhaltet-die-kita-hummelburg",
+    "description_full": "<!--marker--><p>Die zertifizierte Kneipp Kita Hummelburg soll mit einer anderen Kita in einem Neubau zusammen gelegt werden. Wegen der Wirtschaftlichkeit und dem Einsparpotential. Ein historisches Gebäude mit einem wunderbaren naturbelassenen Garten soll gegen einen moderne Neubau getauscht werden. Das Konzept geht gänzlich verloren. Was eine Schande ist. Denn der Grundstein für ein gesundes Leben, fängt in der Kindheit an. Auch ein Stück von Großpösnas Wahrzeichen wird verschwinden. Helft mit eurer Unterschrift dies zu verhindern. Gemeinsam für ein gesundes und vielfältiges Großpösna! </p>\n<h3>Begründung</h3>\n<!--marker--><p>Dieses ganzheitliche Kneipp Konzept ist für viele Menschen mit ihren Kindern ganz besonders. Die Kinder lernen von klein auf wie sie ein gesundes Leben führen können. Eltern kommen mit ihren Kindern aus allen Regionen. Aus Leipzig und aus dem Leipziger Land. Und sind somit für Großpösna eine absolute Bereicherung! </p>",
+    "started_by": "Tina Walinski",
+    "category": "Familie",
+    "category_url": "https://www.openpetition.de/petitionen?category=14#petitionen",
+    "country": "DE",
+    "signatures": 127,
+    "start_date": "2026-12-20",
+    "lang": "de",
+    "campaign_id": "openpetition:erhaltet-die-kita-hummelburg",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Kita",
+      "Gesundes",
+      "Neubau",
+      "Hummelburg",
+      "Konzept",
+      "Kneipp",
+      "Wirtschaftlichkeit",
+      "Einsparpotential",
+      "Naturbelassenen",
+      "Zertifizierte"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "wir-unterstuetzen-die-entnahme-des-hornisgrinde-wolfs-gw2672m": {
+    "slug": "wir-unterstuetzen-die-entnahme-des-hornisgrinde-wolfs-gw2672m",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 122
+      }
+    ],
+    "title": "Wir unterstützen die Entnahme des Hornisgrinde-Wolfs GW2672m!",
+    "summary": "Schutz von Menschen, Hunden und Weidetieren muss Vorrang haben! Der Hornisgrinde-Wolf GW2672m ist bereits seit Jahren durch problematisches Verhalten und Nutztierrisse aufgefallen. Bereits 2022 kam es zu einem nachgewiesenen Übergriff auf Schafe: Am 2. Juni 2022 wurden in Breitnau sechs Schafe Opfer eines Wolfsangriffs. Fünf Tiere starben, ein weiteres wurde verletzt. Die genetische Untersuchung durch das Senckenberg-Zentrum bestätigte GW2672m eindeutig als Verursacher. Ein weiterer größerer Sch",
+    "image_url": "https://www.openpetition.de/images/petition/wir-unterstuetzen-die-entnahme-des-hornisgrinde-wolfs-gw2672m_1797787094_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/wir-unterstuetzen-die-entnahme-des-hornisgrinde-wolfs-gw2672m",
+    "description_full": "<!--marker--><p><b>Schutz von Menschen, Hunden und Weidetieren muss Vorrang haben!</b></p><p>Der Hornisgrinde-Wolf GW2672m ist bereits seit Jahren durch problematisches Verhalten und Nutztierrisse aufgefallen.</p><p><b>Bereits 2022 kam es zu einem nachgewiesenen Übergriff auf Schafe:</b></p><p>Am 2. Juni 2022 wurden in Breitnau sechs Schafe Opfer eines Wolfsangriffs. Fünf Tiere starben, ein weiteres wurde verletzt. Die genetische Untersuchung durch das Senckenberg-Zentrum bestätigte GW2672m eindeutig als Verursacher.</p><p>Ein weiterer größerer Schafschaden ereignete sich am 6. Oktober 2024 in Bühlertal. Das Wildtierportal Baden-Württemberg führt diesen Fall mit elf betroffenen Schafen unter GW2672m.</p><p><b>Auch gegenüber Menschen und Hunden zeigte GW2672m wiederholt auffälliges Verhalten:</b></p><ul><li>Wiederholte Annäherungen an Spaziergänger und Hundehalter bis auf wenige Meter.</li><li>Verfolgung von Menschen mit Hunden über längere Strecken.</li><li>Territorialverhalten gegenüber Hunden.</li><li>Allein 2026 wurden laut Landesregierung 30 kritische Annäherungen mit weniger als 30 Metern Abstand registriert.</li></ul><br/><p>Zahlreiche Fang- und Vergrämungsversuche blieben ohne ausreichenden Erfolg. Am 9. Dezember 2026 kam es schließlich zu einer weiteren Eskalation: Der Wolf griff einen Hund an und verletzte ihn durch einen Biss. Der Hundehalter befand sich dabei weniger als fünf Meter entfernt.</p><p><b>Wir dürfen nicht warten, bis ein Mensch zu Schaden kommt!</b></p><p>Die jahrelange Entwicklung, die Nutztierrisse, die wiederholten kritischen Begegnungen und der jüngste Hundeangriff zeigen, dass die bisherigen Maßnahmen keine ausreichende Lösung gebracht haben.<br/>Unsere Forderungen:</p><ol><li>Die angeordnete Entnahme von GW2672m muss konsequent und rechtssicher umgesetzt werden.</li><li>Keine weiteren endlosen Vergrämungsversuche ohne Aussicht auf Erfolg.</li><li>Der Schutz von Menschen, Hundehaltern und Weidetieren muss Vorrang haben.</li><li>Transparente Information über die dokumentierten Vorfälle und Entscheidungsgrundlagen.</li></ol><p><b>Wir sind nicht gegen Artenschutz. Wir sind für einen Artenschutz mit Verantwortung und Augenmaß!</b></p><p>Wir unterstützen die Entscheidung des Landes Baden-Württemberg.</p><p><b>Sicherheit für Menschen und Tiere – Konsequenz im Wolfsmanagement</b> statt endloser Experimente.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Diese Petition ist wichtig, weil der Fall GW2672m kein Einzelfall in Europa ist.</p><p><b>Italien:</b> Die staatliche Umweltbehörde ISPRA dokumentierte für den Zeitraum 2017 bis 2024 insgesamt 19 Angriffe auf Menschen durch sieben auffällige Wölfe. Allein eine Wölfin war für elf Angriffe verantwortlich. Im Juni 2025 wurde in Agnone erneut eine junge Frau von einem Wolf gebissen. Darüber hinaus berichtet ISPRA von Wölfen, die wiederholt Hunde und Katzen – teilweise sogar innerhalb eingezäunter Bereiche – angriffen und erbeuteten.</p><p><b>Niederlande:</b> Auch dort kam es zu zahlreichen Vorfällen:</p><ul><li>2023: Bissvorfall mit einem Tierhalter in Wapse.</li><li>2024: Hundeübergriffe in Langbroek, Den Treek, Zeist, Nunspeet und Harderwijk sowie Begegnungen mit Kindern.</li><li>2025: Bissverletzungen bei einer Joggerin in Gelderland und einer Frau in Den Treek sowie ein weiterer Vorfall mit einem Kind bei Austerlitz.</li></ul><br/><p>Diese Beispiele zeigen: Kritische Begegnungen und Angriffe dürfen nicht verharmlost werden.</p><p><b>Wir dürfen nicht warten, bis aus einer kritischen Begegnung eine schwere Verletzung wird!</b></p><p>Mit Ihrer Unterschrift unterstützen Sie die konsequente Umsetzung der angeordneten Entnahme von GW2672m und ein verantwortungsvolles Wolfsmanagement.</p><p><b>Sicherheit muss Vorrang haben – für Menschen, Hunde und Weidetiere!</b></p>",
+    "started_by": "Susanne Fleisch",
+    "category": "Sicherheit",
+    "category_url": "https://www.openpetition.de/petitionen?category=55#petitionen",
+    "country": "DE",
+    "signatures": 122,
+    "start_date": "2026-12-19",
+    "lang": "de",
+    "campaign_id": "openpetition:wir-unterstuetzen-die-entnahme-des-hornisgrinde-wolfs-gw2672m",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Hunden",
+      "Vorrang",
+      "Schafe",
+      "Nutztierrisse",
+      "Begegnungen",
+      "Weidetieren",
+      "Verhalten",
+      "Angriffe",
+      "Entnahme",
+      "Weiterer"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "musikunterricht-muss-bezahlbar-bleiben-vg-jockgrim-soll-sich-am-zweckverband-beteiligen": {
+    "slug": "musikunterricht-muss-bezahlbar-bleiben-vg-jockgrim-soll-sich-am-zweckverband-beteiligen",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 91
+      }
+    ],
+    "title": "Musikunterricht muss bezahlbar bleiben! VG Jockgrim soll sich am Zweckverband beteiligen",
+    "summary": "Wir fordern die Verbandsgemeinde Jockgrim auf, den Beschluss, sich nicht am neuen Zweckverband der Musikschule zu beteiligen, zu überdenken und die kommunale Mitfinanzierung sicherzustellen. Musikunterricht muss für alle Kinder und Jugendlichen bezahlbar und zugänglich bleiben. Dafür braucht es eine verlässliche kommunale Unterstützung.",
+    "image_url": "https://www.openpetition.de/images/default_petition.jpg",
+    "url": "https://www.openpetition.de/petition/online/musikunterricht-muss-bezahlbar-bleiben-vg-jockgrim-soll-sich-am-zweckverband-beteiligen",
+    "description_full": "<!--marker--><p>Wir fordern die Verbandsgemeinde Jockgrim auf, den Beschluss, sich nicht am neuen Zweckverband der Musikschule zu beteiligen, zu überdenken und die kommunale Mitfinanzierung sicherzustellen.</p><p>Musikunterricht muss für alle Kinder und Jugendlichen bezahlbar und zugänglich bleiben. Dafür braucht es eine verlässliche kommunale Unterstützung.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Die Entscheidung der Verbandsgemeinde Jockgrim, sich nicht am neuen Zweckverband der Musikschule zu beteiligen, hat weitreichende Folgen. Durch die fehlende kommunale Mitfinanzierung drohen Familien künftig deutlich höhere Unterrichtsgebühren. Darüber hinaus ist nicht mehr gewährleistet, dass alle bisherigen Schülerinnen und Schüler weiterhin Musikunterricht erhalten können.</p><p>Musikunterricht ist weit mehr als ein Freizeitangebot. Er fördert Kreativität, Konzentration, Selbstvertrauen und Gemeinschaft. Er ist ein wichtiger Bestandteil der Bildung und persönlichen Entwicklung unserer Kinder.</p><p>Es darf nicht sein, dass Kinder ihren Musikunterricht aufgeben müssen, weil ihre Eltern sich die steigenden Kosten nicht mehr leisten können. Musikalische Bildung darf kein Privileg für finanziell besser gestellte Familien werden.</p><p>Wir appellieren deshalb an die Verbandsgemeinde, ihre Entscheidung zu überdenken und Verantwortung für die kulturelle Bildung und die Zukunft unserer Kinder zu übernehmen.</p><p><b>Musik muss für alle Kinder zugänglich bleiben!</b></p>",
+    "started_by": "Elterninitiative der Musikschule",
+    "category": "Bildung",
+    "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
+    "country": "DE",
+    "signatures": 91,
+    "start_date": "2026-12-19",
+    "lang": "de",
+    "campaign_id": "openpetition:musikunterricht-muss-bezahlbar-bleiben-vg-jockgrim-soll-sich-am-zweckverband-beteiligen",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Musikunterricht",
+      "Kinder",
+      "Kommunale",
+      "Verbandsgemeinde",
+      "Zweckverband",
+      "Beteiligen",
+      "Jockgrim",
+      "Bleiben",
+      "Mitfinanzierung",
+      "Musikschule"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "die-sauna-gladiatoren-muessen-weiter-im-wellness-hof-hahn-aufgiessen": {
+    "slug": "die-sauna-gladiatoren-muessen-weiter-im-wellness-hof-hahn-aufgiessen",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 84
+      }
+    ],
+    "title": "Die Sauna-Gladiatoren müssen weiter im Wellness Hof Hahn aufgießen.",
+    "summary": "Wir, die unterzeichnenden Stammgäste und Besucher des Wellness Hof Hahn, bitten die Geschäftsführung herzlich, die Entscheidung zur Beendigung der Zusammenarbeit mit den Sauna-Gladiatoren zu überdenken und die beliebten Event-Wochenenden wieder ins Programm aufzunehmen.",
+    "image_url": "https://www.openpetition.de/images/default_petition.jpg",
+    "url": "https://www.openpetition.de/petition/online/die-sauna-gladiatoren-muessen-weiter-im-wellness-hof-hahn-aufgiessen",
+    "description_full": "<!--marker--><p>Wir, die unterzeichnenden Stammgäste und Besucher des Wellness Hof Hahn, bitten die Geschäftsführung herzlich, die Entscheidung zur Beendigung der Zusammenarbeit mit den Sauna-Gladiatoren zu überdenken und die beliebten Event-Wochenenden wieder ins Programm aufzunehmen.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Die Event-Wochenenden mit den Sauna-Gladiatoren sind für viele von uns ein absolutes Highlight im Kalender des Hof Hahn. Mit ihren kreativen Show-Aufgüssen, besonderen Wedeltechniken, Musik, Humor und herzlicher Energie schaffen sie eine einzigartige Atmosphäre, die weit über einen normalen Saunabesuch hinausgeht.</p><p>Gerade die Mischung aus den gewohnt ruhigen Wohlfühl-Angeboten des Hof Hahn und den besonderen Event-Wochenenden der Gladiatoren macht den Reiz für viele Stammgäste aus.</p><p>Viele Besucher kommen speziell für diese Termine in den Hof Hahn, dafür werden auch weite Anreisen in Kauf genommen, um dabei zu sein. Sie schätzen das Gemeinschaftsgefühl sowie die besondere Stimmung, die die Gladiatoren mitbringen. Eben dieses besondere Angebot unterscheidet den Hof Hahn von den Saunen in der Umgebung.</p><p>Mit unserer Unterschrift möchten wir zeigen, wie groß der Rückhalt und die Begeisterung für die Sauna-Gladiatoren unter den Gästen ist.</p>",
+    "started_by": "Julius Roth",
+    "category": "Kultur",
+    "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
+    "country": "DE",
+    "signatures": 84,
+    "goal": 150,
+    "start_date": "2026-12-21",
+    "lang": "de",
+    "campaign_id": "openpetition:die-sauna-gladiatoren-muessen-weiter-im-wellness-hof-hahn-aufgiessen",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Hahn",
+      "Sauna-Gladiatoren",
+      "Event-Wochenenden",
+      "Stammgäste",
+      "Besucher",
+      "Wellness",
+      "Geschäftsführung",
+      "Unterzeichnenden",
+      "Zusammenarbeit",
+      "Entscheidung"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "zum-umgang-des-abgewaehlten-senats-mit-dem-baeumeplus-gesetz-und-der-nachverdichtungsoffensive": {
+    "slug": "zum-umgang-des-abgewaehlten-senats-mit-dem-baeumeplus-gesetz-und-der-nachverdichtungsoffensive",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 84
+      }
+    ],
+    "title": "Zum Umgang des abgewählten Senats mit dem BäumePlus-Gesetz und der Nachverdichtungsoffensive",
+    "summary": "Resolution Stellungnahme des „Forums für nachhaltige Stadtentwicklung“ in Marzahn-Hellersdorf Zum Umgang des abgewählten Senats mit dem Berliner Klimaanpassungsgesetz (BäumePlus-Gesetz) und der Nachverdichtungsoffensive des Senats Im September 2026 haben wir - vor und nach der Wahl zum Abgeordnetenhaus – nach unserer Wahrnehmung erlebt, dass der am 20. September abgewählte Senat und landeseigene Wohnungsunternehmen (LWU) ohne ausreichende Rücksicht auf die örtlichen Verhältnisse und ohne angemes",
+    "image_url": "https://www.openpetition.de/images/petition/zum-umgang-des-abgewaehlten-senats-mit-dem-baeumeplus-gesetz-und-der-nachverdichtungsoffensive_1797604224_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/zum-umgang-des-abgewaehlten-senats-mit-dem-baeumeplus-gesetz-und-der-nachverdichtungsoffensive",
+    "description_full": "<!--marker--><p><b>Resolution</b></p><p><b>Stellungnahme des „Forums für nachhaltige Stadtentwicklung“ in Marzahn-Hellersdorf</b><br/><b>Zum Umgang des abgewählten Senats mit dem Berliner Klimaanpassungsgesetz (BäumePlus-Gesetz) und der Nachverdichtungsoffensive des Senats</b></p><p>Im September 2026 haben wir - vor und nach der Wahl zum Abgeordnetenhaus – nach unserer Wahrnehmung erlebt, dass der am 20. September abgewählte Senat und landeseigene Wohnungsunternehmen (LWU) ohne ausreichende Rücksicht auf die örtlichen Verhältnisse und ohne angemessene Kommunikation mit der Bevölkerung versucht haben, während der Übergangszeit bis zur Neubildung des Senats im Januar 2027 Fakten zu schaffen. Betroffen waren Straßen- und Wohnungsbauprojekte, die von Teilen der Bevölkerung abgelehnt werden.</p><p>Dazu sollten sofort mit Beginn der Baumfällsaison am 1. Oktober 2026 umfangreiche Baumfällungen und Abrissarbeiten durchgeführt werden. Beispiele hierfür sind:<br/></p><ul><li>Torstraße</li><li>Ollenhauerstraße</li><li>Ilse-Kiez</li><li>Sport- und Erholungszentrum (SEZ)</li><li>Tal-Center</li></ul><br/><p>Den Protesten der örtlichen Bevölkerung und dem entschlossenen Handeln einzelner Verantwortungsträger ist es zu verdanken, dass diese Maßnahmen zumindest bis Januar 2027 ausgesetzt wurden. Zugleich besteht die Sorge, dass abgewählte politische Strukturen und Entscheidungsträger in Verwaltungen und kommunalen Wohnungsunternehmen noch vor der Neubildung der zuständigen politischen Strukturen vollendete Tatsachen schaffen. Im Ilse-Kiez in Lichtenberg wurde die Abholzung in den letzten Tagen vollzogen, um Innenhöfe bebauen zu können. An der Torstraße in Mitte und der Ollenhauerstraße in Reinickendorf soll nach Auskünften von Sen.inMVKU Ute Bonde ab dem 4. Januar 2027 die Entnahme von Straßenbäumen erfolgen, um Straßen zu verbreitern.</p><p>Da endgültige Entscheidungen voraussichtlich erst nach der Neubildung des Senats und der Bezirksämter getroffen werden, fordern wir folgendes Vorgehen:</p><p><b>1. Sofortiges Fäll- und Abrissmoratorium</b><br/>Für umstrittene Bauvorhaben soll bis zur erneuten Prüfung ein Fäll- und Abrissmoratorium gelten.<br/><b>2. Bestehende Bäume und Grünflächen schützen und pflegen</b><br/>Das Berliner Klimaanpassungsgesetz (KAnGBln, BäumePlus-Gesetz) verpflichtet Berlin nach § 6 Abs. 1, bis zum 31. Dezember 2027 einen Bestand von 440.000 Straßenbäumen wiederherzustellen. Wir fordern, die dafür erforderlichen Maßnahmen nachvollziehbar zu planen und den vorhandenen Baumbestand zu schützen. Der Schutz und die Pflege sollen auch Parkanlagen, Innenhöfe, Schulhöfe sowie die Außenbereiche/Grünanlagen von Schulen, Kinder- und Senioreneinrichtungen umfassen. Vorhandene Bäume sollen erhalten und gepflegt, Bestände bei Bedarf ergänzt und geschädigte oder verlorene Bäume ersetzt werden.<br/><b>3. Nachverdichtung an die Klimaanpassung anpassen</b><br/>Vorhaben zur Nachverdichtung in bestehenden Quartieren sollen daraufhin überprüft werden, ob sie den Anforderungen der Klimaanpassung gerecht werden. Projekte, die dies nicht leisten, müssen angepasst werden. Das Sport- und Erholungszentrum (SEZ) und das Tal-Center sollen als wichtige soziale und technische Infrastruktur erhalten und saniert werden.</p><p><b>Daher fordern wir:</b> Keine neue Baugenehmigung, bevor die sozialen und klimatischen Auswirkungen auf das Umfeld geprüft und die unterschiedlichen Bedarfe der Bevölkerung berücksichtigt wurden – sowohl die der angestammten als auch die der neuen Bevölkerung, der jüngeren wie der älteren Menschen.</p><p><b>Keine Fällung gesunder, ausgewachsener Bäume, bevor nicht nachvollziehbar geprüft wurde, ob sie vermieden werden kann.</b></p><p><i>Wir bitten unsere Vertreterinnen und Vertreter im Abgeordnetenhaus und in den Bezirksverordnetenversammlungen, gemeinsam mit uns Widerstand gegen diese Politik zu organisieren und zu leisten, bis die neu gewählten Strukturen die Verantwortung übernommen haben.</i></p><p><b>Wir werden uns weiterhin mit eigenen, friedlichen Aktivitäten für den Schutz der Bäume einsetzen.</b></p><p><b>Der Senat</b> ist derzeit nur <b>geschäftsführend im Amt</b>. Vor diesem Hintergrund halten wir es für politisch nicht angemessen, dass <b>Senatorinnen und Senatoren</b> sowie die <b>Staatssekretärinnen und Staatssekretäre</b> ihrer <b>Verwaltungen</b> Entscheidungen mit weitreichenden Folgen vorantreiben. <b>Wir fordern sie auf, bis zur Bildung des neuen Senats auf solche Schritte zu verzichten</b>.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Als engagierte Bürgerinnen und Bürger im „Forum für nachhaltige Stadtentwicklung“ in Marzahn-Hellersdorf erleben wir in unserem direkten Wohnumfeld, wie rücksichtslose Nachverdichtung und die Missachtung des Stadtgrüns unsere Lebensqualität und Gesundheit bedrohen.</p><p>Dass der am 20. September 2026 abgewählte, nur noch geschäftsführende Senat sowie landeseigene Wohnungsunternehmen (LWU) in der Übergangszeit bis zur Regierungsneubildung im Januar 2027 dennoch unumkehrbare Fakten durch Abholzungen und Abrisse schaffen wollen, empfinden wir als zutiefst undemokratisch und widersprüchlich:<br/></p><ul><li><b>Verstoß gegen das Berliner Klimaanpassungsgesetz (BäumePlus-Gesetz):</b> Nach § 6 Abs. 1 KAnGBln ist das Land Berlin verpflichtet, bis Ende 2027 einen Bestand von 440.000 Straßenbäumen wiederherzustellen. Stattdessen sollen ab Anfang Januar 2027 Hunderte gesunde Bäume weichen – etwa über 30 Linden in der Torstraße (Mitte) und 116 Straßenbäume in der Ollenhauerstraße (Reinickendorf).</li><li><b>Warnung des eigenen Fachgremiums ignoriert:</b> Der vom Senat selbst berufene Wissenschaftliche Beirat Klimaanpassung hat in seinen Stellungnahmen vom 4. und 25. November 2026 ausdrücklich ein vorläufiges Moratorium für Baumfällungen gefordert, um die gesetzlichen Klimaanpassungsziele bei Bau- und Verkehrsprojekten nicht zu gefährden. Umweltsenatorin Ute Bonde lehnte diesen Stopp dennoch ab.</li><li><b>Fakten schaffen in den Kiezen:</b> Im Lichtenberger Ilse-Kiez begann die landeseigene HOWOGE Ende November 2026 mit Baumfällungen in begrünten Innenhöfen, bevor das Oberverwaltungsgericht Berlin-Brandenburg am 1. Dezember 2026 einen erneuten Rodungsstopp verhängte. Gleichzeitig treibt das Bezirksamt Marzahn-Hellersdorf das Bebauungsplanverfahren zum Abriss und Neubau am Tal-Center voran, obwohl viele Anwohnende erhebliche Bedenken wegen der hohen Verdichtung und des Verlusts sozialer Infrastruktur geäußert haben.</li></ul><br/><p>Wir fordern deshalb einen sofortigen Stopp aller Fäll- und Abrissarbeiten bis zur Neubildung des Senats, die konsequente Einhaltung des BäumePlus-Gesetzes sowie den Erhalt und die Sanierung wichtiger Quartierszentren wie dem Tal-Center und dem SEZ.</p><p><b>Quellen:</b></p><ol><li>Berliner Klimaanpassungsgesetz (KAnGBln), § 6 Abs. 1 (Verpflichtung auf 440.000 Straßenbäume bis 31.12.2027).</li><li>Wissenschaftlicher Beirat Klimaanpassung Berlin: Stellungnahmen an Senatorin Bonde vom 04.11.2026 und 25.11.2026 zum Erhalt bestehender Stadtbäume und zur Einhaltung der gesetzlichen Klimaanpassungsziele (abrufbar über das Portal der Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt, berlin.de).</li><li>rbb24 (05.11.2026): „Baumfällungen in Berlin: Klimabeirat fordert Stopp“ (Bericht über die Forderung nach einem Fällmoratorium und die Absage durch Senatorin Ute Bonde).</li><li>Tagesspiegel / Berliner Zeitung (09.12.2026): Berichte zu den Eilanträgen der NaturFreunde Berlin und der Bürgerinitiative „Lebendige Torstraße“ gegen die ab 4. Januar 2027 geplanten Baumfällungen in der Torstraße.</li><li>Tagesspiegel / rbb (01.–03.12.2026): Berichte über den Beginn der Baumfällungen durch die HOWOGE im Lichtenberger Ilse-Kiez und den anschließenden Rodungsstopp durch das Oberverwaltungsgericht Berlin-Brandenburg.</li><li>Bezirksamt Marzahn-Hellersdorf (Pressemitteilung vom 26.10.2026) &amp; Tagesspiegel (27.10.2026): Berichte zur umstrittenen Neugestaltung und den Abrissplänen am Tal-Center (Bebauungsplanverfahren 10-29-1).</li></ol><br/><p>Unterstützt wird diese Resolution vom Forum für eine nachhaltige Stadtentwicklung in Marzahn-Hellersdorf mit seinen sieben Initiativen (Fett) sowie von folgenden Initiativen und Zusammenschlüssen:<br/></p><ul><li><b>Initiative \"Alle der Kosmonauten 155-157\"</b></li><li>Anwohnerinitiative Klüssenrather Weg</li><li>Anwohnerinitiative Lea-Grundig-Straße</li><li><b>Initiative \"Marzahn Ost\" (ehem. Kleeblattpassage)</b></li><li><b>Bürgerbeirat \"Zukunft TAL-Center\"</b></li><li>Bürgerinitiative (BI) Plänterwald</li><li>Bürgerinitiative (BI) „Rettet das Amtswäldchen Köpenick!“</li><li>Bürgerinitiative (BI) „Rettet den Ilse-Kiez“</li><li>Elternschaft Heinz-Brandt-Schule</li><li><b>Initiative \"Für den Erhalt von Bowling Hellersdorf (FBR5)\"</b></li><li>Grüner Kiez Pankow</li><li><b>Initiative \"Helene-Weigel-Platz\"</b></li><li>Kulturhof Kolonie10 (Kulturhof Koloniestraße 10)</li><li>Mieterinitiative Joachimsthaler Carree</li><li><b>Initiative \"Schulneubau Auerbacher Ring\"</b></li><li><b>Initiative \"Schulneubau Bruno-Baum-Straße\"</b></li><li>Anwohnerinitiative (AI) Thälmannpark</li><li>SEZ für alle!</li><li>Verein für Lebensqualität an der Michelangelostraße</li></ul>",
+    "started_by": "Forums für nachhaltige Stadtentwicklung",
+    "category": "Umwelt",
+    "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
+    "country": "DE",
+    "signatures": 84,
+    "start_date": "2026-12-10",
+    "lang": "de",
+    "campaign_id": "openpetition:zum-umgang-des-abgewaehlten-senats-mit-dem-baeumeplus-gesetz-und-der-nachverdichtungsoffensive",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Senats",
+      "Bäume",
+      "BäumePlus-Gesetz",
+      "Bevölkerung",
+      "September",
+      "Januar",
+      "Senat",
+      "Klimaanpassungsgesetz",
+      "Wohnungsunternehmen",
+      "Abgewählte"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "sicherheit-an-der-tram-50-guyotstrasse-wir-fordern-einen-sicheren-fussgaengerueberweg": {
+    "slug": "sicherheit-an-der-tram-50-guyotstrasse-wir-fordern-einen-sicheren-fussgaengerueberweg",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 66
+      }
+    ],
+    "title": "Sicherheit an der Tram 50  Guyotstraße -wir fordern einen sicheren Fußgängerüberweg",
+    "summary": "Für mehr Sicherheit an der Tramhaltestelle Guyotstraße – wir fordern einen sicheren Fußgängerüberweg! Wir fordern die Einrichtung eines sicheren Fußgängerüberwegs an der Endhaltestelle Guyotstraße der Straßenbahnlinie 50 in Französisch Buchholz! An nahezu allen Haltestellen der Straßenbahnlinie 50 gibt es Möglichkeiten, die Straße sicher zu überqueren und zu den Haltestellen zu gelangen. Eine Ausnahme bildet ausgerechnet die Endhaltestelle Guyotstraße – sowohl in Richtung Ankunft als auch in Ric",
+    "image_url": "https://www.openpetition.de/images/petition/sicherheit-an-der-tram-50-guyotstrasse-wir-fordern-einen-sicheren-fussgaengerueberweg_1797607564_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/sicherheit-an-der-tram-50-guyotstrasse-wir-fordern-einen-sicheren-fussgaengerueberweg",
+    "description_full": "<!--marker--><p>Für mehr Sicherheit an der Tramhaltestelle Guyotstraße – wir fordern einen sicheren Fußgängerüberweg!</p><p><b>Wir fordern die Einrichtung eines sicheren Fußgängerüberwegs an der Endhaltestelle Guyotstraße der Straßenbahnlinie 50 in Französisch Buchholz!</b></p><p>An nahezu allen Haltestellen der Straßenbahnlinie 50 gibt es Möglichkeiten, die Straße sicher zu überqueren und zu den Haltestellen zu gelangen. Eine Ausnahme bildet ausgerechnet die Endhaltestelle Guyotstraße – sowohl in Richtung Ankunft als auch in Richtung Abfahrt fehlt hier ein sicherer Übergang für Fußgängerinnen und Fußgänger.</p><p>Das ist ein unhaltbarer Zustand!</p><p>Die Verkehrssituation vor der Haltestelle ist besonders gefährlich. Direkt vor dem Haltestellenbereich befindet sich eine Kurve, in der Autos häufig beschleunigen. Gleichzeitig herrscht dort ein hohes Verkehrsaufkommen: Neben PKWs und Bussen sind auch Roller, Fahrräder und regelmäßig LKWs unterwegs. Gelegentlich passieren sogar Pferdekutschen und landwirtschaftliche Fahrzeuge diesen Straßenabschnitt. Durch die Kurve und den dichten Baumbestand sind herannahende Fahrzeuge teilweise nur schwer oder sehr spät zu erkennen. Wer hier die Straße überqueren muss, setzt sich einem unnötigen Risiko aus.</p><p><b>Besonders gefährdet sind Kinder, ältere Menschen und Menschen mit eingeschränkter Mobilität.</b></p><p>Wir als Anwohnerinnen und Anwohner von Französisch Buchholz, als Nutzerinnen und Nutzer der Straßenbahnlinie 50 und als Menschen, denen die Sicherheit ihrer Mitmenschen am Herzen liegt, möchten diesen Zustand nicht länger hinnehmen.<br/>Wir möchten, dass:</p><ul><li>Kinder sicher zur Schule und wieder nach Hause kommen.</li><li>Ältere Menschen gefahrlos zu den Einkaufsmöglichkeiten gelangen.</li><li>Fahrgäste die Straßenbahnhaltestelle sicher erreichen und verlassen können.</li><li>Alle Menschen, unabhängig von Alter und Mobilität, den öffentlichen Nahverkehr ohne Angst nutzen können.</li></ul><br/><p><b>Unsere Forderung an die Stadt Berlin:</b><br/>Wir fordern die Prüfung und zeitnahe Einrichtung eines sicheren Fußgängerüberwegs an der Straßenbahnhaltestelle Guyotstraße. Mögliche Lösungen wären eine <b>Bedarfsampel oder ein Zebrastreifen</b> – entscheidend ist, dass Fußgängerinnen und Fußgänger die Straße dort endlich sicher überqueren können.</p><p>Es darf nicht sein, dass ausgerechnet an dieser Haltestelle eine sichere Querungsmöglichkeit fehlt!</p>\n<h3>Begründung</h3>\n<!--marker--><p><b>Scher zu Fuß unterwegs zu sein.</b></p><p>Wenn auch du möchtest, dass sich die Verkehrssituation an der Guyotstraße verbessert, dann unterstütze unsere Petition mit deiner Unterschrift. Gemeinsam können wir etwas bewegen und dafür sorgen, dass unsere Forderung bei den Verantwortlichen Gehör findet.</p><p><b>Jede Stimme zählt – für mehr Sicherheit in Französisch Buchholz!</b></p><p>Vielen Dank für eure Unterstützung!</p>",
+    "started_by": "Sabine Hausdorf",
+    "category": "Verkehr",
+    "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
+    "country": "DE",
+    "signatures": 66,
+    "goal": 250,
+    "start_date": "2026-12-18",
+    "lang": "de",
+    "campaign_id": "openpetition:sicherheit-an-der-tram-50-guyotstrasse-wir-fordern-einen-sicheren-fussgaengerueberweg",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Guyotstraße",
+      "Sicheren",
+      "Straßenbahnlinie",
+      "Sicherheit",
+      "Sicher",
+      "Endhaltestelle",
+      "Haltestellen",
+      "Französisch",
+      "Überqueren",
+      "Buchholz"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "gemeinsam-fuer-stadttauben-in-dueren": {
+    "slug": "gemeinsam-fuer-stadttauben-in-dueren",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 58
+      }
+    ],
+    "title": "Gemeinsam für Stadttauben in Düren",
+    "summary": "Liebe Dürener Bürgerinnen und Bürger, liebe Tierfreunde und alle Unterstützer aus Düren und Umgebung! Wir fordern die Stadt Düren auf, die Einrichtung von zwei offiziell genehmigten und betreuten Futterstellen für Stadttauben im Stadtgebiet zu prüfen und zu ermöglichen. Wenn die Futterstellen von Bevölkerung und Tauben gut angenommen werden, sollen langfristig an beiden Standorten zusätzlich betreute Taubenschläge mit kontrolliertem Eiertausch entstehen. Wir wünschen uns eine Erweiterung des bes",
+    "image_url": "https://www.openpetition.de/images/petition/gemeinsam-fuer-stadttauben-in-dueren_1797781305_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/gemeinsam-fuer-stadttauben-in-dueren",
+    "description_full": "<!--marker--><p><b>Liebe Dürener Bürgerinnen und Bürger, liebe Tierfreunde und alle Unterstützer aus Düren und Umgebung!</b></p><p>Wir fordern die Stadt Düren auf, die Einrichtung von zwei offiziell genehmigten und betreuten Futterstellen für Stadttauben im Stadtgebiet zu prüfen und zu ermöglichen.</p><p>Wenn die Futterstellen von Bevölkerung und Tauben gut angenommen werden, sollen langfristig an beiden Standorten zusätzlich betreute Taubenschläge mit kontrolliertem Eiertausch entstehen.</p><p>Wir wünschen uns eine Erweiterung des bestehenden tierschutzgerechten Stadttaubenmanagements in Düren.</p>\n<h3>Begründung</h3>\n<!--marker--><p>In Düren gibt es bereits einen betreuten Taubenschlag, der einen wichtigen Beitrag zum tierschutzgerechten Stadttaubenmanagement leistet.</p><p>Diese sinnvolle Maßnahme möchten wir weiter ausbauen, um auch in anderen Bereichen des Stadtgebiets eine nachhaltige Lösung zu schaffen.</p><p>Unser Ziel ist es, die Versorgung der Stadttauben zu verbessern, die unkontrollierte Nahrungssuche zu reduzieren und die Taubenpopulation langfristig und tierschutzgerecht zu regulieren.</p><p>Betreute Taubenschläge ermöglichen eine kontrollierte Versorgung und den Austausch der gelegten Eier gegen Attrappen. Dadurch kann die Fortpflanzung langfristig tierschutzgerecht reguliert werden.</p><p>Wir möchten eine nachhaltige Lösung schaffen, von der sowohl die Menschen als auch die Tiere profitieren.</p><p>Die konkreten Standorte stehen derzeit noch nicht fest. Diese sollen gemeinsam mit den zuständigen Stellen geprüft werden.</p><p>Für die Betreuung der geplanten Futterstellen und die langfristige Versorgung der Tauben stehen bereits engagierte freiwillige Helferinnen und Helfer zur Verfügung, die bereit sind, die anfallenden Aufgaben ehrenamtlich zu übernehmen.</p><p>Damit ist eine wichtige Grundlage für eine zuverlässige, regelmäßige und verantwortungsvolle Betreuung bereits vorhanden.</p>",
+    "started_by": "Stadttauben Kreis Düren",
+    "category": "Tierschutz",
+    "category_url": "https://www.openpetition.de/petitionen?category=45#petitionen",
+    "country": "DE",
+    "signatures": 58,
+    "start_date": "2026-12-20",
+    "lang": "de",
+    "campaign_id": "openpetition:gemeinsam-fuer-stadttauben-in-dueren",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Düren",
+      "Futterstellen",
+      "Langfristig",
+      "Stadttauben",
+      "Taubenschläge",
+      "Ermöglichen",
+      "Versorgung",
+      "Betreuten",
+      "Betreute",
+      "Tauben"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "kein-mega-stall-fuer-21-000-legehennen-in-bergham-gemeinde-fraunberg": {
+    "slug": "kein-mega-stall-fuer-21-000-legehennen-in-bergham-gemeinde-fraunberg",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 46
+      }
+    ],
+    "title": "Kein Mega-Stall für 21.000 Legehennen in Bergham (Gemeinde Fraunberg)!",
+    "summary": "🚨 STOPPT DEN MEGA-STALL IN BERGHAM! 🚨 In Bergham (Gemeinde Fraunberg) soll ein 147 Meter langer Stall für 21.000 Legehennen gebaut werden – nur ca. 200 Meter von unseren Wohnhäusern entfernt! 🐔🏭 Das bedeutet für unsere Heimat: ❌ Extreme Geruchs- & Schadstoffbelastung (zusätzlich zu Biogasanlage & Rinderställen) ❌ Dauerlärm & gefährlicher Schwerlastverkehr auf unseren engen Dorfstraßen (Gefahr für Kinder, Radfahrer & Pilger auf dem Marienweg) ❌ Zerstörung unseres Orts- und Landschaftsbilds durch",
+    "image_url": "https://www.openpetition.de/images/petition/kein-mega-stall-fuer-21-000-legehennen-in-bergham-gemeinde-fraunberg_1797755380_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/kein-mega-stall-fuer-21-000-legehennen-in-bergham-gemeinde-fraunberg",
+    "description_full": "<!--marker--><p>🚨 <b>STOPPT DEN MEGA-STALL IN BERGHAM!</b> 🚨</p><p>In Bergham (Gemeinde Fraunberg) soll ein 147 Meter langer Stall für <b>21.000 Legehennen</b> gebaut werden – nur ca. <b>200 Meter</b> von unseren Wohnhäusern entfernt! 🐔🏭</p><p>Das bedeutet für unsere Heimat:</p><p>❌ <b>Extreme Geruchs- &amp; Schadstoffbelastung</b> (zusätzlich zu Biogasanlage &amp; Rinderställen)<br/>❌ <b>Dauerlärm &amp; gefährlicher Schwerlastverkehr</b> auf unseren engen Dorfstraßen (Gefahr für Kinder, Radfahrer &amp; Pilger auf dem Marienweg)<br/>❌ <b>Zerstörung unseres Orts- und Landschaftsbilds</b> durch massive Flächenversiegelung<br/>Der Gemeinderat hat bereits zugestimmt – jetzt liegt es am Landratsamt Erding! Wir wehren uns und brauchen <b>DEINE Unterstützung</b>! ✍️<br/>👉 <b>Hier unterschreiben &amp; teilen:</b> Bitte leitet diese Nachricht an Freunde, Nachbarn und Familie weiter! Gemeinsam für Bergham und Maria Thalheim! 🙏💚</p>\n<h3>Begründung</h3>\n<!--marker--><p><b>Worum es geht: </b>In Bergham (Gemarkung Maria Thalheim) soll ein 147 Meter langer Legehennenstall für <b>21.000 Tiere</b> entstehen – nur <b>200 bis 250 Meter</b> von den ersten Wohnhäusern entfernt. Obwohl der Gemeinderat Fraunberg am 14.12.2026 sein Einvernehmen erteilt hat, fordern wir das Landratsamt Erding auf, die Baugenehmigung zu versagen!</p><p><b>Unsere Hauptgründe:</b></p><p>1. Geruchs- und Schadstoffimmissionen sowie unzulässige Gesamtbelastung (TA Luft)<br/>Bei einer Bestandsgröße von 21.000 Legehennen ist mit erheblichen Ammoniak-, Staub- und Geruchsemissionen (einschließlich Auslaufhaltung, Kotbandtrocknung sowie Mistlagerung und - Ausbringung) zu rechnen. Aufgrund des extrem geringen Abstands von nur ca. 200 bis 250 Metern zur nächsten Wohnbebauung von Bergham und der vorherrschenden Windrichtungen befürchten wir eine unzumutbare Beeinträchtigung unserer Wohn- und Lebensqualität sowie gesundheitliche Belastungen durch Bioaerosole und Feinstaub.</p><p>Besonders weisen wir darauf hin, dass nach den Vorgaben der TA Luft (Anhang 7) für Dorfgebiete oder Mischgewebe ein Immissionswert von maximal 10 % der Jahresstunden an Geruchshäufigkeit (Gesamtbelastung) nicht überschritten werden darf. Durch die 21.000 Legehennen in nur 200 bis 250 Metern Entfernung, fordern wir daher eine umfassendes, unabhängiges Geruchs- und Immisionsschutzgutachten (einschließlich Bioaerosol-Prüfung) unter</p><p>2. Lärmbelastung und Verkehrsaufkommen (TA Lärm)<br/>Der Betrieb einer Anlage dieser Größenordnung in nur ca. 200 bis 250 Metern Abstand zur Wohnbebauung verursacht dauerhaften Lärm durch Lüftungsanlagen, Fütterungstechnik sowie den regelmäßigen An- und Abfahrtsverkehr (Futterlieferungen, Eierabholung, Tiertransporte, Mistabfuhr) – auch in den empfindlichen Nacht- und frühen Morgenstunden. Die bestehenden Zufahrtsstraßen und die dörfliche Infrastruktur von Bergham sind für den damit verbundenen Schwerlastverkehr nicht ausgelegt, was zusätzlich zu erheblichen Sicherheitsrisiken für Anwohner, Kinder, Radfahrer und Pilger des Marienwegs führt.</p><p>3. Dimension des Bauwerks und Einfügen in das Orts- und Landschaftsbild<br/>Ein Stallgebäude mit einer Länge von rund 147 Metern in unmittelbarer Sichtweite (ca. 200-250 Meter) zu den Wohnhäusern sprengt den Maßstab der gewachsenen, kleinbäuerlichen Struktur unserer Ortschaft. Das Vorhaben führt zu einer massiven Versiegelung und Beeinträchtigung des Landschaftsbildes rund um Bergham und Maria Thalheim.</p><p>4. Wasserwirtschaft und Brandschutz<br/>Wir bitten um genaue Prüfung, wie die Löschwasserversorgung im Brandfall für ein Gebäude dieser Dimension am Standort Bergham sichergestellt wird und wie verhindert wird, dass Nährstoffeinträge aus Auslaufflächen bei Starkregen in umliegende Gewässer oder das Grundwasser gelangen.</p><p><b>Wir beantragen, die geplante Baugenehmigung nicht zu erteilen!</b></p>",
+    "started_by": "Manfred Brunner",
+    "category": "Bürgerrechte",
+    "category_url": "https://www.openpetition.de/petitionen?category=58#petitionen",
+    "country": "DE",
+    "signatures": 46,
+    "goal": 200,
+    "start_date": "2026-12-20",
+    "lang": "de",
+    "campaign_id": "openpetition:kein-mega-stall-fuer-21-000-legehennen-in-bergham-gemeinde-fraunberg",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Bergham",
+      "Meter",
+      "Legehennen",
+      "Wohnhäusern",
+      "Fraunberg",
+      "Geruchs",
+      "Unseren",
+      "Metern",
+      "Schwerlastverkehr",
+      "Mega-Stall"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "mehr-sicherheit-auf-dem-schulweg-geschwindigkeitsanzeigen-und-zebrastreifen-an-der-peigertinger-str": {
+    "slug": "mehr-sicherheit-auf-dem-schulweg-geschwindigkeitsanzeigen-und-zebrastreifen-an-der-peigertinger-str",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 18
+      }
+    ],
+    "title": "Mehr Sicherheit auf dem Schulweg: Geschwindigkeitsanzeigen und Zebrastreifen an der Peigertinger Str",
+    "summary": "Wir bitten die Gemeinde Fürstenstein (Erster Bürgermeister und Gemeinderat) und das Landratsamt Passau (Straßenverkehrsbehörde), folgende Maßnahmen an der Kreisstraße PA 25 (Peigertinger Straße) zu prüfen und umzusetzen: 1. Eine Geschwindigkeitsanzeigeanlage zwischen dem Parkplatz des Norma-Markts und XXXLutz, die beide Fahrtrichtungen erfasst. 2. Eine Geschwindigkeitsanzeigeanlage am Ortseingang Peigertinger Straße (ortseinwärts). 3. Einen Fußgängerüberweg (Zebrastreifen, Zeichen 293 StVO) an d",
+    "image_url": "https://www.openpetition.de/images/petition/mehr-sicherheit-auf-dem-schulweg-geschwindigkeitsanzeigen-und-zebrastreifen-an-der-peigertinger-str_1797781295_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/mehr-sicherheit-auf-dem-schulweg-geschwindigkeitsanzeigen-und-zebrastreifen-an-der-peigertinger-str",
+    "description_full": "<!--marker--><p>Wir bitten die Gemeinde Fürstenstein (Erster Bürgermeister und Gemeinderat) und das Landratsamt Passau (Straßenverkehrsbehörde), folgende Maßnahmen an der Kreisstraße PA 25 (Peigertinger Straße) zu prüfen und umzusetzen:</p><ol><li>Eine Geschwindigkeitsanzeigeanlage zwischen dem Parkplatz des Norma-Markts und XXXLutz, die beide Fahrtrichtungen erfasst.</li><li>Eine Geschwindigkeitsanzeigeanlage am Ortseingang Peigertinger Straße (ortseinwärts).</li><li>Einen Fußgängerüberweg (Zebrastreifen, Zeichen 293 StVO) an der Einfahrt zum Baugebiet Sonnenfeld, nahe der Einmündung der Einzenberger Straße. Falls dort nach den geltenden Vorschriften kein Fußgängerüberweg möglich ist, bitten wir um eine gleichwertig sichere Querungshilfe, zum Beispiel eine Mittelinsel oder eine Fußgängerampel.</li></ol>\n<h3>Begründung</h3>\n<!--marker--><p>Auf der PA 25 gilt zwischen dem Ortseingang und dem Kreisverkehr an der Staatsstraße 2127 eine zulässige Höchstgeschwindigkeit von 50 km/h. Wir Anwohnerinnen und Anwohner beobachten seit vielen Jahren, dass diese Geschwindigkeit dort regelmäßig und teils erheblich überschritten wird, von Pkw ebenso wie von Lkw. Es geht dabei nach unserem Eindruck nicht um geringfügige Überschreitungen von wenigen km/h. Häufig erleben wir Geschwindigkeiten, die wir auf 65 bis 80 km/h schätzen.</p><p>Inzwischen ist das Neubaugebiet Sonnenfeld entstanden. Dort wohnen viele Familien mit Kindern direkt an der PA 25. Der einzige Weg von dort zur Grundschule Fürstenstein und zum Kindergarten führt an dieser Straße entlang. Das Verkehrsaufkommen ist hoch, die Straße ist trotz Gehweg an mehreren Stellen eng, und es wird zu schnell gefahren. Darin sehen wir eine erhebliche Gefahr, besonders für Kinder.</p><p>Geschwindigkeitsanzeigen machen Autofahrer direkt auf ihr Tempo aufmerksam. Ein Zebrastreifen ermöglicht Kindern ein sicheres Überqueren der Straße. Unser Ziel ist, dass die zulässige Höchstgeschwindigkeit besser eingehalten wird und Kinder sicher zur Schule und in den Kindergarten kommen.</p>",
+    "started_by": "Simon Duschl",
+    "category": "Verkehr",
+    "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
+    "country": "DE",
+    "signatures": 18,
+    "goal": 200,
+    "start_date": "2026-12-20",
+    "lang": "de",
+    "campaign_id": "openpetition:mehr-sicherheit-auf-dem-schulweg-geschwindigkeitsanzeigen-und-zebrastreifen-an-der-peigertinger-str",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Straße",
+      "Peigertinger",
+      "Zebrastreifen",
+      "Fußgängerüberweg",
+      "Fürstenstein",
+      "Ortseingang",
+      "Bitten",
+      "Geschwindigkeitsanzeigen",
+      "Straßenverkehrsbehörde",
+      "Höchstgeschwindigkeit"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "keine-tempo-30-zone-an-der-hauptstrasse-in-handeloh": {
+    "slug": "keine-tempo-30-zone-an-der-hauptstrasse-in-handeloh",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 17
+      }
+    ],
+    "title": "Keine Tempo 30 Zone an der Hauptstraße in Handeloh",
+    "summary": "Wir möchten keine weiter Geschwindigkeitsreduzierung und Überregulierung des Verkehrs. Es ist kein Unfallschwerpunkt und es muss auch kein dramatisches Szenario geschaffen werden.",
+    "image_url": "https://www.openpetition.de/images/petition/keine-tempo-30-zone-an-der-hauptstrasse-in-handeloh_1797669118_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/keine-tempo-30-zone-an-der-hauptstrasse-in-handeloh",
+    "description_full": "<!--marker--><p>Wir möchten keine weiter Geschwindigkeitsreduzierung und Überregulierung des Verkehrs. Es ist kein Unfallschwerpunkt und es muss auch kein dramatisches Szenario geschaffen werden.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Um einen guten Verkehrsfluss für die Anwohner und Pendler weiterhin sicherzustellen </p>",
+    "started_by": "Stefan Boger",
+    "category": "Verkehr",
+    "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
+    "country": "DE",
+    "signatures": 17,
+    "start_date": "2026-12-19",
+    "lang": "de",
+    "campaign_id": "openpetition:keine-tempo-30-zone-an-der-hauptstrasse-in-handeloh",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Unfallschwerpunkt",
+      "Überregulierung",
+      "Dramatisches",
+      "Geschaffen",
+      "Szenario",
+      "Verkehrs",
+      "Möchten",
+      "Sicherzustellen",
+      "Verkehrsfluss",
+      "Hauptstraße"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "tierschutz-in-nrw-wirksam-durchsetzen": {
+    "slug": "tierschutz-in-nrw-wirksam-durchsetzen",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 11
+      }
+    ],
+    "title": "Tierschutz in NRW wirksam durchsetzen",
+    "summary": "Ergänzend zur am 20.12.2026 eingereichten Petition erfolgt diese Unterschriftensammlung. Tierschutz in NRW wirksam durchsetzen durch Wiedereinführung des Verbandsklagerechts und Ausbau der spezialisierten Strafverfolgung Petitum Der Landtag Nordrhein-Westfalen möge in der kommenden Wahlperiode beschließen: 1. Das Verbandsklagerecht und die Mitwirkungsrechte für anerkannte Tierschutzvereine werden nach dem Vorbild des Tierschutzverbandsklagegesetzes (TierschutzVMG NRW) von 2013 wieder eingeführt,",
+    "image_url": "https://www.openpetition.de/images/petition/tierschutz-in-nrw-wirksam-durchsetzen-durch-wiedereinfuehrung-des-verbandsklagerechts-und-ausbau_1797765055_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/tierschutz-in-nrw-wirksam-durchsetzen",
+    "description_full": "<!--marker--><p>Ergänzend zur am 20.12.2026 eingereichten Petition erfolgt diese Unterschriftensammlung.</p><p>Tierschutz in NRW wirksam durchsetzen durch Wiedereinführung des Verbandsklagerechts und Ausbau der spezialisierten Strafverfolgung</p><p><b>Petitum</b></p><p>Der Landtag Nordrhein-Westfalen möge in der kommenden Wahlperiode beschließen:</p><ol><li>Das Verbandsklagerecht und die Mitwirkungsrechte für anerkannte Tierschutzvereine werden nach dem Vorbild des Tierschutzverbandsklagegesetzes (TierschutzVMG NRW) von 2013 wieder eingeführt, bevorzugt unbefristet oder mit einer Evaluationsklausel statt einer Verfallsfrist.</li><li>Die Zentralstelle für die Verfolgung der Umweltkriminalität (ZeUK NRW) bei der Staatsanwaltschaft Dortmund wird personell so ausgebaut, dass sie herausgehobene Tierschutzstrafverfahren nach § 17 TierSchG landesweit dauerhaft bearbeiten kann. Zusätzlich werden bei den übrigen Staatsanwaltschaften des Landes Schwerpunktdezernate für Tierschutzstrafsachen eingerichtet oder gestärkt.</li></ol><br/><p><b>Begründung</b></p><p>Der Tierschutz ist Staatsziel (Art. 20a GG) und in Art. 29a der Landesverfassung verankert. Staatsziele wirken nur, wenn sie im Vollzug durchgesetzt werden. Dabei gibt es zwei Lücken.</p><p><b><i>1. Gerichtliche Kontrolle behördlicher Entscheidungen</i></b><br/>Tiere können ihre Belange nicht selbst vor Gericht bringen. Betroffene Tierhalter oder Betriebe können behördliche Entscheidungen gerichtlich überprüfen lassen. Für Entscheidungen, die zu wenig Tierschutz enthalten, etwa eine rechtswidrige Genehmigung oder ein Untätigbleiben der Behörde, fehlt eine klageberechtigte Stelle.</p><p>NRW hat diese Lücke 2013 als erstes Flächenland geschlossen (Bremen als erstes Bundesland 2007). Das Gesetz (GV. NRW. 2013 S. 416) trat am 6. Juli 2013 in Kraft und lief mit Ablauf des 31. Dezember 2018 aus. Der Landtag beschloss am 12. Dezember 2018, es nicht zu verlängern. (gekürzt)...</p><p>Das Verbandsklagerecht ist in anderen Ländern längst etabliert. Anerkannte Tierschutzvereine können heute in acht Bundesländern nach Landesrecht klagen (Bremen seit 2007, Hamburg und Saarland seit 2013, Rheinland-Pfalz und Schleswig-Holstein seit 2014, Baden-Württemberg seit 2015, Niedersachsen seit 2017, Berlin seit 2020).</p><p>Die Länder haben dabei unterschiedliche Modelle gewählt: Bremen, Hamburg und Niedersachsen sehen nur die nachträgliche Feststellungsklage vor. Berlin, das Saarland, Baden-Württemberg, Rheinland-Pfalz und Schleswig-Holstein lassen zusätzlich Anfechtungs- und Verpflichtungsklagen zu, bei Tierversuchen aber nur die Feststellungsklage.</p><p>Auf Bundesebene gibt es kein Verbandsklagerecht; die Ausgestaltung liegt allein bei den Ländern. NRW kann daher ein Modell wählen, das den Tierschutz stärkt und den Verwaltungsaufwand der Behörden begrenzt.</p><p><b><i>2. Strafverfolgung bei Tierquälerei</i></b><br/>Mit der ZeUK NRW bei der Staatsanwaltschaft Dortmund hat das Land seit dem 2. November 2023 eine landesweit zuständige Stelle geschaffen, der Tierschutzstrafverfahren <b>– sowohl im Heimtier- als auch im Nutztierbereich –</b> angegliedert sind. Das ist ein wichtiger Schritt.</p><p>Die ZeUK ist jedoch nur für herausgehobene Verfahren zuständig. Die große Mehrzahl der Tierschutzstrafverfahren bleibt bei den örtlichen Staatsanwaltschaften. Dort braucht es Fachwissen im Zusammenspiel von Straf-, Veterinär- und Verwaltungsrecht, damit Verfahren sachgerecht geführt werden.</p><p>Wissenschaftliche Untersuchungen deuten auf Defizite hin: In einer Auswertung von 150 Strafverfahren zu § 17 TierSchG bei landwirtschaftlichen Nutztieren wurden rund 70 Prozent eingestellt. Es kam zu elf Verurteilungen, zehn davon zu Geldstrafen (Hoven/Hahn, Universität Leipzig). Eine Studie des Thünen-Instituts (Working Paper 41, 2015), für die Amtstierärzte und Staatsanwälte unter anderem aus NRW befragt wurden, nennt als Grund für häufige Einstellungen unter anderem fehlende Expertise bei Staatsanwaltschaften und Gerichten. Eine Konzentration der Verfahren bei Schwerpunkt-Staatsanwaltschaften und -Richtern wurde dort als hilfreich angesehen. Beide Untersuchungen betreffen nicht allein NRW und fokussieren sich auf Nutztiere; vergleichbare Vollzugs- und Einstellungsprobleme zeigen sich in der Praxis jedoch ebenso bei schweren Misshandlungen von Heimtieren. Belastbare landesweite Zahlen zu Einstellungen und Verurteilungen nach § 17 TierSchG sind mir nicht bekannt. Ich bitte die Landesregierung, sie vorzulegen. (gekürzt)...</p><p>Die Petition verbindet beide Ansätze. Also die zentrale Bearbeitung der herausgehobenen Fälle und Fachdezernate vor Ort für die übrigen.</p><p>Die Petition fordert daher keine neue Behörde, sondern den Ausbau der vorhandenen Struktur, nämlich eine gestärkte ZeUK für die schweren, landesweit relevanten Fälle und spezialisierte Ansprechstellen vor Ort.</p><p>Ich bitte den Landtag, beide Anliegen in der kommenden Wahlperiode aufzugreifen.</p><p>Weiterhin bitte ich den Landtag, die Landesregierung um eine Stellungnahme zu den Erfahrungen mit dem TierschutzVMG NRW, zur Auslastung der ZeUK im Bereich Tierschutz sowie zu Anzahl, Einstellungsquote und Ausgang der Verfahren nach § 17 TierSchG in NRW zu bitten.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Erschütternde Fälle schwerer Tierquälerei – ob an wehrlosen Haustieren im privaten Umfeld oder an Nutztieren hinter verschlossenen Stall- und Schlachthoftüren – häufen sich. Tiere können nicht selbst klagen und brauchen endlich eine wirksame Stimme vor Gericht.</p><p>Verwaltungsrechtliche Kontrolle und spezialisierte Strafverfolgung ergänzen sich: Das Verbandsklagerecht schafft Rechtsschutz dort, wo Behörden entscheiden oder untätig bleiben, die spezialisierte Strafverfolgung dort, wo Tiere bereits Schaden genommen haben. Beides trägt dazu bei, dem Verfassungsauftrag zum Schutz der Tiere in NRW wirksam Geltung zu verschaffen.</p>",
+    "started_by": "Silke Ferling",
+    "category": "Tierschutz",
+    "category_url": "https://www.openpetition.de/petitionen?category=45#petitionen",
+    "country": "DE",
+    "signatures": 11,
+    "start_date": "2026-12-20",
+    "lang": "de",
+    "campaign_id": "openpetition:tierschutz-in-nrw-wirksam-durchsetzen",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Tierschutz",
+      "Verbandsklagerecht",
+      "Strafverfolgung",
+      "Landtag",
+      "ZeUK",
+      "Verfahren",
+      "TierSchG",
+      "Wirksam",
+      "Tiere",
+      "Tierschutzstrafverfahren"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "gemeinsam-fuer-den-erhalt-der-stadtteilbuecherei-friedrichsgabe-2": {
+    "slug": "gemeinsam-fuer-den-erhalt-der-stadtteilbuecherei-friedrichsgabe-2",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 9
+      }
+    ],
+    "title": "Gemeinsam für den Erhalt der Stadtteilbücherei Friedrichsgabe",
+    "summary": "An die Oberbürgermeisterin, die Stadtvertretung, den Kulturausschuss und die Büchereileitungen in Norderstedt und Friedrichsgabe Unser Anliegen Wir setzen uns für den langfristigen Erhalt und die Weiterentwicklung der Stadtteilbücherei Friedrichsgabe ein. Die Bücherei wird von Menschen unterschiedlicher Altersgruppen aktiv genutzt. Kinder, Jugendliche, Familien, Erwachsene sowie Seniorinnen und Senioren wünschen sich, dass dieser wertvolle Ort auch in Zukunft erhalten bleibt. Warum uns die Büche",
+    "image_url": "https://www.openpetition.de/images/petition/gemeinsam-fuer-den-erhalt-der-stadtteilbuecherei-friedrichsgabe-2_1797768432_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/gemeinsam-fuer-den-erhalt-der-stadtteilbuecherei-friedrichsgabe-2",
+    "description_full": "<!--marker--><p><b><i>An die Oberbürgermeisterin, die Stadtvertretung, </i></b><br/><b><i>den Kulturausschuss </i></b><br/><b><i>und die Büchereileitungen in Norderstedt und Friedrichsgabe</i></b></p><p><b>Unser Anliegen</b></p><p>Wir setzen uns für den langfristigen Erhalt und die Weiterentwicklung der Stadtteilbücherei Friedrichsgabe ein.</p><p>Die Bücherei wird von Menschen unterschiedlicher Altersgruppen aktiv genutzt. Kinder, Jugendliche, Familien, Erwachsene sowie Seniorinnen und Senioren wünschen sich, dass dieser wertvolle Ort auch in Zukunft erhalten bleibt.</p><p><b>Warum uns die Bücherei am Herzen liegt</b></p><p>Friedrichsgabe ist ein lebendiger Stadtteil, in dem viele Familien und verschiedene Generationen zusammenleben. Unsere Bücherei leistet einen wichtigen Beitrag zu:<br/></p><ul><li>Frühkindlicher Bildung und Sprachförderung</li><li>Leseförderung und Unterstützung von Kitas und Schulen</li><li>Chancengleichheit und gesellschaftlicher Teilhabe</li><li>Generationenübergreifender Begegnung und sozialem Zusammenhalt</li><li>Wohnortnaher und leicht zugänglicher Bildung und Kultur</li></ul><br/><p><b>Gemeinsam die Zukunft gestalten</b></p><p>Wir sehen großes Potenzial, die Bücherei als generationenübergreifenden Bildungs-, Kultur- und Begegnungsort weiterzuentwickeln und durch Kooperationen und bürgerschaftliches Engagement noch stärker im Stadtteilleben zu verankern.</p><p>Gerne möchten wir uns aktiv an dieser Entwicklung beteiligen.</p><p><b><i>Unterstützen Sie mit Ihrer Unterschrift den Erhalt unserer Bücherei </i></b><br/><i>– für alle Generationen, für unsere Gemeinschaft und für ein lebenswertes Friedrichsgabe!</i></p>\n<h3>Begründung</h3>\n<!--marker--><p>Mit dieser Petition möchten wir frühzeitig ein Zeichen für den langfristigen Erhalt der Stadtteilbücherei Friedrichsgabe setzen. Gerade in Zeiten, in denen kommunale Angebote und Prioritäten neu bewertet werden, ist es uns wichtig, sichtbar zu machen, wie sehr unsere Bücherei gebraucht, genutzt und von Menschen aller Generationen geschätzt wird.</p>",
+    "started_by": "Bücherei Friedrichsgabe erhalten",
+    "category": "Bildung",
+    "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
+    "country": "DE",
+    "signatures": 9,
+    "start_date": "2026-12-20",
+    "lang": "de",
+    "campaign_id": "openpetition:gemeinsam-fuer-den-erhalt-der-stadtteilbuecherei-friedrichsgabe-2",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Friedrichsgabe",
+      "Bücherei",
+      "Erhalt",
+      "Stadtteilbücherei",
+      "Langfristigen",
+      "Generationen",
+      "Familien",
+      "Genutzt",
+      "Zukunft",
+      "Setzen"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "abschaffung-der-5-euro-bagatellgrenze-der-fahrtkosten-fuer-gefoerderten-weiterbildung-und-umschulung": {
+    "slug": "abschaffung-der-5-euro-bagatellgrenze-der-fahrtkosten-fuer-gefoerderten-weiterbildung-und-umschulung",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 7
+      }
+    ],
+    "title": "Abschaffung der 5-Euro-Bagatellgrenze der Fahrtkosten für geförderten Weiterbildung und Umschulung!",
+    "summary": "Wir fordern die vollständige Abschaffung der 5-Euro-Bagatellgrenze bei der Übernahme notwendiger Fahrtkosten im Rahmen geförderter Weiterbildungen und Umschulungen durch die Bundesagentur für Arbeit. Tatsächliche Preiserhöhungen öffentlicher Verkehrsmittel müssen unabhängig von ihrer Höhe auch während bereits laufender Maßnahmen berücksichtigt und übernommen werden. Teilnehmende dürfen nicht deshalb auf zusätzlichen Fahrtkosten sitzen bleiben, weil ihre Weiterbildung oder Umschulung bereits vor",
+    "image_url": "https://www.openpetition.de/images/petition/abschaffung-der-5-euro-bagatellgrenze-der-fahrtkosten-fuer-gefoerderten-weiterbildung-und-umschulung_1797596389_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/abschaffung-der-5-euro-bagatellgrenze-der-fahrtkosten-fuer-gefoerderten-weiterbildung-und-umschulung",
+    "description_full": "<!--marker--><p>Wir fordern die vollständige Abschaffung der 5-Euro-Bagatellgrenze bei der Übernahme notwendiger Fahrtkosten im Rahmen geförderter Weiterbildungen und Umschulungen durch die Bundesagentur für Arbeit.</p><p>Tatsächliche Preiserhöhungen öffentlicher Verkehrsmittel müssen unabhängig von ihrer Höhe auch während bereits laufender Maßnahmen berücksichtigt und übernommen werden.<br/>Teilnehmende dürfen nicht deshalb auf zusätzlichen Fahrtkosten sitzen bleiben, weil ihre Weiterbildung oder Umschulung bereits vor einer Preiserhöhung begonnen hat.</p><p>Wir fordern eine einheitliche und faire Regelung, die sicherstellt, dass jede tatsächliche Preiserhöhung notwendiger Fahrtkosten während der gesamten Dauer einer geförderten Maßnahme berücksichtigt und übernommen wird – unabhängig von ihrer Höhe und vom Zeitpunkt des Maßnahmebeginns.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Eine geförderte Weiterbildung oder Umschulung soll Menschen eine berufliche Perspektive ermöglichen und ihnen den Weg zurück in den Arbeitsmarkt erleichtern. Viele Teilnehmende leben während dieser Zeit von begrenzten finanziellen Mitteln und sind auf öffentliche Verkehrsmittel angewiesen.</p><p>Zum 01.01.2027 steigt der Preis des Deutschlandtickets um 3,80 Euro monatlich. Da Preiserhöhungen bis 5 Euro grundsätzlich als geringfügig eingestuft werden, müssen Betroffene diese Mehrkosten selbst tragen.</p><p>Besonders ungerecht ist, dass Menschen, die ihre Weiterbildung oder Umschulung bereits begonnen haben, dadurch benachteiligt werden können. Wer eine Maßnahme erst zu einem späteren Zeitpunkt beginnt, kann hingegen von einer vollständigen Übernahme des dann geltenden Ticketpreises profitieren.</p><p>Für einen gemeinsamen Haushalt, in dem zwei Personen gleichzeitig eine geförderte Umschulung absolvieren, bedeutet das 7,60 Euro zusätzliche Kosten monatlich und 91,20 Euro im Jahr.</p><p>Es geht nicht um Luxus, sondern um notwendige Mobilität, um eine berufliche Zukunft aufzubauen. Menschen dürfen nicht dafür finanziell bestraft werden, dass sie sich weiterbilden und ihre beruflichen Chancen verbessern möchten.</p><p>Deshalb fordern wir die vollständige Abschaffung dieser Bagatellgrenze und eine faire Gleichbehandlung aller Teilnehmenden unabhängig davon, wann ihre geförderte Maßnahme begonnen hat.</p>",
+    "started_by": "Jenifer Wittchin",
+    "category": "Bildung",
+    "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
+    "country": "DE",
+    "signatures": 7,
+    "start_date": "2026-12-18",
+    "lang": "de",
+    "campaign_id": "openpetition:abschaffung-der-5-euro-bagatellgrenze-der-fahrtkosten-fuer-gefoerderten-weiterbildung-und-umschulung",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Fahrtkosten",
+      "Umschulung",
+      "Weiterbildung",
+      "Abschaffung",
+      "Unabhängig",
+      "Während",
+      "Euro",
+      "Euro-Bagatellgrenze",
+      "Preiserhöhungen",
+      "Berücksichtigt"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "fuer-lebendige-stadtteile-freiwillige-sonntagsoeffnung-fuer-inhabergefuehrte-laeden-in-nrw": {
+    "slug": "fuer-lebendige-stadtteile-freiwillige-sonntagsoeffnung-fuer-inhabergefuehrte-laeden-in-nrw",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 7
+      }
+    ],
+    "title": "Für lebendige Stadtteile: Freiwillige Sonntagsöffnung für inhabergeführte Läden in NRW",
+    "summary": "​Die Forderung: Wir fordern den Landtag NRW auf, das Ladenöffnungsgesetz (LÖG NRW) zeitgemäß anzupassen und eine freiwillige Sonntagsöffnung für inhabergeführte Einzelhandelsgeschäfte (bei denen die Inhaber selbst im Laden stehen) sowie eine saisonale Regelung für Ausflugslagen – angelehnt an die Bäderregelung in Schleswig-Holstein – zu ermöglichen.",
+    "image_url": "https://www.openpetition.de/images/petition/fuer-lebendige-stadtteile-freiwillige-sonntagsoeffnung-fuer-inhabergefuehrte-laeden-in-nrw_1797788037_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/fuer-lebendige-stadtteile-freiwillige-sonntagsoeffnung-fuer-inhabergefuehrte-laeden-in-nrw",
+    "description_full": "<!--marker--><br/><p>​Die Forderung:<br/>Wir fordern den Landtag NRW auf, das Ladenöffnungsgesetz (LÖG NRW) zeitgemäß anzupassen und eine freiwillige Sonntagsöffnung für inhabergeführte Einzelhandelsgeschäfte (bei denen die Inhaber selbst im Laden stehen) sowie eine saisonale Regelung für Ausflugslagen – angelehnt an die Bäderregelung in Schleswig-Holstein – zu ermöglichen.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Die Begründung:</p><p>Unsere Innenstädte und Stadtteile stehen massiv unter Druck. Während der Onlinehandel 24 Stunden am Tag und 7 Tage die Woche geöffnet hat, werden dem stationären Einzelhandel in NRW durch ein starres Gesetz die Hände gebunden.</p><p>​Ein Blick in unsere Nachbarländer oder an die Ostsee zeigt: Es geht anders. Gerade in attraktiven Stadtteilen und Naherholungsorten sind die Menschen sonntags entspannt unterwegs, haben Zeit und möchten bummeln. Das beweisen nicht zuletzt die erfolgreichen verkaufsoffenen Sonntage.</p><p>​Wichtig: Es geht uns ausdrücklich nicht darum, Angestellte gegen ihren Willen zur Arbeit am Sonntag zu verpflichten. Gefordert ist lediglich eine Option der Freiwilligkeit für Inhaberinnen und Inhaber, die ihr eigenes Geschäft lebendig halten und mit dem Wandel der Zeit gehen möchten.</p><p>​Wer lebendige Stadtteile statt leerer Schaufenster will, sollte kleinen, inhabergeführten Betrieben endlich mehr Luft und Flexibilität geben.</p>",
+    "started_by": "Andrea Dahmen",
+    "category": "Wirtschaft",
+    "category_url": "https://www.openpetition.de/petitionen?category=48#petitionen",
+    "country": "DE",
+    "signatures": 7,
+    "start_date": "2026-12-20",
+    "lang": "de",
+    "campaign_id": "openpetition:fuer-lebendige-stadtteile-freiwillige-sonntagsoeffnung-fuer-inhabergefuehrte-laeden-in-nrw",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Inhabergeführte",
+      "Sonntagsöffnung",
+      "Freiwillige",
+      "Stadtteile",
+      "Inhaber",
+      "Stehen",
+      "Einzelhandelsgeschäfte",
+      "Ladenöffnungsgesetz",
+      "Schleswig-Holstein",
+      "Ausflugslagen"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "leitplanken-fuer-den-odenwald": {
+    "slug": "leitplanken-fuer-den-odenwald",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 5
+      }
+    ],
+    "title": "Leitplanken für den Odenwald",
+    "summary": "Es soll erreicht werden das nach und nach alle Bundes und Landesstraßen mit Leitsystemen versehen werden das es keine tödlichen Unfälle mehr an Bäumen durch PKWs oder Motorräder geben kann.",
+    "image_url": "https://www.openpetition.de/images/petition/leitplanken-fuer-den-odenwald_1796208370_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/leitplanken-fuer-den-odenwald",
+    "description_full": "<!--marker--><p>Es soll erreicht werden das nach und nach alle Bundes und Landesstraßen mit Leitsystemen versehen werden das es keine tödlichen Unfälle mehr an Bäumen durch PKWs oder Motorräder geben kann.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Weil immer wieder Auto oder Motorradfahrer an Bäumen oder an Abhängen, Gräben ihr Leben lassen. Erst Sonntag im Brensbacher Raum wieder passiert. Damit muss Schluss sein, weil es leicht verhindert werden kann!</p>",
+    "started_by": "Sven Kruckow",
+    "category": "Sicherheit",
+    "category_url": "https://www.openpetition.de/petitionen?category=55#petitionen",
+    "country": "DE",
+    "signatures": 5,
+    "start_date": "2026-12-02",
+    "lang": "de",
+    "campaign_id": "openpetition:leitplanken-fuer-den-odenwald",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Bäumen",
+      "Landesstraßen",
+      "Leitsystemen",
+      "Motorräder",
+      "Tödlichen",
+      "Erreicht",
+      "Versehen",
+      "Unfälle",
+      "Bundes",
+      "PKWs"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "winterthur-schutz-vor-laermerzeugendem-feuerwerk-bereits-ab-silvester-2026-2027": {
+    "slug": "winterthur-schutz-vor-laermerzeugendem-feuerwerk-bereits-ab-silvester-2026-2027",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 10
+      }
+    ],
+    "title": "Winterthur: Schutz vor lärmerzeugendem Feuerwerk bereits ab Silvester 2026/2027",
+    "summary": "Wir fordern den Stadtrat und das Stadtparlament Winterthur auf, bereits ab Silvester 2026/2027 und bis zur Umsetzung der eidgenössischen Feuerwerksinitiative folgende Massnahmen zu ergreifen: - Verbot von privatem, lärmerzeugendem Feuerwerk auf dem gesamten Stadtgebiet. - Falls ein flächendeckendes Verbot kurzfristig rechtlich nicht umsetzbar ist: Einrichtung grosszügiger Schutzzonen rund um Pferdeställe, Landwirtschaftsbetriebe, Tierheime, Waldgebiete, Spitäler sowie Alters- und Pflegeheime. -",
+    "image_url": "https://www.openpetition.eu/images/default_petition.jpg",
+    "url": "https://www.openpetition.de/petition/online/winterthur-schutz-vor-laermerzeugendem-feuerwerk-bereits-ab-silvester-2026-2027",
+    "description_full": "<!--marker--><p>Wir fordern den Stadtrat und das Stadtparlament Winterthur auf, bereits ab Silvester 2026/2027 und bis zur Umsetzung der eidgenössischen Feuerwerksinitiative folgende Massnahmen zu ergreifen:</p><p>- Verbot von privatem, lärmerzeugendem Feuerwerk auf dem gesamten Stadtgebiet.<br/>- Falls ein flächendeckendes Verbot kurzfristig rechtlich nicht umsetzbar ist: Einrichtung grosszügiger Schutzzonen rund um Pferdeställe, Landwirtschaftsbetriebe, Tierheime, Waldgebiete, Spitäler sowie Alters- und Pflegeheime.<br/>- Frühzeitige und klare Information der Bevölkerung.<br/>- Gezielte Polizeikontrollen zur Durchsetzung der geltenden Vorschriften und zum Schutz gefährdeter Menschen und Tiere.</p><p>Wir bitten die Stadt Winterthur, die rechtlichen Handlungsmöglichkeiten unverzüglich abzuklären und noch vor dem bevorstehenden Jahreswechsel über entsprechende Schutzmassnahmen zu entscheiden.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Am 29. November 2026 hat die Schweizer Stimmbevölkerung die eidgenössische Feuerwerksinitiative angenommen. In Winterthur betrug der Ja-Stimmen-Anteil sogar 70,9 %.</p><p>Bis zur nationalen Umsetzung werden Menschen und Tiere jedoch weiterhin den Auswirkungen von lärmerzeugendem Feuerwerk ausgesetzt sein.</p><p>Feuerwerk kann bei Haus-, Nutz- und Wildtieren massive Angst- und Panikreaktionen auslösen. Verletzungen, Fluchtunfälle und erhebliche Tierarztkosten können die Folge sein. Auch lärmempfindliche Menschen leiden unter der Belastung. Hinzu kommen Brandgefahr, Luftverschmutzung, Abfälle und Verletzungsrisiken.</p><p>Auch die öffentliche Sicherheit und das Rettungswesen sind betroffen. Durch die massive Rauchentwicklung kann die Sicht auf Strassen erheblich eingeschränkt werden. Polizei, Feuerwehr und Rettungsdienste müssen unter solchen Bedingungen ihre Geschwindigkeit reduzieren. Im Extremfall ist nur noch Schritttempo möglich. Dadurch können bei zeitkritischen Notfällen wertvolle Minuten verloren gehen.</p><p>Als Pferdehalterin habe ich bereits an Halloween erlebt, wie meine Pferde während mehrerer Stunden gezielt mit Böllern erschreckt wurden. Der Vorfall wurde der Polizei gemeldet. Mir wurde geraten, selbst Wache zu halten oder meine Pferde umzuplatzieren.</p><p>Solche Empfehlungen sind für viele Tierhaltende weder finanziell noch organisatorisch umsetzbar.</p><p>Seit der Abstimmung sind zudem öffentliche Kommentare aufgetaucht, in denen einzelne Personen ankündigen, aus Protest besonders viel Feuerwerk abzubrennen oder gezielt Hundehalter und Reiter mit Böllern zu belästigen.</p><p>Eine Eingabe an die Stadt Winterthur mit der Bitte um kurzfristige Schutzmassnahmen blieb bislang ohne konkrete Zusage.</p><p>Wir fordern deshalb, dass die Stadt Winterthur ihre rechtlichen Handlungsmöglichkeiten ausschöpft und bereits für Silvester 2026/2027 ein Verbot von privatem, lärmerzeugendem Feuerwerk erlässt.</p><p>Sollte ein flächendeckendes Verbot kurzfristig nicht umsetzbar sein, sollen zumindest grosszügige Schutzzonen rund um Tierhaltungsbetriebe, Pferdeställe, Tierheime, Alters- und Pflegeheime, Spitäler sowie weitere besonders schutzbedürftige Einrichtungen geschaffen werden.</p><p>Der Schutz von Menschen und Tieren sowie die öffentliche Sicherheit dürfen während der Übergangszeit nicht vernachlässigt werden.</p><p>Wir möchten Schäden verhindern, bevor sie entstehen.</p>",
+    "started_by": "Maria Bühler",
+    "category": "Tierschutz",
+    "category_url": "https://www.openpetition.de/ch/petitionen?category=45#petitionen",
+    "country": "CH",
+    "signatures": 10,
+    "goal": 500,
+    "start_date": "2026-12-18",
+    "lang": "de",
+    "campaign_id": "openpetition:winterthur-schutz-vor-laermerzeugendem-feuerwerk-bereits-ab-silvester-2026-2027",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Winterthur",
+      "Feuerwerk",
+      "Verbot",
+      "Lärmerzeugendem",
+      "Silvester",
+      "Umsetzbar",
+      "Feuerwerksinitiative",
+      "Flächendeckendes",
+      "Pferdeställe",
+      "Kurzfristig"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
+  },
+  "gesetzliche-pflicht-fuer-personaldienstleister-zur-offenlegung-des-auftraggebers": {
+    "slug": "gesetzliche-pflicht-fuer-personaldienstleister-zur-offenlegung-des-auftraggebers",
+    "first_seen": "2026-12-21T10:50:14-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-21T10:50:14-06:00",
+        "count": 7
+      }
+    ],
+    "title": "Gesetzliche Pflicht für Personaldienstleister zur Offenlegung des Auftraggebers",
+    "summary": "Aufforderung an die Politik, eine verbindliche Offenlegungspflicht für Personaldienstleister zu verankern – systematisch am besten im Gleichbehandlungsgesetz (GlBG) sowie flankierend im Arbeitskräfteüberlassungsgesetz (AÜG) und in der Gewerbeordnung (GewO).",
+    "image_url": "https://www.openpetition.eu/images/petition/gesetzliche-pflicht-fuer-personaldienstleister-zur-offenlegung-des-auftraggebers_1797617139_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/gesetzliche-pflicht-fuer-personaldienstleister-zur-offenlegung-des-auftraggebers",
+    "description_full": "<!--marker--><p>Aufforderung an die Politik, eine verbindliche <b>Offenlegungspflicht für Personaldienstleister</b> zu verankern – systematisch am besten im <b>Gleichbehandlungsgesetz (GlBG)</b> sowie flankierend im <b>Arbeitskräfteüberlassungsgesetz (AÜG)</b> und in der <b>Gewerbeordnung (GewO)</b>.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Bewerberinnen und Bewerber investieren Zeit, Energie und persönliche Daten in den Arbeitsmarkt – doch bei Personaldienstleistern bleibt der tatsächliche Arbeitgeber oder Beschäftiger oft bis zum Gespräch im Dunkeln, und bei einer Absage erfährt man häufig gar nicht, wofür bzw. bei wem man eigentlich abgelehnt wurde.</p><p>​Der Gesetzgeber in Österreich wird aufgefordert, eine verbindliche <b>Offenlegungspflicht für Personaldienstleister in Bewerbungsverfahren (spätestens bei einer Absage) </b>zu verankern – systematisch am besten im <b>Gleichbehandlungsgesetz (GlBG)</b> sowie flankierend im <b>Arbeitskräfteüberlassungsgesetz (AÜG)</b> und in der <b>Gewerbeordnung (GewO)</b>.</p><p>​<b>Warum das gut ist:</b></p><ul><li>​<b>Mehr Chancengleichheit &amp; Nachvollziehbarkeit:</b> Wer den Auftraggeber kennt, kann eher einschätzen, ob eine Absage sachlich begründet war und auch Doppelbewerbungen vermeiden. Weiters entspringt es dem fairen Bedürfnis von Bewerberinnen und Bewerbern zu wissen, bei wem sie sich letztlich überhaupt bewerben.</li><li>​<b>Schutz vor intransparenten Inseraten:</b> Transparenz erschwert unklare „Pool-Ausschreibungen“ ohne konkreten Bedarf.</li><li>​<b>Vertrauen in den Arbeitsmarkt:</b> Faire Mindeststandards bei der Gehaltsangabe bestehen bereits – Transparenz über die beteiligten Unternehmen ist der logische nächste Schritt.</li><li><b>Datensicherheit</b>: Unternehmen/Personaldienstleister erhalten Daten. Also haben Bewerberinnen und Bewerber ebenfalls ein gesundes Interesse daran, zu wissen, wer ihr potentiell künftiger Arbeitgeber ist und wo ihre Daten hingehen.</li></ul>",
+    "started_by": "Mag. iur. Scherwin Taghawi",
+    "category": "Bürgerrechte",
+    "category_url": "https://www.openpetition.de/at/petitionen?category=58#petitionen",
+    "country": "AT",
+    "signatures": 7,
+    "start_date": "2026-12-18",
+    "lang": "de",
+    "campaign_id": "openpetition:gesetzliche-pflicht-fuer-personaldienstleister-zur-offenlegung-des-auftraggebers",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "status": "online",
+    "last_seen": "2026-12-21T10:50:14-06:00",
+    "offline_since": null,
+    "tags": [
+      "Personaldienstleister",
+      "Gleichbehandlungsgesetz",
+      "Offenlegungspflicht",
+      "Gewerbeordnung",
+      "Bewerberinnen",
+      "Systematisch",
+      "Verbindliche",
+      "Flankierend",
+      "Verankern",
+      "Absage"
+    ],
+    "last_checked": "2026-12-21T10:50:14-06:00"
   }
 }
