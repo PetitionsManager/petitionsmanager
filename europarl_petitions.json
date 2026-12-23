@@ -31,14 +31,19 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-22T08:16:20-06:00",
-    "petition_count": 2017,
-    "available": 1945,
-    "new_petitions_last_run": [],
+    "generated_at": "2026-12-22T16:10:22-06:00",
+    "petition_count": 2021,
+    "available": 1949,
+    "new_petitions_last_run": [
+      "2279-2026",
+      "2281-2026",
+      "2284-2026",
+      "2280-2026"
+    ],
     "bilanz": {
-      "stand": "2026-12-22T08:16:20-06:00",
-      "gefunden": 1945,
-      "im_bestand": 1945,
+      "stand": "2026-12-22T16:10:22-06:00",
+      "gefunden": 1949,
+      "im_bestand": 1949,
       "unbrauchbar": 0,
       "verworfen": 0,
       "dublette": 0,
@@ -46,14 +51,14 @@
       "zurueckgestellt": 0,
       "offen": 0,
       "offene_beispiele": [],
-      "bestand_gesamt": 2017,
+      "bestand_gesamt": 2021,
       "bestand_ausserhalb": 72
     },
     "lauf_verlauf": [
       {
-        "zeit": "2026-12-22T08:16:20-06:00",
-        "gesamt": 2017,
-        "online": 2017,
+        "zeit": "2026-12-22T16:10:22-06:00",
+        "gesamt": 2021,
+        "online": 2021,
         "offline": 0,
         "ohne_titel": 0,
         "platzhalter": 0,
@@ -65,13 +70,13 @@
         "mit_code_im_text": 0,
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
-        "neu": 0
+        "neu": 4
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-22T08:16:20-06:00",
-      "gesamt": 2017,
-      "online": 2017,
+      "zeit": "2026-12-22T16:10:22-06:00",
+      "gesamt": 2021,
+      "online": 2021,
       "offline": 0,
       "ohne_titel": 0,
       "platzhalter": 0,
@@ -83,19 +88,19 @@
       "mit_code_im_text": 0,
       "mit_ballast_in_kurzfassung": 0
     },
-    "verlauf_felder_ab": "2026-12-22T08:16:20-06:00",
+    "verlauf_felder_ab": "2026-12-22T16:10:22-06:00",
     "befunde": [
       {
         "stufe": "hinweis",
         "thema": "Startdatum ist ein Verfahrensdatum",
-        "text": "Tagesgenaues Datum bei 1024 von 2017 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 56 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
-        "zeit": "2026-12-22T08:16:20-06:00",
+        "text": "Tagesgenaues Datum bei 1024 von 2021 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 56 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
+        "zeit": "2026-12-22T16:10:22-06:00",
         "thema_en": "Start date is a procedural date",
-        "text_en": "Day-exact date on 1024 of 2017 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 56 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
+        "text_en": "Day-exact date on 1024 of 2021 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 56 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
       }
     ],
     "health_warning": null,
-    "online_count": 2017
+    "online_count": 2021
   },
   "0474-2026": {
     "slug": "0474-2026",
@@ -122433,5 +122438,205 @@
       "External"
     ],
     "last_checked": "2026-12-21T10:47:59-06:00"
+  },
+  "2279-2026": {
+    "slug": "2279-2026",
+    "first_seen": "2026-12-22T16:08:41-06:00",
+    "signatures_history": [],
+    "title": "Petition 2279/2026: health insurance contributions on cross-border pensions within the EU",
+    "started_by": "Z. K. (German)",
+    "category": "Social Affairs",
+    "country": "Germany",
+    "description_full": "<p>The petitioner, a pensioner, receives a small pension from Germany, a small pension from Poland and continues to work in Germany where compulsory health insurance contributions are covered via employment. However, the petitioner claims that additional health insurance contributions are also claimed on the Polish pension, which allegedly places unfair financial burden on people with low income. The petitioner therefore requests the Commission to check whether these rules are in accordance with principles of fairness, equality, proportionality and social solidarity as the petitioner claims this is a situation allegedly faced by workers with small cross-border pensions.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2279%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2279/2026</a></p>",
+    "summary": "The petitioner, a pensioner, receives a small pension from Germany, a small pension from Poland and continues to work in Germany where compulsory health insurance contributions are covered via employm…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2279-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2279%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-22T16:09:55",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2279/2026: zu Krankenversicherungsbeiträgen für grenzüberschreitende Renten innerhalb der EU",
+        "summary": "Der Petent, ein Rentner, bezieht eine geringe Rente aus Deutschland und eine geringe Rente aus Polen und ist weiterhin in Deutschland berufstätig, wo die Pflichtbeiträge zur Krankenversicherung durch …",
+        "description_full": "<p>Der Petent, ein Rentner, bezieht eine geringe Rente aus Deutschland und eine geringe Rente aus Polen und ist weiterhin in Deutschland berufstätig, wo die Pflichtbeiträge zur Krankenversicherung durch seine Beschäftigung gedeckt sind. Der Petent macht jedoch geltend, dass zusätzliche Krankenversicherungsbeiträge auch auf die polnische Rente erhoben würden, was mutmaßlich für Menschen mit niedrigem Einkommen eine unzumutbare finanzielle Belastung darstelle. Der Petent fordert die Kommission daher auf, zu prüfen, ob diese Vorschriften mit den Grundsätzen der Fairness, Gleichheit, Verhältnismäßigkeit und sozialen Solidarität im Einklang stehen, da es sich hierbei um eine Situation handele, mit der Arbeitnehmer mit kleinen grenzüberschreitenden Renten mutmaßlich konfrontiert seien.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2279%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2279/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2279%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-22T16:08:41-06:00",
+    "offline_since": null,
+    "tags": [
+      "Petitioner",
+      "Pension",
+      "Small",
+      "Contributions",
+      "Insurance",
+      "Germany",
+      "Health",
+      "Cross-border",
+      "Compulsory",
+      "Allegedly"
+    ],
+    "last_checked": "2026-12-22T16:08:41-06:00"
+  },
+  "2281-2026": {
+    "slug": "2281-2026",
+    "first_seen": "2026-12-22T16:08:41-06:00",
+    "signatures_history": [],
+    "title": "Petition 2281/2026: alleged incorrect application of EU environmental and water law to the Kleptuza Karst Spring in Bulgaria",
+    "started_by": "Y. K. (Bulgarian), on behalf of ‘Local coalition Let's work for Velingrad’,",
+    "category": "Environment - Water",
+    "country": "Bulgaria",
+    "description_full": "<p>The petitioner is concerned about the protection of municipal drinking-water supply and about the Kleptuza karst spring. The petitioner states that a public water-supply project and a separate pipeline for a private bottling company use the same spring area. According to the petitioner in 2024 the municipality authorised a private pipeline between Timbark Bulgaria EOOD and the local water operator, while a later a further pumping reservoir and pumping station was added, and a plan for sanitary protection zones and public pipeline were authorised. The petitioner claims that after the East Aegan River Basin Directorate and RIEW Pazardzhik having inspected an investment proposal regarding the extraction of water from the Kleptuza-spring, amended opinions considered a pipeline configuration of 921 metres. According to the petitioner municipal decisions of 2024 and 2025 document, the private company&#39;s role in financing/designing and constructing public water intake infrastructure is to become municipal property. The petitioner is concerned about whether the authorities have assessed the physically and functionally connected components as a whole; whether cumulative and seasonal effects on the groundwater body and public water supply were adequately assessed; and whether the public received timely access to the complete environmental and technical information. The petitioner states that key documents are not publicly available. The petitioner calls on the EC to examine the application of Directive 2000/60/EC, Directive 2011/92/EU as amended, Directive 2003/4/EC and the relevant public-participation obligations, and to obtain the complete administrative files from the Bulgarian authorities.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2281%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2281/2026</a></p>",
+    "summary": "The petitioner is concerned about the protection of municipal drinking-water supply and about the Kleptuza karst spring. The petitioner states that a public water-supply project and a separate pipelin…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2281-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2281%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-22T16:10:03",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2281/2026: zur mutmaßlich fehlerhaften Anwendung des Umwelt- und Wasserrechts der EU im Falle der Karstquelle Kleptuza in Bulgarien",
+        "summary": "Die Petentin ist besorgt über den Schutz der kommunalen Trinkwasserversorgung und über die Karstquelle Kleptuza. Die Petentin gibt an, dass ein öffentliches Wasserversorgungsprojekt und eine separate …",
+        "description_full": "<p>Die Petentin ist besorgt über den Schutz der kommunalen Trinkwasserversorgung und über die Karstquelle Kleptuza. Die Petentin gibt an, dass ein öffentliches Wasserversorgungsprojekt und eine separate Pipeline für ein privates Abfüllunternehmen dasselbe Quellgebiet nutzten. Der Petentin zufolge genehmigte die Gemeinde 2024 eine private Pipeline zwischen der Timbark Bulgaria EOOD und dem lokalen Wasserversorgungsunternehmen, woraufhin später ein weiterer Pumpspeicher und eine Pumpstation hinzukamen und ein Plan für Sanitärschutzzonen und eine öffentliche Pipeline genehmigt wurde. Die Petentin macht geltend, dass die Direktion für das Einzugsgebiet „East Aegan“ und die RIEW Pazardzhik nach der Prüfung eines Investitionsvorhabens zur Wasserentnahme aus der Kleptuza-Quelle in ihren geänderten Stellungnahmen eine Pipelinelänge von 921 Metern berücksichtigt hätten. Dem von der Petentin vorgelegten Dokument über kommunale Beschlüsse aus den Jahren 2024 und 2025 zufolge soll die Rolle des privaten Unternehmens bei der Finanzierung, Planung und Errichtung der öffentlichen Wasserentnahmeinfrastruktur dazu führen, dass diese in kommunales Eigentum übergeht. Die Petentin ist besorgt darüber, ob die Behörden die physisch und funktional verbundenen Komponenten insgesamt bewertet haben, ob die kumulativen und saisonalen Auswirkungen auf den Grundwasserkörper und die öffentliche Wasserversorgung angemessen bewertet wurden und ob die Öffentlichkeit rechtzeitig Zugang zu den vollständigen ökologischen und technischen Informationen erhalten hat. Die Petentin erklärt, dass wichtige Dokumente nicht öffentlich zugänglich seien. Die Petentin fordert die Kommission auf, die Anwendung der Richtlinie 2000/60/EG, der Richtlinie 2011/92/EU in der geänderten Fassung, der Richtlinie 2003/4/EG und der einschlägigen Verpflichtungen zur Beteiligung der Öffentlichkeit zu prüfen und die vollständigen Verwaltungsunterlagen von den bulgarischen Behörden einzuholen.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2281%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2281/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2281%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-22T16:08:41-06:00",
+    "offline_since": null,
+    "tags": [
+      "Petitioner",
+      "Public",
+      "Water",
+      "Municipal",
+      "Pipeline",
+      "Spring",
+      "Protection",
+      "Concerned",
+      "Directive",
+      "Kleptuza"
+    ],
+    "last_checked": "2026-12-22T16:08:41-06:00"
+  },
+  "2284-2026": {
+    "slug": "2284-2026",
+    "first_seen": "2026-12-22T16:08:41-06:00",
+    "signatures_history": [],
+    "title": "Petition 2284/2026: the cartographic misrepresentation of Ceuta and Melilla by Alphabet Inc and alleged violation of Regulation (EU) 2022/2065",
+    "started_by": "C. M. M. (Spanish)",
+    "category": "External Relations",
+    "country": "Spain",
+    "description_full": "<p>The petitioner requests the European Parliament to urge the European Commission to investigate Google’s cartographic representation of the borders of Ceuta and Melilla and to require its correction. The petitioner states that Google Maps displays the land borders of Ceuta and Melilla with Morocco using a discontinuous line, which the platform reserves for borders in dispute or not internationally recognised. The petitioner argues that this representation has no basis in international law because Ceuta and Melilla have been under Spanish sovereignty since the 15th and 16th centuries, long before Morocco’s independence in 1956. The petitioner highlights that the United Nations does not list Ceuta and Melilla as non‑self‑governing territories and no UN resolution questions Spanish sovereignty over them. The petitioner points out that the practice allegedly infringes EU law, including Article 52 TEU and Article 355 TFUE, the Schengen Border Code, and the Digital Services Act (DSA). The petitioner claims that, as a Very Large Online Platform, Google has not performed the risk assessment required under DSA Article 34 nor taken mitigation measures under DSA Article 35 to correct the misleading map. The petitioner urges the European Commission to require Google Ireland Limited to amend its cartographic representation so that the borders of Ceuta and Melilla are shown as a continuous, internationally recognised line in all services provided within the EU.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2284%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2284/2026</a></p>",
+    "summary": "The petitioner requests the European Parliament to urge the European Commission to investigate Google’s cartographic representation of the borders of Ceuta and Melilla and to require its correction. T…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2284-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2284%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-22T16:10:10",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2284/2026: zur kartografischen Falschdarstellung von Ceuta und Melilla durch Alphabet Inc und zum mutmaßlichen Verstoß gegen die Verordnung (EU) 2022/2065",
+        "summary": "Der Petent ersucht das Europäische Parlament, die Kommission nachdrücklich aufzufordern, die kartographische Darstellung der Grenzen von Ceuta und Melilla durch Google zu untersuchen und ihre Korrektu…",
+        "description_full": "<p>Der Petent ersucht das Europäische Parlament, die Kommission nachdrücklich aufzufordern, die kartographische Darstellung der Grenzen von Ceuta und Melilla durch Google zu untersuchen und ihre Korrektur zu verlangen. Der Petent gibt an, dass Google Maps die Landgrenzen Ceutas und Melillas zu Marokko mit einer unterbrochenen Linie darstelle, die die Plattform für umstrittene oder international nicht anerkannte Grenzen verwende. Der Petent macht geltend, dass diese Darstellung keine Grundlage im Völkerrecht habe, da Ceuta und Melilla seit dem 15. und 16. Jahrhundert, lange vor der Unabhängigkeit Marokkos im Jahr 1956, unter spanischer Hoheitsgewalt stünden. Der Petent betont, dass die Vereinten Nationen Ceuta und Melilla nicht als Hoheitsgebiete ohne Selbstregierung aufführten und dass keine Resolution der Vereinten Nationen die spanische Hoheitsgewalt über diese Gebiete infrage stelle. Der Petent weist darauf hin, dass diese Praxis mutmaßlich gegen EU-Recht verstoße, einschließlich Artikel 52 EUV und Artikel 355 AEUV, des Schengener Grenzkodexes und des Gesetzes über digitale Dienste. Der Petent macht geltend, dass Google als sehr große Online-Plattform weder die gemäß Artikel 34 des Gesetzes über digitale Dienste erforderliche Risikobewertung durchgeführt noch Risikominderungsmaßnahmen gemäß Artikel 35 des Gesetzes über digitale Dienste ergriffen habe, um die irreführende Karte zu berichtigen. Der Petent fordert die Kommission nachdrücklich auf, Google Ireland Limited zu verpflichten, seine kartografische Darstellung so zu ändern, dass die Grenzen von Ceuta und Melilla in allen in der EU angebotenen Diensten als durchgängige, international anerkannte Linie dargestellt werden.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2284%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2284/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2284%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-22T16:08:41-06:00",
+    "offline_since": null,
+    "tags": [
+      "Petitioner",
+      "Melilla",
+      "Ceuta",
+      "European",
+      "Borders",
+      "Google",
+      "Representation",
+      "Cartographic",
+      "Article",
+      "Commission"
+    ],
+    "last_checked": "2026-12-22T16:08:41-06:00"
+  },
+  "2280-2026": {
+    "slug": "2280-2026",
+    "first_seen": "2026-12-22T16:08:41-06:00",
+    "signatures_history": [],
+    "title": "Petition 2280/2026: addressing Romania's alleged non-enforcement of logging penalties",
+    "started_by": "Julien Tanase (Romanian)",
+    "category": "Justice",
+    "country": "Romania",
+    "description_full": "<p>The petitioner alleges that the Romanian authorities allow forestry operators to retain their certificates even when national law requires their withdrawal, including when prosecutors send operators for trial for offences related to timber harvesting. The petitioner states that, on 29 July 2026, 84 operators who faced or had previously faced criminal proceedings still held valid certificates. According to the petitioner, 70 of them met the conditions for mandatory withdrawal and held authorisations to harvest a combined 1,252,000 cubic metres of timber a year. The petitioner claims that the authorities used the relevant withdrawal provisions only seven times nationwide over five years and issued new certificates to four operators after their convictions became final. The petitioner compiled a report from official Romanian records and sent it to four competent national authorities on 1 August 2026. The petitioner states that the European Commission has taken no further formal decision in infringement case INFR(2020)2033 on logging in Romania since it issued its reasoned opinion on 2 July 2020. The petitioner asks Parliament to seek a written update from the Commission on the case and ask why it has taken no further formal decision. The petitioner asks Parliament to examine whether the alleged failure to withdraw forestry certificates points to shortcomings in Romania’s checks on operators or in the penalties it applies under Articles 10 and 19 of Regulation (EU) No 995/2010. The petitioner notes that the Regulation is due to be repealed on 30 December 2026.</p><p><a href=\"https://www.europarl.europa.eu/petitions/en/petition/content/pdf?petitionNumber=2280%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2280/2026</a></p>",
+    "summary": "The petitioner alleges that the Romanian authorities allow forestry operators to retain their certificates even when national law requires their withdrawal, including when prosecutors send operators f…",
+    "recipient": "Committee on Petitions of the European Parliament (PETI)",
+    "campaign_id": "europarl:2280-2026",
+    "start_date": "2026",
+    "url": "https://www.europarl.europa.eu/petitions/en/petition/content/html?petitionNumber=2280%252F2026",
+    "kind": "petition",
+    "updates": [
+      {
+        "timestamp": "2026-12-22T16:10:17",
+        "text": "Status: Available to supporters"
+      }
+    ],
+    "lang": "en",
+    "i18n": {
+      "de": {
+        "title": "Petition 2280/2026: zur mutmaßlichen Nichtvollstreckung von Strafen für illegalen Holzeinschlag durch Rumänien",
+        "summary": "Der Petent macht geltend, dass die rumänischen Behörden es Forstbetreibern gestatteten, ihre Zertifikate auch dann zu behalten, wenn deren Entzug nach nationalem Recht vorgeschrieben sei, auch in Fäll…",
+        "description_full": "<p>Der Petent macht geltend, dass die rumänischen Behörden es Forstbetreibern gestatteten, ihre Zertifikate auch dann zu behalten, wenn deren Entzug nach nationalem Recht vorgeschrieben sei, auch in Fällen, in denen Staatsanwälte Wirtschaftsbeteiligte wegen Straftaten im Zusammenhang mit dem Holzeinschlag anklagen. Der Petent gibt an, dass am 29. Juli 2026 84 Betreiber, gegen die ein Strafverfahren laufe oder zuvor gelaufen sei, weiterhin über gültige Zertifikate verfügten. Dem Petenten zufolge erfüllten 70 von ihnen die Bedingungen für einen obligatorischen Entzug der Zertifikate und besaßen Genehmigungen zum Holzeinschlag für insgesamt 1 252 000 Kubikmetern Holz pro Jahr. Der Petent macht geltend, dass die Behörden die einschlägigen Bestimmungen zum Entzug landesweit nur siebenmal über einen Zeitraum von fünf Jahren angewandt und vier Betreibern neue Bescheinigungen ausgestellt hätten, nachdem ihre Verurteilungen rechtskräftig geworden seien. Der Petent habe einen Bericht aus offiziellen rumänischen Aufzeichnungen erstellt und ihn am 1. August 2026 an vier zuständige nationale Behörden übermittelt. Der Petent gibt an, dass die Kommission im Vertragsverletzungsverfahren INFR(2020)2033 zum Holzeinschlag in Rumänien seit ihrer mit Gründen versehenen Stellungnahme vom 2. Juli 2020 keinen weiteren förmlichen Beschluss gefasst habe. Der Petent ersucht das Parlament, die Kommission um eine schriftliche Aktualisierung des Falls zu ersuchen und zu fragen, warum sie keinen weiteren förmlichen Beschluss gefasst habe. Der Petent ersucht das Parlament zu prüfen, ob das mutmaßliche Versäumnis, Forstzertifikate zu entziehen, auf Mängel bei den Kontrollen der Wirtschaftsbeteiligten durch Rumänien oder bei den Sanktionen hindeutet, die das Land gemäß den Artikeln 10 und 19 der Verordnung (EU) Nr. 995/2010 verhängt. Der Petent weist darauf hin, dass die Verordnung am 30. Dezember 2026 aufgehoben werden solle.</p><p><a href=\"https://www.europarl.europa.eu/petitions/de/petition/content/pdf?petitionNumber=2280%252F2026\" target=\"_blank\" rel=\"noopener\">PDF 2280/2026</a></p>",
+        "url": "https://www.europarl.europa.eu/petitions/de/petition/content/html?petitionNumber=2280%252F2026"
+      }
+    },
+    "i18n_state": {
+      "de": "vorhanden"
+    },
+    "status": "online",
+    "last_seen": "2026-12-22T16:08:41-06:00",
+    "offline_since": null,
+    "tags": [
+      "Petitioner",
+      "Operators",
+      "Certificates",
+      "Authorities",
+      "Withdrawal",
+      "Forestry",
+      "National",
+      "Romanian",
+      "Romania",
+      "Prosecutors"
+    ],
+    "last_checked": "2026-12-22T16:08:41-06:00"
   }
 }
