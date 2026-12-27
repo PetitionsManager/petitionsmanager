@@ -2784,6 +2784,14 @@
                      { datum: fmtDate(r.deadline) })
               : T("petition.closed", "beendet")) + "</span>"
       : "";
+    // Laufend mit bekannter Frist: „noch 12 Tage · 08.01.2027".
+    var frist = fristInfo(r, heuteInDeutschland());
+    var fristBadge = frist
+      ? '<span class="' + (frist.vorbei ? "pet-closed" : "pet-frist") +
+        '" title="' + esc(T("petition.fristTitle",
+          "Ende der Unterschriftensammlung laut Plattform")) + '">' +
+        '<i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> ' +
+        esc(frist.text) + "</span>" : "";
     // Vorschaubild. Über die Hälfte des Bestands hat gar keins – Bundestag
     // (7.903 Sätze) und Europarl liefern grundsätzlich keine Bilder. Ohne
     // Ersatz stünde dort nichts, der Titel rutschte nach links, und in einer
@@ -2830,7 +2838,8 @@
         '<div class="pet__title">' +
           esc(txt(r, "title") || T("petition.noTitle", "(ohne Titel)")) +
         "</div>" +
-        '<div class="pet__row">' + signedBadge + closedBadge + sig + datum +
+        '<div class="pet__row">' + signedBadge + closedBadge + fristBadge +
+          sig + datum +
         "</div>" +
       "</div>" +
       '<span class="pet__toggle"><i class="fa-solid fa-chevron-down"></i></span>' +
@@ -3570,6 +3579,9 @@
     var meta = [];
     if (r.start_date) meta.push(esc(fill(T("petition.metaStart", "Start: {datum}"),
       { datum: String(r.start_date).slice(0, 10) })));
+    if (fristInfo(r, heuteInDeutschland()))
+      meta.push(esc(fill(T("petition.metaFrist", "Frist: {datum}"),
+        { datum: r.deadline })));
     if (typeof r.signatures === "number")
       meta.push(nf.format(r.signatures) +
         ' <i class="fa-solid fa-pen"></i>');
@@ -6038,6 +6050,48 @@
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
     if (m) return m[3] + "." + m[2] + "." + m[1];
     return /^\d{4}$/.test(s) ? s : "";
+  }
+
+  /* Frist laufender Petitionen (27.12.2026). `deadline` ist bei Bundestag und
+     openPetition der letzte Tag der Unterschriftensammlung, nach deutschem
+     Kalender. Gerechnet wird deshalb in ganzen Kalendertagen über Date.UTC:
+     new Date("2027-01-08") wäre Mitternacht UTC und läge westlich davon noch
+     am Vortag. Kennt eine alte WebView die Zeitzone nicht, zählt der
+     Kalender des Geräts. */
+  function tagNummer(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return null;
+    var t = Date.UTC(+m[1], m[2] - 1, +m[3]);
+    // „2026-02-30" rollte sonst still auf den 2. März.
+    return new Date(t).toISOString().slice(0, 10) === m[0] ? t / 864e5 : null;
+  }
+  var berlinFmt = null;
+  function heuteInDeutschland() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    try {
+      berlinFmt = berlinFmt || new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Berlin", year: "numeric", month: "2-digit",
+        day: "2-digit" });
+      var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(berlinFmt.format(d));
+      if (m) return m[3] + "-" + m[2] + "-" + m[1];
+    } catch (e) {}
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  // null = nichts anzeigen (beendet, offline, keine oder unlesbare Frist).
+  function fristInfo(r, heute) {
+    if (!r || isClosed(r) || r.status === "offline") return null;
+    var ende = tagNummer(r.deadline);
+    if (ende === null) return null;
+    var n = ende - tagNummer(heute), vals = { n: n, datum: fmtDate(r.deadline) };
+    // Vorbei, aber noch nicht als beendet gemeldet: der Bestand kann einen Tag
+    // alt sein.
+    if (n < 0) return { vorbei: true, text:
+      fill(T("petition.fristVorbei", "Frist abgelaufen {datum}"), vals) };
+    if (n === 0) return { text: T("petition.fristHeute", "endet heute") };
+    if (n === 1) return { text:
+      fill(T("petition.fristMorgen", "endet morgen · {datum}"), vals) };
+    return { text:
+      fill(T("petition.fristTage", "noch {n} Tage · {datum}"), vals) };
   }
 
   function fmtDateTime(iso) {

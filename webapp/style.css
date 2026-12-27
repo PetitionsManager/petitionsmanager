@@ -647,6 +647,13 @@ section.langgroup:not(.bottomacc):not(.crossgroup)
 .pet-closed{display:inline-flex;align-items:center;gap:.3125rem;
   background:var(--line);color:var(--ink);opacity:.72;border-radius:999px;
   padding:.125rem .5625rem;font-size:.75rem;font-weight:700}
+/* Frist einer laufenden Petition. Symbolabstand als margin, nicht als gap:
+   ältere Android-WebViews kennen gap in Flex-Reihen nicht. */
+.pet-frist{display:inline-flex;align-items:center;
+  background:var(--line);color:var(--ink);border-radius:999px;
+  padding:.125rem .5625rem;font-size:.75rem;font-weight:700;
+  font-variant-numeric:tabular-nums}
+.pet-frist i{margin-right:.3125rem}
 .pet__head{display:flex;align-items:center;gap:.75rem;padding:.875rem 1rem;
   cursor:pointer}
 .pet__head:active{background:var(--accent-soft)}

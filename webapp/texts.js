@@ -315,6 +315,12 @@ window.PM_TEXTS = {
       signedInline: "unterschrieben",
       closed: "beendet",
       closedOn: "beendet {datum}",
+      fristTage: "noch {n} Tage · {datum}",
+      fristMorgen: "endet morgen · {datum}",
+      fristHeute: "endet heute",
+      fristVorbei: "Frist abgelaufen {datum}",
+      fristTitle: "Ende der Unterschriftensammlung laut Plattform",
+      metaFrist: "Frist: {datum}",
       noTitle: "(ohne Titel)",
       /* Abzeichen ueber dem Petitionstext, wenn die gewaehlte Sprache bei der
          Plattform NICHT vorliegt. Bewusst "Fassung auf X" und nicht
@@ -1079,6 +1085,12 @@ window.PM_TEXTS = {
       signedInline: "signed",
       closed: "closed",
       closedOn: "closed {datum}",
+      fristTage: "{n} days left · {datum}",
+      fristMorgen: "ends tomorrow · {datum}",
+      fristHeute: "ends today",
+      fristVorbei: "deadline passed {datum}",
+      fristTitle: "End of signature collection according to the platform",
+      metaFrist: "Deadline: {datum}",
       noTitle: "(untitled)",
       langFallback: "{sprache} version",
       langFallbackHint: "This petition is not available from {plattform} in " +

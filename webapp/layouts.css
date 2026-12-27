@@ -645,6 +645,8 @@
   box-shadow:var(--nu-in-s);padding:.1875rem .625rem}
 [data-layout="relief"] .pet-closed{background:transparent;color:var(--ink);
   opacity:.72;box-shadow:var(--nu-in-s);padding:.1875rem .625rem}
+[data-layout="relief"] .pet-frist{background:transparent;color:var(--ink);
+  box-shadow:var(--nu-in-s);padding:.1875rem .625rem}
 /* Hinweiskästen im Text: Mulden ohne Haarlinie (Text, nicht antippbar). */
 [data-layout="relief"] .pet__desc .count-note,
 [data-layout="relief"] .pet__desc-note,

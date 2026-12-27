@@ -903,6 +903,8 @@
    opennessNote und opennessWunsch. Vorher fuehrte PM_PLATFORMS_EN nur die
    elf Grundschluessel, und uebersetzung() loest den Grundschluessel nicht
    auf — englische Nutzer sahen dort den deutschen Satz (platforms.js) */
+/* v65: Frist laufender Petitionen auf der Karte (app.js, texts.js, style.css,
+   layouts.css) */
 /* v64: Grün statt Koralle als Standardfarbe, Logo immer grün (app.js,
    layouts.css, style.css, theme.css, texts.js). */
 /* v63: Abstände in der Unterschriften-Runde auch in älteren Android-WebViews
@@ -910,7 +912,7 @@
 /* v62: Unterschrieben- und Archiv-Markierungen gelten auch, wenn foodwatch die
    Adresse einer Petition um Werbeparameter bereinigt hat (app.js); dazu die
    Unterschriften-Runde auf der Startseite (app.js, style.css, texts.js) */
-var CACHE = "pm-cache-v64";
+var CACHE = "pm-cache-v65";
 /* Versionsunabhängig – überlebt das Hochzählen von CACHE. Diese Zahl sollte ab
    jetzt NICHT mehr steigen: seit die Pakete eine Inhaltskennung tragen ("?v=",
    siehe oben) holt sich jedes geänderte Paket von selbst neu. Ein Sprung wäre
