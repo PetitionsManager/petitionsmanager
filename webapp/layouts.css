@@ -1165,15 +1165,16 @@
 :root[data-layout="magazin"]{
   --radius:1.25rem;                 /* Kartenrundung der Vorlagen (~20 px) */
   --tabbar-h:5.75rem;               /* schwebende Leiste braucht Fußraum   */
-  /* Grundpalette = Koralle der Vorlagen; die elf Markenpaletten weiter
+  /* Grundpalette = das Grün der Marke (26.12.2026, vorher Koralle; die ist
+     jetzt eine wählbare Palette). Die übrigen Paletten weiter
      unten überschreiben sie über [data-accent]. --mz-on-accent ist die
      Schriftfarbe AUF gefüllten Flächen und wechselt je Palette mit
      (helle Marke → dunkle Schrift, dunkle Marke → helle Schrift). */
-  --mz-accent:#e15b52;
-  --mz-accent-deep:#c9423a;
+  --mz-accent:#1c5d50;
+  --mz-accent-deep:#1c5d50;
   --mz-on-accent:#ffffff;
-  --mz-soft:#fbe9e7;
-  --mz-ink-on-soft:#a03830;
+  --mz-soft:#e4ede8;
+  --mz-ink-on-soft:#1c5d50;
   --mz-card:#ffffff;
   --mz-shadow:0 .375rem 1.125rem rgba(60,35,30,.08);
   /* TOKEN-REBASE (Magazin 3.1, 7.8.26 nach Screenshot-Vergleich mit den
@@ -1191,8 +1192,11 @@
   --accent-soft:var(--mz-soft);
 }
 :root[data-layout="magazin"][data-theme="dark"]{
-  --mz-soft:rgba(225,91,82,.16);
-  --mz-ink-on-soft:#f2a49e;
+  --mz-accent:#4bbfa4;              /* Grün aus theme.css, dunkle Schrift */
+  --mz-accent-deep:#4bbfa4;
+  --mz-on-accent:#191714;
+  --mz-soft:rgba(75,191,164,.16);
+  --mz-ink-on-soft:#7fd3bf;
   --mz-card:var(--surface);
   --mz-shadow:none;
   --bg:#191714;                     /* Wert aus theme.css, s. Rebase oben */
@@ -1202,8 +1206,11 @@
 }
 @media (prefers-color-scheme:dark){
   :root[data-layout="magazin"][data-theme="auto"]{
-    --mz-soft:rgba(225,91,82,.16);
-    --mz-ink-on-soft:#f2a49e;
+    --mz-accent:#4bbfa4;
+    --mz-accent-deep:#4bbfa4;
+    --mz-on-accent:#191714;
+    --mz-soft:rgba(75,191,164,.16);
+    --mz-ink-on-soft:#7fd3bf;
     --mz-card:var(--surface);
     --mz-shadow:none;
     --bg:#191714;
@@ -1227,6 +1234,10 @@
    auf der Tönung je ≥ 4,5). ⚠️ Neue Plattform = neue Palette hier UND
    Werteliste in app.js/loadPrefs; die Auswahlpunkte selbst baut app.js
    aus PM_PLATFORMS, die wachsen von allein mit. */
+:root[data-layout="magazin"][data-accent="koralle"]{
+  --mz-accent:#e15b52;--mz-accent-deep:#c9423a;
+  --mz-on-accent:#ffffff;--mz-soft:#fbe9e7;
+  --mz-ink-on-soft:#a03830}
 :root[data-layout="magazin"][data-accent="bundestag"]{
   --mz-accent:#191919;--mz-accent-deep:#191919;
   --mz-on-accent:#ffffff;--mz-soft:#ededed;
@@ -1271,6 +1282,8 @@
   --mz-accent:#f7a600;--mz-accent-deep:#f7a600;
   --mz-on-accent:#1e1c18;--mz-soft:#fef8eb;
   --mz-ink-on-soft:#8f6000}
+:root[data-layout="magazin"][data-accent="koralle"][data-theme="dark"]{
+  --mz-soft:rgba(225,91,82,.16);--mz-ink-on-soft:#f2a49e}
 :root[data-layout="magazin"][data-accent="bundestag"][data-theme="dark"]{
   --mz-soft:rgba(25,25,25,.20);--mz-ink-on-soft:#808080}
 :root[data-layout="magazin"][data-accent="wemove"][data-theme="dark"]{
@@ -1294,6 +1307,8 @@
 :root[data-layout="magazin"][data-accent="foodwatch"][data-theme="dark"]{
   --mz-soft:rgba(247,166,0,.20);--mz-ink-on-soft:#fbce73}
 @media (prefers-color-scheme:dark){
+  :root[data-layout="magazin"][data-accent="koralle"][data-theme="auto"]{
+    --mz-soft:rgba(225,91,82,.16);--mz-ink-on-soft:#f2a49e}
   :root[data-layout="magazin"][data-accent="bundestag"][data-theme="auto"]{
     --mz-soft:rgba(25,25,25,.20);--mz-ink-on-soft:#808080}
   :root[data-layout="magazin"][data-accent="wemove"][data-theme="auto"]{
@@ -1326,28 +1341,12 @@
 :root[data-layout="magazin"][data-accent-ink="dark"]{
   --mz-on-accent:#1e1c18}
 
-/* Häkchen und Unterstrich der Wortmarke folgen im Magazin der gewählten
-   Akzent-Schriftfarbe (Nutzerwunsch 12.8.2026: „oder zumindest mit
-   Akzentschrift auf hell auch hell werden"). Sie standen auf --on-accent,
-   und das ist der GEPRÜFTE Festwert — die Einstellung ging an ihnen vorbei.
-
-   ⚠️ Nur im Magazin, ausdrücklich so entschieden. In Relief bleibt es bei
-   --on-accent: dort trägt das Häkchen 7,91:1 gegen das Türkis und ist hell
-   wie dunkel gut lesbar. Weiß käme dort auf 2,26:1 — genau die Zahl, mit der
-   theme.css begründet, warum auf Akzentflächen dunkler Text steht.
-
-   ⚠️⚠️ Die Regel greift NUR bei ausdrücklichem Hell oder Dunkel, nicht bei
-   „Automatisch". Ein erster Versuch ohne diese Eingrenzung hat das Häkchen
-   auch im Normalfall auf --mz-on-accent gezogen — und das ist bei Koralle
-   weiß: der Kontrast fiel von 4,96:1 auf 3,61:1, ohne dass jemand etwas
-   umgestellt hätte. Gemessen, nicht überlegt. „Automatisch" bleibt deshalb
-   auf dem geprüften --on-accent. */
-[data-layout="magazin"][data-accent-ink="light"] .bm-check,
-[data-layout="magazin"][data-accent-ink="dark"] .bm-check{
-  stroke:var(--mz-on-accent)}
-[data-layout="magazin"][data-accent-ink="light"] .bm-line,
-[data-layout="magazin"][data-accent-ink="dark"] .bm-line{
-  fill:var(--mz-on-accent)}
+/* Unterschriften-Runde: gefüllte Knöpfe mit der zur Palette gerechneten
+   Schriftfarbe. Mit --on-accent stand im Dunkelmodus dunkle Schrift auf
+   dunklen Marken (Europaparlament 1,6:1). */
+[data-layout="magazin"] .rundestart,
+[data-layout="magazin"] .runde__btn--ja{
+  background:var(--mz-accent-deep);color:var(--mz-on-accent)}
 
 /* ---- Kopf und Seitentitel ----
    ⚠️ TYPOGRAFIE AN RELIEF ANGEGLICHEN (Nutzerauftrag 4.9.2026: „die Schrift

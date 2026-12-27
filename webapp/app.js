@@ -851,7 +851,11 @@
          koralle sein … aus einer palette"). Werte = ACCENTS unten; die
          Farben selbst stehen in layouts.css unter [data-accent="…"] und
          wirken nur im Magazin — Relief ignoriert das Attribut. */
-      accent: "koralle",
+      accent: "gruen",
+      /* Stand der Vorgabe: 2 = seit 26.12.2026 Grün statt Koralle. Fehlt die
+         Zahl im Speicher, war „koralle" nur die mitgespeicherte alte Vorgabe
+         und wandert in loadPrefs() EINMAL mit; wer sie danach wählt, behält sie. */
+      accentStand: 2,
       /* Schriftfarbe auf gefüllten Akzentflächen: "auto" folgt der
          gerechneten Empfehlung je Farbe, "light"/"dark" überschreiben
          sie (Nutzerwunsch 7.8.26). */
@@ -909,13 +913,14 @@
           if (o.layout) p.layout = o.layout;
           /* Nur bekannte Palettenwerte übernehmen: ein Tippfehler im
              Speicher hieße sonst data-accent="…" ohne CSS-Regel, und das
-             Magazin fiele still auf die :root-Vorgabe (Koralle) zurück —
+             Magazin fiele still auf die :root-Vorgabe (Grün) zurück —
              gleiches Muster wie die layout-Umschreibungen oben. */
-          /* Gültig sind „koralle" und jeder Plattform-Schlüssel — die
+          /* Gültig sind „gruen", „koralle" und jeder Plattform-Schlüssel — die
              Farbwerte stehen in platforms.js, die Paletten dazu in
-             layouts.css. Unbekanntes fällt auf Koralle zurück, sonst
+             layouts.css. Unbekanntes fällt auf Grün zurück, sonst
              stünde data-accent ohne passende Regel da. */
-          if (o.accent && (o.accent === "koralle" ||
+          if (o.accent === "koralle" && o.accentStand !== 2) o.accent = "gruen";
+          if (o.accent && (o.accent === "gruen" || o.accent === "koralle" ||
               (window.PM_PLATFORMS && window.PM_PLATFORMS[o.accent])))
             p.accent = o.accent;
           if (["auto", "light", "dark"].indexOf(o.accentInk) !== -1)
@@ -976,7 +981,7 @@
        nur unter [data-layout="magazin"], in Relief ist das Attribut
        wirkungslos — deshalb kein eigenes applyAccent. */
     document.documentElement.setAttribute("data-accent",
-      (state.prefs && state.prefs.accent) || "koralle");
+      (state.prefs && state.prefs.accent) || "gruen");
     document.documentElement.setAttribute("data-accent-ink",
       (state.prefs && state.prefs.accentInk) || "auto");
     setzeRahmenTexte();
@@ -4838,7 +4843,9 @@
   }
 
   function akzentFarben() {
-    var liste = [["koralle", "#e15b52",
+    var liste = [["gruen", "#1c5d50",
+      T("settings.accentGruen", "Grün"), false],
+      ["koralle", "#e15b52",
       T("settings.accentKoralle", "Koralle"), false]];
     Object.keys(window.PM_PLATFORMS || {}).forEach(function (k) {
       var pl = window.PM_PLATFORMS[k];

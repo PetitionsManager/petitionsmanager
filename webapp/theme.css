@@ -53,6 +53,7 @@
   --muted:        #a49d90;   /* Gedämpfter Text */
 
   /* Akzent-Grün: auf dunklem Grund hell genug aufgezogen */
+  --marke:        #4bbfa4;   /* Logo, unabhängig vom Akzent */
   --accent:       #4bbfa4;
   --accent-soft:  #1e352e;   /* dunkle grünliche Fläche statt Pastell */
 
@@ -163,6 +164,7 @@
     --muted:        #a49d90;
 
     /* Akzent */
+    --marke:        #4bbfa4;   /* Logo, unabhängig vom Akzent */
     --accent:       #4bbfa4;
     --accent-soft:  #1e352e;
 

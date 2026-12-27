@@ -450,6 +450,7 @@ window.PM_TEXTS = {
       infoShow: "Erklärung anzeigen",
       layoutHint: "Ändert nur das Aussehen, nicht die Inhalte. „Relief“ ist im Stil des Neumorphismus gebaut („Soft UI“): Karten, Knöpfe und Felder haben dieselbe Farbe wie der Hintergrund und werden nur durch Licht und Schatten geformt – angetippt oder eingeschaltet sinken sie ein. „Magazin“ ist im Stil moderner Nachrichten-Apps gehalten: abgesetzte Karten mit weichem Schatten, die Logos der Plattformen in ihren echten Markenfarben, eine frei wählbare Akzentfarbe für alles Aktive und das Bild der Petition groß nach oben.",
       accentLabel: "Akzentfarbe",
+      accentGruen: "Grün",
       accentKoralle: "Koralle",
       /* Sichtbare Ueberschrift ueber der Schriftfarben-Auswahl (8.8.2026,
          Nutzerwunsch „hier auch eine Überschrift wie Akzentfarbe"). Der Text
@@ -1192,6 +1193,7 @@ window.PM_TEXTS = {
       infoShow: "Show explanation",
       layoutHint: "Changes only the look, not the content. “Relief” is built in the neumorphism style (“soft UI”): cards, buttons and fields have the same color as the background and are shaped by light and shadow alone – tapped or switched on, they sink in. “Magazine” follows the style of modern news apps: cards set off with a soft shadow, the platform logos in their real brand colors, an accent color of your choice for everything active, and the petition image large at the top.",
       accentLabel: "Accent color",
+      accentGruen: "Green",
       accentKoralle: "Coral",
       /* Visible heading above the text-color choice (8 Aug 2026, the user
          asked for “a heading here too, like Accent color”). The text used
