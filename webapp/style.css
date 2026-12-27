@@ -2002,3 +2002,137 @@ body.wizard-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
+
+/* ---- Unterschriften-Runde (26.12.2026) ----
+   Geführter Durchgang (app.js, „Unterschriften-Runde"). Nur Grundtoken, deshalb
+   gilt alles in Relief und Magazin, hell und dunkel. Die Ansicht liegt über der
+   ganzen App, also auch über der Fußleiste – Kopf, Inhalt und Knöpfe teilen
+   sich die Höhe, darum kann die Knopfleiste nie Text verdecken. */
+.rundestart{display:flex;align-items:center;gap:.875rem;width:100%;
+  margin:0 0 1rem;padding:1rem 1.125rem;border:0;border-radius:var(--radius);
+  background:var(--accent);color:var(--on-accent);text-align:left;font:inherit;
+  cursor:pointer;box-shadow:var(--shadow)}
+.rundestart:active{opacity:.86}
+.rundestart__i{font-size:1.375rem;flex:none}
+.rundestart__b{flex:1;min-width:0;display:flex;flex-direction:column;gap:.125rem}
+.rundestart__t{font-size:1.0625rem;font-weight:800;line-height:1.25}
+.rundestart__s{font-size:.8125rem;line-height:1.35}
+.rundestart:focus-visible,.runde button:focus-visible,.runde a:focus-visible{
+  outline:.1875rem solid var(--ink);outline-offset:.125rem}
+
+body.runde-open{overflow:hidden}
+.runde{position:fixed;top:0;right:0;bottom:0;left:0;z-index:190;background:var(--bg);color:var(--ink);
+  display:flex;flex-direction:column}
+.runde__w{width:100%;max-width:40rem;margin:0 auto;padding:0 1.125rem}
+.runde__top{flex:none;padding-top:calc(env(safe-area-inset-top,0px) + .5rem)}
+.runde__top .runde__w{display:flex;align-items:center;gap:.5rem;padding:0 .5rem}
+.runde__step{flex:1;text-align:center;color:var(--muted);font-size:.8125rem;
+  font-weight:650}
+.runde__ic{flex:none;width:2.75rem;height:2.75rem;border:0;border-radius:999px;
+  background:transparent;color:var(--ink);font-size:1.125rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+.runde__ic:disabled{opacity:.35;cursor:default}
+.runde__main{flex:1;min-height:0;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:.75rem 0 1.5rem}
+.runde__foot{flex:none;background:var(--surface);
+  border-top:.0625rem solid var(--line);
+  padding:.75rem 0 calc(env(safe-area-inset-bottom,0px) + .75rem)}
+.runde__foot .runde__w{display:flex;flex-direction:column;gap:.5rem}
+.runde__kopf{margin:.5rem 0 1.5rem}
+.runde__t{margin:0;font-size:1.625rem;font-weight:800;line-height:1.15;
+  letter-spacing:-.025em;outline:none;text-wrap:balance}
+.runde__s{margin:.625rem 0 0;color:var(--muted);font-size:.9375rem;line-height:1.5}
+.runde__h2{margin:2.5rem 0 .625rem;font-size:.9375rem;font-weight:750;
+  display:flex;align-items:center;gap:.5rem}
+.runde__h2 i{color:var(--muted)}
+
+.runde__btn{display:flex;flex-direction:column;align-items:center;gap:.125rem;
+  justify-content:center;width:100%;min-height:3rem;padding:.625rem 1rem;
+  border:.0625rem solid transparent;border-radius:999px;font:inherit;cursor:pointer}
+.runde__btnt{font-size:1rem;font-weight:750}
+.runde__btns{font-size:.75rem;line-height:1.3}
+.runde__btn--ja{background:var(--accent);color:var(--on-accent)}
+.runde__btn--nein{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.runde__btn:active{opacity:.84}
+
+.runde__zahl{display:flex;align-items:center;justify-content:center;gap:1.5rem}
+.runde__pm{width:3.25rem;height:3.25rem;background:var(--surface);
+  border:.0625rem solid var(--line)}
+.runde__n{min-width:5rem;text-align:center;font-size:3.5rem;font-weight:800;
+  line-height:1;font-variant-numeric:tabular-nums}
+.runde__chips{display:flex;justify-content:center;gap:.5rem;margin-top:1.25rem}
+.runde__chip{min-width:3.25rem;height:2.75rem;border-radius:999px;font:inherit;
+  font-weight:700;border:.0625rem solid var(--line);background:var(--surface);
+  color:var(--ink);cursor:pointer}
+.runde__chip.on{background:var(--accent-soft);border-color:var(--accent)}
+
+.runde__hist,.runde__liste{list-style:none;margin:0;padding:0;
+  background:var(--surface);border:.0625rem solid var(--line);
+  border-radius:1.125rem;overflow:hidden}
+.runde__hist li+li,.runde__liste li+li{border-top:.0625rem solid var(--line)}
+.runde__row{display:flex;align-items:center;gap:.875rem;width:100%;
+  min-height:3rem;padding:.625rem 1rem;border:0;background:none;color:var(--ink);
+  font:inherit;font-size:.9375rem;text-align:left;cursor:pointer}
+.runde__row:active{background:var(--accent-soft)}
+.runde__row:focus-visible{outline-offset:-.1875rem!important}
+.runde__rowd{color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.runde__rowt{flex:1;min-width:0;font-weight:650}
+.runde__row i{color:var(--muted);font-size:.8125rem}
+
+.runde__lade{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .75rem;
+  color:var(--muted);font-size:.875rem}
+.runde__lade:not(:empty){margin:0 0 1rem}
+.runde__themen{display:grid;gap:.625rem;
+  grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr))}
+.runde__thema{display:grid;grid-template-columns:1fr auto;gap:.625rem;
+  align-items:center;align-content:start;min-height:5.5rem;padding:.875rem;text-align:left;
+  border:.0625rem solid var(--line);border-radius:1.125rem;
+  background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.runde__thema[hidden]{display:none}
+.runde__thema:active{background:var(--accent-soft)}
+.runde__thema i{color:var(--accent);font-size:1.25rem}
+.runde__themat{grid-column:1/-1;grid-row:2;align-self:start;font-size:.9375rem;
+  font-weight:700;line-height:1.25;overflow-wrap:break-word}
+.runde__theman{color:var(--muted);font-size:.8125rem;
+  font-variant-numeric:tabular-nums}
+
+.runde__stand{margin-bottom:.75rem}
+.runde__bar{height:.375rem;border-radius:999px;background:var(--line);
+  overflow:hidden}
+.runde__bar span{display:block;height:100%;border-radius:999px;
+  background:var(--accent)}
+.runde__standz{display:flex;align-items:center;
+  min-height:2.75rem;color:var(--muted);font-size:.8125rem}
+.runde__standz>span{flex:1 1 6.5rem;min-width:0;line-height:1.35}
+.runde__mini{min-height:2.75rem;padding:.25rem .625rem;border:0;background:none;
+  color:var(--accent);font:inherit;font-size:.8125rem;font-weight:700;
+  cursor:pointer;white-space:nowrap}
+.runde__nr{margin:0 0 .625rem;font-size:1.25rem;font-weight:800;outline:none}
+.runde__nr span{color:var(--muted);font-size:.875rem;font-weight:600;
+  margin-left:.25rem}
+/* Die Karte ist hier fest aufgeklappt; Kopf und Schlagwörter sind keine
+   Schalter, sondern nur Anzeige. */
+.runde .pet .pet__toggle,.runde .pet .pet__ext{display:none}
+.runde .pet__head{cursor:default}
+.runde .pet__head:active{background:none}
+.runde .pet__catbar,.runde .tag{pointer-events:none}
+.runde .pet-wrap{margin-bottom:0}
+.runde__los{margin:0 0 1rem}
+.runde__los .pet__extlink{display:flex;justify-content:center;margin-top:0;
+  min-height:3rem;align-items:center}
+.runde__los p{margin:.5rem 0 0;color:var(--muted);font-size:.8125rem;line-height:1.45}
+
+.runde__erg{display:flex;align-items:center;gap:.75rem;padding:.5rem .375rem .5rem 1rem}
+.runde__ergi{color:var(--muted);font-size:1.125rem;flex:none;width:1.375rem;
+  text-align:center}
+.runde__erg.ist-ja .runde__ergi{color:var(--online)}
+.runde__ergb{flex:1;min-width:0;display:flex;flex-direction:column;gap:.125rem}
+.runde__ergt{color:var(--ink);font-size:.9375rem;font-weight:650;line-height:1.3;
+  text-decoration:none;overflow-wrap:anywhere;padding:.25rem 0}
+.runde__ergt:hover{text-decoration:underline}
+.runde__ergs{color:var(--muted);font-size:.8125rem}
+.runde__standz .runde__mini{flex:none;padding:.25rem .5rem}
+.runde__standz .runde__mini:last-child{padding-right:0}
+.runde__fuss{margin:1rem .125rem 0;color:var(--muted);font-size:.8125rem;
+  line-height:1.5}
