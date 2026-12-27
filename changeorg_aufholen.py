@@ -102,7 +102,10 @@ def offen() -> int | None:
     meta = json.loads(STORE.read_text(encoding="utf-8")).get("_meta", {})
     bil = meta.get("bilanz")
     if isinstance(bil, dict) and not bil.get("fehler") and "offen" in bil:
-        return bil["offen"]
+        # ⚠️ Ohne die Archivsätze: die trägt run() selbst in Portionen ab. Mit
+        # ihnen läge die Zahl wochenlang über AUFHOL_SCHWELLE, und jeder
+        # Pflege-Lauf hinge einen Durchgang von 21 min an.
+        return max(0, bil["offen"] - int(meta.get("archiv_offen") or 0))
     bestand, register, available = stand()
     if not available:
         return None

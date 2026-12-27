@@ -43,8 +43,8 @@ from petitions_core import Platform, log, now_iso, prog
 BASE_URL  = "https://innn.it"
 API_URL   = (f"{BASE_URL}/api/v2/posts/initiatives"
              "?limit={limit}&offset={offset}&type=petition&sort=createdAt")
-API_LIMIT = 100
-MAX_API_PAGES = 60                 # Sicherheitslimit (~6.000 Petitionen)
+API_LIMIT = 500                    # 26.12.2026: 2.422 Sätze in 5 statt 25 Abrufen
+MAX_API_PAGES = 60                 # Sicherheitslimit
 
 DATA_FILE = Path("innnit_petitions.json")
 HTML_FILE = Path("innnit_petitions.html")
@@ -207,6 +207,10 @@ def run(args) -> None:
     # also auch die 202 einer Bot-Challenge) — siehe core.entdeckung.
     api_abrufe = 0
     nutzseiten = 0
+    # Nur die beiden regulären Enden setzen das: Gesamtzahl erreicht, oder –
+    # nennt die API keine – eine leere Seite. Jeder andere Ausstieg ist ein
+    # Abbruch, auch auf der letzten, fast leeren Seite.
+    vollstaendig = False
     while page < MAX_API_PAGES:
         resp = fetcher.get(API_URL.format(limit=API_LIMIT, offset=offset))
         api_abrufe += 1
@@ -218,8 +222,13 @@ def run(args) -> None:
         except ValueError:
             break
         items = data.get("data") or []
-        total_count = (data.get("meta") or {}).get("totalCount", total_count)
+        # Eine 0 mitten im Blättern ist eine Störung, keine Auskunft.
+        total_count = (data.get("meta") or {}).get("totalCount") or total_count
         if not items:
+            # Eine Handvoll weniger als gezählt ist Bewegung während des
+            # Blätterns (Petition zurückgezogen), kein Abbruch.
+            vollstaendig = page > 0 and (total_count is None
+                                         or offset >= total_count - 3)
             break
         for sig in items:
             slug = sig.get("name")
@@ -236,12 +245,15 @@ def run(args) -> None:
                         "online", ts, f"{BASE_URL}/{slug}")
         save()
         page += 1
-        offset += API_LIMIT
+        # Um das Gelieferte weiter, nicht um das Verlangte: deckelt die API
+        # die Seitengröße eines Tages, übersprängen wir sonst den Unterschied.
+        offset += len(items)
         prog(current=len(seen), total=total_count or 0,
              message=f"API-Seite {page} · {len(seen)} Petitionen")
         if args.limit and len(seen) >= args.limit:
             break
         if total_count is not None and offset >= total_count:
+            vollstaendig = True
             break
     log(f"API: {len(seen)} Petitionen übernommen "
         f"(gemeldeter Gesamtbestand: {total_count}).")
@@ -264,21 +276,24 @@ def run(args) -> None:
     # beendet die Schleife ORDENTLICH, der Lauf meldet keinen Fehler und
     # übernimmt einfach weniger.
     #
-    # ⚠️ Die Schwelle liegt bewusst NICHT auf 100 oder 200. Gemessen am
-    # 8.8.2026: 2.054 Petitionen über 21 Seiten, API_LIMIT = 100 je Seite. Ein
-    # Abbruch nach Seite 1 hinterlässt also exakt 100, nach Seite 2 exakt 200 –
-    # und die Bedingung in entdeckung() ist `treffer < erwartet_min`. Mit 100
-    # oder 200 als Schwelle wäre 100 < 100 bzw. 200 < 200 falsch, der Melder
-    # bliebe bei genau dem Fall stumm, für den er da ist. 250 fängt den Abbruch
-    # in den ersten beiden Seiten und liegt zugleich weit unter dem echten
-    # Bestand. Gegenprobe fürs Protokoll ist der gemeldete Gesamtbestand oben.
+    # Deshalb zählt zuerst, WIE die Schleife endete (`vollstaendig`): ein
+    # Abbruch auf der letzten Seite kostet unter 5 % und läge über jeder
+    # Schwelle. Zusätzlich gelten 95 % des Gesamtbestands, den die API nennt –
+    # das fängt eine Liste, die sich beim Blättern wiederholt. Nennt sie keinen,
+    # gilt der feste Sockel:
+    # er liegt über zwei vollen Seiten, denn entdeckung() prüft `treffer <
+    # erwartet_min`, und ein Abbruch nach Seite 1 oder 2 hinterlässt genau 500
+    # bzw. 1.000.
     #
     # Bei --limit wird nicht gemeldet: dort bricht die Schleife absichtlich
     # früh ab (siehe oben), ein Befund wäre dann ein Fehlalarm aus einem
     # Testlauf.
     if not args.limit:
+        erwartet = max(2 * API_LIMIT + 100, int((total_count or 0) * 0.95))
+        if not vollstaendig:
+            erwartet = max(erwartet, total_count or 0, len(seen) + 1)
         core.entdeckung("Listen-API (/api/v2/posts/initiatives)", len(seen),
-                        erwartet_min=250,
+                        erwartet_min=erwartet,
                         name_en="list API (/api/v2/posts/initiatives)",
                         abrufe=api_abrufe, abrufe_ok=nutzseiten)
 

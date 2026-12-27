@@ -17,7 +17,12 @@
 #  WEACT-BESONDERHEITEN (hart erarbeitet – nicht ohne Not ändern):
 #  - Petitions-/Kategorie-Links stecken in custom Elementen (<cmpr-card
 #    href=…>, <cmpr-tag href=…>), NICHT in <a>-Tags → Suche ohne Tag-Namen.
-#  - Kategorieseiten paginieren mit ?cpage=N ("page" liefert immer Seite 1!).
+#  - Kategorien gibt es als /categories/<slug>.json?page=N (100 je Seite, mit
+#    total_pages). ⚠️ Dort heißt der Parameter "page"; auf den HTML-Seiten, dem
+#    Ersatzweg, heißt er "cpage". Der jeweils andere liefert still Seite 1.
+#  - `ended: true` im JSON heißt NICHT „nicht mehr unterschreibbar": auf zwei
+#    von drei geprüften Seiten stand das Formular noch (26.12.2026). Maßgeblich
+#    ist `signatureFormHidden` auf der Detailseite.
 #  - /petitions/search ist die Suchseite, keine Petition (NON_PETITION_SLUGS).
 #  - Petitionstexte kommen aus dem Trix-Editor: Absätze sind <div>s, keine
 #    <p>s → vor der Extraktion umbenennen.
@@ -28,10 +33,13 @@
 
 from __future__ import annotations
 
+import datetime as _dt
 import json
+import math
 import re
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
+from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
@@ -72,10 +80,28 @@ CATEGORY_SLUGS = [
 # alle Petitionen einer Kategorie unentdeckt blieben).
 PAGE_PARAM = "cpage"
 
+# Kategorie-JSON: Deckel je Kategorie (die größte hatte am 26.12.2026 fünf
+# Seiten) und die Zahl aufeinanderfolgender Kategorien ohne brauchbares JSON,
+# ab der der Rest des Laufs gleich über HTML geht.
+MAX_JSON_PAGES     = 60
+JSON_AUSFAELLE_MAX = 2
+
+# Bekannte, weiter gelistete Petitionen, deren Detailseite je Lauf zusätzlich
+# geprüft wird (s. run). Zwei Abrufe je Petition.
+DETAIL_JE_LAUF = 40
+
+# Nur eindeutig ablehnende Zustände. Gesehen wurden bisher ausschließlich
+# "good" und "awesome"; ein unbekannter Wert wird NICHT verworfen, denn die
+# öffentliche Liste zeigt die Petition ja.
+GESPERRTE_ZUSTAENDE = {"inappropriate", "rejected", "suspended", "deleted"}
+
 # Optional: exakter CSS-Selektor des Beschreibungs-Containers (leer = Auto).
 DESCRIPTION_SELECTOR = ""
 
 PETITION_HREF_RE = re.compile(r"/petitions/([a-z0-9][a-z0-9\-]+)", re.I)
+SLUG_RE = re.compile(r"[a-z0-9][a-z0-9\-]+", re.I)
+FORMULAR_WEG_RE = re.compile(
+    r'signatureFormHidden(?:&quot;|")\s*:\s*(true|false)')
 CATEGORY_HREF_RE = re.compile(r"/categories/([a-z0-9][a-z0-9\-]*)", re.I)
 SIG_RE  = re.compile(r"([\d.\s]+)\s*Unterschrift", re.I)
 MILESTONE_RE = re.compile(r"([\d.,]+)\s*Unterschriften?\s+erreicht", re.I)
@@ -187,8 +213,115 @@ def _card_signatures(card) -> int | None:
     return None
 
 
+def _startdatum(wert) -> str | None:
+    """`created_at` („2026-11-26T12:23:03Z") als deutsche Ortszeit mit
+    Versatz — dieselbe Form wie die Zeitstempel der Detailseiten."""
+    try:
+        dt = _dt.datetime.fromisoformat(str(wert).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None or dt > _dt.datetime.now(_dt.timezone.utc):
+        return None
+    return dt.astimezone(ZoneInfo("Europe/Berlin")).isoformat(
+        timespec="seconds")
+
+
+def _zahl(wert) -> int | None:
+    """core.zahl, aber NaN und Unendlich (json.loads lässt beide durch) sind
+    keine Zahl — int() darauf bräche den ganzen Lauf ab."""
+    if isinstance(wert, float) and not math.isfinite(wert):
+        return None
+    return core.zahl(wert)
+
+
+def _json_eintrag(obj) -> tuple[str, dict] | None:
+    """(slug, Listen-Infos) aus einem Eintrag des Kategorie-JSON. Fremde
+    Daten: jeder Wert wird auf seinen Typ geprüft."""
+    if not isinstance(obj, dict):
+        return None
+    slug = obj.get("slug")
+    if (not isinstance(slug, str) or not SLUG_RE.fullmatch(slug)
+            or slug in NON_PETITION_SLUGS):
+        return None
+    name = obj.get("creator_name")
+    return slug, {
+        "started_by": ((name.strip(BLANKS)[:200] or None)
+                       if isinstance(name, str) else None),
+        "signatures": _zahl(obj.get("signature_count")),
+        "start_date": _startdatum(obj.get("created_at")),
+        "ended": obj.get("ended") is True,
+        "gesperrt": str(obj.get("admin_status")).lower() in GESPERRTE_ZUSTAENDE,
+    }
+
+
+def _kategorie_json(fetcher: core.Fetcher, cat: str,
+                    found: dict[str, dict]) -> tuple[bool, int, int]:
+    """(vollständig, Abrufe, davon HTTP 200) für /categories/<cat>.json.
+
+    ⚠️⚠️ Zu Ende ist die Liste, wenn `total_pages` erreicht ist — nicht, wenn
+    eine Seite nichts NEUES bringt. Petitionen stehen in mehreren Kategorien;
+    an genau dieser Abkürzung scheiterte der HTML-Weg (Klimaschutz am
+    26.12.2026: 36 von 411 fehlten, die ältesten). Alles andere als ein
+    gesehenes Ende heißt „nicht vollständig", dann liest der Aufrufer HTML."""
+    gesehen: set[str] = set()
+    ok = 0
+    for page in range(1, MAX_JSON_PAGES + 1):
+        resp = fetcher.get(f"{BASE_URL}/categories/{cat}.json?page={page}")
+        if resp is None or resp.status_code != 200:
+            return False, page, ok
+        try:
+            daten = json.loads(resp.text)
+        except ValueError:
+            return False, page, ok
+        liste = daten.get("results") if isinstance(daten, dict) else None
+        seiten = _zahl(daten.get("total_pages")) if liste is not None else None
+        if not isinstance(liste, list) or seiten is None:
+            return False, page, ok
+        ok += 1
+        eintraege = [e for e in map(_json_eintrag, liste) if e]
+        if liste and not eintraege:
+            return False, page, ok        # Format geändert
+        frisch = {s for s, _ in eintraege} - gesehen
+        if eintraege and not frisch:
+            return False, page, ok        # Blättern wirkungslos
+        gesehen |= frisch
+        for slug, info in eintraege:
+            # Startseite und HTML-Ersatzweg kennen weder Datum noch Zustand.
+            if "ended" not in found.get(slug, {}):
+                found[slug] = info
+        if page >= seiten:
+            # Ganz leer ist verdächtig (heute keine Kategorie) → HTML fragen.
+            return bool(gesehen), page, ok
+        if not liste:
+            return False, page, ok        # leer vor dem angekündigten Ende
+    return False, MAX_JSON_PAGES, ok
+
+
+def _kategorie_html(fetcher: core.Fetcher, cat: str, harvest) -> tuple[int, int]:
+    """Ersatzweg über die HTML-Seiten: (Abrufe, davon HTTP 200).
+
+    Zu Ende ist die Kategorie, wenn eine Seite nichts bringt, was nicht schon
+    auf einer früheren Seite DIESER Kategorie stand. Hinter dem Ende liefert
+    WeAct weiter HTTP 200 mit immer denselben sechs Empfehlungen."""
+    gesehen: set[str] = set()
+    ok = 0
+    for page in range(1, MAX_LIST_PAGES + 1):
+        url = f"{BASE_URL}/categories/{cat}"
+        resp = fetcher.get(url if page == 1 else f"{url}?{PAGE_PARAM}={page}")
+        if resp is None or resp.status_code != 200:
+            return page, ok
+        ok += 1
+        harvest(resp.text)
+        frisch = set(PETITION_HREF_RE.findall(resp.text)) - gesehen
+        if not frisch:
+            return page, ok
+        gesehen |= frisch
+    return MAX_LIST_PAGES, ok
+
+
 def discover_slugs(fetcher: core.Fetcher, category_slugs: list[str]) -> dict[str, dict]:
-    """{slug: {"started_by":…, "signatures":…}} aus allen Listen. Listen-
+    """{slug: {"started_by":…, "signatures":…}} aus allen Listen; aus dem
+    Kategorie-JSON zusätzlich `start_date`, `ended` und `gesperrt`. Listen-
     Karten enthalten Starter*in und Unterschriftenzahl – Felder, die auf der
     Detailseite fehlen. Deshalb hier mitnehmen."""
     found: dict[str, dict] = {}
@@ -251,25 +384,21 @@ def discover_slugs(fetcher: core.Fetcher, category_slugs: list[str]) -> dict[str
         log(f"Startseite: +{harvest(resp.text)} Petitionen.")
     bump("Startseite geprüft")
 
-    # (c) Kategorieseiten inkl. Paginierung.
+    # (c) Kategorien: zuerst als JSON (100 je Abruf), sonst als HTML.
+    json_ausfaelle = 0
     for cat in category_slugs:
-        cat_url = f"{BASE_URL}/categories/{cat}"
-        page, empty_streak = 1, 0
-        while page <= MAX_LIST_PAGES:
-            url = cat_url if page == 1 else f"{cat_url}?{PAGE_PARAM}={page}"
-            resp = fetcher.get(url)
-            abrufe += 1
-            nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
-            if not resp or not resp.ok:
-                break
-            added = harvest(resp.text)
-            if added == 0:
-                empty_streak += 1
-                if empty_streak >= 1:        # keine neuen Slugs → Kategorie fertig
-                    break
-            else:
-                empty_streak = 0
-            page += 1
+        komplett = False
+        if json_ausfaelle < JSON_AUSFAELLE_MAX:
+            komplett, n, ok = _kategorie_json(fetcher, cat, found)
+            abrufe += n
+            nutzseiten += ok
+            json_ausfaelle = 0 if komplett else json_ausfaelle + 1
+        if not komplett:
+            log(f"Kategorie '{cat}': JSON nicht vollständig lesbar – "
+                f"lese die HTML-Seiten.")
+            n, ok = _kategorie_html(fetcher, cat, harvest)
+            abrufe += n
+            nutzseiten += ok
         log(f"Kategorie '{cat}': insgesamt {len(found)} Slugs gesammelt.")
         bump(f"Kategorie „{cat}“ geprüft")
 
@@ -546,6 +675,11 @@ def parse_detail(html: str, url: str) -> dict:
                          for t, ts in rec["milestones"]]
     rec["start_date"] = (rec["milestones"][0]["timestamp"]
                          if rec["milestones"] else None)
+    # Nicht mehr unterschreibbar: WeAct blendet das Formular aus. Ohne das
+    # Merkmal (Aktion-Template) bleibt die Frage offen — kein Eintrag.
+    m_form = FORMULAR_WEG_RE.search(html)
+    if m_form:
+        rec["closed"] = m_form.group(1) == "true"
     return rec
 
 
@@ -567,7 +701,7 @@ def parse_json_variant(text: str) -> dict:
             out["petition_id"] = obj["id"]
         # Reihenfolge wie bisher: sind BEIDE Felder da, gewinnt das letzte.
         for src in ("signature_count", "signatures_count"):
-            n = core.zahl(obj.get(src))
+            n = _zahl(obj.get(src))
             if n is not None:
                 out["signatures"] = n
         if isinstance(obj.get("title"), str) and obj["title"].strip():
@@ -717,8 +851,34 @@ def run(args) -> None:
             if core.merge_records(store, requested, key):
                 log(f"  UMBENANNT: {requested} → {key} (Weiterleitung) – "
                     f"Datensätze zusammengeführt.")
-        core.upsert(store, key, rec or {}, hint, status, ts,
+        rec = dict(rec or {})
+        alt = store.get(key) or {}
+        # Ein vorhandenes Startdatum bleibt. Bei neuen Sätzen gilt das Anlage-
+        # datum aus der Liste; die Detailseite kennt nur das Datum des ersten
+        # Meilensteins, und der liegt Wochen später.
+        rec["start_date"] = (alt.get("start_date") or hint.get("start_date")
+                             or rec.get("start_date"))
+        if rec.get("closed") is False and not alt.get("closed"):
+            del rec["closed"]           # Vorgabe, muss nicht in jeden Satz
+        rec["detail_checked"] = ts
+        core.upsert(store, key, rec, hint, status, ts,
                     f"{BASE_URL}/petitions/{key}")
+        store[key]["detail_checked"] = ts     # auch im Offline-Zweig
+        store[key].pop("detail_fehler", None)
+
+    def nachpruefen(slug: str, hint: dict) -> str:
+        """Detailseite einer bekannten Petition neu lesen und wegschreiben."""
+        status, rec, key = scrape_petition(fetcher, slug)
+        if status == "error":
+            # Nur für die Reihenfolge (rang): sonst stünden dauerhaft kaputte
+            # Seiten immer vorn und beendeten jede Prüfung nach fünf Fehlern.
+            store[slug]["detail_fehler"] = ts
+        else:
+            store_result(slug, key, rec, hint, status)
+            save()
+            if status == "offline":
+                log(f"  OFFLINE: {slug}")
+        return status
 
     # Bekannte Petitionen werden VOR jeder Neuentdeckung geprüft.
     known_slugs = list(store.keys())
@@ -732,13 +892,7 @@ def run(args) -> None:
                 continue
             if core.skip_recent(store.get(slug), args):
                 continue
-            status, rec, key = scrape_petition(fetcher, slug)
-            if status == "error":
-                continue
-            store_result(slug, key, rec, {}, status)
-            save()
-            if status == "offline":
-                log(f"  OFFLINE: {slug}")
+            nachpruefen(slug, {})
     elif args.no_recheck:
         log("Prüfung bekannter Petitionen übersprungen (--no-recheck).")
 
@@ -767,11 +921,49 @@ def run(args) -> None:
     known_set = set(store)     # nach dem Recheck: die kanonischen Schlüssel
     # Bereits geprüfte Petitionen nicht nochmal laden – nur Listen-Infos
     # (Unterschriften/Starter*in) ohne Zusatz-Request übernehmen.
-    new_slugs = [s for s in hints if s not in known_set]
+    gesperrt = {s for s, h in hints.items() if h.get("gesperrt")}
+    if gesperrt:
+        log(f"  {len(gesperrt)} gelistete Petition(en) sind bei WeAct nicht "
+            f"freigegeben – nicht übernommen: {', '.join(sorted(gesperrt)[:5])}")
+        core.entdeckt_klassifizieren(verworfen=gesperrt - known_set)
+    new_slugs = [s for s in hints if s not in known_set and s not in gesperrt]
     for slug, hint in hints.items():
-        if slug in known_set:
-            core.upsert(store, slug, {}, hint, "online", ts,
-                        f"{BASE_URL}/petitions/{slug}")
+        alt = store.get(slug) if slug in known_set else None
+        # ⚠️⚠️ Die Liste setzt `last_checked` und „online". Wo die Detailseite
+        # zuletzt „weg" gemeldet hat oder die Petition gesperrt ist, darf sie
+        # das nicht: sonst käme die Bestätigung nie zustande, und die
+        # Petition stünde für immer auf „online".
+        if (alt is None or slug in gesperrt or alt.get("offline_misses")
+                or alt.get("status") == "offline"):
+            continue
+        neu = ({} if alt.get("start_date")
+               else {"start_date": hint.get("start_date")})
+        core.upsert(store, slug, neu, hint, "online", ts,
+                    f"{BASE_URL}/petitions/{slug}")
+
+    # Durch die Listenübernahme wird eine gelistete Petition oben nie fällig.
+    # Damit trotzdem auffällt, wenn ihre Seite weg oder das Formular
+    # geschlossen ist, werden je Lauf einige Detailseiten gelesen: zuerst nie
+    # geprüfte (darunter die von WeAct als beendet gemeldeten), dann die am
+    # längsten nicht geprüften.
+    if not args.no_recheck and not args.limit:
+        def rang(slug: str) -> tuple:
+            versuch = max(store[slug].get("detail_checked") or "",
+                          store[slug].get("detail_fehler") or "")
+            return (bool(versuch), not hints[slug].get("ended") and not versuch,
+                    versuch)
+        offen = sorted((s for s in hints if s in known_set and s not in gesperrt
+                        and store[s].get("detail_checked") != ts), key=rang)
+        prog(phase="check-known", current=0, total=DETAIL_JE_LAUF,
+             message="Prüfe Detailseiten …")
+        fehler = 0
+        for k, slug in enumerate(offen[:DETAIL_JE_LAUF], 1):
+            if core.budget_erschoepft() or fehler >= 5:
+                break
+            prog(current=k, total=DETAIL_JE_LAUF, message=slug)
+            if slug in store:
+                fehler = (fehler + 1 if nachpruefen(slug, hints[slug])
+                          == "error" else 0)
     if args.limit:
         new_slugs = new_slugs[:args.limit]
     log(f"{len(new_slugs)} neue Petitionen zum Scrapen "
@@ -790,6 +982,11 @@ def run(args) -> None:
                      status)
         save()
 
+    # Jüngstes Datum, das die Quelle anbietet (s. core.lauf_meta_setzen).
+    daten = [h["start_date"] for h in hints.values() if h.get("start_date")]
+    if daten:
+        core.lauf_meta_setzen(quell_startdatum=max(daten)[:10])
+
     # Einmal je Lauf, VOR dem Abschluss-Save — sonst fehlte
     # der Befund im _meta und damit im Dashboard.
     core.felder_melden(BEKANNTE_FELDER)
@@ -805,7 +1002,7 @@ def run(args) -> None:
     prog(message="Speichere & baue HTML …")
     save(quiet=False, new_petitions_last_run=new_petitions,
          new_categories_last_run=new_categories,
-         available=len(hints))      # ohne doppelt gelistete Alt-Slugs
+         available=len(set(hints) - gesperrt))   # ohne doppelt gelistete Alt-Slugs
     core.write_list_html(PLATFORM)
     log("Fertig (WeAct).")
 
@@ -820,15 +1017,17 @@ PLATFORM = Platform(
     country="DE",
     country_scope="fest",
     openness=4,
-    openness_wunsch="Im Datensatz fehlt ein Startdatum: von 1.907 Sätzen tragen zwei "
-                    "eines. Nach Aktualität sortieren lässt sich damit nicht. Ein "
-                    "Datum im Markup — oder eine Sitemap mit lastmod — würde genügen.",
-    openness_note="Offen: vollständige Listen über Kategorien + Pagination, aber "
-                  "technische Hürden (Custom-Elemente statt Links, verstecktes "
-                  "cpage-Parameter, zwei verschiedene Seiten-Templates).",
-    openness_note_en="Open: complete listings via categories + pagination, but "
-                     "technical hurdles (custom elements instead of links, a "
-                     "hidden cpage parameter, two different page templates).",
+    openness_wunsch="Eine Sitemap der Petitionen fehlt. Die Kategorien gibt es "
+                    "zwar vollständig als JSON, diese Adressen sind aber nirgends "
+                    "verlinkt — ein dokumentierter Einstieg würde genügen.",
+    openness_note="Offen: vollständige Listen je Kategorie als JSON, mit "
+                  "Startdatum und Unterschriftenzahl. Hürden: die Adressen sind "
+                  "nicht dokumentiert, und die Petitionsseiten nutzen zwei "
+                  "verschiedene Templates.",
+    openness_note_en="Open: complete listings per category as JSON, including "
+                     "start date and signature count. Hurdles: the addresses are "
+                     "undocumented, and the petition pages use two different "
+                     "templates.",
     name="WeAct",
     eyebrow="WeAct · Campact",
     source_url=BASE_URL,

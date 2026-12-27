@@ -59,6 +59,8 @@ PLATFORMS: list[Platform] = [
     europarl_scraper.PLATFORM,
     foodwatch_scraper.PLATFORM,
     threefifty_scraper.PLATFORM,
+    # ⚠️ Diese Liste ist die ANZEIGE-Reihenfolge (App, Dashboard). In welcher
+    # Folge der Sammellauf arbeitet, bestimmt laufreihenfolge().
     # Englische Zwillinge: eigener Eintrag je Sprache, damit die App nach
     # Sprache filtern kann. Sie stehen bewusst am ENDE — der Tageslauf
     # arbeitet die Liste der Reihe nach ab und ist heute schon am
@@ -215,6 +217,98 @@ def _abschlussmarke(p) -> tuple[int, datetime]:
     return (abgeschlossen, _zeitpunkt(meta.get("generated_at")))
 
 
+# ---- Einordnung nach dem Rundlauf (26.12.2026) ------------------------------
+# Change.org (English) läuft immer zuletzt und erbt die Restzeit: gemessen an
+# Lauf 287 endete der Sammellauf nach 125 von 300 min, während 23.916 der 27.714
+# englischen Sätze überfällig waren.
+SCHLUSSLICHT = "changeorg_en"
+# Der Bot-Schutz von WeMove greift nach rund 40 Abrufen und lässt nach etwa
+# 14 min wieder zu (abgeleitet aus Lauf 287). Die sieben Zweige sollen deshalb
+# mindestens so weit auseinander liegen.
+WEMOVE_ABSTAND_MIN = 15.0
+WEMOVE_DAUER_MIN = 2.0      # so lange braucht ein Zweig, der durchkommt
+# Minuten je Zweig aus Lauf 287, soweit über einer Minute; sonst DAUER_SONST.
+# Nur zum Verteilen – Fristen rechnet allein core.budget_*.
+DAUER_MIN = {"changeorg": 73.0, "weact": 17.0, "openpetition": 4.0,
+             "eko": 2.3, "innnit": 1.1, "europarl": 1.1, "foodwatch_fr": 1.4}
+DAUER_SONST = 0.3
+
+
+def _zuletzt_geprueft(p) -> datetime:
+    """Jüngstes last_checked im Bestand = wann der Zweig zuletzt durchkam.
+
+    ⚠️ Nicht generated_at: das setzt auch ein Lauf, der nur abgewiesen wurde.
+    ⚠️ Nicht core.load_store: das benennt eine unlesbare Datei um."""
+    try:
+        saetze = json.loads(Path(p.data_file).read_text(encoding="utf-8"))
+        return max((_zeitpunkt(r.get("last_checked"))
+                    for k, r in saetze.items()
+                    if k != "_meta" and isinstance(r, dict)),
+                   default=_zeitpunkt(None))
+    except (OSError, ValueError, TypeError, AttributeError):
+        return _zeitpunkt(None)
+
+
+def _verteilt(rest: list[Platform], wemove: list[Platform]) -> list[Platform]:
+    """Fügt die WeMove-Zweige möglichst weit auseinander zwischen `rest` ein.
+
+    Gesucht sind die Lücken mit der größten Summe aus √Abstand, gedeckelt bei
+    WEMOVE_ABSTAND_MIN: die Wurzel verteilt gleichmäßig, der Deckel vergeudet
+    keine Lücke an mehr Abstand als nötig. Die größten Abstände bekommt, wer am
+    längsten nicht mehr durchkam – so wechselt, wen es trifft."""
+    if not wemove:
+        return rest
+    zeiten = [0.0]
+    for p in rest:
+        zeiten.append(zeiten[-1] + DAUER_MIN.get(p.key, DAUER_SONST))
+
+    def wert(i: int, j: int) -> float:
+        return min(zeiten[j] - zeiten[i], WEMOVE_ABSTAND_MIN) ** 0.5
+
+    # beste[j] = (Summe, Lücken) mit dem letzten Zweig in Lücke j; der erste
+    # Zweig läuft ganz vorn, dort ist der letzte Lauf Stunden her.
+    beste = {0: (0.0, (0,))}
+    for _ in wemove[1:]:
+        beste = {j: max(((b[0] + wert(i, j), b[1] + (j,))
+                         for i, b in beste.items() if i <= j),
+                        key=lambda x: x[0])
+                 for j in range(len(zeiten))}
+    luecken = max(beste.values(), key=lambda x: x[0])[1]
+    # Wie lange ist der letzte Zweig her, der voraussichtlich DURCHKAM? Ein
+    # abgewiesener Nachbar verbraucht keine Abrufe und zählt deshalb nicht.
+    abstand, offen_seit = [float("inf")], zeiten[luecken[0]]
+    for l in luecken[1:]:
+        abstand.append(zeiten[l] - offen_seit + WEMOVE_DAUER_MIN)
+        if abstand[-1] >= WEMOVE_ABSTAND_MIN:
+            offen_seit = zeiten[l]
+    dringend = sorted(wemove, key=_zuletzt_geprueft)
+    platz = dict(zip(sorted(range(len(luecken)), key=lambda n: -abstand[n]),
+                     dringend))
+    ergebnis: list[Platform] = []
+    for j in range(len(rest) + 1):
+        ergebnis += [platz[n] for n, l in enumerate(luecken) if l == j]
+        ergebnis += rest[j:j + 1]
+    return ergebnis
+
+
+def laufreihenfolge(targets: list[Platform]) -> list[Platform]:
+    """Reihenfolge des Sammellaufs: Rundlauf, WeMove verteilt, SCHLUSSLICHT.
+
+    ⚠️ Nur der LAUF. App und Dashboard zeigen weiter PLATFORMS."""
+    wemove = [p for p in targets if p.key.split("_")[0] == "wemove"]
+    schluss = [p for p in targets if p.key == SCHLUSSLICHT]
+    fest = {p.key for p in wemove + schluss}
+    # Change.org immer hinten: Der Anteil je Zweig ist Restzeit durch Offene,
+    # vorn wären das rund 7 min, Change.org braucht über 70. Der Rundlauf käme
+    # sonst nach einem Abbruch der Nachbarn wochenlang nicht mehr davon weg.
+    gross = [p for p in targets if p.key == "changeorg"]
+    rest = rotiere_auf_aeltestes(
+        [p for p in targets if p.key not in fest and p not in gross]) + gross
+    geordnet = _verteilt(rest, wemove) + schluss
+    core.log("Reihenfolge: " + ", ".join(p.key for p in geordnet))
+    return geordnet
+
+
 def rotiere_auf_aeltestes(targets: list[Platform]) -> list[Platform]:
     if len(targets) < 2:
         return targets
@@ -234,7 +328,8 @@ def rotiere_auf_aeltestes(targets: list[Platform]) -> list[Platform]:
         # einen Token, Anmerkungen nicht (siehe die Lehre vom 10.8.2026).
         offen = [p.name for p, m in zip(targets, marken) if not m[0]]
         print(f"::notice title=Rundlauf::Beginn bei {gedreht[0].name} "
-              f"(Position {start + 1}/{len(targets)}). Reihenfolge: "
+              f"(Position {start + 1}/{len(targets)}). Reihenfolge ohne "
+              "WeMove (dazwischen verteilt) und Change.org English (zuletzt): "
               + ", ".join(p.key for p in gedreht)
               + (f". Ohne Abschluss im letzten Lauf: {', '.join(offen)}."
                  if offen else "."))
@@ -402,6 +497,14 @@ def spiegle_ins_archiv(nur: str | None = None) -> None:
     core.log(f"Archiv aufgefrischt: {gesamt} Sätze gespiegelt.")
 
 
+# Plattformen, deren Scraper beendete Sätze (`closed`) absichtlich nie wieder
+# abruft: deren Zahl steht fest, ihr Alter ist kein Befund. Am 26.12.2026 waren
+# das beim Bundestag 8.110 von 8.159 Sätzen, der Melder stand dauerhaft auf 99 %.
+# ⚠️ foodwatch setzt `closed` ebenfalls, prüft diese Sätze aber weiter nach und
+# gehört deshalb NICHT hierher. Wer etwas einträgt, belegt es am Scraper.
+BEENDETE_UNGEPRUEFT = frozenset({"bundestag"})
+
+
 def melde_veraltete_unterschriften() -> None:
     """Warnt, wenn die Unterschriftenzahlen einer Plattform veralten.
 
@@ -447,11 +550,16 @@ def melde_veraltete_unterschriften() -> None:
             continue
         saetze = [r for k, r in (store or {}).items()
                   if not k.startswith("_") and isinstance(r, dict)]
+        if p.key in BEENDETE_UNGEPRUEFT:
+            saetze = [r for r in saetze if not r.get("closed")]
         if not saetze:
             continue
         alt = ohne = 0
         aeltestes = None
         for r in saetze:
+            # ⚠️ Eine aus einer anderen Sprachfassung übernommene Zahl
+            # (WeMove, `signatures_von`) zählt hier bewusst NICHT als Prüfung:
+            # sie bliebe frisch, auch wenn der Zweig selbst nie durchkommt.
             zp = _zeitpunkt(r.get("last_checked"))
             if zp == datetime.min.replace(tzinfo=timezone.utc):
                 ohne += 1
@@ -804,13 +912,16 @@ def parse_args():
     # 5 Stunden abgewartet werden muss, um zu sehen, ob die Teilfristen greifen.
     p.add_argument("--frist-epoch", dest="frist_epoch", type=float, default=0.0,
                    help="Zeitpunkt, zu dem der Sammellauf fertig sein muss, als "
-                        "Unix-Zeit in Sekunden (Default 0 = kein Budget). Wirkt "
-                        "nur ohne --platform")
+                        "Unix-Zeit in Sekunden (Default 0 = kein Budget). Gilt "
+                        "auch mit --platform")
     p.add_argument("--budget-minuten", dest="budget_minuten", type=float,
                    default=0.0,
                    help="Frist stattdessen als Minuten AB JETZT angeben "
                         "(Default 0 = kein Budget); wird intern in --frist-epoch "
                         "umgerechnet. Für den Trockenlauf, z. B. 5")
+    p.add_argument("--schluss-reserve-min", type=float, default=0.0,
+                   help="So viele Minuten vor der Frist hört die letzte "
+                        "Plattform des Sammellaufs auf")
     p.add_argument("--force", action="store_true",
                    help="Mindestabstand ignorieren und alle bekannten "
                         "Petitionen erneut prüfen")
@@ -1004,7 +1115,7 @@ def main() -> None:
         # und die Aufholschritte in scrape.yml (Change.org, Übersetzungen)
         # rufen bewusst EINE Plattform auf – die soll auch die sein.
         if not args.platform:
-            targets = rotiere_auf_aeltestes(targets)
+            targets = laufreihenfolge(targets)
             # ---- Zeitbudget, NUR für den Sammellauf ------------------------
             # Anlass (gemessen 4.10.2026): CI-Lauf #118 lief 303 min und
             # bearbeitete NUR changeorg – die anderen 40 Plattformen blieben
@@ -1029,7 +1140,10 @@ def main() -> None:
             # CLI vor Umgebung: die beiden Argumente sind für den Trockenlauf
             # da und dürfen von einem gesetzten FRIST nicht überstimmt werden.
             #
-            # ⚠️ Reserve 120 s: die LETZTE Plattform der Rotation erbt den
+            # ⚠️ Reserve 300 s (bis 26.12.2026: 120). Als Letzter läuft jetzt
+            # immer changeorg_en, der größte Bestand: sein Abschluss und die
+            # Dashboard-Seiten brauchten auf dem Rechner hier schon 61 s.
+            # Warum überhaupt eine Reserve: die LETZTE Plattform der Rotation erbt den
             # ganzen Rest (budget_plattform_beginnt teilt durch die noch
             # offenen, am Ende also durch 1). Ohne Reserve dürfte sie bis zur
             # Sekunde der Frist abrufen — und dann trifft das SIGINT aus
@@ -1037,10 +1151,17 @@ def main() -> None:
             # im finally unten. Die beiden Zeilen sind genau deshalb dorthin
             # gewandert (siehe ihren Kommentar: ohne sie fehlte die
             # Status-Ansicht nach jedem gekürzten Lauf auf Pages, am
-            # 4.8.2026 als HTTP 404 nachgemessen). 120 s reichen für sie
-            # samt Meldern und kosten bei 300 min Budget 0,7 %.
+            # 4.8.2026 als HTTP 404 nachgemessen).
             core.budget_start(len(targets), frist or os.environ.get("FRIST"),
-                              reserve_s=120.0)
+                              reserve_s=300.0)
+        elif getattr(args, "frist_epoch", 0.0):
+            # Nur eine AUSDRÜCKLICHE Frist, nie FRIST aus der Umgebung (siehe
+            # oben). „Change.org aufholen" gibt seine eigene mit: seit
+            # changeorg_en die Restzeit füllt, wird dieser Schritt regelmäßig
+            # knapp, und ein SIGINT ließe den Zweig ohne Abschluss zurück –
+            # er bekäme dann den Rundlauf-Vorrang und stünde ganz vorn, wo sein
+            # Zeitanteil am kleinsten ist.
+            core.budget_start(1, args.frist_epoch, reserve_s=120.0)
         try:
             for p in targets:
                 core.log(f"=== Scrape: {p.name} ===")
@@ -1055,12 +1176,16 @@ def main() -> None:
                 # Normalfall, nicht der Ausnahmefall.
                 core.set_progress_platform(p.key)
                 # Teilfrist für GENAU DIESE Plattform. ⚠️ Bewusst hier und
-                # nicht vor rotiere_auf_aeltestes: der Anteil wird je Plattform
+                # nicht vor laufreihenfolge: der Anteil wird je Plattform
                 # neu aus der RESTZEIT berechnet, wer früh fertig ist, vererbt
                 # seinen Rest nach hinten. Eine einmalige Aufteilung am Anfang
                 # würde die hinteren Plattformen um genau diesen Rest bringen.
                 # ⚠️ Und nicht in den except-Zweig unten: ein Absturz beendet
                 # die Plattform, er beginnt keine.
+                if p.key == SCHLUSSLICHT and not args.platform:
+                    # Er füllt sonst die ganze Restzeit, und die Übersetzungen
+                    # dahinter (scrape.yml) fielen aus.
+                    core.budget_frist_vorziehen(args.schluss_reserve_min * 60)
                 core.budget_plattform_beginnt()
                 try:
                     p.run(args)

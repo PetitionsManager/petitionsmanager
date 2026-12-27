@@ -20,8 +20,10 @@ Dutzend Fälle ist eine Abhängigkeit mehr der schlechtere Tausch. Aufruf:
 from __future__ import annotations
 
 import ast
+import contextlib
 import glob
 import inspect
+import io
 import json
 import sys
 import tempfile
@@ -772,7 +774,7 @@ pruefe("Text bleibt unter dem 300-Zeichen-Schnitt von befund()",
        max(len(unerreichbar["text"]), len(unerreichbar["text_en"])) < 300, True)
 
 # ⚠️⚠️ Und die VERDRAHTUNG, nicht nur der Melder: ohne diesen Fall bliebe die
-# Datei grün, wenn jemand `abrufe=` am Aufruf wegnimmt oder `_suche_land` wieder
+# Datei grün, wenn jemand `abrufe=` am Aufruf wegnimmt oder `_suche_jahr` wieder
 # ein nacktes int zurückgeben lässt. Der Zustand (WAF-202) ist von hier nicht
 # herstellbar — die Challenge kommt nur am Laufort —, deshalb ein Stub.
 class _EntdeckungsFetcher:
@@ -807,10 +809,11 @@ pruefe("europarl verdrahtet: WAF-202 → Quelle unerreichbar",
        "Quelle unerreichbar, KEIN Seitenumbau" in waf_text, True)
 pruefe("europarl verdrahtet: WAF-202 → keine Umbau-Vermutung",
        "Seitenumbau?" in waf_text, False)
-pruefe("europarl verdrahtet: 200 mit Treffern → still", (gut_n, gut_text), (60, ""))
+pruefe("europarl verdrahtet: 200 mit Treffern → Zweig still", (gut_n, gut_text), (60, ""))
+_EU_ABRUFE = date.today().year - europarl.JAHR_AB + 2      # Jahrgänge + Zähler
 pruefe("europarl verdrahtet: 200 ohne Treffer → Umbau-Vermutung mit Quote",
        "Seitenumbau?" in umbau_text
-       and f"{len(europarl.EU_LAENDER)} von {len(europarl.EU_LAENDER)} Abrufen"
+       and f"{_EU_ABRUFE} von {_EU_ABRUFE} Abrufen"
        in umbau_text, True)
 
 # Dieselbe Verdrahtung bei den zwei anderen Plattformen, deren Quellen am
@@ -943,7 +946,7 @@ import weact_scraper as _wa                                      # noqa: E402
 
 for marke, fn, args, soll in (
         ("openpetition (Paginierung)", _op.discover_slugs, (), "0 von 1 Abruf"),
-        ("eko de (26 Quellen)", _eko.discover_slugs, (), "0 von 26 Abrufen"),
+        ("eko de (Paginierung)", _eko.discover_slugs, (), "0 von 1 Abruf"),
         ("eko en (Paginierung)", _eko.discover_en_slugs, (), "0 von 1 Abruf"),
         ("bundestag (Fragment)", _bt.discover_slugs, (), "0 von 1 Abruf"),
         ("threefifty (Region × Zeit)", _tf.discover, (), "0 von 6 Abrufen"),
@@ -1509,6 +1512,8 @@ _args = SimpleNamespace(delay=0, limit=0, no_recheck=False,
 try:
     with tempfile.TemporaryDirectory() as ordner:
         changeorg.DATA_FILE = Path(ordner) / "changeorg_petitions.json"
+        # Sonst liest der Lauf Kandidaten aus dem echten Archiv im Repo.
+        _archiv_echt, core.ARCHIV_DIR = core.ARCHIV_DIR, Path(ordner) / "archiv"
         # ⚠️ Zwei Fremdfelder im _meta mitgeben (5.10.2026): BEIDE müssen nach
         # dem Lauf weg sein. `nur_zum_test` belegt, dass save_store das _meta
         # überhaupt neu aufbaut (sonst prüften die Register-Fälle oben nichts);
@@ -1538,6 +1543,7 @@ try:
         grenze[0] = 10 ** 9
         meta3 = core.load_meta(changeorg.DATA_FILE)
 finally:
+    core.ARCHIV_DIR = _archiv_echt
     (core.Fetcher, changeorg.discover_slugs, changeorg.heile_abgeschnittene,
      changeorg.DATA_FILE, core.write_list_html) = _echte
 
@@ -3147,16 +3153,13 @@ pruefe("WeMove: unlesbarer Stempel gilt weiter als abgelaufen",
 pruefe("WeMove: Aufruf ohne Seitenname = altes Verhalten",
        _wm._merk_abgelaufen(_wm_st), False)
 
-# Der de-Zweig war der einzige, dessen NEU-Schleife weder Budget- noch
-# Abbruchwächter hatte; beide Schleifen beider Einstiegspunkte brauchen beide.
-pruefe("WeMove de: beide Schleifen haben Budget- und Abbruchwächter",
-       [inspect.getsource(_wm.run).count("erfolge >= DETAIL_BUDGET"),
-        inspect.getsource(_wm.run).count(
-            "fehler_in_folge >= ABBRUCH_NACH_FEHLERN")], [2, 2])
-pruefe("WeMove: Gegenprobe – run_sprache hatte sie schon, unverändert",
-       [inspect.getsource(_wm.run_sprache).count("erfolge >= DETAIL_BUDGET"),
-        inspect.getsource(_wm.run_sprache).count(
-            "fehler_in_folge >= ABBRUCH_NACH_FEHLERN")], [2, 2])
+# Budget- und Abbruchwächter: seit dem 26.12.2026 gibt es nur noch EINE
+# Abrufschleife (_abarbeiten) für alle sieben Zweige; geprüft wird sie unten
+# im Block „WeMove: ein Zähler je Kampagne" an echten Läufen.
+pruefe("WeMove: beide Einstiege nutzen dieselbe Abrufschleife",
+       ["_abarbeiten(" in inspect.getsource(f) and "scrape_petition(" not in
+        inspect.getsource(f) for f in (_wm.run, _wm.run_sprache)],
+       [True, True])
 
 
 # `core.in_github_actions()` hat am 17.9.2026 vier rohe Umgebungsabfragen
@@ -3401,6 +3404,2033 @@ _en_off2 = _eko_en_lauf(_EN_VOR, _EN_LISTE,
 pruefe("eko run_en(): Offline erst nach zwei Laeufen (Bremse + Erkennung)",
        [_en_off1["weg-von-der-liste"].get("status"),
         _en_off2["weg-von-der-liste"].get("status")], ["online", "offline"])
+
+# ---------------------------------------------------------------------------
+# 26.12.2026: foodwatch-Dubletten, Bundestag-Fristende, Avaaz-Kampagnentitel
+# ---------------------------------------------------------------------------
+def _fw_seite(kanon: str, zahl: int) -> str:
+    return (f'<html><head><link rel="canonical" href="{kanon}"></head><body>'
+            f'<h1>Titel</h1><span id="form-counter">{zahl}</span></body></html>')
+
+
+_FW_NL = "https://www.foodwatch.org/nl/doe-mee/doe-mee-aan-online-acties/"
+pruefe("foodwatch: Canonical mit Parametern/Fragment → saubere Adresse",
+       [_fw.parse_detail(_fw_seite(_FW_NL + "actie-a" + z, 5), _FW_NL + "actie-a",
+                         _fw.ZWEIGE["nl"]["detail"])["url"]
+        for z in ("", "?gad_campaignid=1&cHash=ab", "#form")],
+       [_FW_NL + "actie-a"] * 3)
+
+
+def _fw_satz(key: str, tag: int, zahl: int, reihe: list) -> dict:
+    return {"slug": key, "title": key, "url": _FW_NL + key, "status": "online",
+            "signatures": zahl, "first_seen": f"2026-10-{tag - 5:02d}T08:00:00+00:00",
+            "last_checked": f"2026-10-{tag:02d}T08:00:00+00:00",
+            "signatures_history": [
+                {"checked_at": f"2026-10-{t:02d}T08:00:00+00:00", "count": n}
+                for t, n in reihe]}
+
+
+def _fw_alt() -> dict:
+    return {k: _fw_satz(k, *w) for k, w in {
+        # Der saubere Satz ist hier der ÄLTERE: sein Zähler darf nicht gewinnen.
+        "actie-a": (10, 100, [(5, 90), (10, 100)]),
+        "actie-a?bot_detected=1&cHash=x": (20, 130, [(7, 95), (20, 130)]),
+        "actie-a?gad_campaignid=2&cHash=y": (15, 120, [(15, 120)]),
+        # Nur Varianten, kein sauberer Schlüssel.
+        "actie-b?gad_campaignid=2&cHash=z": (12, 7, [(12, 7)]),
+        "actie-c": (12, 9, [(12, 9)])}.items()}
+
+
+_fwd = _fw_alt()
+pruefe("foodwatch Dubletten: Zahl der weggefallenen Sätze und Schlüssel",
+       (_fw.dubletten_zusammenfuehren(_fwd), sorted(_fwd)),
+       (2, ["actie-a", "actie-b", "actie-c"]))
+pruefe("foodwatch Dubletten: jüngster Zähler, älteste Sichtung, volle Reihe",
+       (_fwd["actie-a"]["signatures"], _fwd["actie-a"]["first_seen"][:10],
+        [e["count"] for e in _fwd["actie-a"]["signatures_history"]],
+        _fwd["actie-a"]["slug"], _fwd["actie-a"]["url"]),
+       (130, "2026-10-05", [90, 95, 100, 120, 130], "actie-a", _FW_NL + "actie-a"))
+pruefe("foodwatch Dubletten: nur eine Variante → umbenannt, Satz bleibt",
+       (_fwd["actie-b"]["signatures"], _fwd["actie-b"]["url"]),
+       (7, _FW_NL + "actie-b"))
+_fwd1 = json.dumps(_fwd, sort_keys=True)
+pruefe("foodwatch Dubletten: zweiter Durchlauf ändert nichts",
+       (_fw.dubletten_zusammenfuehren(_fwd),
+        json.dumps(_fwd, sort_keys=True) == _fwd1), (0, True))
+
+
+def _fw_zweig_laeufe(kanon_zusaetze: list[str]) -> list:
+    """run_zweig('nl') auf einem Wegwerf-Bestand; je Lauf (Schlüssel, Befunde)."""
+    echt = (core.Fetcher, _fw._zweig_dateien, core.write_list_html)
+    stand = []
+    try:
+        with tempfile.TemporaryDirectory() as ordner:
+            datei = Path(ordner) / "foodwatch_nl_petitions.json"
+            core.save_store(_fw_alt(), datei, quiet=False)
+            _fw._zweig_dateien = lambda lang: (datei, Path(ordner) / "x.html")
+            core.write_list_html = lambda *a, **k: None
+            for zusatz in kanon_zusaetze:
+                def get(url, _z=zusatz):
+                    if url in _fw.ZWEIGE["nl"]["liste"]:
+                        text = "".join(
+                            f'<a href="/nl/doe-mee/doe-mee-aan-online-acties/{s}">x</a>'
+                            for s in ("actie-a", "actie-b", "actie-c"))
+                    else:
+                        text = _fw_seite(url + _z, 500)
+                    return SimpleNamespace(status_code=200, ok=True, text=text)
+                core.Fetcher = lambda *a, _g=get, **k: SimpleNamespace(get=_g)
+                core.set_progress_platform("foodwatch_nl")
+                _fw.run_zweig(SimpleNamespace(delay=0), "nl")
+                stand.append((sorted(core.load_store(datei)),
+                              [b["thema"] for b in
+                               core.load_meta(datei).get("befunde") or []
+                               if "eingebrochen" in b["thema"]]))
+    finally:
+        core.Fetcher, _fw._zweig_dateien, core.write_list_html = echt
+        core.set_progress_platform(None)
+    return stand
+
+
+# Zustand nach ZWEI Läufen, beide mit verschmutzter Canonical: ohne den Fix
+# entstünde je Parametersatz wieder ein eigener Satz.
+pruefe("foodwatch run_zweig: zwei Läufe, bereinigt und stabil",
+       _fw_zweig_laeufe(["?gad_campaignid=9&cHash=n", "?bot_detected=1&cHash=m"]),
+       [(["actie-a", "actie-b", "actie-c"], [])] * 2)
+
+
+def _bt_lauf(deadline: str | None, antwort: str = "online",
+             budget: bool = False, laeuft: bool = False,
+             seite: tuple | None = None, vor: float = 0, laeufe: int = 1) -> tuple:
+    """run() mit EINEM nicht mehr gelisteten, vor `vor` Stunden geprüften Satz.
+    `seite` = (HTTP-Status, HTML) läuft durch das echte scrape_petition.
+    Rückgabe: (Abrufe, closed, phase)."""
+    echt = (core.Fetcher, bundestag.discover_slugs, bundestag.scrape_petition,
+            bundestag.DATA_FILE, core.write_list_html, core.budget_erschoepft)
+    abrufe = []
+
+    def scrape(f, pid, url):
+        abrufe.append(pid)
+        if seite:
+            return echt[2](SimpleNamespace(get=lambda u: SimpleNamespace(
+                status_code=seite[0], ok=seite[0] < 400, text=seite[1])), pid, url)
+        rec = {"signatures": 5,
+               **({"phase": "mitzeichnung"} if laeuft else {"closed": True})}
+        return antwort, (rec if antwort == "online" else None)
+
+    satz = {"slug": "1", "title": "T", "url": "https://example.invalid/1",
+            "status": "online", "phase": "mitzeichnung", "closed": False,
+            "signatures": 5, "signatures_history": [],
+            "last_checked": core.now_iso()}
+    if deadline:
+        satz["deadline"] = deadline
+    try:
+        with tempfile.TemporaryDirectory() as ordner:
+            bundestag.DATA_FILE = Path(ordner) / "bundestag_petitions.json"
+            core.save_store({"1": satz}, bundestag.DATA_FILE, quiet=True)
+            core.Fetcher = lambda *a, **k: None
+            core.write_list_html = lambda *a, **k: None
+            core.budget_erschoepft = lambda *a, **k: budget
+            bundestag.discover_slugs = lambda *a, **k: {}
+            bundestag.scrape_petition = scrape
+            for _ in range(laeufe):
+                st = core.load_store(bundestag.DATA_FILE)
+                st["1"]["last_checked"] = (
+                    _wmdt.datetime.now().astimezone()
+                    - _wmdt.timedelta(hours=vor)).isoformat(timespec="seconds")
+                core.save_store(st, bundestag.DATA_FILE, quiet=True)
+                bundestag.run(SimpleNamespace(
+                    delay=0, limit=0, no_recheck=False, force=False,
+                    min_interval_hours=core.DEFAULT_MIN_INTERVAL_HOURS,
+                    backfill=False, backfill_batch=0))
+            r = core.load_store(bundestag.DATA_FILE)["1"]
+            return len(abrufe), r.get("closed"), r.get("phase")
+    finally:
+        (core.Fetcher, bundestag.discover_slugs, bundestag.scrape_petition,
+         bundestag.DATA_FILE, core.write_list_html, core.budget_erschoepft) = echt
+
+
+_BT_HEUTE = date.today()
+_BT_GESTERN = (_BT_HEUTE - timedelta(days=1)).isoformat()
+_BT_OFFEN = (0, False, "mitzeichnung")
+pruefe("bundestag: Frist vorbei → trotz frischer Prüfung sofort beendet",
+       _bt_lauf(_BT_GESTERN), (1, True, "beendet"))
+pruefe("bundestag: Frist heute, künftig, fehlend oder unlesbar → wie bisher",
+       [_bt_lauf(d) for d in (_BT_HEUTE.isoformat(),
+                              (_BT_HEUTE + timedelta(days=9)).isoformat(),
+                              None, "unbekannt")], [_BT_OFFEN] * 4)
+pruefe("bundestag: Abruffehler ist kein Ende, Zeitbudget sticht weiter",
+       [_bt_lauf(_BT_GESTERN, "error"), _bt_lauf(_BT_GESTERN, budget=True)],
+       [(1, False, "mitzeichnung"), _BT_OFFEN])
+
+
+def _alters_meldung(key: str, saetze: list[dict]) -> str:
+    """Ausgabe von melde_veraltete_unterschriften() über EINE Kunst-Plattform."""
+    echt = (monitor.PLATFORMS, core.load_store, core.in_github_actions)
+    puffer = io.StringIO()
+    try:
+        monitor.PLATFORMS = [SimpleNamespace(key=key, name=key, is_live=True,
+                                             data_file=None)]
+        core.load_store = lambda *a, **k: {str(i): r for i, r in enumerate(saetze)}
+        core.in_github_actions = lambda: True
+        with contextlib.redirect_stdout(puffer):
+            monitor.melde_veraltete_unterschriften()
+    finally:
+        monitor.PLATFORMS, core.load_store, core.in_github_actions = echt
+    return puffer.getvalue()
+
+
+_ALT = "2026-01-01T00:00:00+00:00"
+_zu = [{"closed": True, "last_checked": _ALT}] * 90
+_auf = [{"closed": False, "last_checked": core.now_iso()}] * 10
+_auf_alt = [{"closed": False, "last_checked": _ALT}] * 5
+_WARN = "::warning title=Unterschriftenzahlen veralten"
+pruefe("Unterschriften-Alter: beendete bundestag-Sätze zählen nicht",
+       _WARN in _alters_meldung("bundestag", _zu + _auf), False)
+pruefe("Unterschriften-Alter: Positivkontrolle – offene veraltete melden weiter",
+       "bundestag: 5 von 15 " in _alters_meldung("bundestag", _zu + _auf + _auf_alt),
+       True)
+_geteilt = [{"last_checked": _ALT, "signatures_von": {"checked_at": t}}
+            for t in (core.now_iso(), _ALT)]
+pruefe("Unterschriften-Alter: übernommene WeMove-Zahl verdeckt keinen Ausfall",
+       [_WARN in _alters_meldung("wemove_pl", [g] * 10) for g in _geteilt],
+       [True, True])
+pruefe("Unterschriften-Alter: foodwatch prüft Beendete nach → zählt sie mit",
+       _WARN in _alters_meldung("foodwatch", _zu + _auf), True)
+
+
+def _av_titel(h1: str, teilen: str, titel: str) -> str:
+    oben = f"<h1>{h1}</h1>" if h1 else ""
+    return _av.parse_campaign(
+        f'<html><head><title>Avaaz - {titel}</title></head><body>{oben}'
+        f'<div id="social_container"><div class="content-mid"><h1>{teilen}</h1>'
+        f'</div></div></body></html>',
+        "https://secure.avaaz.org/campaign/it/x/")["title"]
+
+
+# Die Beschriftungen stehen absichtlich NICHT in _GENERIC_H1.
+pruefe("Avaaz: Überschrift der Teilen-Sektion ist nie der Titel",
+       [_av_titel("", t, "Echter Titel")
+        for t in ("Spargi la voce", "友達に伝えよう！", "Рассказать друзьям")],
+       ["Echter Titel"] * 3)
+pruefe("Avaaz: Gegenprobe – ein echtes h1 gewinnt weiter gegen <title>",
+       _av_titel("Titel im h1", "Spargi la voce", "Seitentitel"), "Titel im h1")
+
+
+def _av_check(sprache: str, uebersicht: str, status: int = 200) -> bool:
+    def get(url):
+        liste = "community_petitions" in url
+        return SimpleNamespace(status_code=status if liste else 200,
+                               ok=(status if liste else 200) < 400,
+                               text=uebersicht if liste else "")
+    return _av.check_sprache(SimpleNamespace(get=get), sprache)[0]
+
+
+_AV_LEER = '<a href="/community_petitions/%s/start_a_petition/">+</a>'
+pruefe("Avaaz-Check: leeres ms ist bekannt, leeres id bleibt ein Fehler",
+       [_av_check("ms", _AV_LEER % "ms"), _av_check("id", _AV_LEER % "id"),
+        _av_check("ms", _AV_LEER % "ms", 503)], [True, False, False])
+pruefe("Avaaz-Check: Sperrseite, Fehlerseite und HTTP 202 sind kein leeres ms",
+       [_av_check("ms", "Checking your browser"),
+        _av_check("ms", "Database error"),
+        _av_check("ms", _AV_LEER % "ms", 202)], [False] * 3)
+pruefe("Avaaz: nach dem Teilen-h1 kommt <title>, kein späteres h1",
+       _av.parse_campaign(
+           '<html><head><title>Avaaz - Echter Titel</title></head><body>'
+           '<div id="social_container"><h1>Spargi la voce</h1></div>'
+           '<h1>Grazie!</h1></body></html>',
+           "https://secure.avaaz.org/campaign/it/x/")["title"], "Echter Titel")
+
+
+def _fw_zwei(a: tuple, b: tuple) -> dict:
+    """Zwei Sätze (Schlüssel, Adresse, Zähler) mit gleichem Prüfzeitpunkt."""
+    st = {k: dict(_fw_satz(k, 10, n, [(10, n)]), url=u) for k, u, n in (a, b)}
+    _fw.dubletten_zusammenfuehren(st)
+    return st
+
+
+pruefe("foodwatch Dubletten: gleicher Pfadrest, andere Adresse → zwei Sätze",
+       [len(_fw_zwei(("foo", _FW_NL + "foo", 1),
+                     ("foo?x=1", "https://www.foodwatch.org/nl/b/foo?x=1", 2))),
+        len(_fw_zwei(("asp", _FW_NL + "asp", 1),
+                     ("at/asp", _FW_NL + "asp", 2)))], [2, 2])
+_fwz = _fw_zwei(("y", _FW_NL + "y", 5), ("b&cHash=1", _FW_NL + "y?u=a/b&cHash=1", 7))
+pruefe("foodwatch Dubletten: Schrägstrich im Parameter, Gleichstand → höherer Zähler",
+       (sorted(_fwz), _fwz["y"]["signatures"]), (["y"], 7))
+_fwz = _fw_zwei(("y", _FW_NL + "y", 5), ("y?a=1", None, 7))
+pruefe("foodwatch Dubletten: Adresse kommt notfalls vom älteren Satz",
+       (sorted(_fwz), _fwz["y"]["url"]), (["y"], _FW_NL + "y"))
+_fwz = _fw_zwei(("e", _FW_NL + "e?a=1", 5), ("n?a=1", _FW_NL + "n?a=1", 7))
+pruefe("foodwatch Dubletten: Einzelsatz bekommt saubere Adresse, Umbenennung ihre Spur",
+       (_fwz["e"]["url"], _fwz["n"]["merged_slugs"]), (_FW_NL + "e", ["n?a=1"]))
+
+
+def _bt_seite(status: str, frist: str) -> str:
+    return (f"<dl><dt>Status</dt><dd>{status}</dd><dt>Mitzeichnungsfrist</dt>"
+            f"<dd>{frist}</dd></dl><p>Beginn der Mitzeichnungsfrist.</p>")
+
+
+pruefe("bundestag: Detailseite trennt laufend von abgelaufen",
+       [[bundestag.parse_detail(_bt_seite(*w), "u").get(f)
+         for f in ("phase", "closed", "deadline")]
+        for w in (("in der Mitzeichnung", "29.12.2026"),
+                  ("in der Prüfung", "24.12.2026"))],
+       [["mitzeichnung", False, "2026-12-29"], [None, True, None]])
+pruefe("bundestag: Liste unvollständig, Seite sagt „läuft“ → bleibt offen",
+       _bt_lauf(_BT_GESTERN, laeuft=True), (1, False, "mitzeichnung"))
+_BT_KUENFTIG = (_BT_HEUTE + timedelta(days=9)).isoformat()
+_BT_WARTUNG = (200, "<h1>Wartungsarbeiten</h1><p>Status in der Wartung.</p>")
+pruefe("bundestag: Wartungsseite, 202 oder einmal 404 vor Fristende → bleibt offen",
+       [_bt_lauf(_BT_KUENFTIG, seite=s, vor=100)
+        for s in (_BT_WARTUNG, (202, ""), (404, ""))],
+       [(1, False, "mitzeichnung")] * 3)
+pruefe("bundestag: zweimal 404 in Folge → beendet",
+       _bt_lauf(_BT_KUENFTIG, seite=(404, ""), vor=100, laeufe=2),
+       (2, True, "beendet"))
+pruefe("bundestag: Seite nennt ein Ende vor der Frist → beendet",
+       [_bt_lauf(_BT_KUENFTIG, seite=(200, _bt_seite(s, "24.12.2026")), vor=100)
+        for s in ("in der Prüfung", "Abgeschlossen")], [(1, True, "beendet")] * 2)
+pruefe("bundestag: Frist vorbei → Wartungsseite und 404 beenden, 202 nicht",
+       [_bt_lauf(_BT_GESTERN, seite=s) for s in (_BT_WARTUNG, (404, ""), (202, ""))],
+       [(1, True, "beendet")] * 2 + [(1, False, "mitzeichnung")])
+_fwz = _fw_zwei(("petitie?id=1", _FW_NL + "petitie?id=1&cHash=a", 10),
+                ("petitie?id=2", _FW_NL + "petitie?id=2", 900))
+pruefe("foodwatch Dubletten: verschiedene Seitennummer → zwei Petitionen",
+       [(k, _fwz[k]["url"][-12:], _fwz[k]["signatures"]) for k in sorted(_fwz)],
+       [("petitie?id=1", "petitie?id=1", 10), ("petitie?id=2", "petitie?id=2", 900)])
+pruefe("foodwatch: Seitennummern bleiben, Werbeparameter mit „id“ nicht",
+       [_fw._ohne_parameter("u?" + p) for p in (
+           "cHash=1&tx_x%5Buid%5D=7", "tx_x[petition]=3#a", "gad_campaignid=1",
+           "utm_id=4&f%5B2%5D=9", "fbclid=1&mtm_cid=2&mc_eid=3", "")],
+       ["u?tx_x%5Buid%5D=7", "u?tx_x[petition]=3", "u", "u", "u", "u"])
+_fwz = {k: _fw_satz(k, t, 5, [(t, 5)]) for k, t in (("q", 10), ("q?cHash=1", 12))}
+_fwz["q"]["updates"] = [{"timestamp": "2026-10-01", "text": "alt"}]
+_fwz["q?cHash=1"]["updates"] = [{"timestamp": "2026-11-01", "text": "neu"}]
+_fw.dubletten_zusammenfuehren(_fwz)
+pruefe("foodwatch Dubletten: Neuigkeiten beider Sätze bleiben",
+       [e["text"] for e in _fwz["q"]["updates"]], ["alt", "neu"])
+
+# ---------------------------------------------------------------------------
+# EU-Parlament je Jahrgang, openPetition-Liste, innn.it-Seitengröße (26.12.2026)
+# ---------------------------------------------------------------------------
+import innnit_scraper as _a_in                                    # noqa: E402
+
+
+@contextlib.contextmanager
+def _a_ersetzt(*paare):
+    """[(Modul, Name, Ersatz)] setzen und auf jeden Fall zurücksetzen."""
+    echt = [(m, n, getattr(m, n)) for m, n, _ in paare]
+    try:
+        for m, n, wert in paare:
+            setattr(m, n, wert)
+        yield
+    finally:
+        for m, n, wert in echt:
+            setattr(m, n, wert)
+        core.set_progress_platform(None)
+
+
+def _a_args(**kw) -> SimpleNamespace:
+    return SimpleNamespace(**{**dict(
+        delay=0, limit=0, no_recheck=False, force=False, backfill=False,
+        min_interval_hours=core.DEFAULT_MIN_INTERVAL_HOURS, backfill_batch=0), **kw})
+
+
+def _a_antwort(text: str, status: int = 200) -> SimpleNamespace:
+    return SimpleNamespace(status_code=status, ok=status < 400, text=text)
+
+
+def _a_themen() -> list[str]:
+    return [b["thema"] for b in core.BEFUNDE.get("selbsttest", [])]
+
+
+def _a_eu(bestand: dict, ausfall=(), doppelt=(), gesamt=None, ohne_zaehler=False,
+          erster=None, auswahl=()):
+    """discover_slugs gegen eine nachgebaute Suche: bestand = {Jahr: Anzahl};
+    erster = Zähler nur beim ersten Abruf, auswahl = Jahre im Auswahlfeld."""
+    gesehen: list[str] = []
+
+    def get(url, **k):
+        jahr = europarl.re.search(r"[?&]years=(\d+)", url)
+        size = int(europarl.re.search(r"pageSize=(\d+)", url).group(1))
+        if jahr and int(jahr.group(1)) in ausfall:
+            return _a_antwort("challenge", 202)
+        jahre = [int(jahr.group(1))] if jahr else sorted(bestand, reverse=True)
+        nr = [(n, j) for j in jahre for n in range(1, bestand.get(j, 0) + 1)]
+        nr += [(1, j) for j in jahre if j in doppelt]
+        zahl = len(nr) if jahr or gesamt is None else gesamt
+        if erster is not None and not gesehen:
+            zahl = erster
+        gesehen.append(url)
+        return _a_antwort(
+            "".join(f'<option value="{j}">{j}</option>' for j in auswahl)
+            + ("" if ohne_zaehler else f"<h3>Suchergebnisse {zahl}</h3>")
+            + "".join(f'<a href="?petitionNumber={n:04d}%252F{j}">'
+                      f'<span class="petition_title">P</span></a>'
+                      for n, j in nr[:min(size, 1000)]))
+    core.set_progress_platform("selbsttest")
+    core.BEFUNDE.pop("selbsttest", None)
+    d = europarl.discover_slugs(SimpleNamespace(get=get))
+    core.set_progress_platform(None)
+    return len(d), _a_themen()
+
+
+_A_EU_LUECKE = ["Europarl: Entdeckung unvollständig"]
+_A_JAHR = date.today().year
+print()
+print("EU-Parlament: Entdeckung je Jahrgang mit Zählerabgleich")
+pruefe("alle Jahrgänge über dem 1000er-Deckel der Gesamtsuche → vollständig, still",
+       _a_eu({_A_JAHR: 700, 2020: 500, 2013: 400}), (1600, []))
+pruefe("ein Jahrgang fällt aus → Rest bleibt, Meldung",
+       _a_eu({_A_JAHR: 60, 2020: 40}, ausfall=(2020,)), (60, _A_EU_LUECKE))
+pruefe("Jahrgang jenseits des Deckels → Meldung statt stiller Obergrenze",
+       _a_eu({_A_JAHR: 1200}), (1000, _A_EU_LUECKE))
+pruefe("Quelle zählt mehr als alle Jahrgänge zusammen → Meldung",
+       _a_eu({_A_JAHR: 60}, gesamt=100), (60, _A_EU_LUECKE))
+pruefe("doppelt geführte Petition ist keine Lücke",
+       _a_eu({_A_JAHR: 60, 2024: 20, 2023: 5, 2022: 5, 2021: 5},
+             doppelt=(2024, 2023, 2022, 2021)), (95, []))
+pruefe("eine einzige fehlende Petition → Meldung",
+       _a_eu({_A_JAHR: 60}, gesamt=61), (60, _A_EU_LUECKE))
+pruefe("während der Suche fällt eine weg oder kommt eine dazu → still",
+       [_a_eu({_A_JAHR: 60}, erster=n) for n in (61, 59)], [(60, [])] * 2)
+pruefe("Jahrgang, den nur das Auswahlfeld nennt → wird mitgesucht",
+       _a_eu({_A_JAHR: 60, 2009: 5}, auswahl=(2009, _A_JAHR)), (65, []))
+pruefe("Zähler verschwunden → Meldung",
+       _a_eu({_A_JAHR: 60}, ohne_zaehler=True), (60, _A_EU_LUECKE))
+
+
+def _a_eu_lauf(neue: int, budget_leer: bool) -> tuple:
+    """run(): ein bekannter, nicht mehr gelisteter Satz und `neue` neue."""
+    with tempfile.TemporaryDirectory() as ordner:
+        datei = Path(ordner) / "europarl_petitions.json"
+        core.save_store({"0001-2020": {
+            "slug": "0001-2020", "title": "T", "url": "https://example.invalid/1",
+            "status": "online", "country": "Germany", "signatures_history": [],
+            "last_checked": core.now_iso()}}, datei, quiet=True)
+        with _a_ersetzt(
+                (europarl, "DATA_FILE", datei),
+                (core, "Fetcher", lambda *a, **k: None),
+                (core, "write_list_html", lambda *a, **k: None),
+                (core, "budget_erschoepft", lambda *a, **k: budget_leer),
+                (europarl, "discover_slugs", lambda f: {
+                    f"{n:04d}-2026": {} for n in range(1, neue + 1)}),
+                (europarl, "scrape_petition", lambda f, s, v=None: (
+                    "online", {"title": s, "country": "Switzerland"}))):
+            europarl.run(_a_args())
+            st = core.load_store(datei)
+    alt = st["0001-2020"]
+    return (len(st) - 1, alt["status"], alt.get("offline_misses"), alt["country"],
+            st["0001-2026"]["country"])
+
+
+pruefe("run(): nicht gelistet heißt nicht offline, Land kommt von der Detailseite",
+       _a_eu_lauf(60, False), (60, "online", None, "Germany", "Switzerland"))
+pruefe("run(): Zeitbudget leer → Sockel neuer Petitionen, Rest im nächsten Lauf",
+       _a_eu_lauf(60, True)[0], 50)
+
+
+def _a_op_karte(slug, zahl="172", zusatz="<span>Unterschriften</span>",
+                rechts='<strong title="Mittwoch, 31. März 2027">94 Tage</strong>'
+                       "<span>verbleibend</span>") -> str:
+    return (f'<div class="module-petition-summary"><a href="/petition/online/{slug}">'
+            f'x</a><div class="box-bottom-left"><strong>{zahl}</strong>{zusatz}</div>'
+            f'<div class="box-bottom-right">{rechts}</div></div>')
+
+
+def _a_op_seite(leiste: str, zahl: str = "172") -> str:
+    return (f'<h1>T</h1><div class="progress-box">{zahl} Unterschriften</div>'
+            f'<div class="module-petition-status-bar">{leiste}</div>')
+
+
+print()
+print("openPetition: Liste, Sammlungsstand, Startdatum")
+pruefe("Karte: Zahl mit Partnern, ohne Zusatz, unbekannter Zusatz, letzter Tag",
+       list(openpetition._listenkarten(
+           _a_op_karte("a", "436.590", '<span title="über Partner">(+40.952)</span>')
+           + _a_op_karte("b")
+           + _a_op_karte("c", "50", "<span>(+3) offline</span>")
+           + _a_op_karte("d", "1", "<span>Unterschrift</span>",
+                         '<strong title="Sonntag, 27. Dezember 2026">letzter Tag'
+                         "</strong>")
+           + _a_op_karte("e", "228", rechts='<strong title="Donnerstag, 24. '
+                         'Dezember 2026">24.12.2026</strong><span>beendet</span>')
+       ).values()),
+       [{"signatures": 477542, "deadline": "2027-03-31"},
+        {"signatures": 172, "deadline": "2027-03-31"},
+        {"deadline": "2027-03-31"},
+        {"signatures": 1, "deadline": "2026-12-27"},
+        {"signatures": 228}])
+pruefe("Detailseite: laufend, beendet, eingereicht, Erfolg, unbekannt",
+       [openpetition.parse_detail(_a_op_seite(l), "u").get("closed") for l in (
+           "Gestartet Juli 2026 Sammlung noch 5 Tage Einreichung Dialog",
+           "Gestartet Mai 2026 Sammlung beendet Einreichung vorbereiten Dialog",
+           "Gestartet April 2025 Sammlung beendet Eingereicht am 04.12.2026",
+           "Gestartet 16.12.2026 Sammlung beendet Eingereicht Dialog Erfolg",
+           "Wartung")], [False, True, True, True, None])
+
+
+def _a_op_lauf(satz: dict, karten: str | None, leiste: str | None,
+               laeufe: int = 1, zahl: str = "172", weitere: dict | None = None,
+               grenze: int | None = None) -> tuple:
+    """run() gegen eine nachgebaute Seite. karten=None: Liste fällt aus;
+    leiste=None: Detailseite fällt aus. Gibt (Detailabrufe, Satz) zurück."""
+    abrufe = []
+
+    def get(url, **k):
+        if "/petitionen" in url:
+            if karten is None:
+                return None
+            return _a_antwort(karten)
+        if url.endswith("/a"):
+            abrufe.append(url)
+        return None if leiste is None else _a_antwort(_a_op_seite(leiste, zahl))
+
+    voll = {"slug": "a", "title": "T", "url": "https://www.openpetition.de/x",
+            "status": "online", "signatures": 100, "last_checked": _a_vor(30),
+            "signatures_history": [{"checked_at": _a_vor(30), "count": 100}], **satz}
+    with tempfile.TemporaryDirectory() as ordner:
+        datei = Path(ordner) / "openpetition_petitions.json"
+        core.save_store({**{k: {**voll, "slug": k, **s}
+                            for k, s in (weitere or {}).items()},
+                         "a": voll}, datei, quiet=True)
+        with _a_ersetzt(
+                (openpetition, "DATA_FILE", datei),
+                (openpetition, "WIDERSPRUCH_MAX",
+                 grenze or openpetition.WIDERSPRUCH_MAX),
+                (core, "Fetcher", lambda *a, **k: SimpleNamespace(get=get)),
+                (core, "write_list_html", lambda *a, **k: None)):
+            for _ in range(laeufe):
+                openpetition.run(_a_args())
+            return len(abrufe), core.load_store(datei)["a"]
+
+
+def _a_vor(stunden: float) -> str:
+    return (_wmdt.datetime.now().astimezone()
+            - _wmdt.timedelta(hours=stunden)).isoformat(timespec="seconds")
+
+
+def _a_felder(ergebnis: tuple, *felder) -> tuple:
+    n, r = ergebnis
+    return (n, *(r.get(f) for f in felder))
+
+
+_A_LAEUFT, _A_ENDE = "Sammlung noch 5 Tage", "Sammlung beendet Eingereicht"
+_a_erg = _a_op_lauf({}, _a_op_karte("a"), None)
+pruefe("gelistet: Zahl und Enddatum ohne Detailabruf, last_checked bleibt alt",
+       (*_a_felder(_a_erg, "signatures", "deadline"),
+        len(_a_erg[1]["signatures_history"]),
+        _a_erg[1]["last_checked"] < _a_vor(29)), (0, 172, "2027-03-31", 2, True))
+pruefe("gelistet: jüngster Messpunkt ist frisch → kein weiterer am selben Tag",
+       _a_felder(_a_op_lauf({"signatures_history": [
+           {"checked_at": _a_vor(2), "count": 100}]}, _a_op_karte("a"), None),
+           "signatures"), (0, 100))
+pruefe("nicht mehr gelistet, Seite sagt beendet → closed, künftiges Enddatum weg",
+       _a_felder(_a_op_lauf({"deadline": "2099-01-01"}, _a_op_karte("b"), _A_ENDE),
+                 "closed", "deadline", "status")[1:], (True, None, "online"))
+pruefe("nicht gelistet, Seite sagt läuft → bleibt offen",
+       _a_op_lauf({}, _a_op_karte("b"), _A_LAEUFT)[1]["closed"], False)
+pruefe("nicht gelistet, Detailseite fällt aus → keine Aussage",
+       _a_felder(_a_op_lauf({}, _a_op_karte("b"), None), "closed", "status")[1:],
+       (None, "online"))
+pruefe("Liste fällt ganz aus → nichts vorgezogen, nichts geändert",
+       _a_felder(_a_op_lauf({}, None, _A_ENDE), "closed", "signatures"),
+       (0, None, 100))
+pruefe("wieder geöffnet und gelistet → kehrt zurück",
+       _a_felder(_a_op_lauf({"closed": True}, _a_op_karte("a"), _A_LAEUFT),
+                 "closed", "deadline"), (1, False, "2027-03-31"))
+pruefe("beendet und nicht gelistet → normaler Abstand, kein Vorziehen",
+       _a_op_lauf({"closed": True}, _a_op_karte("b"), _A_ENDE)[0], 0)
+pruefe("beendet, Abstand abgelaufen → wird weiter nachgeprüft",
+       _a_op_lauf({"closed": True, "last_checked": _a_vor(24 * 15)},
+                  _a_op_karte("b"), _A_ENDE)[1]["last_checked"] > _a_vor(1), True)
+_a_zwei = _a_op_lauf({}, _a_op_karte("a"), _A_LAEUFT, laeufe=2)
+pruefe("zweiter Lauf direkt danach ändert die Zeitreihe nicht",
+       (_a_zwei[0], [e["count"] for e in _a_zwei[1]["signatures_history"]]),
+       (0, [100, 172]))
+
+
+_a_erg = _a_op_lauf({"last_checked": _a_vor(24 * 15)}, _a_op_karte("a"),
+                    _A_LAEUFT, zahl="175")
+pruefe("Liste und Detailseite uneins → ein Messpunkt, die Detailseite gilt",
+       ([e["count"] for e in _a_erg[1]["signatures_history"]],
+        _a_erg[1]["signatures"]), ([100, 175], 175))
+pruefe("beendete und verschwundene Sätze: keine Zahl aus der Liste",
+       [_a_op_lauf({f: w, "last_checked": _a_vor(2)}, _a_op_karte("a"), None)[1]
+        ["signatures"] for f, w in (("closed", True), ("status", "offline"))],
+       [100, 100])
+_a_drei = {f"n{i}": {"last_checked": _a_vor(26)} for i in range(3)}
+pruefe("Grenze je Lauf: am längsten Ungeprüfte zuerst, der Rest wartet",
+       [_a_op_lauf({"last_checked": _a_vor(h)}, _a_op_karte("b"), _A_ENDE,
+                   weitere=_a_drei, grenze=2)[0] for h in (50, 25)], [1, 0])
+
+
+def _a_op_neu(karte: str, leiste: str) -> dict:
+    """Ein in diesem Lauf erst entdeckter Satz."""
+    netz = SimpleNamespace(get=lambda url, **k: _a_antwort(
+        karte if "/petitionen" in url else _a_op_seite(leiste)))
+    with tempfile.TemporaryDirectory() as ordner:
+        datei = Path(ordner) / "openpetition_petitions.json"
+        with _a_ersetzt((openpetition, "DATA_FILE", datei),
+                        (core, "Fetcher", lambda *a, **k: netz),
+                        (core, "write_list_html", lambda *a, **k: None)):
+            openpetition.run(_a_args())
+            return core.load_store(datei)["a"]
+
+
+pruefe("neuer Satz: Enddatum von der Karte, bei beendeter Sammlung kein künftiges",
+       [_a_op_neu(_a_op_karte("a", rechts='<strong title="Mittwoch, 31. März 2099">'
+                              "9 Tage</strong>"), l).get("deadline")
+        for l in (_A_LAEUFT, _A_ENDE)], ["2099-03-31", None])
+
+
+def _a_op_befund(karten: str) -> int:
+    core.set_progress_platform("selbsttest")
+    core.BEFUNDE.pop("selbsttest", None)
+    openpetition.discover_slugs(SimpleNamespace(get=lambda u: _a_antwort(karten)))
+    n = sum("Listenkarten" in t for t in _a_themen())
+    core.set_progress_platform(None)
+    return n
+
+
+pruefe("Karten ohne lesbare Zahl → Befund, lesbare → still",
+       [_a_op_befund(_a_op_karte("a", z) + _a_op_karte("b", z))
+        for z in ("viele", "172")], [1, 0])
+
+
+def _a_op_start(alt: str | None, leiste: str) -> str | None:
+    return _a_op_lauf({"start_date": alt, "last_checked": _a_vor(24 * 15)},
+                      _a_op_karte("a"), leiste + " " + _A_LAEUFT)[1].get("start_date")
+
+
+pruefe("Startdatum: Tag bleibt bei gleicher Monatsangabe, sonst gilt die Seite",
+       [_a_op_start("2026-09-11", "Gestartet September 2026"),
+        _a_op_start("2026-09-11", "Gestartet Oktober 2026"),
+        _a_op_start("2026-09-01", "Gestartet 11.09.2026"),
+        _a_op_start(None, "Gestartet September 2026")],
+       ["2026-09-11", "2026-10-01", "2026-09-11", "2026-09-01"])
+
+
+def _a_innnit(bestand: int, ab_seite: int = 0, deckel: int = 10 ** 6,
+              gesamt: bool = True) -> tuple:
+    """run() gegen eine nachgebaute API; ab_seite: ab dort HTTP 500."""
+    abrufe = []
+
+    def get(url, **k):
+        if "/api/" not in url:
+            return None
+        abrufe.append(url)
+        if ab_seite and len(abrufe) >= ab_seite:
+            return _a_antwort("", 500)
+        limit, ab = (int(_a_in.re.search(rf"{n}=(\d+)", url).group(1))
+                     for n in ("limit", "offset"))
+        daten = [{"name": f"p{i}"} for i in range(bestand)]
+        return _a_antwort(json.dumps({
+            "data": daten[ab:ab + min(limit, deckel)],
+            "meta": {"totalCount": bestand} if gesamt else {}}))
+
+    with tempfile.TemporaryDirectory() as ordner:
+        with _a_ersetzt(
+                (_a_in, "DATA_FILE", Path(ordner) / "innnit_petitions.json"),
+                (_a_in, "record_from_signable", lambda sig: {"title": sig["name"]}),
+                (core, "Fetcher", lambda *a, **k: SimpleNamespace(get=get)),
+                (core, "write_list_html", lambda *a, **k: None)):
+            core.set_progress_platform("selbsttest")
+            core.BEFUNDE.pop("selbsttest", None)
+            _a_in.run(_a_args())
+            n = len(core.load_store(_a_in.DATA_FILE))
+            themen = [b["thema"] for b in
+                      core.load_meta(_a_in.DATA_FILE).get("befunde") or []]
+    return n, len(abrufe), sum(t.startswith("Entdeckung") for t in themen)
+
+
+print()
+print("innn.it: Seitengröße 500 und Abbruch mittendrin")
+pruefe("vollständig: 2.422 in 5 Abrufen, still", _a_innnit(2422), (2422, 5, 0))
+pruefe("Abbruch nach Seite 1, 2 und 4 → jedes Mal gemeldet",
+       [_a_innnit(2422, ab_seite=s) for s in (2, 3, 5)],
+       [(500, 2, 1), (1000, 3, 1), (2000, 5, 1)])
+pruefe("Abbruch nach Seite 1 und 2 ohne Gesamtzahl → auch gemeldet",
+       [_a_innnit(2422, ab_seite=s, gesamt=False)[2] for s in (2, 3)], [1, 1])
+pruefe("Abbruch auf der letzten, fast leeren Seite → gemeldet",
+       [_a_innnit(2520, ab_seite=6), _a_innnit(2520, ab_seite=5, gesamt=False)],
+       [(2500, 6, 1), (2000, 5, 1)])
+pruefe("ohne Gesamtzahl bis zur leeren Seite → vollständig, still",
+       _a_innnit(2520, gesamt=False), (2520, 7, 0))
+pruefe("API deckelt die Seitengröße auf 100 → trotzdem nichts übersprungen",
+       _a_innnit(2422, deckel=100), (2422, 25, 0))
+
+# ---------------------------------------------------------------------------
+# 26.12.2026: WeAct über Kategorie-JSON, Ekō durchgeblättert, 350.org Regionen
+# ---------------------------------------------------------------------------
+class _b_Netz:
+    """Antwortet aus {Adresse: Text | (Status, Text)}; alles andere ist 404."""
+
+    def __init__(self, seiten, sonst=(404, "")):
+        self.seiten, self.sonst, self.abrufe = seiten, sonst, []
+
+    def __call__(self, *a, **k):       # steht im Lauf für core.Fetcher
+        return self
+
+    def get(self, url, timeout=None):
+        self.abrufe.append(url)
+        a = self.seiten.get(url, self.sonst)
+        if a is None:
+            return None
+        status, text = a if isinstance(a, tuple) else (200, a)
+        return SimpleNamespace(status_code=status, text=text, url=url,
+                               ok=200 <= status < 400)
+
+
+def _b_lauf(modul, attribut, funktion, netz, bestand, **arg) -> dict:
+    """Ein echter Lauf gegen das Kunstnetz; Rückgabe: Bestand danach."""
+    echt = (core.Fetcher, getattr(modul, attribut), core.write_list_html)
+    core._TLS.platform = "selbsttest"
+    try:
+        with tempfile.TemporaryDirectory() as ordner:
+            core.Fetcher = netz
+            core.write_list_html = lambda *a, **k: None
+            setattr(modul, attribut, Path(ordner) / "b.json")
+            core.save_store(json.loads(json.dumps(bestand)),
+                            getattr(modul, attribut), quiet=True)
+            args = SimpleNamespace(**{**dict(delay=0, limit=0, force=False,
+                                   no_recheck=False, min_interval_hours=72),
+                                   **arg})
+            with contextlib.redirect_stdout(io.StringIO()):
+                funktion(args)
+            return core.load_store(getattr(modul, attribut))
+    finally:
+        core.Fetcher, alt, core.write_list_html = echt
+        setattr(modul, attribut, alt)
+
+
+_B_WA = "https://weact.campact.de"
+
+
+def _b_pet(slug, **k):
+    return {"slug": slug, "creator_name": "Muster\u2800", "signature_count": 7,
+            "created_at": "2026-07-01T22:30:00Z", "ended": False,
+            "admin_status": "good", **k}
+
+
+def _b_json(liste, seiten=1):
+    return json.dumps({"total_pages": seiten, "results": liste})
+
+
+def _b_html(*slugs):
+    return "".join(f'<cmpr-card href="/petitions/{s}"></cmpr-card>'
+                   for s in slugs)
+
+
+def _b_wa(seiten, kats=("a",)):
+    netz = _b_Netz(seiten)
+    return _wa.discover_slugs(netz, list(kats)), netz
+
+
+# Seite 2 von „b" enthält nur Bekanntes, Seite 3 wieder Neues — genau daran
+# brach die alte Entdeckung ab (36 von 411 im Klimaschutz).
+_b_seiten = {f"{_B_WA}/categories/a.json?page=1": _b_json([_b_pet("p1"), _b_pet("p2")]),
+             f"{_B_WA}/categories/b.json?page=1": _b_json([_b_pet("p3")], 3),
+             f"{_B_WA}/categories/b.json?page=2": _b_json([_b_pet("p1"), _b_pet("p2")], 3),
+             f"{_B_WA}/categories/b.json?page=3": _b_json([_b_pet("p4")], 3)}
+_b_f, _b_n = _b_wa(_b_seiten, "ab")
+pruefe("weact JSON: Seite ohne Neues beendet die Kategorie nicht",
+       (sorted(_b_f), len(_b_n.abrufe)), (["p1", "p2", "p3", "p4"], 7))
+pruefe("weact JSON: Datum in Ortszeit, Zähler, Name ohne Füllzeichen",
+       [_b_f["p1"][k] for k in ("start_date", "signatures", "started_by")],
+       ["2026-07-02T00:30:00+02:00", 7, "Muster"])
+_b_h = {f"{_B_WA}/categories/a": _b_html("p1", "p2"),
+        f"{_B_WA}/categories/b": _b_html("p1", "p2"),
+        f"{_B_WA}/categories/b?cpage=2": _b_html("p9"),
+        f"{_B_WA}/categories/b?cpage=3": _b_html("p9")}
+pruefe("weact HTML-Ersatz: endet erst, wenn die KATEGORIE nichts Neues zeigt",
+       sorted(_b_wa(_b_h, "ab")[0]), ["p1", "p2", "p9"])
+for _b_name, _b_antw in (("kein JSON", "<html>"), ("Challenge 202", (202, "{}")),
+                         ("Netzfehler", None), ("Format fremd", '{"results": 3}'),
+                         ("Einträge fremd", _b_json([{"id": 1}])),
+                         ("leer", _b_json([], 0)),
+                         ("Seite 2 fehlt", _b_json([_b_pet("p1")], 2)),
+                         ("Liste statt Objekt", "[1]")):
+    pruefe(f"weact: {_b_name} → HTML-Seiten",
+           sorted(_b_wa({**_b_h, f"{_B_WA}/categories/a.json?page=1": _b_antw})[0]),
+           ["p1", "p2"])
+_b_f, _b_n = _b_wa({f"{_B_WA}/categories/a.json?page={i}":
+                    _b_json([_b_pet("p1")], 999) for i in range(1, 99)})
+pruefe("weact JSON: wirkungsloses Blättern läuft nicht endlos",
+       (sorted(_b_f), len(_b_n.abrufe)), (["p1"], 6))
+pruefe("weact JSON: nach zwei Ausfällen in Folge nur noch HTML",
+       sum(".json" in u for u in _b_wa({}, "abcdef")[1].abrufe), 2)
+pruefe("weact JSON: kaputte Felder werfen nicht",
+       [_wa._json_eintrag(_b_pet("p1", created_at=w, creator_name=3))[1]["start_date"]
+        for w in (None, "x", 5, "2026-07-01", "2099-01-01T00:00:00Z")], [None] * 5)
+pruefe("weact JSON: fremder Slug wird nicht übernommen",
+       [_wa._json_eintrag(_b_pet(s)) for s in ("../x", "search", "", 4)], [None] * 4)
+
+_b_det = ('<link rel="canonical" href="' + _B_WA + '/petitions/%s">'
+          '<meta property="og:title" content="T"><script>'
+          '&quot;signatureFormHidden&quot;:%s</script>')
+_B_KAT = "".join(f'<cmpr-tag href="/categories/{k}">K</cmpr-tag>' for k in "a")
+
+
+def _b_wa_lauf(liste, details, bestand, **arg):
+    netz = _b_Netz({f"{_B_WA}/": _B_KAT,
+                    f"{_B_WA}/categories/a.json?page=1": _b_json(liste),
+                    **{f"{_B_WA}/petitions/{s}": t for s, t in details.items()}})
+    return _b_lauf(_wa, "DATA_FILE", _wa.run, netz, bestand, **arg), netz
+
+
+def _b_satz(slug, **k):
+    return {"slug": slug, "url": f"{_B_WA}/petitions/{slug}", "title": "T",
+            "status": "online", "first_seen": "2026-01-01T00:00:00+01:00",
+            "last_checked": core.now_iso(), "signatures_history": [], **k}
+
+
+_b_alt = {"p1": _b_satz("p1"), "p2": _b_satz("p2", start_date="2020-01-01")}
+_b_l = [_b_pet("p1", ended=True), _b_pet("p2", ended=True), _b_pet("p3")]
+_b_d = {"p1": _b_det % ("p1", "true"), "p2": _b_det % ("p2", "false"),
+        "p3": _b_det % ("p3", "false")}
+_b_s, _b_n = _b_wa_lauf(_b_l, _b_d, _b_alt)
+pruefe("weact Lauf: Datum ergänzt, vorhandenes bleibt, Neuzugang datiert",
+       [str(_b_s[s].get("start_date"))[:10] for s in ("p1", "p2", "p3")],
+       ["2026-07-02", "2020-01-01", "2026-07-02"])
+pruefe("weact Lauf: beendet nur ohne Formular, nicht schon wegen `ended`",
+       [_b_s[s].get("closed") for s in ("p1", "p2", "p3")], [True, None, None])
+_b_s2, _ = _b_wa_lauf(_b_l, {**_b_d, "p1": _b_det % ("p1", "false")},
+                      {**_b_s, "p1": {**_b_s["p1"], "detail_checked": "2026-01-01"}})
+pruefe("weact Lauf: wieder geöffnet → nicht mehr beendet; zweiter Lauf stabil",
+       (_b_s2["p1"].get("closed"), sorted(_b_s2), _b_s2["p3"]["start_date"]),
+       (False, ["p1", "p2", "p3"], _b_s["p3"]["start_date"]))
+_b_x = {s: _b_d[s] for s in ("p1", "p3")}      # p2 gelistet, Seite aber 404
+_b_o1, _ = _b_wa_lauf(_b_l, _b_x, _b_alt)
+_b_o3, _ = _b_wa_lauf(_b_l, _b_x, _b_o1)       # noch nicht wieder fällig
+pruefe("weact Lauf: die Liste löscht den Verdacht nicht",
+       _b_o3["p2"].get("offline_misses"), 1)
+_b_o2, _ = _b_wa_lauf(_b_l, _b_x, {**_b_o1, "p2": {**_b_o1["p2"],
+                                   "last_checked": "2026-01-01T00:00:00+01:00"}})
+pruefe("weact Lauf: gelistet, aber Seite weg → nach zwei Prüfungen offline",
+       (_b_o1["p2"]["status"], _b_o1["p2"].get("offline_misses"),
+        _b_o2["p2"]["status"]), ("online", 1, "offline"))
+_b_g, _ = _b_wa_lauf([_b_pet("p1"), _b_pet("p4", admin_status="inappropriate"),
+                      _b_pet("p5", admin_status="neuartig")],
+                     {**_b_d, "p4": _b_det % ("p4", "false"),
+                      "p5": _b_det % ("p5", "false")}, _b_alt)
+pruefe("weact Lauf: gesperrte nicht aufgenommen, unbekannter Zustand schon",
+       ("p4" in _b_g, "p5" in _b_g), (False, True))
+_b_viele = {f"q{i}": _b_satz(f"q{i}") for i in range(60)}
+_b_v, _b_n = _b_wa_lauf([_b_pet(s) for s in _b_viele],
+                        {s: _b_det % (s, "false") for s in _b_viele}, _b_viele)
+pruefe("weact Lauf: Detailprüfung gelisteter Petitionen ist gedeckelt",
+       sum(bool(r.get("detail_checked")) for r in _b_v.values()),
+       _wa.DETAIL_JE_LAUF)
+_b_e, _b_n = _b_wa_lauf([_b_pet(s) for s in _b_viele], {
+    s: (500, "") for s in _b_viele}, _b_viele)
+pruefe("weact Lauf: Detailseiten gestört → nichts offline, Prüfung bricht ab",
+       ({r["status"] for r in _b_e.values()},
+        sum("/petitions/q" in u and ".json" not in u for u in _b_n.abrufe)),
+       ({"online"}, 5))
+
+_B_DE, _B_EN = "https://eko.org/de/campaigns", "https://eko.org/en/campaigns"
+
+
+def _b_karten(*slugs):
+    return "".join(
+        f'<div data-block="campaign-card"><img alt="Stoppt die {s} und wir">'
+        f'<a href="https://actions.eko.org/a/{s}">Los</a></div>' for s in slugs)
+
+
+_b_menue = ('<a href="https://actions.eko.org/a/kopf-link">x</a><script>'
+            + "".join('{\\"url\\":\\"https://action.eko.org/a/%s?source=h\\"}' % s
+                      for s in ("m-petition", "m-spende", "m-weg", "k1", "spende"))
+            + "</script>")
+_b_de = {_B_DE: _b_menue + _b_karten("k1", "k2"),
+         _B_DE + "/page/2": _b_menue + _b_karten("k3"), _B_DE + "/page/3": _b_menue}
+_b_n = _b_Netz(_b_de)
+pruefe("eko de: blättert bis zur leeren Seite, ohne Menü und ohne Suche",
+       (sorted(_eko.discover_slugs(_b_n)), len(_b_n.abrufe)), (["k1", "k2", "k3"], 3))
+for _b_name, _b_s2 in (("Seite 2 mit Fehler", (500, "")),
+                       ("Seite 2 gleich Seite 1", _b_de[_B_DE])):
+    _b_n = _b_Netz({**_b_de, _B_DE + "/page/2": _b_s2,
+                    _B_DE + "?query=klima": _b_karten("k3", "k4")})
+    pruefe(f"eko de: {_b_name} → Suchbegriffe springen ein",
+           sorted(_eko.discover_slugs(_b_n)), ["k1", "k2", "k3", "k4"])
+pruefe("eko de: gar keine Karten → Auffangmuster nimmt die Links",
+       sorted(_eko.discover_slugs(_b_Netz({_B_DE: _b_menue}))),
+       ["k1", "kopf-link", "m-petition", "m-spende", "m-weg"])
+_b_n = _b_Netz({}, sonst=None)
+pruefe("eko de: Quelle weg → ein Abruf, nichts gefunden",
+       (_eko.discover_slugs(_b_n), len(_b_n.abrufe)), ({}, 1))
+
+
+def _b_next(titel, spende, sprache="en"):
+    props = {"title": titel, "language": sprache, "action_count": 9,
+             "created_at": "2026-01-02", "fundraiser": {"form": []},
+             "tags": [{"name": "*Fundraiser" if spende else "*Petition"}]}
+    if not spende:
+        props["petition"] = {"form": []}
+    return ('<script id="__NEXT_DATA__" type="application/json">'
+            + json.dumps({"props": {"pageProps": props}}) + "</script>")
+
+
+_B_A = "https://actions.eko.org/a/"
+_b_en = {_B_EN: _b_menue + _b_karten("k1"), _B_EN + "/page/2": _b_menue,
+         _B_A + "k1": _b_next("K", False), _B_A + "m-petition": _b_next("M", False),
+         _B_A + "m-spende": _b_next("S", True),
+         _B_A + "m-weg": "<title>Ekō</title>"}     # toter Slug → Startseite
+_b_s = _b_lauf(_eko, "EN_DATA_FILE", _eko.run_en, _b_Netz(_b_en), {})
+pruefe("eko en: Menü-Petition aufgenommen, Spende und toter Slug nicht",
+       sorted(_b_s), ["k1", "m-petition"])
+_b_s2 = _b_lauf(_eko, "EN_DATA_FILE", _eko.run_en, _b_Netz(_b_en), _b_s, force=True)
+pruefe("eko en: zweiter Lauf stabil", sorted(_b_s2), sorted(_b_s))
+_b_s = _b_lauf(_eko, "EN_DATA_FILE", _eko.run_en,
+               _b_Netz({k: v for k, v in _b_en.items() if _B_A not in k},
+                       sonst=(429, "")), {})
+pruefe("eko en: Seiten gesperrt → Karte als Ersatz, Menü-Aktion bleibt draußen",
+       sorted(_b_s), ["k1"])
+_b_s = _b_lauf(_eko, "EN_DATA_FILE", _eko.run_en, _b_Netz(_b_en),
+               {"m-spende": {**_eko_satz("m-spende"), "last_checked": "2026-01-01"}})
+pruefe("eko en: Spendenaufruf im Bestand bleibt unangetastet",
+       _b_s.get("m-spende", {}).get("status"), "online")
+core.BEFUNDE.pop("selbsttest", None)
+core._TLS.platform = "selbsttest"
+_eko.discover_en_slugs(_b_Netz({_B_EN: _b_menue + '{"url":"https://action.eko.org'
+                                '/a/x1?a"}{"url":"https://action.eko.org/a/x2?a"}'}))
+pruefe("eko en: Menü verdeckt den Ausfall der Karten nicht",
+       any(b["thema"].startswith("Entdeckung") for b in
+           core.BEFUNDE.get("selbsttest", [])), True)
+
+
+def _b_tf(titel, nr, text=""):
+    return {str(nr): {"url": f"https://act.350.org/cms/view_by_page_id/{nr}",
+                      "title": titel, "description": text}}
+
+
+_b_n = _b_Netz({
+    _tf._api_url(_tf.TIME_FILTERS[0], "Region: Africa", _tf.EN_LANG_CODE):
+        json.dumps(_b_tf("Demand funding for people in Africa", 20725)),
+    _tf._api_url(_tf.TIME_FILTERS[0], "Region: Latin America", _tf.EN_LANG_CODE):
+        json.dumps({**_b_tf("Protejamos la Amazonía del colonialismo", 12395,
+                            "¡Que los bancos del Norte dejen de financiar!"),
+                    **_b_tf("Rio de Janeiro: stop the drilling now", 5)})})
+pruefe("threefifty en: weitere Regionen, spanische Aktion bleibt draußen",
+       (sorted(_tf.discover(_b_n, _tf.EN_LANG_CODE)), len(_b_n.abrufe)),
+       (["20725", "5"], 12))
+_b_n = _b_Netz({})
+_tf.discover(_b_n)
+pruefe("threefifty de: unverändert sechs Abfragen", len(_b_n.abrufe), 6)
+
+
+def _b_themen(aufruf) -> list[str]:
+    """Themen der Befunde, die `aufruf` erzeugt."""
+    core.BEFUNDE.pop("selbsttest", None)
+    core._TLS.platform = "selbsttest"
+    with contextlib.redirect_stdout(io.StringIO()):
+        aufruf()
+    return [b["thema"] for b in core.BEFUNDE.pop("selbsttest", [])]
+
+
+# --- Nachgezogen nach der Widerlegung (26.12.2026) ---
+_b_v, _b_kaputt = dict(_b_viele), {f"q{i}" for i in range(0, 50, 10)}
+for _b_i in range(4):
+    _b_v, _b_n = _b_wa_lauf(
+        [_b_pet(s) for s in _b_viele],
+        {s: (500, "") if s in _b_kaputt else _b_det % (s, "false")
+         for s in _b_viele}, {s: {**r, **({"detail_checked": "2026-01-0%d" % (
+             _b_i + 1)} if r.get("detail_checked") else {}),
+             **({"detail_fehler": "2026-01-0%d" % (_b_i + 1)}
+                if r.get("detail_fehler") else {})} for s, r in _b_v.items()})
+pruefe("weact Lauf: fünf dauerhaft kaputte Seiten halten die übrigen nicht auf",
+       (sum(bool(r.get("detail_checked")) for r in _b_v.values()),
+        len(_b_n.abrufe) > 40,
+        {_b_v[s].get("offline_misses") for s in _b_kaputt}), (55, True, {None}))
+_b_ms = (_b_det % ("p3", "false")
+         + "<li>2026-08-15 10:00:00 +0200 100 Unterschriften erreicht</li>")
+pruefe("weact: Positivkontrolle – die Seite nennt ein Meilensteindatum",
+       str(_wa.parse_detail(_b_ms, "")["start_date"])[:10], "2026-08-15")
+pruefe("weact Lauf: Anlagedatum schlägt Meilenstein, vorhandenes Datum bleibt",
+       [str(_b_wa_lauf([_b_pet("p3")], {"p3": _b_ms}, b)[0]["p3"]["start_date"])[:10]
+        for b in ({}, {"p3": _b_satz("p3", start_date="2020-01-01")})],
+       ["2026-07-02", "2020-01-01"])
+pruefe("weact JSON: NaN und Unendlich sind keine Zahl und kein Abbruch",
+       [[_wa.discover_slugs(_b_Netz({f"{_B_WA}/categories/a.json?page=1":
+             _b_json([_b_pet("p1")]).replace("7,", w + ",", 1)}), ["a"]
+             )["p1"]["signatures"],
+         _wa.parse_json_variant('{"signature_count": %s}' % w)]
+        for w in ("NaN", "1e999", "-Infinity", "12")], [[None, {}]] * 3
+       + [[12, {"signatures": 12}]])
+pruefe("weact JSON: unendliche Seitenzahl → HTML-Seiten",
+       sorted(_b_wa({**_b_h, f"{_B_WA}/categories/a.json?page=1":
+                     '{"total_pages": 1e999, "results": []}'})[0]), ["p1", "p2"])
+_b_z = _b_satz("p4", signatures=3)
+_b_g, _b_n = _b_wa_lauf([_b_pet("p1"), _b_pet("p4", admin_status="inappropriate")],
+                        _b_d, {"p4": _b_z})
+pruefe("weact Lauf: gesperrte BEKANNTE wird von der Liste nicht aufgefrischt",
+       (_b_g["p4"]["signatures"], _b_g["p4"]["last_checked"],
+        any("petitions/p4" in u for u in _b_n.abrufe)),
+       (3, _b_z["last_checked"], False))
+_b_g, _ = _b_wa_lauf([_b_pet(s, ended=s == "q59") for s in _b_viele],
+                     {s: _b_det % (s, "false") for s in _b_viele}, _b_viele)
+pruefe("weact Lauf: als beendet gemeldete kommen zuerst dran",
+       ["detail_checked" in _b_g[s] for s in ("q59", "q58")], [True, False])
+_b_echt, _b_meta = core.lauf_meta_setzen, {}
+try:
+    core.lauf_meta_setzen = lambda **k: _b_meta.update(k)
+    _b_wa_lauf([_b_pet("p1"), _b_pet("p2", created_at="2026-08-03T10:00:00Z")],
+               _b_d, _b_alt)
+finally:
+    core.lauf_meta_setzen = _b_echt
+pruefe("weact Lauf: jüngstes Datum der Quelle steht im Lauf-Meta",
+       _b_meta.get("quell_startdatum"), "2026-08-03")
+
+_b_neun = [_b_karten(*(f"s{n}x{i}" for i in range(9))) for n in range(3)]
+_b_ende = "<p>Anzeigen <span>0</span> of <span>%d</span> Kampagnen</p>"
+
+
+def _b_eko_seiten(*seiten):
+    netz = _b_Netz({_B_DE + (f"/page/{i}" if i > 1 else ""): s
+                    for i, s in enumerate(seiten, 1)})
+    themen = _b_themen(lambda: _eko.discover_slugs(netz))
+    return (sum("query=" in u for u in netz.abrufe) > 0,
+            "Kampagnenliste unvollständig" in themen)
+
+
+for _b_name, _b_s2, _b_soll in (
+        ("Fehlerseite mit HTTP 200 nach voller Seite",
+         (_b_neun[0], "<h1>Wartung</h1>"), (True, True)),
+        ("Gesamtzahl durch 9 teilbar, echte leere Seite",
+         (_b_neun[0], _b_neun[1], _b_ende % 18), (False, False)),
+        ("leere Seite, obwohl die Quelle mehr zählt",
+         (_b_neun[0], _b_ende % 28), (True, True)),
+        ("Vorseite nicht voll, Zähler fehlt",
+         (_b_neun[0], _b_karten("z1"), "<p>leer</p>"), (False, False)),
+        ("„10 of 28“ ist nicht „0 of 28“",
+         (_b_neun[0], "<p>Anzeigen 10 of 9 Kampagnen</p>"), (True, True))):
+    pruefe(f"eko de: {_b_name} → Ersatzweg/Befund {_b_soll[0]}",
+           _b_eko_seiten(*_b_s2), _b_soll)
+pruefe("eko en: Listenende nicht gesehen → Befund",
+       "Englische Kampagnenliste unvollständig" in _b_themen(
+           lambda: _eko.discover_en_slugs(_b_Netz({_B_EN: _b_neun[0]}))), True)
+pruefe("eko: Spendenaufruf nur, wenn Schlagwort UND fehlendes Formular",
+       [_eko.ist_spendenaufruf(h) for h in (
+           _b_next("x", True), _b_next("x", False),
+           _b_next("x", False).replace("*Petition", "*Fundraiser"),
+           _b_next("x", True).replace("*Fundraiser", "*Umfrage"))],
+       [True, False, False, False])
+_b_echt, _b_meta = core.save_store, {}
+try:
+    core.save_store = lambda s, d, extra_meta=None, **k: (
+        _b_meta.update(extra_meta or {}),
+        _b_echt(s, d, extra_meta=extra_meta, **k))[1]
+    _b_lauf(_eko, "EN_DATA_FILE", _eko.run_en, _b_Netz(_b_en), {})
+finally:
+    core.save_store = _b_echt
+pruefe("eko en: Verworfene zählen nicht zur Vollständigkeit",
+       _b_meta.get("available"), 2)       # k1 und m-petition
+
+
+def _b_tf_themen(kaputt, lang=_tf.EN_LANG_CODE, sperre=(500, "")):
+    regionen = [(r, t) for r in _tf.REGIONS for t in _tf.TIME_FILTERS]
+    if lang == _tf.EN_LANG_CODE:
+        regionen += [(r, _tf.TIME_FILTERS[0]) for r in _tf.EN_ZUSATZ_REGIONEN]
+    gut = json.dumps({k: v for i in range(9)
+                      for k, v in _b_tf("Stop the pipeline now", i).items()})
+    netz = _b_Netz({_tf._api_url(t, r, lang): sperre if i >= len(regionen) - kaputt
+                    else gut for i, (r, t) in enumerate(regionen)})
+    return "Aktionslisten teilweise ausgefallen" in _b_themen(
+        lambda: _tf.discover(netz, lang))
+
+
+pruefe("threefifty en: ab drei von zwölf ausgefallenen Abfragen ein Befund",
+       [_b_tf_themen(n) for n in (0, 2, 3, 6)], [False, False, True, True])
+pruefe("threefifty en: 202 und unlesbares JSON zählen als Ausfall",
+       [_b_tf_themen(3, sperre=s) for s in ((202, ""), "<html>", "{}", "[]")],
+       [True, True, False, False])
+pruefe("threefifty de: ab zwei von sechs",
+       [_b_tf_themen(n, _tf.LANG_CODE) for n in (1, 2)], [False, True])
+pruefe("threefifty en: zwei romanische Wörter reichen nicht zum Aussortieren",
+       [_tf._wirkt_englisch({"title": t}) for t in (
+           "Los Angeles, El Paso", "Salvemos la selva de los bancos")],
+       [True, False])
+_b_sp = json.dumps(_b_tf("Salvemos la selva de los bancos", 77))
+pruefe("threefifty en: über den alten Weg Gefundenes wird nicht aussortiert",
+       list(_tf.discover(_b_Netz({
+           _tf._api_url(_tf.TIME_FILTERS[0], _tf.REGIONS[0], _tf.EN_LANG_CODE): _b_sp,
+           _tf._api_url(_tf.TIME_FILTERS[0], "Region: Africa", _tf.EN_LANG_CODE):
+               _b_sp}), _tf.EN_LANG_CODE)), ["77"])
+
+# ---------------------------------------------------------------------------
+# Change.org: Archivsätze, englischer Rückstand, Laufreihenfolge (26.12.2026)
+# ---------------------------------------------------------------------------
+print("\nChange.org: Archivsätze, englischer Rückstand, Laufreihenfolge")
+import os                                                         # noqa: E402
+
+_C_DE = "Wir fordern die Stadt auf, den Park für alle Kinder zu erhalten. " * 4
+_C_EN = "We ask the city to keep this park open for all of the children. " * 4
+_c_text = lambda titel, text: changeorg.text_ist_deutsch(
+    {"title": titel, "description_full": text})
+pruefe("Textsprache: deutsch · englisch · türkisch · deutscher Titel · "
+       "zweisprachig · kurz",
+       [_c_text("Park", _C_DE), _c_text("Protect Vjosa–Narta", _C_EN),
+        _c_text("Adalet", "Kardeşimiz için adalet istiyoruz ve sesimizi "
+                          "duyurmak üzere buradayız. " * 4),
+        _c_text("Freiheit für Ayşe", _C_EN), _c_text("Park", _C_EN + _C_DE),
+        _c_text("Tiki Bar", "bleibt die Tiki Bar"), _c_text("Stop it", "Now")],
+       [True, False, False, True, True, True, False])
+
+
+def _c_seite(slug, text=_C_DE, sprache="de-DE", zahl=50, ziel=100):
+    return (LOCALE % sprache + LAND % "DE"
+            + f'"signatureCount":{{"displayed":{zahl}}}'
+            + f'"signatureGoal":{{"displayed":{ziel}}}'
+            + f'"ask":"Petition {slug}","description":"{text}"')
+
+
+class _CFetcher:
+    """seiten: {slug|url: Text | Statuscode}; bricht nach `grenze` Abrufen ab."""
+    seiten: dict = {}
+    rufe: list = []
+    grenze = 10 ** 9
+
+    def __init__(self, *a, **k):
+        pass
+
+    def get(self, url):
+        name = url.rsplit("/p/", 1)[-1]
+        if len(_CFetcher.rufe) >= _CFetcher.grenze:
+            raise KeyboardInterrupt("Frist")
+        _CFetcher.rufe.append(name)
+        s = _CFetcher.seiten.get(name, 404)
+        return SimpleNamespace(text=s if isinstance(s, str) else "",
+                               status_code=200 if isinstance(s, str) else s,
+                               ok=isinstance(s, str))
+
+
+def _c_buehne(rumpf):
+    """Fährt `rumpf(ordner)` mit umgebogenen Pfaden und falschem Netz."""
+    echt = (core.Fetcher, changeorg.discover_slugs, changeorg.DATA_FILE,
+            changeorg.EN_DATA_FILE, core.ARCHIV_DIR, core.write_list_html,
+            core.save_store, core.budget_erschoepft)
+    core.Fetcher, core.write_list_html = _CFetcher, lambda *a, **k: None
+    changeorg.discover_slugs = lambda f: {}
+    _CFetcher.rufe, _CFetcher.grenze = [], 10 ** 9
+    try:
+        with tempfile.TemporaryDirectory() as o:
+            o = Path(o)
+            changeorg.DATA_FILE = o / "changeorg_petitions.json"
+            changeorg.EN_DATA_FILE = o / "changeorg_en_petitions.json"
+            core.ARCHIV_DIR = o / "archiv"
+            core.ARCHIV_DIR.mkdir()
+            core.set_progress_platform("selbsttest")
+            return rumpf(o)
+    finally:
+        (core.Fetcher, changeorg.discover_slugs, changeorg.DATA_FILE,
+         changeorg.EN_DATA_FILE, core.ARCHIV_DIR, core.write_list_html,
+         core.save_store, core.budget_erschoepft) = echt
+        core.set_progress_platform("selbsttest")
+
+
+_C_ARGS = SimpleNamespace(delay=0, limit=0, no_recheck=True, force=False,
+                          min_interval_hours=72)
+_c_archiv = {f"d{i:02}": {"slug": f"d{i:02}", "lang": "de", "signatures": 900 - i,
+                          "first_seen": "2026-11-01T00:00:00+00:00"}
+             for i in range(12)}
+_c_archiv.update({
+    "fremd": {"lang": "de", "signatures": 5000}, "weg": {"lang": "de"},
+    "kaputt": {"lang": "de", "signatures": 9999}, "eng": {"lang": "en"},
+    "tot": {"lang": "de", "status": "offline"}, "im-register": {"lang": "de"}})
+_CFetcher.seiten = {f"d{i:02}": _c_seite(f"d{i:02}") for i in range(12)}
+_CFetcher.seiten.update(fremd=_c_seite("fremd", _C_EN), kaputt=500)
+
+
+def _c_archivlauf(o):
+    (o / "archiv/changeorg_2026-11.json").write_text(json.dumps(_c_archiv))
+    (o / "archiv/changeorg_en_2026-11.json").write_text(
+        json.dumps({"aus-en": {"lang": "de"}}))
+    (o / "archiv/changeorg_2026-12.json").write_text("{halb")
+    core.save_store({}, changeorg.DATA_FILE, quiet=True,
+                    extra_meta={"verworfen": {"im-register": "tr/TR"}})
+    laeufe = []
+    for _ in range(3):
+        _CFetcher.rufe = []
+        changeorg.run(_C_ARGS)
+        laeufe.append(list(_CFetcher.rufe))
+    return laeufe, core.load_store(changeorg.DATA_FILE), core.load_meta(
+        changeorg.DATA_FILE)
+
+
+_c_l, _c_store, _c_meta = _c_buehne(_c_archivlauf)
+pruefe("Archiv: Kandidaten – größte zuerst, ohne Register/offline/en",
+       _c_l[0], ["kaputt", "fremd"] + [f"d{i:02}" for i in range(12)] + ["weg"])
+pruefe("Archiv: Aufgenommen wird, was deutsch ist – auch im dritten Lauf",
+       sorted(_c_store), [f"d{i:02}" for i in range(12)])
+pruefe("Archiv: Abgelehnte kommen nicht wieder, 404 nach zwei Läufen auch nicht",
+       [sorted(_c_l[1]), _c_l[2]], [["kaputt", "weg"], ["kaputt"]])
+pruefe("Archiv: Register nennt den Grund und hält ihn nicht für englisch",
+       _c_meta["verworfen"].get("fremd"), "text:fremd de/DE")
+pruefe("Archiv: first_seen bleibt der Tag des Sweeps, nichts zählt als neu",
+       [_c_store["d00"]["first_seen"], _c_meta["new_petitions_last_run"]],
+       ["2026-11-01T00:00:00+00:00", []])
+
+
+def _c_aufholzahl(o):
+    pfad, echt = o / "s.json", aufholen.STORE
+    pfad.write_text(json.dumps({"_meta": {"archiv_offen": 1400,
+                                          "bilanz": {"offen": 1412}}}))
+    aufholen.STORE = pfad
+    try:
+        return aufholen.offen()
+    finally:
+        aufholen.STORE = echt
+
+
+pruefe("Archiv: Rest steht im _meta und löst kein lokales Aufholen aus",
+       [_c_meta["archiv_offen"], _c_buehne(_c_aufholzahl)], [1, 12])
+
+
+def _c_archivabbruch(o):
+    (o / "archiv/changeorg_2026-11.json").write_text(json.dumps(_c_archiv))
+    core.save_store({}, changeorg.DATA_FILE, quiet=True)
+    _CFetcher.grenze = 9
+    try:
+        changeorg.run(_C_ARGS)
+    except KeyboardInterrupt:
+        pass
+    n1 = len(core.load_store(changeorg.DATA_FILE))
+    core.budget_erschoepft = lambda: True
+    _CFetcher.rufe, _CFetcher.grenze = [], 10 ** 9
+    changeorg.run(_C_ARGS)
+    return n1, _CFetcher.rufe
+
+
+pruefe("Archiv: Abbruch rettet das Geholte, ohne Zeitanteil kein Abruf",
+       _c_buehne(_c_archivabbruch), (7, []))
+
+
+def _c_registerabbruch(o):
+    (o / "archiv/changeorg_2026-11.json").write_text(json.dumps(
+        {k: v for k, v in _c_archiv.items() if k[0] in "df"}))
+    core.save_store({"alt1": {"title": "x"}, "alt2": {"title": "y"}},
+                    changeorg.DATA_FILE, quiet=True)
+    _CFetcher.seiten["alt1"] = _c_seite("alt1")
+    _CFetcher.grenze = 14                      # 13 Archivsätze + 1 bekannter
+    try:
+        changeorg.run(SimpleNamespace(**{**vars(_C_ARGS), "no_recheck": False}))
+    except KeyboardInterrupt:
+        pass
+    reg = core.load_meta(changeorg.DATA_FILE)["verworfen"]
+    changeorg.discover_slugs = lambda f: {f"neu{i}": {} for i in range(5)}
+    core.budget_erschoepft = lambda: len(_CFetcher.rufe) >= 2
+    _CFetcher.rufe, _CFetcher.grenze = [], 10 ** 9
+    changeorg.run(_C_ARGS)
+    return reg, len(_CFetcher.rufe)
+
+
+pruefe("Archiv: Register übersteht den Abbruch; Zeitanteil gilt auch für Neue",
+       _c_buehne(_c_registerabbruch), ({"fremd": "text:fremd de/DE"}, 2))
+
+
+def _c_ort(*knoten):
+    return "".join(f'<a href="/p/{s}">"ask":"T","slug":"{s}","status":"PUBLISHED",'
+                   + (f'"signatureState":{{"signatureCount":{{"displayed":{z}}}}}'
+                      if z is not None else "") for s, z in knoten)
+
+
+pruefe("Ortsseite: Zahl gehört zum eigenen Slug, Widerspruch fällt weg",
+       changeorg.orts_zaehlstaende(
+           _c_ort(("ohne", None), ("a", 7), ("b", 8), ("b", 9), ("a", 7))),
+       {"a": 7})
+_c_st = {"a": {"title": "A", "signatures": 50, "goal": 100, "last_checked": "x"},
+         "b": {"title": "B", "signatures": 90, "goal": 100},
+         "c": {"title": "C", "signatures": 900, "goal": 1000}, "d": {}}
+pruefe("Ortsseite: übernommen nur bekannt, unter dem Ziel, ohne Sturz",
+       [changeorg.ortszahl_uebernehmen(_c_st, s, z, "2026-12-26T00:00:00+00:00")
+        for s, z in (("a", 60), ("b", 100), ("c", 12), ("d", 5), ("neu", 5),
+                     ("a", None))]
+       + [_c_st["a"]["signatures"], _c_st["b"]["signatures"]],
+       [True, False, False, False, False, False, 60, 90])
+
+
+def _c_en(erschoepft_ab=None, grenze=10 ** 9, bekannte=60, umbau=False):
+    """Ein run_en-Lauf: 60 bekannte, 1 Ortsseite mit 2 neuen und 1 bekannter."""
+    def rumpf(o):
+        alt = {f"k{i:02}": {"slug": f"k{i:02}", "title": "T", "signatures": 5,
+                            "goal": 100, "status": "online",
+                            # umgekehrt sortiert, abwechselnde Zonen
+                            "last_checked": f"2026-0{1 + (59 - i) // 28}-"
+                            f"{1 + (59 - i) % 28:02}T12:00:00"
+                            + ("+00:00" if i % 2 else "-06:00")}
+               for i in range(bekannte)}
+        core.save_store(alt, changeorg.EN_DATA_FILE, quiet=True,
+                        extra_meta={"orte_offset": 0})
+        core.save_store({}, changeorg.DATA_FILE, quiet=True)
+        orte = [f"https://www.change.org/r/o{i}--us" for i in range(100)]
+        _CFetcher.seiten = {
+            changeorg.LOCATION_SITEMAP: "".join(f"<loc>{x}</loc>" for x in orte),
+            orte[0]: _c_ort(("neu1", 3), ("neu2", 4), ("k59", 9)),
+            **{s: _c_seite(s, _C_EN, "en-US") for s in [*alt, "neu1", "neu2"]}}
+        if umbau:
+            _CFetcher.seiten.update({k: _c_seite(k, _C_EN, "fr-FR") for k in alt})
+        _CFetcher.grenze = grenze
+        speichern, echt = [], core.save_store
+        core.save_store = lambda *a, **k: (speichern.append(1), echt(*a, **k))[1]
+        if erschoepft_ab is not None:
+            core.budget_erschoepft = lambda: len(_CFetcher.rufe) >= erschoepft_ab
+        try:
+            changeorg.run_en(SimpleNamespace(**{**vars(_C_ARGS),
+                                                "no_recheck": False}))
+        except KeyboardInterrupt:
+            pass
+        petitionen = [r for r in _CFetcher.rufe if "/" not in r]
+        return (petitionen, len(speichern), core.load_store(changeorg.EN_DATA_FILE),
+                core.load_meta(changeorg.EN_DATA_FILE))
+    return _c_buehne(rumpf)
+
+
+_c_r, _c_n, _c_st, _c_m = _c_en()
+pruefe("en: erst Neue, dann älteste zuerst; Ortsseiten-Zahl spart den Abruf",
+       [_c_r[:4], _c_r[-1], len(_c_r), _c_st["k59"]["signatures"]],
+       [["neu1", "neu2", "k58", "k57"], "k00", 61, 9])
+pruefe("en: gespeichert wird alle 25 statt nach jedem Satz",
+       [_c_n, _c_m["orte_offset"]], [5, 0])
+_c_r, _c_n, _c_st, _c_m = _c_en(grenze=101 + 2 + 30)
+pruefe("en: Abbruch mitten in der Nachprüfung verliert keinen Satz",
+       sum(r["signatures"] == 50 for r in _c_st.values()), 32)
+_c_r, _c_n, _c_st, _c_m = _c_en(erschoepft_ab=102)
+pruefe("en: Zeitanteil endet bei den Neuen → Fenster bleibt, Lauf schließt ab",
+       [_c_r, _c_m["orte_offset"], "kennzahlen" in _c_m, len(_c_st)],
+       [["neu1"], 0, True, 61])
+_c_r, _c_n, _c_st, _c_m = _c_en(erschoepft_ab=31)
+pruefe("en: Zeitanteil endet in den Ortsseiten → nichts Neues, Fenster bleibt",
+       [_c_r, _c_m["orte_offset"], len(_c_st), len(_CFetcher.rufe)],
+       [[], 0, 60, 31])
+
+
+pruefe("en: melden plötzlich alle Seiten eine andere Sprache, löscht das nichts",
+       len(_c_en(umbau=True)[2]), 62)
+
+
+def _c_folge(alter, start="bundestag"):
+    """laufreihenfolge() an Wegwerf-Beständen; alter = {wemove-Zweig: Tag}."""
+    with tempfile.TemporaryDirectory() as o:
+        ziele = []
+        for n, p in enumerate(monitor.PLATFORMS):
+            pfad = Path(o) / f"{p.key}.json"
+            tag = 1 if p.key == start else 2
+            pfad.write_text(json.dumps({
+                "_meta": {"kennzahlen": {"x": 1},
+                          "generated_at": f"2026-12-0{tag}T00:00:00+00:00"},
+                "s": {"last_checked": f"2026-12-{alter.get(p.key, 20)}"
+                                      "T00:00:00+00:00"}}))
+            ziele.append(SimpleNamespace(key=p.key, name=p.name, data_file=pfad))
+        return [p.key for p in monitor.laufreihenfolge(ziele)]
+
+
+_c_f = _c_folge({"wemove_nl": 11, "wemove_it": 12})
+_c_w = [i for i, k in enumerate(_c_f) if k.startswith("wemove")]
+pruefe("Reihenfolge: alle dabei, Englisch zuletzt, Rundlauf-Start erhalten",
+       [sorted(_c_f) == sorted(p.key for p in monitor.PLATFORMS), _c_f[-1],
+        next(k for k in _c_f if not k.startswith("wemove"))],
+       [True, "changeorg_en", "bundestag"])
+pruefe("Reihenfolge: WeMove nie nebeneinander, wer am längsten wartet zuerst",
+       [min(b - a for a, b in zip(_c_w, _c_w[1:])) > 1, _c_f[0]],
+       [True, "wemove_nl"])
+pruefe("Reihenfolge: Englisch bleibt zuletzt, auch wenn es am ältesten ist",
+       _c_folge({}, "changeorg_en")[-1], "changeorg_en")
+
+
+def _c_monitorfrist(*argv):
+    """Welche Frist meldet monitor.main() für diesen Aufruf an?"""
+    gemeldet = []
+    echt = (monitor.PLATFORMS, sys.argv, core.budget_start, core.write_dashboard,
+            core.write_placeholder_pages, monitor.melde_eingefrorene,
+            monitor.melde_veraltete_unterschriften, os.environ.get("FRIST"))
+    monitor.PLATFORMS = [SimpleNamespace(key="x", name="X", is_live=True,
+                                         data_file=None, run=lambda a: None)]
+    core.budget_start = lambda n, f=None, reserve_s=0: gemeldet.append((n, f, reserve_s))
+    core.write_dashboard = core.write_placeholder_pages = lambda *a, **k: None
+    monitor.melde_eingefrorene = lambda: None
+    monitor.melde_veraltete_unterschriften = lambda: None
+    sys.argv, os.environ["FRIST"] = ["monitor.py", *argv], "99"
+    try:
+        monitor.main()
+    finally:
+        (monitor.PLATFORMS, sys.argv, core.budget_start, core.write_dashboard,
+         core.write_placeholder_pages, monitor.melde_eingefrorene,
+         monitor.melde_veraltete_unterschriften, frist) = echt
+        os.environ.pop("FRIST")
+        if frist is not None:
+            os.environ["FRIST"] = frist
+    return gemeldet
+
+
+pruefe("Frist: --platform nur mit eigener Angabe, nie aus der Umgebung",
+       [_c_monitorfrist("--platform", "x"),
+        _c_monitorfrist("--platform", "x", "--frist-epoch", "77")],
+       [[], [(1, 77.0, 120.0)]])
+pruefe("Frist: Sammellauf lässt 5 min für Abschluss und Dashboard",
+       _c_monitorfrist(), [(1, "99", 300.0)])
+pruefe("Frist: „Change.org aufholen“ gibt seine Frist an monitor.py weiter",
+       '--platform changeorg --frist-epoch "$AUFHOL"' in
+       (Path(__file__).parent / ".github/workflows/scrape.yml").read_text(
+           encoding="utf-8"), True)
+
+
+import subprocess as _c_subprocess                              # noqa: E402
+# ---- Nachträge aus der Widerlegung vom 26.12.2026 ---------------------------
+def _c_sammellauf(*argv, frist=None, kaputt=False):
+    """Fährt monitor.main() mit Attrappen aller Plattformen.
+    Rückgabe [(Schlüssel, Sekunden bis zur Gesamtfrist)]."""
+    lief = []
+    echt = (monitor.PLATFORMS, sys.argv, core.write_dashboard,
+            core.write_placeholder_pages, monitor.melde_eingefrorene,
+            monitor.melde_veraltete_unterschriften, dict(core._BUDGET),
+            os.environ.pop("FRIST", None))
+    with tempfile.TemporaryDirectory() as o:
+        def attrappe(p):
+            pfad = Path(o) / f"{p.key}.json"
+            pfad.write_text("[]" if kaputt and p.key == "weact" else "{}")
+            return SimpleNamespace(
+                key=p.key, name=p.name, is_live=True, data_file=pfad,
+                run=lambda a: lief.append((p.key, round(
+                    (core._BUDGET["frist"] or 0) - time.time(), -1))))
+        monitor.PLATFORMS = [attrappe(p) for p in echt[0]]
+        core.write_dashboard = core.write_placeholder_pages = lambda *a, **k: None
+        monitor.melde_eingefrorene = lambda: None
+        monitor.melde_veraltete_unterschriften = lambda: None
+        sys.argv = ["monitor.py", *argv]
+        if frist:
+            os.environ["FRIST"] = str(int(time.time() + frist))
+        try:
+            monitor.main()
+        finally:
+            (monitor.PLATFORMS, sys.argv, core.write_dashboard,
+             core.write_placeholder_pages, monitor.melde_eingefrorene,
+             monitor.melde_veraltete_unterschriften, budget, alt) = echt
+            core._BUDGET.clear()
+            core._BUDGET.update(budget)
+            os.environ.pop("FRIST", None)
+            if alt is not None:
+                os.environ["FRIST"] = alt
+    return lief
+
+
+_c_s = _c_sammellauf("--schluss-reserve-min", "150", frist=18000)
+_c_k = [k for k, _ in _c_s]
+pruefe("Sammellauf: benutzt laufreihenfolge() – jede einmal, Englisch zuletzt",
+       [sorted(_c_k) == sorted(p.key for p in monitor.PLATFORMS), _c_k[-1],
+        _c_k == [p.key for p in monitor.PLATFORMS]], [True, "changeorg_en", False])
+pruefe("Sammellauf: nur der Letzte lässt Zeit für die Übersetzungen",
+       [{z for _, z in _c_s[:-1]}, _c_s[-1][1]], [{18000}, 9000])
+pruefe("Sammellauf: ohne Haken behält der Letzte die ganze Restzeit",
+       [_c_sammellauf(frist=18000)[-1][1],
+        _c_sammellauf("--schluss-reserve-min", "150")[-1][1] < 0],
+       [18000, True])
+pruefe("Sammellauf: ein Bestand mit „[]“ hält ihn nicht an",
+       len(_c_sammellauf(kaputt=True)), len(monitor.PLATFORMS))
+with tempfile.TemporaryDirectory() as _c_o:
+    _c_p = Path(_c_o) / "s_petitions.json"
+    _c_p.write_text("[]")
+    pruefe("Bestand: „[]“ zählt als unlesbar, mit Sicherung",
+           [core.load_store(_c_p), len(list(Path(_c_o).glob("*.corrupt.json")))],
+           [{}, 1])
+pruefe("Reihenfolge: Change.org läuft immer hinten (vorn nur ~7 min)",
+       [[k for k in _c_folge({}, _c_k) if not k.startswith("wemove")][-2:]
+        for _c_k in ("changeorg", "avaaz", "openpetition")],
+       [["changeorg", "changeorg_en"]] * 3)
+_c_yml = (Path(__file__).parent / ".github/workflows/scrape.yml").read_text(
+    encoding="utf-8")
+pruefe("scrape.yml: Haken „sprachen“ hält 150 min frei",
+       "--schluss-reserve-min ${{ inputs.sprachen && 150 || 0 }}" in _c_yml, True)
+
+
+def _c_aufholschritt(rest):
+    """Fährt den ECHTEN Shell-Schritt mit einem falschen python3."""
+    rumpf = _c_yml.split('- name: "Change.org aufholen')[1].split("run: |\n")[1]
+    rumpf = rumpf.split("\n\n      - name:")[0]
+    with tempfile.TemporaryDirectory() as o:
+        p = Path(o) / "python3"
+        p.write_text('#!/bin/sh\ncase "$1" in ci_*) [ -e "$0.lief" ];; '
+                     '*) echo LIEF; touch "$0.lief";; esac\n')
+        p.chmod(0o755)
+        aus = _c_subprocess.run(
+            ["bash", "-ec", rumpf], capture_output=True, text=True, cwd=o,
+            env={"PATH": f"{o}:/usr/bin:/bin",
+                 "FRIST": str(int(time.time()) + rest - 900)})
+        return "LIEF" in aus.stdout, aus.returncode
+
+
+pruefe("scrape.yml: Aufholen startet unter 8 min keinen Durchgang mehr",
+       [_c_aufholschritt(z) for z in (-5, 470, 520)],
+       [(False, 0), (False, 0), (True, 0)])
+
+
+def _c_dublette(o):
+    (o / "archiv/changeorg_2026-11.json").write_text(json.dumps(
+        {s: {"lang": "de"} for s in ("umbenannt", "umbenannt2", "andere",
+                                       "neu1", "neu2")}))
+    satz = {"title": "Petition gleich", "start_date": "2026-01-02",
+            "started_by": "Anna"}
+    core.save_store({"alt": dict(satz)}, changeorg.DATA_FILE, quiet=True)
+    echt = changeorg.scrape_petition
+    changeorg.scrape_petition = lambda f, slug, *a, **k: (_CFetcher.rufe.append(
+        slug), ("online", {**satz, "description_full": _C_DE, "signatures": 5,
+                           **({"started_by": "Bea"} if slug == "andere" else {}),
+                           **({"title": "Petition neu"} if slug[:3] == "neu"
+                              else {})}
+                ))[1]
+    try:
+        changeorg.run(_C_ARGS)
+        changeorg.run(_C_ARGS)
+    finally:
+        changeorg.scrape_petition = echt
+    return (sorted(core.load_store(changeorg.DATA_FILE)), sorted(_CFetcher.rufe),
+            core.load_meta(changeorg.DATA_FILE)["verworfen"].get("umbenannt"))
+
+
+pruefe("Archiv: dieselbe Petition unter zweiter Adresse wird kein zweiter Satz",
+       _c_buehne(_c_dublette),
+       (["alt", "andere", "neu1"],
+        ["alt", "alt", "andere", "neu1", "neu1", "neu2", "umbenannt",
+         "umbenannt2"], "dublette"))
+
+
+def _c_zweite(alt):
+    """Urteil über eine Petition mit 227 Unterschriften neben `alt`."""
+    echt = changeorg.scrape_petition
+    changeorg.scrape_petition = lambda *a, **k: alt
+    try:
+        return changeorg._zweite_adresse(None, {"signatures": 227}, ["alt"])
+    finally:
+        changeorg.scrape_petition = echt
+
+
+pruefe("Archiv: gleicher Titel, Tag, Name – erst der Zähler entscheidet",
+       [_c_zweite(a) for a in (
+           ("online", {"signatures": 6}), ("online", {"signatures": 228}),
+           ("offline", None), ("error", None), ("online", {}))],
+       ["nein", "ja", "nein", "unklar", "unklar"])
+
+
+def _c_offline_archiv(o):
+    (o / "archiv/changeorg_2026-11.json").write_text(json.dumps(
+        {"weg": {"lang": "de"}}))
+    core.save_store({}, changeorg.DATA_FILE, quiet=True)
+    for _ in range(3):
+        changeorg.run(_C_ARGS)
+    return (core.load_store(changeorg.DATA_FILE), len(_CFetcher.rufe),
+            core.load_meta(changeorg.DATA_FILE)["verworfen"])
+
+
+pruefe("Archiv: Gelöschtes wird nie ein Satz ohne Titel",
+       _c_buehne(_c_offline_archiv), ({}, 2, {"weg": "offline"}))
+
+
+def _c_tote_quelle(o):
+    core.save_store({f"b{i}": {"title": "T"} for i in range(200)},
+                    changeorg.DATA_FILE, quiet=True)
+    _CFetcher.seiten = {f"b{i}": 500 for i in range(200)}
+    core.budget_erschoepft = lambda: True
+    changeorg.run(SimpleNamespace(**{**vars(_C_ARGS), "no_recheck": False}))
+    tot = len(_CFetcher.rufe)
+    _CFetcher.rufe = []
+    _CFetcher.seiten = {f"b{i}": _c_seite(f"b{i}") for i in range(200)}
+    changeorg.run(SimpleNamespace(**{**vars(_C_ARGS), "no_recheck": False}))
+    return tot, len(_CFetcher.rufe)
+
+
+pruefe("de: tote Quelle ohne Zeitanteil → Schluss nach 30, heile nach 10",
+       _c_buehne(_c_tote_quelle), (30, 10))
+
+
+def _c_sweepmeta(o):
+    core.save_store({"a": {"title": "T"}}, changeorg.DATA_FILE, quiet=True,
+                    extra_meta={"archiv_offen": 1280, "verworfen": {"x": "tr"},
+                                "archiv_fehlversuche": {"y": 1}})
+    core.save_store({}, changeorg.EN_DATA_FILE, quiet=True)
+    echt = changeorg.alle_sitemap_slugs
+    changeorg.alle_sitemap_slugs = lambda f: ["neu"]
+    try:
+        changeorg.run(SimpleNamespace(**{**vars(_C_ARGS), "sprachsweep": 5}))
+    finally:
+        changeorg.alle_sitemap_slugs = echt
+    m = core.load_meta(changeorg.DATA_FILE)
+    return [m.get(k) for k in ("archiv_offen", "verworfen", "archiv_fehlversuche")]
+
+
+pruefe("Sweep: reicht Archivrest, Register und Fehlversuche weiter",
+       _c_buehne(_c_sweepmeta), [1280, {"x": "tr"}, {"y": 1}])
+
+
+def _c_en_laeufe(fremd, je_lauf, laeufe, n=1000, umbau=()):
+    """run_en mit `fremd` nicht englischen Sätzen vorn und `je_lauf` Prüfungen.
+    `umbau`: in diesen Läufen melden ALLE Seiten eine fremde Sprache.
+    Rückgabe [(Sätze übrig, Fremde übrig)] je Lauf und das letzte _meta."""
+    def rumpf(o):
+        core.save_store(
+            {f"k{i:04}": {"title": "T", "signatures": 5, "goal": 100,
+                          "status": "online", "last_checked":
+                          f"2025-01-01T{i // 60:02}:{i % 60:02}:00+00:00"}
+             for i in range(n)}, changeorg.EN_DATA_FILE, quiet=True)
+        core.save_store({}, changeorg.DATA_FILE, quiet=True)
+        en = {f"k{i:04}": _c_seite(f"k{i:04}", _C_EN, "en-US") for i in range(n)}
+        fr = {k: _c_seite(k, _C_EN, "fr-FR") for k in en}
+        weg = list(en)[:fremd]
+        stand = []
+        core.budget_erschoepft = lambda: sum(
+            r.startswith("k") for r in _CFetcher.rufe) >= je_lauf
+        for lauf in range(laeufe):
+            _CFetcher.rufe = []
+            _CFetcher.seiten = {
+                changeorg.LOCATION_SITEMAP: "<loc>https://www.change.org/r/o--us"
+                                            "</loc>",
+                **(fr if lauf in umbau else {**en, **{s: fr[s] for s in weg}})}
+            changeorg.run_en(SimpleNamespace(**{**vars(_C_ARGS),
+                                                "no_recheck": False}))
+            st = core.load_store(changeorg.EN_DATA_FILE)
+            stand.append((len(st), sum(s in st for s in weg)))
+        return stand, core.load_meta(changeorg.EN_DATA_FILE), st
+    return _c_buehne(rumpf)
+
+
+_c_r, _c_m, _c_st = _c_en_laeufe(40, 100, 3)
+pruefe("en: Fremde blockieren die Lösch-Bremse nicht auf Dauer, stehen im Register",
+       [_c_r, len(_c_m["verworfen"]), _c_m["bremse_geprueft"]],
+       [[(1000, 40), (960, 0), (960, 0)], 40, 0])
+_c_r, _c_m, _c_st = _c_en_laeufe(150, 100, 14)
+pruefe("en: auch mehr Fremde als Prüfungen je Lauf werden abgebaut",
+       [_c_r[0], _c_r[-1]], [(1000, 150), (850, 0)])
+_c_r, _c_m, _c_st = _c_en_laeufe(0, 100, 12, umbau=range(6))
+pruefe("en: ein Seitenumbau über sechs Läufe löscht nichts, auch danach nicht",
+       [{a for a, _ in _c_r}, len(_c_m["verworfen"]),
+        sum("fremd_seit" in r for r in _c_st.values())], [{1000}, 0, 50])
+
+
+_c_r, _c_m, _c_st = _c_en_laeufe(150, 100, 17, umbau=(9, 10))
+pruefe("en: Seitenumbau, während noch Verdächtige warten, löscht keine Heilen",
+       [min(a - f for a, f in _c_r), _c_r[-1][1]], [850, 0])
+
+pruefe("en: Dauer-Umbau löscht auch einen Bestand nicht, der ganz markiert ist",
+       {a for a, _ in _c_en_laeufe(0, 100, 10, n=400, umbau=range(10))[0]}, {400})
+
+
+def _c_en_ohne_nenner(o):
+    """Abbruch hinterließ 12 Verdächtige, der nächste Lauf liest keine Seite."""
+    core.save_store({f"k{i}": {"title": "T", "status": "online", "fremd_seit":
+                               "2026-12-01T00:00:00+00:00"} for i in range(12)},
+                    changeorg.EN_DATA_FILE, quiet=True)
+    core.save_store({}, changeorg.DATA_FILE, quiet=True)
+    echt = changeorg.scrape_petition
+    changeorg.scrape_petition = lambda *a, **k: ("error", None)
+    _CFetcher.seiten = {changeorg.LOCATION_SITEMAP:
+                        "<loc>https://www.change.org/r/o--us</loc>"}
+    try:
+        changeorg.run_en(SimpleNamespace(**{**vars(_C_ARGS),
+                                            "no_recheck": False}))
+    except ZeroDivisionError:
+        return "Teilung durch null"
+    finally:
+        changeorg.scrape_petition = echt
+    return len(core.load_store(changeorg.EN_DATA_FILE))
+
+
+pruefe("en: Verdächtige ohne Prüfzahl nach einem Abbruch → kein Absturz",
+       _c_buehne(_c_en_ohne_nenner), 12)
+
+
+def _c_en_404(o):
+    """12 neue: 9 online, 3 gelöscht; dazu 3 fremde – belegt sind nur 9."""
+    core.save_store({}, changeorg.EN_DATA_FILE, quiet=True)
+    core.save_store({}, changeorg.DATA_FILE, quiet=True)
+    namen = [f"o{i}" for i in range(9)] + ["w0", "w1", "w2", "f0", "f1", "f2"]
+    orte = [f"https://www.change.org/r/o{i}--us" for i in range(300)]
+    _CFetcher.seiten = {
+        changeorg.LOCATION_SITEMAP: "".join(f"<loc>{x}</loc>" for x in orte),
+        orte[0]: _c_ort(*((s, 1) for s in namen)),
+        **{s: _c_seite(s, _C_EN, "en-US") for s in namen if s[0] == "o"},
+        **{s: _c_seite(s, _C_EN, "fr-FR") for s in namen if s[0] == "f"}}
+    changeorg.run_en(_C_ARGS)
+    m = core.load_meta(changeorg.EN_DATA_FILE)
+    return m["verworfen"], m["orte_offset"]
+
+
+pruefe("en: 404 belegt keine Sprachprüfung; das Ortsfenster rückt um 100",
+       _c_buehne(_c_en_404), ({}, 100))
+# ---------------------------------------------------------------------------
+# WeMove: ein Zähler je Kampagne, Entwürfe aus der Übersicht, Reihenfolge
+# ---------------------------------------------------------------------------
+import os as _d_os                                                # noqa: E402
+
+
+def _d_vor(tage: float) -> str:
+    return (_wmdt.datetime.now(_wmdt.timezone.utc) - timedelta(days=tage)
+            ).isoformat(timespec="seconds")
+
+
+def _d_satz(page: str, *messungen, geprueft=None, **mehr) -> dict:
+    """Satz mit Messungen [(vor N Tagen, Zahl), …], älteste zuerst."""
+    hist = [{"checked_at": _d_vor(t), "count": n} for t, n in messungen]
+    return {"slug": page, "url": f"https://action.wemove.eu/sign/{page}",
+            "title": page, "status": "online", "description_full": "<p>x</p>",
+            "first_seen": _d_vor(200), "signatures_history": hist,
+            "last_checked": geprueft or (hist[-1]["checked_at"] if hist
+                                         else _d_vor(200)),
+            **({"signatures": hist[-1]["count"]} if hist else {}), **mehr}
+
+
+def _d_uebersicht(titel: dict, kaputt: bool = False) -> str:
+    """Kampagnenseite im echten Aufbau: Links plus eingebettete Daten."""
+    daten = json.dumps({"signatures": [
+        {"url": f"https://action.wemove.eu/sign/{p}", "name": n,
+         "total_count": 999999} for p, n in titel.items()]})
+    if kaputt:
+        daten = daten[:-9]
+    return ("".join(f'<a href="https://action.wemove.eu/sign/{p}">x</a>'
+                    for p in titel)
+            + "<script>self.__next_f.push(" + json.dumps([1, daten])
+            + ")</script>")
+
+
+def _d_lauf(stores: dict, titel: dict, antwort, lang: str = "nl",
+            laeufe: int = 1, kaputt: bool = False, uebersicht: int = 200,
+            **args) -> tuple:
+    """Echte Läufe eines Zweigs in einem Wegwerfordner.
+    `antwort(page)` → Zahl | None (Seite da, Zähler nicht) | HTTP-Status als
+    Text | "entwurf". Rückgabe: (abgerufene Seiten, Bestand, _meta, ob die
+    fremden Dateien unverändert sind)."""
+    echt = (core.Fetcher, core.write_list_html, _d_os.getcwd())
+    abrufe = []
+
+    def get(url, **_k):
+        if url.startswith(_wm.WWW_URL):
+            return SimpleNamespace(
+                status_code=uebersicht, ok=True,
+                text=_d_uebersicht(titel, kaputt) if uebersicht == 200 else "")
+        page = url.rsplit("/", 1)[-1]
+        a = antwort(page)
+        if "/progress/" in url:
+            return SimpleNamespace(
+                status_code=200 if a is not None else 202, ok=True,
+                text="" if a is None else
+                'x.onProgressLoaded({"total": {"actions": %d}})' % a)
+        abrufe.append(page)
+        if a == "202":
+            return SimpleNamespace(status_code=202, ok=True, text="")
+        if a == "weg":
+            return None
+        h1 = f"Enter a Title for {page}" if a == "entwurf" else f"T {page}"
+        return SimpleNamespace(
+            status_code=200, ok=True,
+            text=f"<h1>{h1}</h1><article>Text</article>")
+
+    datei = Path("wemove_petitions.json" if lang == "de"
+                 else f"wemove_{lang}_petitions.json")
+    with tempfile.TemporaryDirectory() as ordner:
+        try:
+            _d_os.chdir(ordner)
+            for name, inhalt in stores.items():
+                Path(f"{name}_petitions.json").write_text(
+                    inhalt if isinstance(inhalt, str)
+                    else json.dumps(inhalt), encoding="utf-8")
+            def fremde():
+                return {f.name: f.read_bytes() for f in Path(".").iterdir()
+                        if f.name.startswith("wemove") and f.name != datei.name
+                        and f.suffix == ".json"}
+            vorher = fremde()
+            core.Fetcher = lambda *a, **k: SimpleNamespace(get=get)
+            core.write_list_html = lambda *a, **k: None
+            core.set_progress_platform("selbsttest_wm")
+            ns = SimpleNamespace(**{"delay": 0, "limit": None, "force": False,
+                                    "no_recheck": False, **args})
+            with contextlib.redirect_stdout(io.StringIO()):
+                for _ in range(laeufe):
+                    (_wm.run(ns) if lang == "de" else _wm.run_sprache(ns, lang))
+            return (abrufe, core.load_store(datei), core.load_meta(datei),
+                    fremde() == vorher)
+        finally:
+            core.Fetcher, core.write_list_html = echt[:2]
+            _d_os.chdir(echt[2])
+            core.set_progress_platform(None)
+
+
+_D_A, _D_B, _D_C = (f"2026-0{i}-k{i}-petition" for i in (1, 2, 3))
+_d_weg = lambda page: "202"                                      # noqa: E731
+_d_nl = lambda *m, **k: {_D_A + "-NL": _d_satz(_D_A + "-NL", *m, **k)}  # noqa: E731
+_d_de = lambda *m, **k: {_D_A + "-DE": _d_satz(_D_A + "-DE", *m, **k)}  # noqa: E731
+
+
+def _d_zahl(stores, antwort=_d_weg, seite=_D_A + "-NL", **k):
+    r = _d_lauf(stores, {}, antwort, **k)[1][seite]
+    return (r.get("signatures"), r.get("goal"),
+            (r.get("signatures_von") or {}).get("seite"))
+
+
+# Der ICC-Fall: nl zeigt 4 vom Anlagetag, de steht bei 168.617.
+_d_icc = {"wemove_nl": _d_nl((70, 4)), "wemove": _d_de((60, 88338), (2, 168617))}
+_d_r = _d_lauf(_d_icc, {}, _d_weg, laeufe=2)
+_d_s = _d_r[1][_D_A + "-NL"]
+pruefe("WeMove Zähler: jüngerer Stand der Schwesterseite gilt, Lauf 2 stabil",
+       (_d_s["signatures"], _d_s.get("goal"), _d_s.get("signatures_von")),
+       (168617, 200000, {"zweig": "wemove", "seite": _D_A + "-DE",
+        "checked_at": _d_icc["wemove"][_D_A + "-DE"]["last_checked"]}))
+pruefe("WeMove Zähler: gilt genauso im deutschen Zweig",
+       _d_zahl({"wemove": _d_de((70, 4)), "wemove_nl": _d_nl((2, 900))},
+               seite=_D_A + "-DE", lang="de"), (900, 1000, _D_A + "-NL"))
+pruefe("WeMove Zähler: Zeitreihe und last_checked bleiben die eigenen",
+       ([h["count"] for h in _d_s["signatures_history"]],
+        _d_s["last_checked"] == _d_s["signatures_history"][0]["checked_at"]),
+       ([4], True))
+pruefe("WeMove Zähler: fremde Bestände werden nicht geschrieben", _d_r[3], True)
+pruefe("WeMove Zähler: jüngerer Stand gewinnt auch, wenn er kleiner ist",
+       _d_zahl({"wemove_nl": _d_nl((9, 137430)), "wemove": _d_de((1, 137429))}),
+       (137429, 150000, _D_A + "-DE"))
+pruefe("WeMove Zähler: älterer Stand der Schwester gilt nicht",
+       _d_zahl({"wemove_nl": _d_nl((1, 500)), "wemove": _d_de((9, 490))}),
+       (500, None, None))
+pruefe("WeMove Zähler: frische 4 überschreibt den echten Stand nicht",
+       _d_zahl({"wemove_nl": _d_nl((9, 168617)), "wemove": _d_de((1, 4))}),
+       (168617, None, None))
+pruefe("WeMove Zähler: Seite mit eigenem Zähler bleibt außen vor, auch später",
+       _d_zahl({"wemove_nl": _d_nl((9, 1), (5, 4)),
+                "wemove": _d_de((7, 168000), (1, 168617))}), (4, None, None))
+pruefe("WeMove Zähler: unverändert nachgemessen zählt als frische Messung",
+       _d_zahl({"wemove_nl": _d_nl((9, 500), zaehler_geprueft=_d_vor(1)),
+                "wemove": _d_de((5, 505))}), (500, None, None))
+pruefe("WeMove Zähler: Messzeit wird nur bei wirklicher Messung gesetzt",
+       ["zaehler_geprueft" in _d_lauf(
+           {"wemove_nl": _d_nl((9, 500))}, {}, lambda p, _n=n: _n,
+           force=True)[1][_D_A + "-NL"] for n in (500, None)], [True, False])
+pruefe("WeMove Zähler: Probekampagne ist eine andere Kampagne",
+       _d_zahl({"wemove_nl": _d_nl((9, 4)), "wemove_en": {
+           "2026-01-trial-k1-petition-EN":
+               _d_satz("2026-01-trial-k1-petition-EN", (1, 655))}}),
+       (4, None, None))
+pruefe("WeMove Zähler: defekte und fehlende Schwesterdatei stören nicht",
+       (_d_zahl({"wemove_nl": _d_nl((9, 4)), "wemove": "{kaputt",
+                 "wemove_en": "[]", "wemove_fr": {_D_A + "-FR": None}}),
+        _d_lauf({"wemove_nl": _d_nl((9, 4)), "wemove": "{kaputt"}, {},
+                _d_weg)[3]), ((4, None, None), True))
+pruefe("WeMove Zähler: Stempel aus der Zukunft gewinnt nicht",
+       _d_zahl({"wemove_nl": _d_nl((9, 4)), "wemove": _d_de((-30, 900))}),
+       (4, None, None))
+pruefe("WeMove Zähler: Handkorrektur ohne Datum wird nur überboten",
+       [_d_zahl({"wemove_nl": _d_nl((9, 100), signatures=300),
+                 "wemove": _d_de((5, n))})[0] for n in (200, 400)], [300, 400])
+
+# Seite antwortet, /progress nicht: die übernommene Zahl darf nicht als eigene
+# Messung in die Zeitreihe; danach misst die Seite selbst.
+_d_icc2 = {"wemove_nl": _d_nl((70, 4)), "wemove": _d_de((2, 168617))}
+_d_s = _d_lauf(_d_icc2, {}, lambda p: None, laeufe=2, force=True)[1][_D_A + "-NL"]
+pruefe("WeMove Zähler: ohne Messung kommt nichts in die Zeitreihe",
+       ([h["count"] for h in _d_s["signatures_history"]], _d_s["signatures"]),
+       ([4], 168617))
+_d_s = _d_lauf(_d_icc2, {}, lambda p: 168700, laeufe=2, force=True)[1][_D_A + "-NL"]
+pruefe("WeMove Zähler: eigene Messung löst die übernommene ab",
+       ([h["count"] for h in _d_s["signatures_history"]], _d_s["signatures"],
+        "signatures_von" in _d_s), ([4, 168700], 168700, False))
+
+# Entwurfsseiten
+_D_ENTWURF, _D_ECHT = {_D_A + "-NL": f"Enter a Title for {_D_A}"}, {_D_A + "-NL": "Echt"}
+_d_r = _d_lauf({}, _D_ENTWURF, lambda p: "entwurf")
+pruefe("WeMove Entwurf: laut Übersicht, wird nicht abgerufen",
+       (_d_r[0], list(_d_r[2]["unbrauchbare"]), _d_r[2]["entwuerfe"]),
+       ([], [_D_A + "-NL"], [_D_A + "-NL"]))
+_d_alt = {"wemove_nl": {"_meta": _d_r[2]}}
+pruefe("WeMove Entwurf: sobald er einen Titel hat, kommt er SOFORT",
+       (lambda r: (r[0], list(r[1]), r[2]["unbrauchbare"]))(
+           _d_lauf(_d_alt, _D_ECHT, lambda p: 9)),
+       ([_D_A + "-NL"], [_D_A + "-NL"], {}))
+pruefe("WeMove Entwurf: Übersicht echt, Seite noch Entwurf → ein Abruf, dann Frist",
+       _d_lauf(_d_alt, _D_ECHT, lambda p: "entwurf", laeufe=3)[0], [_D_A + "-NL"])
+pruefe("WeMove Entwurf: Übersicht nicht lesbar → heutiger Weg",
+       _d_lauf({}, _D_ENTWURF, lambda p: "entwurf", kaputt=True)[0],
+       [_D_A + "-NL"])
+pruefe("WeMove Entwurf: Übersicht schweigt einmal → Wechsel danach noch erkannt",
+       _d_lauf({"wemove_nl": {"_meta": _d_lauf(
+           _d_alt, _D_ENTWURF, lambda p: "entwurf", kaputt=True)[2]}},
+           _D_ECHT, lambda p: 9)[0], [_D_A + "-NL"])
+pruefe("WeMove Entwurf: vorhandener Satz bleibt trotz Platzhalter in der Liste",
+       list(_d_lauf({"wemove_nl": _d_nl((1, 9))}, _D_ENTWURF, _d_weg)[1]),
+       [_D_A + "-NL"])
+pruefe("WeMove Entwurf: leere Übersicht (202) lässt Bestand und Merkzettel stehen",
+       (lambda r: (len(r[1]), list(r[2]["unbrauchbare"]),
+                   r[2]["entwuerfe"]))(_d_lauf(
+           {"wemove_nl": {**_d_nl((1, 9)), "_meta": {
+               "unbrauchbare": {"x-NL": _d_vor(0)}, "entwuerfe": ["x-NL"]}}},
+           {}, _d_weg, uebersicht=202)), (1, ["x-NL"], ["x-NL"]))
+
+# Reihenfolge
+_d_drei = {**_d_nl((20, 5)), _D_B + "-NL": _d_satz(_D_B + "-NL", (90, 5)),
+           _D_C + "-NL": _d_satz(_D_C + "-NL", (50, 5))}
+_D_NEU = {"2026-12-neu-petition-NL": "Neu"}
+pruefe("WeMove Reihenfolge: neue zuerst, dann älteste Stände (nl und de)",
+       [[q for q in _d_lauf(
+           {n: {p[:-2] + e: {**r, "slug": p[:-2] + e}
+                for p, r in _d_drei.items()}},
+           {"2026-12-neu-petition-" + e: "Neu"}, lambda p: 6, lang=l)[0]
+         if q.endswith(e)]               # de holt nebenbei -EN-Übersetzungen
+        for n, e, l in (("wemove_nl", "NL", "nl"), ("wemove", "DE", "de"))],
+       [["2026-12-neu-petition-" + e] + [f"{k}-{e}" for k in (_D_B, _D_C, _D_A)]
+        for e in ("NL", "DE")])
+_d_drei[_D_C + "-NL"] = _d_satz(_D_C + "-NL", (32, 5))
+pruefe("WeMove Reihenfolge: frische Schwester schiebt höchstens einen Prüfabstand",
+       [_d_lauf({"wemove_nl": _d_drei, "wemove": {
+           _D_B + "-DE": _d_satz(_D_B + "-DE", (1, 5))}}, {}, lambda p: 6)[0],
+        _d_lauf({"wemove_nl": _d_drei, "wemove": {
+            _D_C + "-DE": _d_satz(_D_C + "-DE", (1, 5))}}, {}, lambda p: 6)[0]],
+       [[_D_B + "-NL", _D_C + "-NL", _D_A + "-NL"],
+        [_D_B + "-NL", _D_A + "-NL", _D_C + "-NL"]])
+_d_drei[_D_C + "-NL"] = _d_satz(_D_C + "-NL", (45, 5))
+pruefe("WeMove Reihenfolge: … und nicht mehr als das (Altersmelder)",
+       _d_lauf({"wemove_nl": _d_drei, "wemove": {
+           _D_C + "-DE": _d_satz(_D_C + "-DE", (1, 5))}}, {}, lambda p: 6)[0],
+       [_D_B + "-NL", _D_C + "-NL", _D_A + "-NL"])
+pruefe("WeMove Abbruch: nach fünf leeren Antworten in Folge ist Schluss",
+       len(_d_lauf({"wemove_nl": {f"2026-01-s{i}-NL": _d_satz(
+           f"2026-01-s{i}-NL", (50 + i, 5)) for i in range(9)}}, {}, _d_weg)[0]), 5)
+_d_b = _wm.DETAIL_BUDGET
+try:
+    _wm.DETAIL_BUDGET = 2
+    pruefe("WeMove Budget: gilt für neue und bekannte zusammen",
+           len(_d_lauf({"wemove_nl": _d_drei}, _D_NEU, lambda p: 6)[0]), 2)
+finally:
+    _wm.DETAIL_BUDGET = _d_b
+_d_kaputt = {f"2026-01-s{i}-NL": _d_satz(f"2026-01-s{i}-NL", (150 + i, 5))
+             for i in range(5)}
+pruefe("WeMove Abbruch: fünf dauerhaft kaputte Seiten sperren die übrigen nicht",
+       [p for p in _d_lauf({"wemove_nl": {**_d_drei, **_d_kaputt}}, {},
+                           lambda p: "weg" if "-s" in p else 6, laeufe=2)[0]
+        if "-s" not in p], [_D_B + "-NL", _D_C + "-NL", _D_A + "-NL"])
+
+
+def _d_viele(kaputt: int, antwort="weg", laeufe=4, gut=20) -> list:
+    """Beantwortete Abrufe je Lauf; die kaputten Seiten sind die ältesten."""
+    alle = {f"2026-01-{a}{i}-NL": _d_satz(f"2026-01-{a}{i}-NL", (t + i / 9, 5))
+            for a, n, t in (("s", kaputt, 150), ("g", gut, 50)) for i in range(n)}
+    meta, je_lauf = {}, []
+    for _ in range(laeufe):
+        r = _d_lauf({"wemove_nl": {**alle, "_meta": meta}}, {},
+                    lambda p: antwort if "-s" in p else 6, force=True)
+        meta = r[2]
+        je_lauf.append(sum("-g" in p for p in r[0]))
+    return je_lauf
+
+
+pruefe("WeMove Abbruch: zehn und mehr kaputte Seiten verdrängen die guten nicht",
+       [_d_viele(10)[2:], _d_viele(12, "202")[3:], _d_viele(3)], [[20, 20], [20], [20] * 4])
+_d_alle = {f"2026-01-s{i}-NL": _d_satz(f"2026-01-s{i}-NL", (50 + i, 5))
+           for i in range(12)}
+_d_r = _d_lauf({"wemove_nl": _d_alle}, _D_NEU, _d_weg, laeufe=8)
+_d_r2 = _d_lauf({"wemove_nl": {**_d_r[1], "_meta": _d_r[2]}}, _D_NEU, lambda p: 6)
+pruefe("WeMove Abbruch: nach acht gesperrten Läufen kommen alle wieder dran",
+       (len(_d_r[0]), {r["status"] for r in _d_r[1].values()},
+        len(_d_r2[0]), len(_d_r2[1]), _d_r2[2]["gescheitert"]),
+       (40, {"online"}, 13, 13, {}))
+pruefe("WeMove Abbruch: Übersprungene rücken Gescheiterte nicht zusammen",
+       len(_d_lauf({"wemove_nl": {**{p: _d_satz(
+               p, (5, 5), geprueft=_d_vor(40 if p in list(_d_alle)[:6] else 5))
+               for p in _d_alle},
+           **{f"2026-01-g{i}-NL": _d_satz(     # Stufe 14 Tage: nicht fällig
+               f"2026-01-g{i}-NL", (60, 5), geprueft=_d_vor(10)) for i in range(20)},
+           "_meta": {"gescheitert": {p: 1 for p in list(_d_alle)[:6]}}}}, {},
+           lambda p: "weg" if p in list(_d_alle)[:6] else 6)[0]), 12)
+_d_echt = core.host_gesperrt
+try:
+    core.host_gesperrt = lambda: True
+    _d_r = _d_lauf({"wemove_nl": {**_d_drei, "_meta": {"gescheitert": {
+        _D_A + "-NL": 2}}}}, {}, _d_weg)
+finally:
+    core.host_gesperrt = _d_echt
+pruefe("WeMove Abbruch: ausgelassener Host zählt keiner Seite als Fehlversuch",
+       _d_r[2]["gescheitert"], {_D_A + "-NL": 2})
+pruefe("WeMove Zähler: eine Seite, die offline ist, bekommt keinen Stand",
+       _d_zahl({"wemove_nl": _d_nl((70, 4), status="offline"),
+                "wemove": _d_de((2, 900))}), (4, None, None))
+pruefe("WeMove: HTTP 202 ist nie online, auch nicht mit Überschrift",
+       [_wm.scrape_petition(SimpleNamespace(get=lambda u, _s=s: SimpleNamespace(
+           status_code=_s, ok=True, text="<h1>Titel</h1><article>T</article>")),
+           "2026-01-x-NL", sprache="nl")[0] for s in (202, 200)],
+       ["error", "online"])
+
+
+# ---- Schlussrunde der Widerlegung (26.12.2026) ------------------------------
+import eko_scraper as _e_eko
+import foodwatch_scraper as _e_fw
+import innnit_scraper as _e_in
+import wemove_scraper as _e_wm
+
+_e_seite = "<div>Anzeigen 0 of {} Kampagnen</div>".format
+pruefe("Ekō: „0 of 0“ ist kein Listenende, Tausenderpunkt wird gelesen",
+       [_e_eko._ist_listenende(_e_seite(n), k, 9)
+        for n, k in (("0", 9), ("0", 0), ("1.000", 9), ("1.000", 990), ("29", 29))],
+       [False, False, False, True, True])
+# Eine Seite, die einmal in eine Sperre geriet, rückt einen Tag nach hinten und
+# nicht hinter alle anderen; eine lange kaputte wird eingestreut.
+_e_ws = {p: _d_satz(p, (t, 5), geprueft=_d_vor(t))
+         for p, t in (("g20", 20), ("g10", 10), ("x15", 15), ("k90", 90))}
+pruefe("WeMove: ein Fehlversuch kostet Tage, nicht den Platz",
+       [_e_wm._warteschlange(_e_ws, ["neu"], list(_e_ws), {}, g) for g in
+        ({"x15": 1}, {"x15": 4, "k90": 3}, {"neu": 1})],
+       [["neu", "k90", "g20", "x15", "g10"], ["neu", "g20", "k90", "g10", "x15"],
+        ["k90", "g20", "neu", "x15", "g10"]])
+
+
+def _e_wemove_lauf(gescheitert):
+    merk = {"unbrauchbare": {}, "entwuerfe": [], "gescheitert": gescheitert}
+    alt_s = _e_wm.scrape_petition
+    _e_wm.scrape_petition = lambda *a, **k: ("error", None)
+    try:
+        _e_wm._abarbeiten(SimpleNamespace(no_recheck=True, limit=0, force=False,
+                                          min_interval_hours=72),
+                          {}, ["a", "b", "c"], "en", None, merk,
+                          lambda *a, **k: None, core.now_iso(), {})
+    finally:
+        _e_wm.scrape_petition = alt_s
+    return list(merk["gescheitert"].items())
+
+
+pruefe("WeMove: neuer Fehlversuch stellt die Seite hinten an",
+       _e_wemove_lauf({"a": 1, "b": 1}), [("c", 1), ("a", 2), ("b", 2)])
+_e_st = {k: {"slug": k, "url": f"https://www.foodwatch.org/fr/{k}", "title": "T",
+             "closed": c, "signatures": 5, "last_checked": z}
+         for k, c, z in (("x", None, "2026-12-26T00:00:00+00:00"),
+                         ("x?cHash=1", True, "2026-12-01T00:00:00+00:00"))}
+_e_fw.dubletten_zusammenfuehren(_e_st)
+pruefe("foodwatch: „beendet“ einer alten Dublette beendet nicht die laufende",
+       [(k, r["closed"]) for k, r in _e_st.items()], [("x", False)])
+
+
+def _e_innnit(seiten):
+    """Meldet der Lauf eine unvollständige Liste? seiten: [(Sätze, totalCount)]"""
+    gemeldet, nr = [], iter(seiten)
+
+    def get(url, **k):
+        n, t = next(nr, (0, None))
+        _e_innnit.i += 1
+        return SimpleNamespace(status_code=200, ok=True, text=json.dumps(
+            {"data": [{"name": f"p{_e_innnit.i}-{j}", "title": "T"}
+                      for j in range(n)], "meta": {"totalCount": t}}))
+    _e_innnit.i = 0
+    alt_e, alt_f, alt_d = core.entdeckung, core.Fetcher, _e_in.DATA_FILE
+    # Ohne das überschriebe der Fall die echte Listenseite im Projektordner.
+    alt_h, core.write_list_html = core.write_list_html, lambda *a, **k: None
+    core.entdeckung = lambda n, treffer, erwartet_min=0, **k: gemeldet.append(
+        treffer < erwartet_min)
+    core.Fetcher = lambda *a, **k: SimpleNamespace(get=get)
+    with tempfile.TemporaryDirectory() as d:
+        _e_in.DATA_FILE = Path(d) / "innnit_petitions.json"
+        try:
+            _e_in.run(SimpleNamespace(delay=0, limit=0, no_recheck=True,
+                                      force=False, min_interval_hours=72,
+                                      backfill=False, backfill_batch=0))
+        finally:
+            core.entdeckung, core.Fetcher, _e_in.DATA_FILE = alt_e, alt_f, alt_d
+            core.write_list_html = alt_h
+    return gemeldet
+
+
+pruefe("innn.it: leere Seite mit totalCount 0 mitten im Blättern → gemeldet",
+       _e_innnit([(500, 2520)] * 4 + [(0, 0)]), [True])
+pruefe("innn.it: eine Petition weniger als gezählt → still",
+       _e_innnit([(500, 1501), (500, 1501), (500, 1501), (0, 1501)]), [False])
+
 
 print()
 if fehler:

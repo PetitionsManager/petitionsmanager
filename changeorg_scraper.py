@@ -29,6 +29,8 @@
 
 from __future__ import annotations
 
+import datetime as _dt
+import html as _html
 import json
 import re
 from pathlib import Path
@@ -485,6 +487,107 @@ def _scrape_petition(fetcher: core.Fetcher, slug: str, sprache: str = "de",
 
 
 # ----------------------------------------------------------------------------
+# Deutsche Funde des Sprach-Sweeps aus dem Archiv (26.12.2026)
+# ----------------------------------------------------------------------------
+# Der Sweep schreibt nur ins Archiv, und kein Lauf las es je wieder ein: 1.427
+# Sätze mit lang=de fehlten in der App. Vergessen, nicht verworfen – keiner
+# stand im Register, und nur 2 passen auf GERMAN_SLUG_RE, die übrigen konnten
+# die normale Entdeckung also nie erreichen. Das Archiv liegt im git und damit
+# im CI-Checkout; neue Funde des Sweeps nehmen denselben Weg von selbst.
+ARCHIV_JE_LAUF = 150        # ≈ 6 min; 1.427 sind damit in ~10 Läufen durch
+SPEICHERN_ALLE = 25         # ein Speichern kostet 0,7–1,6 s
+
+# ⚠️ "originalLocale" ist die Sprache der OBERFLÄCHE, in der jemand die Petition
+# angelegt hat, nicht die des Textes: „Protect Vjosa–Narta“ (englisch) trägt de,
+# zwei weitere von fünf Stichproben ebenso (türkisch, englisch). Darum zählt
+# hier der Text: Anteil deutscher Funktionswörter. Gemessen an 13.227 Sätzen des
+# Bestands liegt er bei deutschen Texten zwischen 26 und 48 %, bei fremden
+# unter 5 %; mehrsprachige liegen dazwischen und bleiben drin.
+DEUTSCHE_WOERTER = frozenset("""und der die das den dem ist nicht ein eine einen
+einem einer eines mit für auf von zu zum zur im wir sie ich auch werden wird
+wurde sind dass oder aber bei als nach aus um durch über unser unsere unseren
+kein keine keinen haben hat sich diese dieser dieses mehr nur noch wenn vor bis
+seit gegen ihr ihre mich mir uns muss müssen soll sollen kann können""".split())
+# Im TITEL genügt ein einziges Wort – aber keines, das es anderswo auch gibt.
+DEUTSCH_NUR_HIER = DEUTSCHE_WOERTER - frozenset(
+    "die den dem ist ein mit im um als hat bis von zu sie ich mir noch "
+    "ihr wenn aus der das bei nach kann".split())
+DEUTSCH_ANTEIL_MIN = 0.06
+DEUTSCH_MINDESTWOERTER = 20
+_WORT_RE = re.compile(r"[^\W\d_]+")
+_TAG_ODER_URL_RE = re.compile(r"<[^>]+>|https?://\S+")
+
+
+def text_ist_deutsch(rec: dict) -> bool:
+    """Ist der TEXT deutsch (oder enthält er eine deutsche Fassung)?"""
+    titel = _WORT_RE.findall(str(rec.get("title") or "").lower())
+    if DEUTSCH_NUR_HIER.intersection(titel):
+        return True
+    text = _html.unescape(_TAG_ODER_URL_RE.sub(
+        " ", str(rec.get("description_full") or "")))
+    woerter = titel + _WORT_RE.findall(text.lower())
+    treffer = sum(w in DEUTSCHE_WOERTER for w in woerter)
+    if len(woerter) < DEUTSCH_MINDESTWOERTER:
+        # Zu kurz für einen Anteil: ein Treffer genügt.
+        return treffer > 0
+    return treffer / len(woerter) >= DEUTSCH_ANTEIL_MIN
+
+
+def archiv_kandidaten(store, verworfen, fehlversuche=None) -> dict[str, str]:
+    """{slug: first_seen} der deutschen Archivsätze, die weder im Bestand noch
+    im Register stehen.
+
+    Größte zuerst; wer schon scheiterte (Abruffehler, unlesbar), rückt nach
+    hinten – sonst belegten dieselben Adressen in jedem Lauf den Anfang.
+    ⚠️ Datei für Datei: alle Monate zugleich wären hunderte MB. Und das Muster
+    verlangt eine Ziffer, sonst träfe es auch changeorg_en_*."""
+    fehl = fehlversuche or {}
+    funde: dict[str, tuple[int, str]] = {}
+    for pfad in sorted(core.ARCHIV_DIR.glob(f"{PLATFORM.key}_[0-9]*.json")):
+        try:
+            monat = json.loads(pfad.read_text(encoding="utf-8"))
+            for slug, r in monat.items():
+                if (isinstance(r, dict) and r.get("lang") == "de"
+                        and r.get("status") != "offline"
+                        and slug not in store and slug not in verworfen):
+                    funde[slug] = (int(r.get("signatures") or 0),
+                                   str(r.get("first_seen") or ""))
+        except (OSError, ValueError, TypeError, AttributeError) as exc:
+            log(f"⚠️ Archiv {pfad} unlesbar ({exc}) – übersprungen.")
+    return {s: funde[s][1] for s in sorted(
+        funde, key=lambda s: (fehl.get(s, 0), -funde[s][0], s))}
+
+
+def _petition_kennung(rec: dict) -> tuple | None:
+    """Woran sich dieselbe Petition unter einer zweiten Adresse erkennen lässt.
+
+    Umbenannte Petitionen antworten unter beiden Adressen mit 200, ohne
+    Weiterleitung, und die Nummer der Petition steht nicht im Bestand."""
+    k = tuple(str(rec.get(f) or "").strip().lower()
+              for f in ("title", "start_date", "started_by"))
+    return k if all(k) else None
+
+
+def _zweite_adresse(fetcher, rec: dict, bekannte: list[str]) -> str:
+    """„ja“, „nein“ oder „unklar“: Ist `rec` eine der `bekannten` Petitionen?
+
+    Titel, Tag und Person genügen nicht: 26.12.2026 zwei eigenständige
+    Petitionen mit 6 und 227 Unterschriften. Deshalb wird die bekannte Adresse
+    mit abgerufen; dieselbe Petition zeigt dort denselben Zähler. Ist sie
+    offline, zählt die lebende Adresse als eigener Satz."""
+    n, unklar = rec.get("signatures"), False
+    for slug in bekannte:
+        status, alt = scrape_petition(fetcher, slug, merker={})
+        m = (alt or {}).get("signatures")
+        if status == "online" and isinstance(m, int) and isinstance(n, int):
+            if abs(m - n) <= max(3, n // 100):
+                return "ja"
+        elif status != "offline":
+            unklar = True
+    return "unklar" if unklar else "nein"
+
+
+# ----------------------------------------------------------------------------
 # Ablauf eines Laufs
 # ----------------------------------------------------------------------------
 def heile_abgeschnittene(store: dict, discovered: dict, save) -> list[str]:
@@ -589,6 +692,10 @@ def run(args) -> None:
     meta_vorher = core.load_meta(DATA_FILE)
     verworfen = core.als_register(meta_vorher.get("verworfen"))
     lauf_meta["verworfen"] = verworfen
+    fehlversuche = {s: n for s, n in
+                    (meta_vorher.get("archiv_fehlversuche") or {}).items()
+                    if s not in verworfen and s not in store}
+    lauf_meta["archiv_fehlversuche"] = fehlversuche
 
     # ⚠️⚠️ Hier stand vom 5.10.2026 eine Durchreiche für `sweep_offset` — den
     # Fortschrittsversatz des Sprach-Sweeps. Sie ist am selben Tag wieder
@@ -622,11 +729,13 @@ def run(args) -> None:
     # und fallen nicht unter den Deckel MAX_NEW_PER_RUN.
     log("Scanne Sitemaps nach deutschen Kandidaten …")
     discovered = discover_slugs(fetcher)
-    lauf_meta["available"] = len(discovered)
+    archiv_seit = archiv_kandidaten(store, verworfen, fehlversuche)
+    archiv_offen = [s for s in archiv_seit if s not in discovered]
+    lauf_meta["available"] = len(discovered) + len(archiv_offen)
     # Die Menge zusätzlich für die Bilanz (19.9.2026). Change.org führt sein
     # eigenes lauf_meta (es gewinnt über das im Thread-Speicher), deshalb steht
     # die Zeile darüber unverändert — hier geht es allein um die MENGE.
-    core.entdeckt_setzen(discovered)
+    core.entdeckt_setzen(set(discovered) | set(archiv_offen))
     repariert = heile_abgeschnittene(store, discovered, save)
     # ⚠️⚠️ Der Register-Filter ist der Unterschied zwischen „langsam" und „nie".
     # Ohne ihn lieferte die Entdeckung dieselben verworfenen Kandidaten in
@@ -640,6 +749,12 @@ def run(args) -> None:
     new_slugs = repariert + kandidaten[:MAX_NEW_PER_RUN]
     if args.limit:
         new_slugs = new_slugs[:args.limit]
+    aus_archiv = archiv_offen[:ARCHIV_JE_LAUF]
+    if args.limit:
+        aus_archiv = aus_archiv[:max(0, args.limit - len(new_slugs))]
+    if archiv_offen:
+        log(f"{len(archiv_offen)} deutsche Archivsätze fehlen im Bestand, "
+            f"davon {len(aus_archiv)} in diesem Lauf.")
     log(f"{len(new_slugs)} Kandidaten zum Prüfen (Gesamt im Store: "
         f"{len(store)}; {len(verworfen)} früher verworfen, "
         f"{len(kandidaten)} ungeprüft im Vorrat).")
@@ -751,6 +866,9 @@ def run(args) -> None:
         save()
 
     for i, slug in enumerate(new_slugs, 1):
+        if core.budget_erschoepft():
+            log("  Zeitanteil verbraucht – der Rest bleibt im Vorrat.")
+            break
         log(f"({i}/{len(new_slugs)}) {slug[:70]}")
         prog(current=i, total=len(new_slugs), message=slug[:60])
         merker: dict = {}
@@ -782,6 +900,89 @@ def run(args) -> None:
         core.upsert(store, slug, rec or {}, {}, status, ts, f"{BASE_URL}/p/{slug}")
         save()
 
+    # Deutsche Archivsätze, nach den frischen Kandidaten und im Zeitanteil.
+    if aus_archiv:
+        prog(phase="scrape", current=0, total=len(aus_archiv),
+             message="Archivsätze …")
+        ungesichert = 0
+        kennungen: dict = {}
+        for s, r in store.items():
+            if _petition_kennung(r):
+                kennungen.setdefault(_petition_kennung(r), []).append(s)
+        try:
+            for i, slug in enumerate(aus_archiv, 1):
+                if core.budget_erschoepft():
+                    log(f"  Zeitanteil verbraucht – {len(aus_archiv) - i + 1} "
+                        f"Archivsätze bleiben für den nächsten Lauf.")
+                    break
+                prog(current=i, total=len(aus_archiv), message=slug[:60])
+                merker = {}
+                status, rec = scrape_petition(fetcher, slug, merker=merker)
+                urteile[f"archiv/{status}"] = (
+                    urteile.get(f"archiv/{status}", 0) + 1)
+                ungesichert += 1
+                if status in ("online", "skip", "unklar"):
+                    gelesen += 1
+                if status == "unklar":
+                    unklar += 1
+                if status == "offline" and fehlversuche.get(slug):
+                    # Zweimal in verschiedenen Läufen weg. Ohne Eintrag im
+                    # Bestand: ein Satz ohne Titel nützt niemandem.
+                    # Direkt ins Register: ein 404 ist kein Sprachurteil und
+                    # braucht dessen Positivkontrolle nicht.
+                    verworfen[slug] = "offline"
+                    fehlversuche.pop(slug, None)
+                elif status in ("error", "unklar", "offline"):
+                    fehlversuche[slug] = fehlversuche.get(slug, 0) + 1
+                elif status == "skip" or not text_ist_deutsch(rec):
+                    # ⚠️ „text:“ vorn, damit en_kandidaten_aus_de_register() den
+                    # Satz nicht für englisch hält: dort zählt originalLocale,
+                    # und die sagt hier „de“.
+                    befund = merker.get("befund") or ""
+                    neu_verworfen[slug] = (befund if status == "skip"
+                                           else f"text:fremd {befund}".strip())
+                    # Kommt das Register mangels Positivkontrolle nicht
+                    # zustande, steht der Satz beim nächsten Mal hinten.
+                    fehlversuche[slug] = fehlversuche.get(slug, 0) + 1
+                elif (zweite := _zweite_adresse(fetcher, rec, kennungen.get(
+                        _petition_kennung(rec), []))) == "ja":
+                    belegt += 1
+                    verworfen[slug] = "dublette"
+                    fehlversuche.pop(slug, None)
+                elif zweite == "unklar":
+                    fehlversuche[slug] = fehlversuche.get(slug, 0) + 1
+                else:
+                    belegt += 1
+                    if _petition_kennung(rec):
+                        kennungen.setdefault(_petition_kennung(rec),
+                                             []).append(slug)
+                    fehlversuche.pop(slug, None)
+                    core.upsert(store, slug, rec, {}, status, ts,
+                                f"{BASE_URL}/p/{slug}")
+                    # first_seen heißt „erstmals gesehen“, und das war im Sweep.
+                    # Sonst stünden an zehn Läufen je 150 alte Petitionen als
+                    # „neu“ da, und die Aufholschleife (ci_changeorg_done.py)
+                    # hielte sie für einen Grund weiterzulaufen.
+                    gesehen = archiv_seit.get(slug)
+                    if gesehen:
+                        store[slug]["first_seen"] = gesehen
+                if ungesichert >= SPEICHERN_ALLE:
+                    stand("1b-archiv läuft")
+                    save()
+                    ungesichert = 0
+        finally:
+            if ungesichert:
+                save()
+
+    # Steht die Positivkontrolle schon, wird das Register JETZT fortgeschrieben:
+    # bricht die Nachprüfung ab, wären die Ablehnungen sonst verloren und
+    # derselbe Stapel käme wieder. Darunter wartet es wie bisher auf das Ende.
+    if belegt >= core.VERWORFEN_BELEG_MIN:
+        verworfen = core.merke_verworfene(
+            verworfen, neu_verworfen, belegt, "Change.org",
+            grund_de="nicht DE", grund_en="not DE")
+        lauf_meta["verworfen"] = verworfen
+
     # Ergebnis der Entdeckung leise festschreiben, BEVOR die lange Nachprüfung
     # beginnt. Ein Abbruch dort lässt den Bestand dann mit richtigen Zahlen
     # zurück statt mit einem leeren _meta.
@@ -801,8 +1002,15 @@ def run(args) -> None:
         log(f"Prüfe {len(known)} bekannte Petition(en) …")
         prog(phase="check-known", current=0, total=len(known),
              message="Prüfe bekannte Petitionen …")
-        skip_slugs, geprueft = [], 0
+        skip_slugs, geprueft, ohne_zeit = [], 0, 0
         for k, slug in enumerate(known, 1):
+            # Ohne Zeitanteil wird nur noch für die Positivkontrolle geprüft.
+            # Kommt sie nicht zustande (Quelle tot), ist nach 30 Schluss.
+            if belegt < core.VERWORFEN_BELEG_MIN and core.budget_erschoepft():
+                ohne_zeit += 1
+                if ohne_zeit > 3 * core.VERWORFEN_BELEG_MIN:
+                    log("  Zeitanteil verbraucht – Nachprüfung beendet.")
+                    break
             prog(current=k, total=len(known), message=slug[:60])
             # ⚠️⚠️ Die Bedingung ist bewusst NICHT nur skip_recent. Solange die
             # Positivkontrolle des Registers noch nicht steht, wird geprüft,
@@ -869,6 +1077,11 @@ def run(args) -> None:
     # was danach noch abbrechen kann.
     diagnose["register_nachher"] = len(lauf_meta["verworfen"])
     messpunkt("3-register")
+
+    # Für changeorg_aufholen.offen(): so viele der Offenen stammen aus dem Archiv.
+    lauf_meta["archiv_offen"] = sum(
+        1 for s in archiv_offen
+        if s not in store and s not in lauf_meta["verworfen"])
 
     # Neu zählen: die Nachprüfung kann über heile_abgeschnittene/merge_records
     # weitere Sätze angelegt haben.
@@ -965,11 +1178,74 @@ LOCATION_LOC_RE = re.compile(r"<loc>(https://www\.change\.org/r/[^<]+)</loc>")
 # Wert. Wer nur das Fenster weitet, verschiebt die Bremse bloß hierher.
 # 500 entspricht MAX_NEW_PER_RUN des deutschen Zweigs; 500 × 1,5 s = 12,5 min
 # ist der Preis im schlechtesten Fall.
-# ⚠️⚠️ Beide Werte sind NICHT vom Zeitbudget gedeckt (core.budget_erschoepft
-# bremst nur die Nachprüfung, siehe skip_recent) — wer sie weiter anhebt,
-# verlängert den Lauf dieser Plattform unmittelbar.
+# Beide Schleifen halten seit 26.12.2026 das Zeitbudget ein; was es abschneidet,
+# holt der nächste Lauf.
 EN_ORTE_JE_LAUF = 100
 EN_NEUE_JE_LAUF = 500
+EN_VERDACHT_JE_LAUF = 50
+
+
+# Zählstand aus der Ortsseite. Am 26.12.2026 an 12 Petitionen (537–8.353
+# Unterschriften, laufend und beendet) gegen die Detailseite gehalten: 12 von 12
+# gleich, es ist dasselbe Feld signatureCount.displayed.
+# ⚠️ Zwischen Slug und Zahl darf kein weiteres "slug" stehen, sonst wanderte die
+# Zahl des Nachbarn herüber.
+ORT_ZAHL_RE = re.compile(
+    r'"slug":"([^"]+)","status":"[A-Z_]+"(?:(?!"slug":").){0,1500}?'
+    r'"signatureState":\{"signatureCount":\{"displayed":(\d+)', re.S)
+
+
+def orts_zaehlstaende(html: str) -> dict[str, int]:
+    """{slug: Unterschriften} einer Ortsseite; Widersprüchliches fällt weg."""
+    werte: dict[str, set[int]] = {}
+    for m in ORT_ZAHL_RE.finditer(html):
+        werte.setdefault(m.group(1), set()).add(int(m.group(2)))
+    return {s: w.pop() for s, w in werte.items() if len(w) == 1}
+
+
+def ortszahl_uebernehmen(store: dict, slug: str, zahl, ts: str) -> bool:
+    """Schreibt den Zählstand einer Ortsseite in einen BEKANNTEN Satz.
+
+    Er gilt damit als geprüft und spart seinen Detailabruf. Wo die Zahl allein
+    nicht reicht, bleibt der Satz für die Detailseite liegen: ohne Titel, bei
+    erreichtem Ziel (das Ziel wächst dann mit, und das steht nur dort) und bei
+    einem Sturz unter die Hälfte."""
+    rec = store.get(slug)
+    if zahl is None or not rec or not rec.get("title"):
+        return False
+    if zahl >= (rec.get("goal") or 0) or zahl * 2 < (rec.get("signatures") or 0):
+        return False
+    core.upsert(store, slug, {"signatures": zahl}, {}, "online", ts,
+                f"{BASE_URL}/p/{slug}")
+    return True
+
+
+def aelteste_zuerst(store: dict) -> list[str]:
+    """Slugs nach last_checked, nie Geprüfte vorn.
+
+    ⚠️ Als Zeitpunkt, nicht als Text: CI (+00:00) und Rechner (−06:00) schreiben
+    verschiedene Zonen."""
+    def zeit(slug):
+        try:
+            z = _dt.datetime.fromisoformat(str(store[slug].get("last_checked")))
+        except ValueError:
+            return 0.0
+        return (z if z.tzinfo else z.replace(tzinfo=_dt.timezone.utc)).timestamp()
+    return sorted(store, key=zeit)
+
+
+def en_pruefliste(store: dict) -> list[str]:
+    """Reihenfolge der Nachprüfung: älteste zuerst, Verdächtige begrenzt.
+
+    `fremd_seit` trägt, wer als „nicht englisch" gelesen, aber wegen der
+    Massen-Lösch-Bremse behalten wurde. Sein last_checked bleibt alt, er stünde
+    also in jedem Lauf vorn. Höchstens EN_VERDACHT_JE_LAUF tun das (ohne zweites
+    Lesen wird nichts gelöscht), die übrigen warten hinten."""
+    alle = aelteste_zuerst(store)
+    verdacht = [s for s in alle if store[s].get("fremd_seit")]
+    vorn = verdacht[:EN_VERDACHT_JE_LAUF]
+    return (vorn + [s for s in alle if not store[s].get("fremd_seit")]
+            + verdacht[EN_VERDACHT_JE_LAUF:])
 
 
 def discover_en_slugs(fetcher: core.Fetcher,
@@ -1001,16 +1277,23 @@ def discover_en_slugs(fetcher: core.Fetcher,
     found: dict[str, dict] = {}
     prog(phase="discover", current=0, total=len(fenster),
          message="Lade Ortsseiten …")
+    geladen = 0
     for i, url in enumerate(fenster, 1):
+        if core.budget_erschoepft():
+            break
         resp = fetcher.get(url)
+        geladen = i
         if resp is not None and resp.ok:
             for m in PETITION_SLUG_RE.finditer(resp.text):
                 found.setdefault(m.group(1), {})
+            for slug, zahl in orts_zaehlstaende(resp.text).items():
+                if slug in found:
+                    found[slug] = {"signatures": zahl}
         prog(current=i, total=len(fenster),
              message=f"{len(found)} Slugs bisher")
-    log(f"{len(fenster)} Ortsseite(n) ab Platz {offset} von {len(orte)}: "
+    log(f"{geladen} Ortsseite(n) ab Platz {offset} von {len(orte)}: "
         f"{len(found)} Petitions-Slugs.")
-    return found, (offset + EN_ORTE_JE_LAUF) % len(orte)
+    return found, (offset + geladen) % len(orte)
 
 
 # ----------------------------------------------------------------------------
@@ -1030,9 +1313,8 @@ def discover_en_slugs(fetcher: core.Fetcher,
 # ⚠️ Die Stichprobe stammt aus EINER Sitemap (dem laufenden Monat). „Rund die
 # Hälfte" ist belastbar, eine genauere Zahl nicht.
 #
-# Die Weiche schreibt NICHT in den englischen Bestand: englische Funde landen
-# im Register mit Befund „en/XX", und en_kandidaten_aus_de_register() holt sie
-# von dort in den englischen Zweig. Ein Schreibweg, nicht zwei.
+# Der Sweep schreibt NUR ins Archiv, in keinen Bestand und kein Register.
+# Deutsche Funde holt run() von dort (archiv_kandidaten), englische bleiben dort.
 SWEEP_JE_LAUF = 1500        # Kandidaten je Aufruf; 1.500 × 1,5 s ≈ 58 min gemessen
 # ⚠️⚠️ Hier stand `SWEEP_OFFSET_FELD = "sweep_offset"` (4.–5.10.2026). Der
 # Versatz ist abgeschafft: er trug den Fortschritt neben `bekannt` ein zweites
@@ -1124,8 +1406,7 @@ def alle_sitemap_slugs(fetcher: core.Fetcher) -> list[str]:
 def sprachsweep(args) -> None:
     """Holt nie angesehene Sitemap-Kandidaten und sortiert sie nach Sprache.
 
-    Deutsche Funde gehen in den deutschen Bestand, alles andere ins Register
-    mit Sprachbefund — englische holt der englische Zweig von dort ab.
+    Alle Funde gehen ins Archiv; die deutschen holt run() von dort ab.
     ⚠️ Gedacht für den Rechner ohne Frist (lokaler Pflege-Lauf). In der CI
     würde derselbe Vorrat Wochen brauchen: 54.000 Abrufe sind 22,5 h.
     """
@@ -1237,7 +1518,8 @@ def sprachsweep(args) -> None:
     # Eingriff in die Datendatei.
     core.save_store(core.load_store(DATA_FILE), DATA_FILE,
                     extra_meta={k: v for k, v in meta.items()
-                                if k in ("verworfen", "orte_offset",
+                                if k in ("verworfen", "archiv_fehlversuche",
+                                         "archiv_offen", "orte_offset",
                                          "available")},
                     quiet=True)
     log(f"Sweep fertig: {dict(sorted(urteile.items()))} · {len(fuers_archiv)} "
@@ -1264,23 +1546,79 @@ def run_en(args) -> None:
         # (save_store baut _meta jedes Mal komplett neu auf).
         core.save_store(store, EN_DATA_FILE,
                         extra_meta={"orte_offset": offset,
+                                    "bremse_geprueft": bremse_geprueft,
                                     "verworfen": verworfen, **extra},
                         quiet=quiet)
 
-    known = list(store.keys())
     # ⚠️ „unklar" MUSS hier eigens abgefangen werden: der Status ist neu (siehe
     # scrape_petition), und ohne den Zweig fiele er in den upsert darunter und
     # legte einen LEEREN Datensatz an (rec ist None). Gilt für beide Schleifen.
-    gelesen = unklar = 0
-    if known and not args.no_recheck and not args.limit:
-        log(f"Prüfe {len(known)} bekannte englische Petition(en) …")
-        prog(phase="check-known", current=0, total=len(known), message="…")
-        weg = []
-        for k, slug in enumerate(known, 1):
-            prog(current=k, total=len(known), message=slug)
-            if core.skip_recent(store.get(slug), args):
-                continue
-            status, rec = scrape_petition(fetcher, slug, "en")
+    gelesen = unklar = belegt = fremdsprachig = 0
+    neu_verworfen: dict[str, str] = {}
+    known = en_pruefliste(store)
+    # Geprüfte, seit die Lösch-Bremse zuletzt griff; sonst 0. So wächst der
+    # Nenner über die Läufe, statt dass jeder kleine Lauf neu daran scheitert.
+    bremse_geprueft = int(en_meta.get("bremse_geprueft") or 0)
+    ungesichert = 0
+
+    def vermerke() -> None:
+        """Zählt eine Änderung; gespeichert wird alle SPEICHERN_ALLE."""
+        nonlocal ungesichert
+        ungesichert += 1
+        if ungesichert >= SPEICHERN_ALLE:
+            save()
+            ungesichert = 0
+
+    def register() -> dict:
+        return core.merke_verworfene(
+            verworfen, neu_verworfen, belegt, "Change.org (English)",
+            grund_de="nicht englisch", grund_en="not English")
+
+    # ⚠️ Entdeckung VOR der Nachprüfung (26.12.2026), wie im deutschen Zweig seit
+    # 24.8.: die Nachprüfung füllt jede Restzeit, dahinter käme nichts mehr dran.
+    # ⚠️ finally: SIGINT der Frist oder ein Absturz kostet so höchstens den Satz,
+    # der gerade läuft, nicht die letzten SPEICHERN_ALLE.
+    try:
+        entdeckt, neuer_offset = discover_en_slugs(fetcher, offset)
+        uebernommen = 0
+        for slug, fund in entdeckt.items():
+            if ortszahl_uebernehmen(store, slug, fund.get("signatures"),
+                                    now_iso()):
+                uebernommen += 1
+        ungesichert += uebernommen
+        if uebernommen:
+            log(f"  {uebernommen} Zählstände aus den Ortsseiten übernommen.")
+        # Brücke aus dem deutschen Register (4.10.2026) — die einzige Quelle für
+        # englische Petitionen AUSSERHALB der USA, siehe
+        # en_kandidaten_aus_de_register(). Schon Bekanntes und schon Verworfenes
+        # bleibt draussen: sonst stünde derselbe Kandidat in jedem Lauf wieder da.
+        aus_register = {s: {} for s in en_kandidaten_aus_de_register()
+                        if s not in store and s not in verworfen}
+        if aus_register:
+            entdeckt.update(aus_register)
+            log(f"  {len(aus_register)} englische Kandidat(en) aus dem Register "
+                f"des deutschen Zweigs übernommen.")
+        # Überlebt jeden Abbruch (s. save_store: _TLS.lauf_meta, 24.8.2026).
+        # ⚠️ `entdeckt` ist hier nur das FENSTER dieses Laufs (discover_en_slugs
+        # läuft mit offset im Rundlauf) plus die Brücke, nicht der ganze Katalog.
+        # Die Bilanz sagt damit „von dem, was dieser Lauf gesehen hat, ist nichts
+        # offen" — was für den englischen Zweig die richtige Aussage ist.
+        core.entdeckt_setzen(entdeckt)
+        neu = offene_kandidaten(entdeckt, store, verworfen)[
+            :args.limit or EN_NEUE_JE_LAUF]
+        log(f"{len(neu)} neue englische Petition(en) zum Scrapen "
+            f"(Gesamt im Store: {len(store)}).")
+        prog(phase="scrape", current=0, total=len(neu), message="Beginne …")
+        for i, slug in enumerate(neu, 1):
+            if core.budget_erschoepft():
+                log(f"  Zeitanteil verbraucht – {len(neu) - i + 1} neue bleiben, "
+                    f"das Ortsfenster kommt im nächsten Lauf noch einmal.")
+                break
+            prog(current=i, total=len(neu), message=slug)
+            # Derselbe Weg wie im deutschen Zweig: der Sprachbefund entsteht beim
+            # ohnehin nötigen Abruf und kostet keine zusätzliche Anfrage.
+            merker: dict = {}
+            status, rec = scrape_petition(fetcher, slug, "en", merker)
             if status == "error":
                 continue
             if status in ("online", "skip", "unklar"):
@@ -1289,79 +1627,105 @@ def run_en(args) -> None:
                 unklar += 1
                 continue
             if status == "skip":
-                weg.append(slug)
+                # Die Ortsseiten sind US-Seiten, aber nicht jede dort verlinkte
+                # Petition ist englisch verfasst. Das ist kein Fehler, sondern
+                # genau der Zweck der Sprachprüfung — nur zählen wollen wir es.
+                # ⚠️⚠️ Seit 4.10.2026 wird es auch VERMERKT: ohne Register käme
+                # jeder dieser Kandidaten im nächsten Lauf erneut, und bei der
+                # Brücke aus dem deutschen Register wäre das eine Dauerschleife.
+                fremdsprachig += 1
+                neu_verworfen[slug] = merker.get("befund") or ""
                 continue
+            # Positivkontrolle für merke_verworfene: solange hier etwas ankommt,
+            # funktioniert die Sprachprüfung — und nur dann darf verworfen werden.
+            # ⚠️ Nur „online" belegt etwas; ein 404 sagt nichts über die Sprache.
+            if status == "online":
+                belegt += 1
             core.upsert(store, slug, rec or {}, {}, status, ts,
                         f"{BASE_URL}/p/{slug}")
-            save()
-        for slug in weg:
-            store.pop(slug, None)
-        if weg:
-            log(f"  {len(weg)} Satz/Sätze ohne englische Petition entfernt.")
-
-    entdeckt, offset = discover_en_slugs(fetcher, offset)
-    # Brücke aus dem deutschen Register (4.10.2026) — die einzige Quelle für
-    # englische Petitionen AUSSERHALB der USA, siehe
-    # en_kandidaten_aus_de_register(). Schon Bekanntes und schon Verworfenes
-    # bleibt draussen: sonst stünde derselbe Kandidat in jedem Lauf wieder da.
-    aus_register = {s: {} for s in en_kandidaten_aus_de_register()
-                    if s not in store and s not in verworfen}
-    if aus_register:
-        entdeckt.update(aus_register)
-        log(f"  {len(aus_register)} englische Kandidat(en) aus dem Register "
-            f"des deutschen Zweigs übernommen.")
-    # Überlebt jeden Abbruch (s. save_store: _TLS.lauf_meta, 24.8.2026).
-    # ⚠️ `entdeckt` ist hier nur das FENSTER dieses Laufs (discover_en_slugs
-    # läuft mit offset im Rundlauf) plus die Brücke, nicht der ganze Katalog.
-    # Die Bilanz sagt damit „von dem, was dieser Lauf gesehen hat, ist nichts
-    # offen" — was für den englischen Zweig die richtige Aussage ist.
-    core.entdeckt_setzen(entdeckt)
-    neu = [s for s in entdeckt if s not in store][:args.limit or EN_NEUE_JE_LAUF]
-    log(f"{len(neu)} neue englische Petition(en) zum Scrapen "
-        f"(Gesamt im Store: {len(store)}).")
-    prog(phase="scrape", current=0, total=len(neu), message="Beginne …")
-
-    fremdsprachig = 0
-    belegt = 0
-    neu_verworfen: dict[str, str] = {}
-    for i, slug in enumerate(neu, 1):
-        prog(current=i, total=len(neu), message=slug)
-        # Derselbe Weg wie im deutschen Zweig: der Sprachbefund entsteht beim
-        # ohnehin nötigen Abruf und kostet keine zusätzliche Anfrage.
-        merker: dict = {}
-        status, rec = scrape_petition(fetcher, slug, "en", merker)
-        if status == "error":
-            continue
-        if status in ("online", "skip", "unklar"):
-            gelesen += 1
-        if status == "unklar":
-            unklar += 1
-            continue
-        if status == "skip":
-            # Die Ortsseiten sind US-Seiten, aber nicht jede dort verlinkte
-            # Petition ist englisch verfasst. Das ist kein Fehler, sondern
-            # genau der Zweck der Sprachprüfung — nur zählen wollen wir es.
-            # ⚠️⚠️ Seit 4.10.2026 wird es auch VERMERKT: ohne Register käme
-            # jeder dieser Kandidaten im nächsten Lauf erneut, und bei der
-            # Brücke aus dem deutschen Register wäre das eine Dauerschleife.
-            fremdsprachig += 1
-            neu_verworfen[slug] = merker.get("befund") or ""
-            continue
-        # Positivkontrolle für merke_verworfene: solange hier etwas ankommt,
-        # funktioniert die Sprachprüfung — und nur dann darf verworfen werden.
-        belegt += 1
-        core.upsert(store, slug, rec or {}, {}, status, ts,
-                    f"{BASE_URL}/p/{slug}")
+            vermerke()
+        else:
+            # Das Fenster rückt nur weiter, wenn der Zeitanteil reichte.
+            # ⚠️ Führt es mehr als EN_NEUE_JE_LAUF Neue, kommen die übrigen erst
+            # bei der nächsten Umdrehung (23 Tage) dran.
+            offset = neuer_offset
+        if belegt >= core.VERWORFEN_BELEG_MIN:
+            verworfen = register()
+        # Fensterstand und Register sichern, bevor die lange Nachprüfung beginnt.
         save()
+        ungesichert = 0
+
+        if known and not args.no_recheck and not args.limit:
+            log(f"Prüfe {len(known)} bekannte englische Petition(en), "
+                f"älteste zuerst …")
+            prog(phase="check-known", current=0, total=len(known), message="…")
+            weg: dict[str, str] = {}
+            geprueft = erstmals = 0
+            erstmals_fremd: list[str] = []
+            for k, slug in enumerate(known, 1):
+                if core.skip_recent(store.get(slug), args):
+                    continue
+                prog(current=k, total=len(known), message=slug)
+                merker = {}
+                status, rec = scrape_petition(fetcher, slug, "en", merker)
+                if status == "error":
+                    continue
+                if status in ("online", "skip", "unklar"):
+                    gelesen += 1
+                if status == "unklar":
+                    unklar += 1
+                    continue
+                geprueft += 1
+                if status == "skip":
+                    weg[slug] = merker.get("befund") or ""
+                    # Ein zweites Lesen vergrößert den Nenner nicht.
+                    if not store[slug].get("fremd_seit"):
+                        erstmals += 1
+                        erstmals_fremd.append(slug)
+                        store[slug]["fremd_seit"] = now_iso()
+                        vermerke()
+                    continue
+                if store[slug].pop("fremd_seit", None) is None:
+                    erstmals += 1
+                if status == "online":
+                    belegt += 1
+                # Der Lauf dauert Stunden: Uhrzeit des Abrufs, nicht des Beginns.
+                core.upsert(store, slug, rec or {}, {}, status, now_iso(),
+                            f"{BASE_URL}/p/{slug}")
+                vermerke()
+            log(f"  {geprueft} nachgeprüft.")
+            # ⚠️ Mit der Massen-Lösch-Bremse des deutschen Zweigs: seit dieser
+            # Lauf Tausende statt Hunderte prüft, wöge ein Seitenumbau schwerer.
+            # Gemessen werden ALLE Verdächtigen an allen seither Geprüften und
+            # für sich die erstmals Geprüften dieses Laufs (sonst ginge ein Umbau
+            # im großen Nenner unter). Gelöscht wird nur, wer in DIESEM Lauf als
+            # fremd gelesen wurde.
+            bremse_geprueft += erstmals
+            verdacht = [s for s, r in store.items() if r.get("fremd_seit")]
+            # max(): nach einem Abbruch gibt es Verdächtige ohne Nenner.
+            zu_viele = [(v, n) for v, n in ((verdacht, max(bremse_geprueft, 1)),
+                                            (erstmals_fremd, max(erstmals, 1)))
+                        if len(v) >= core.SKIP_LOESCH_MIN_ABS
+                        and len(v) / n > core.SKIP_LOESCH_ANTEIL_MAX]
+            if core.entferne_skip(store, *(zu_viele or [
+                                      (list(weg), max(bremse_geprueft, 1))])[0],
+                                  "Change.org (English)",
+                                  grund_de="nicht englisch",
+                                  grund_en="not English"):
+                neu_verworfen.update(weg)
+            if not any(r.get("fremd_seit") for r in store.values()):
+                bremse_geprueft = 0
+            ungesichert += 1
+    finally:
+        if ungesichert:
+            save()
 
     core.melde_unklare(unklar, gelesen, "Change.org (English)")
     # Register fortschreiben — mit derselben Positivkontrolle wie im deutschen
     # Zweig: verworfen wird nur, wenn dieser Lauf auch belegt hat, dass die
     # Sprachprüfung noch funktioniert (sonst vergiftet ein Seitenumbau den
     # Vorrat dauerhaft).
-    verworfen = core.merke_verworfene(
-        verworfen, neu_verworfen, belegt, "Change.org (English)",
-        grund_de="nicht englisch", grund_en="not English")
+    verworfen = register()
     neue = [s for s, r in store.items() if r.get("first_seen") == ts]
     if neue:
         log(f"NEU: {len(neue)} neue englische Petition(en) in diesem Lauf.")

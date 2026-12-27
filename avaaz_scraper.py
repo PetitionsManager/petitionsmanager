@@ -809,7 +809,15 @@ def parse_campaign(html: str, url: str,
 
     # Volle Überschrift steht meist im (klassenlosen) h1; og:title ist oft
     # gekürzt. Generische h1 (Teilen-Sektion) aber überspringen.
+    # ⚠️ Entscheidend ist der ORT, nicht der Wortlaut (26.12.2026): das h1 der
+    # Teilen-Sektion steht in JEDER Sprache in #social_container, gemessen an
+    # mehr als 20 Seiten in 11 Sprachen. Die Wortliste kannte
+    # nur de/en, 35 von 92 Kampagnen der übrigen Zweige hießen deshalb wie der
+    # Teilen-Knopf. Sie bleibt als Rückfall, falls Avaaz den Container
+    # umbenennt. Kein späteres h1 nehmen: danach kommt nur noch Beiwerk.
     h1 = soup.find("h1")
+    if h1 is not None and h1.find_parent(id="social_container") is not None:
+        h1 = None
     h1_text = h1.get_text(strip=True) if h1 else None
     if h1_text and h1_text.lower().strip() in _GENERIC_H1:
         h1_text = None
@@ -1421,12 +1429,19 @@ def check_sprache(fetcher, sprache: str = "en"):
     # sw-Petitionen stehen aber weiter in der Übersicht — gemessen 6.10.2026
     # (Startseite 0/0, Übersicht 5, Bilanz des Zweigs 5/5). Die Entdeckung
     # liest die Übersicht ohnehin, also entscheidet erst deren Befund.
-    # ms bleibt damit zu Recht FAIL: dort ist auch die Übersicht leer.
+    # Für KEINE_PETITIONEN (ms) ist auch die leere Übersicht der bekannte
+    # Zustand und kein Ausfall; eine Rückkehr meldet core.entdeckung über
+    # `aufgegeben`. Nicht erreichbar bleibt dagegen auch dort ein FAIL, und
+    # ebenso eine Sperr- oder Fehlerseite: nur die echte Übersicht verlinkt
+    # „Petition starten" in der eigenen Sprache.
     resp = fetcher.get(liste)
     if resp is None or not resp.ok:
         return False, (f"Startseite {sprache} ohne Aktionen, "
                        f"Übersicht nicht erreichbar")
     n = _aktionen(resp.text)
+    if (not n and sprache in KEINE_PETITIONEN and resp.status_code == 200
+            and f"community_petitions/{sprache}/start_a_petition" in resp.text):
+        return True, f"0 Aktionen ({sprache}: bekannt leer)"
     return (n >= 1), f"{n} Aktionen (Übersicht {sprache}; Startseite 0)"
 
 

@@ -143,6 +143,80 @@ def _goal_for(count: int) -> int:
 # ----------------------------------------------------------------------------
 # Entdeckung
 # ----------------------------------------------------------------------------
+_NEXT_STUECK_RE = re.compile(
+    r'self\.__next_f\.push\((\[1,.*?\])\)\s*</script>', re.S)
+
+
+def uebersicht_titel(html: str) -> dict[str, str]:
+    """{Seitenname: Titel} aus den Daten, die in der Übersicht stecken.
+
+    wemove.eu liefert seinen ganzen Katalog als eingebettetes JSON mit
+    ("signatures": [{url, name, language, finished, …}], 2.566 Einträge am
+    26.12.2026). Unfertige Seiten tragen dort denselben Platzhaltertitel wie
+    auf der Seite selbst: gemessen stehen alle 337 Einträge der Merkzettel als
+    Platzhalter (336) oder ohne Titel (1) darin, und keine der 1.871
+    veröffentlichten Petitionen.
+
+    ⚠️ Die ZÄHLER daneben (`total_count`, `wemove_count`) sind anders definiert
+    als /progress (Rio Tinto 513.455 gegen 287.394) – nie anzeigen.
+
+    Findet sich nichts oder ist der Aufbau anders, kommt {} zurück; dann läuft
+    alles wie ohne diese Funktion."""
+    titel: dict[str, str] = {}
+    try:
+        text = "".join(teil for m in _NEXT_STUECK_RE.finditer(html or "")
+                       for teil in json.loads(m.group(1))[1:2]
+                       if isinstance(teil, str))
+        for m in re.finditer(r'"signatures"\s*:\s*(?=\[)', text):
+            liste, _ = json.JSONDecoder().raw_decode(text, m.end())
+            for e in liste:
+                if not isinstance(e, dict):
+                    continue
+                treffer = SIGN_HREF_RE.match(str(e.get("url") or ""))
+                if treffer and isinstance(e.get("name"), str):
+                    titel[treffer.group(1)] = e["name"].strip()
+    except (ValueError, IndexError, TypeError) as exc:
+        log(f"Übersicht: eingebettete Daten nicht lesbar ({exc}) – "
+            f"Entwurfsseiten werden wie bisher einzeln geprüft.")
+        return {}
+    return titel
+
+
+def _titel_eintragen(found: dict[str, dict], html: str) -> None:
+    for page, name in uebersicht_titel(html).items():
+        if name and page in found:
+            found[page]["titel"] = name
+
+
+def _entwuerfe_vermerken(entdeckt: dict[str, dict], store: dict,
+                         unbrauchbare: dict, vorher, ts: str) -> list[str]:
+    """Entwurfsseiten nach der Übersicht auf den Merkzettel setzen, fertig
+    gewordene SOFORT herunternehmen. Rückgabe: die Entwürfe dieses Laufs
+    (kommen als `entwuerfe` ins _meta und beim nächsten Lauf als `vorher`).
+
+    ⚠️⚠️ Der Merkzettel allein sperrte frische Seiten bis zu 30 Tage und hat
+    im Oktober 2026 echte Petitionen verschluckt. Deshalb gibt der WECHSEL
+    „war Entwurf → hat jetzt einen Titel" die Seite ohne Frist frei. Nur der
+    Wechsel: eine Seite, deren Titel in der Übersicht echt ist und auf der
+    Seite nicht, käme sonst in jedem Lauf wieder an die Reihe."""
+    entwuerfe = []
+    for page, info in entdeckt.items():
+        titel = (info or {}).get("titel")
+        if titel and PLATZHALTER_TITEL_RE.match(titel):
+            if page not in store:
+                unbrauchbare[page] = ts
+                entwuerfe.append(page)
+        elif page in (vorher or ()):
+            if titel:
+                unbrauchbare.pop(page, None)
+            elif page in unbrauchbare:
+                entwuerfe.append(page)      # Übersicht schweigt: gemerkt lassen
+    # Entdeckung ganz oder teilweise ausgefallen: gemerkt lassen, bis der
+    # Merkzettel-Eintrag selbst abläuft.
+    return entwuerfe + [p for p in vorher or ()
+                        if p not in entdeckt and p in unbrauchbare]
+
+
 def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     """{page_name: {}} aus Startseite + Kampagnen-Übersicht (nur *-DE)."""
     found: dict[str, dict] = {}
@@ -165,6 +239,7 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
                 if page.endswith("-DE") and page not in found:
                     found[page] = {}
                     added += 1
+            _titel_eintragen(found, resp.text)
         log(f"{label}: +{added} (gesamt {len(found)}).")
         prog(current=i, total=len(sources),
              message=f"{label} geprüft · {len(found)} Kampagnen bisher")
@@ -357,7 +432,7 @@ def scrape_petition(fetcher: core.Fetcher, page: str,
         return "error", None
     if resp.status_code in (404, 410):
         return "offline", None
-    if not resp.ok:
+    if resp.status_code != 200:     # auch 202, die Antwort des Bot-Schutzes
         return "error", None
     rec = parse_detail(resp.text, url, page, lang=sprache)
     hat_h1 = rec.pop("_hat_h1", False)
@@ -459,29 +534,334 @@ def _fremdsprachen_holen(fetcher: core.Fetcher, rec: dict, page: str) -> None:
 
 
 # ----------------------------------------------------------------------------
+# Ein Zählerstand für alle Sprachfassungen
+# ----------------------------------------------------------------------------
+# /progress zählt je KAMPAGNE, nicht je Sprachseite. Belegt am 26.12.2026:
+#   - live: ICC -EN und -DE beide 168.645, während unser Bestand für -EN noch 4
+#     zeigte (die 4 war kein Platzhalter, sondern der Stand vom Anlagetag);
+#   - Zeitreihen: 4.261 von 4.278 Sprachpaaren, die binnen 48 h gemessen
+#     wurden, gleich (±2 %); die 17 übrigen sind Kampagnen im steilen Anstieg;
+#   - über alle Sprachen in EINE Zeitachse gelegt, fällt der Zähler nie um mehr
+#     als 2 Unterschriften.
+# Probekampagnen („…-trial-…", „…icc2-…") haben eigene Kennungen und eigene
+# Zähler (674 bzw. 782) und werden deshalb nie mit der echten vermischt.
+#
+# Daraus folgt die Schutzregel: ein Zähler fällt nicht. Liegt der jüngste Stand
+# einer Seite deutlich UNTER einem älteren derselben Kampagne, hängt sie nicht
+# am gemeinsamen Zähler (oder die Antwort war falsch) – sie gibt nichts weiter
+# und bekommt nichts.
+RUECKGANG_ANTEIL = 0.01
+RUECKGANG_SOCKEL = 2
+
+
+def _zeit(wert) -> _dt.datetime | None:
+    try:
+        t = _dt.datetime.fromisoformat(str(wert))
+    except ValueError:
+        return None
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=_dt.timezone.utc)
+    # Ein Stempel aus der Zukunft gewänne sonst für immer.
+    if t > _dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=1):
+        return None
+    return t
+
+
+def _messungen(rec: dict) -> list[tuple]:
+    """Die EIGENEN Messungen einer Seite als [(Zeit, Zahl, Stempel)], älteste
+    zuerst. Ein übernommener Stand steht nie darin. `last_checked` zählt nicht:
+    es wird auch gesetzt, wenn die Seite kam und /progress nicht."""
+    punkte = []
+    for h in rec.get("signatures_history") or []:
+        if not isinstance(h, dict):
+            continue
+        t, n = _zeit(h.get("checked_at")), h.get("count")
+        if t and isinstance(n, int) and not isinstance(n, bool):
+            punkte.append((t, n, h["checked_at"]))
+    punkte.sort(key=lambda p: p[0])
+    # Unverändert nachgemessen: die Zeitreihe führt nur Änderungen.
+    t = _zeit(rec.get("zaehler_geprueft"))
+    if punkte and t and t > punkte[-1][0]:
+        punkte.append((t, punkte[-1][1], rec["zaehler_geprueft"]))
+    return punkte
+
+
+def _fremde_bestaende(lang: str) -> dict[str, dict]:
+    """{Zweig: Sätze} der ANDEREN Sprachen, nur gelesen.
+
+    ⚠️ Nicht core.load_store: das benennt eine unlesbare Datei um – in einem
+    fremden Bestand wäre das ein Schreibzugriff."""
+    bestaende = {}
+    for l in ("de",) + FREMDZWEIGE:
+        if l == lang:
+            continue
+        datei = DATA_FILE if l == "de" else _sprach_dateien(l)[0]
+        try:
+            daten = json.loads(datei.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            continue
+        except (OSError, ValueError) as exc:
+            log(f"Zählerstände: {datei} nicht lesbar ({exc}) – ohne sie weiter.")
+            continue
+        if isinstance(daten, dict):
+            bestaende["wemove" if l == "de" else f"wemove_{l}"] = daten
+    return bestaende
+
+
+def _kampagnen_staende(store: dict, lang: str, fremd: dict) -> dict:
+    """{Seite aus `store`: jüngster Stand ihrer Kampagne} als
+    (Zeit, Zahl, Stempel, Zweig, Seite). Seiten, die ihrem gemeinsamen Zähler
+    widersprechen, fehlen darin."""
+    eigen = "wemove" if lang == "de" else f"wemove_{lang}"
+    kampagnen: dict[str, list] = {}
+    for zweig, saetze in {**fremd, eigen: store}.items():
+        for page, rec in saetze.items():
+            if page != "_meta" and isinstance(rec, dict):
+                kampagnen.setdefault(_kampagne(page), []).append(
+                    (zweig, page, _messungen(rec)))
+    staende = {}
+    for seiten in kampagnen.values():
+        alle = [p for _, _, punkte in seiten for p in punkte]
+        einig = []
+        for zweig, page, punkte in seiten:
+            if punkte:
+                t, n, _ = punkte[-1]
+                hoechst = max(p[1] for p in alle if p[0] <= t)
+                if n < hoechst * (1 - RUECKGANG_ANTEIL) - RUECKGANG_SOCKEL:
+                    continue
+            einig.append((zweig, page, punkte))
+        belegt = [(*punkte[-1], zweig, page)
+                  for zweig, page, punkte in einig if punkte]
+        if belegt:
+            juengster = max(belegt, key=lambda b: (b[0], b[1]))
+            for zweig, page, _ in einig:
+                if zweig == eigen:
+                    staende[page] = juengster
+    return staende
+
+
+def _zahl_setzen(rec: dict, zahl: int | None) -> None:
+    if zahl is None:
+        rec.pop("signatures", None)
+        rec.pop("goal", None)
+    else:
+        rec["signatures"], rec["goal"] = zahl, _goal_for(zahl)
+
+
+def zaehler_teilen(store: dict, staende: dict) -> int:
+    """Übernimmt je Seite den jüngsten Stand ihrer Kampagne. Rückgabe: Zahl
+    der geänderten Sätze.
+
+    Geschrieben werden nur `signatures`, `goal` und die Herkunft in
+    `signatures_von`. Zeitreihe und `last_checked` bleiben unberührt: diese
+    Seite hat niemand abgerufen."""
+    geaendert = 0
+    for page, rec in store.items():
+        if not isinstance(rec, dict) or rec.get("status") == "offline":
+            continue
+        eigene = _messungen(rec)
+        eigener = eigene[-1] if eigene else None
+        zahl = rec.get("signatures")
+        stand = staende.get(page)
+        if (stand and stand[4] != page and stand[1] != (eigener or (0, None))[1]
+                and (eigener is None or stand[0] > eigener[0])):
+            # Eine Zahl ohne eigene Messung und ohne Herkunft (Handkorrektur
+            # vom 22.12.2026) hat kein Datum – sie wird nur überboten.
+            if ("signatures_von" not in rec and isinstance(zahl, int)
+                    and zahl > stand[1]
+                    and (eigener is None or zahl != eigener[1])):
+                continue
+            _zahl_setzen(rec, stand[1])
+            rec["signatures_von"] = {"zweig": stand[3], "seite": stand[4],
+                                     "checked_at": stand[2]}
+        elif rec.pop("signatures_von", None):
+            _zahl_setzen(rec, eigener[1] if eigener else None)
+        geaendert += rec.get("signatures") != zahl
+    if geaendert:
+        log(f"{geaendert} Zählerstand/-stände aus anderen Sprachfassungen "
+            f"derselben Kampagne übernommen.")
+    return geaendert
+
+
+def _einpflegen(store: dict, page: str, rec: dict, status: str,
+                ts: str) -> None:
+    """core.upsert, ohne dass eine nicht gemessene Zahl in die Zeitreihe kommt.
+
+    ⚠️ Fehlt `rec` die Zahl (Seite da, /progress nicht), nimmt upsert die aus
+    dem Bestand und schreibt sie als Messung von JETZT fest. Bei einer
+    übernommenen Zahl wäre das erfunden. Deshalb steht währenddessen die
+    letzte eigene Messung im Satz."""
+    alt = store.get(page)
+    gemessen = "signatures" in rec
+    merk = None
+    if alt and gemessen:
+        alt.pop("signatures_von", None)
+    elif alt and status == "online":
+        merk = {f: alt[f] for f in ("signatures", "goal") if f in alt}
+        eigene = _messungen(alt)
+        _zahl_setzen(alt, eigene[-1][1] if eigene else None)
+    core.upsert(store, page, rec, {}, status, ts, f"{BASE_URL}/sign/{page}")
+    if merk is not None:
+        store[page].update(merk)
+    if gemessen:
+        store[page]["zaehler_geprueft"] = ts
+
+
+# ----------------------------------------------------------------------------
 # Ablauf eines Laufs
 # ----------------------------------------------------------------------------
+def _warteschlange(store: dict, neu: list[str], bekannte: list[str],
+                   staende: dict, gescheitert: dict) -> list[str]:
+    """Reihenfolge der Abrufe: neue Kampagnen, dann bekannte mit dem ältesten
+    Stand zuerst. Der Bot-Schutz beendet fast jeden Lauf vorzeitig, also
+    entscheidet die Reihenfolge, was überhaupt drankommt.
+
+    Hat eine andere Sprache einen frischen Stand, rückt die Seite um EINEN
+    eigenen Prüfabstand nach hinten. Mehr nicht: der Altersmelder
+    (monitor.melde_veraltete_unterschriften) warnt ab dem 2,3-Fachen.
+
+    `gescheitert` {Seite: Fehlversuche}: jeder weitere Fehlversuch macht eine
+    bekannte Seite scheinbar jünger, um 1, 3, 6, 10 … Tage. Eine gesunde, die
+    nur in eine Sperre geriet, ist so nach wenigen Tagen wieder dran; eine
+    dauerhaft kaputte immer seltener. Fünf kaputte am Anfang beendeten sonst
+    jeden Lauf, bevor eine lebende drankommt (so stand der Zweig im Juli 2026).
+    Wer trotzdem noch vor allen anderen stünde (neue Kampagnen ohne Alter,
+    lange kaputte), wird eingestreut: je eine nach zwei anderen, der Reihe
+    nach."""
+    nie = _dt.datetime.min.replace(tzinfo=_dt.timezone.utc)
+
+    def alter(page):
+        geprueft = _zeit((store.get(page) or {}).get("last_checked")) or nie
+        n = gescheitert.get(page, 0)
+        if n and geprueft is not nie:
+            geprueft += _dt.timedelta(days=min(n * (n + 1) // 2, 3650))
+        stand = staende.get(page)
+        if not stand or geprueft is nie:
+            return geprueft
+        return max(geprueft, min(stand[0], geprueft + _dt.timedelta(
+            hours=core.min_interval_fuer(store[page]))))
+
+    reihe = list(neu) + sorted(bekannte, key=alter)
+    # Von den bekannten nur, wer auch nach dem Aufschub noch VOR allen steht,
+    # die nie scheiterten: das sind die, die den Lauf versperren könnten.
+    frei = [alter(p) for p in bekannte if p not in gescheitert]
+    grenze = min(frei) if frei else None
+    neue = set(neu)
+    vorn = {p for p in reihe if p in gescheitert
+            and (p in neue or grenze is None or alter(p) < grenze)}
+    gut = [p for p in reihe if p not in vorn]
+    # `gescheitert` steht in der Reihenfolge des letzten Versuchs.
+    spaet = [p for p in gescheitert if p in vorn]
+    schlange = []
+    while gut or spaet:
+        schlange += gut[:2] + spaet[:1]
+        del gut[:2], spaet[:1]
+    return schlange
+
+
+def _abarbeiten(args, store: dict, neu: list[str], lang: str, fetcher,
+                merk: dict, save, ts: str, staende: dict) -> int:
+    """Ruft die Warteschlange ab; Rückgabe: Zahl der beantworteten Abrufe.
+    `merk` ist das _meta-Zusatzwissen des Zweigs (Merkzettel, Gescheiterte)."""
+    bekannt = bool(store) and not args.no_recheck and not args.limit
+    # Nur Fällige: Übersprungene dazwischen rückten die Gescheiterten sonst
+    # wieder zu fünf in Folge zusammen.
+    faellig = ([p for p in store if not core.skip_recent(store[p], args)]
+               if bekannt else [])
+    schlange = _warteschlange(store, neu, faellig, staende,
+                              merk["gescheitert"])
+    log(f"{len(neu)} neue Kampagne(n) ({lang})"
+        + (f", danach {len(faellig)} fällige von {len(store)} bekannten"
+           if bekannt else "") + ".")
+    prog(phase="scrape", current=0, total=len(schlange), message="Beginne …")
+    neue = set(neu)
+    erfolge = fehler_in_folge = unbrauchbar = 0
+    fehlschlaege = {p: n for p, n in merk["gescheitert"].items()
+                    if p in store or p in neue}
+    for k, page in enumerate(schlange, 1):
+        if erfolge >= DETAIL_BUDGET:
+            log(f"  Budget von {DETAIL_BUDGET} Abrufen erreicht – "
+                f"Rest folgt beim nächsten Lauf.")
+            break
+        prog(current=k, total=len(schlange), message=page)
+        if page not in neue and core.skip_recent(store.get(page), args):
+            continue
+        status, rec = scrape_petition(fetcher, page, sprache=lang)
+        if status == "error":
+            # Herausnehmen und hinten anstellen, siehe _warteschlange.
+            fehlschlaege[page] = fehlschlaege.pop(page, 0) + 1
+            fehler_in_folge += 1
+            if fehler_in_folge >= ABBRUCH_NACH_FEHLERN:
+                log(f"  {fehler_in_folge} Fehlschläge in Folge – vermutlich "
+                    f"der Checkpoint von WeMove. Lauf hier beendet; der "
+                    f"Rest folgt beim nächsten Mal.")
+                break
+            continue
+        # Ab hier hat der Host geantwortet, wir sind also NICHT geblockt.
+        fehler_in_folge = 0
+        fehlschlaege.pop(page, None)
+        erfolge += 1
+        if status == "unbrauchbar":
+            # Test- und Entwurfsseiten entstehen nicht als Satz, und ein
+            # vorhandener wird ENTFERNT, nicht abgestempelt (8.8.2026: 54
+            # solcher Sätze standen als „online" im Bestand). Der Merkzettel
+            # hält sie danach aus der Warteschlange.
+            unbrauchbar += 1
+            merk["unbrauchbare"][page] = ts
+            store.pop(page, None)
+        else:
+            _einpflegen(store, page, rec or {}, status, ts)
+            if status == "offline":
+                log(f"  OFFLINE: {page}")
+        save()
+    if unbrauchbar:
+        log(f"  {unbrauchbar} Seite(n) ohne brauchbaren Titel "
+            f"(Test-/Entwurfsseiten) – auf dem Merkzettel, nicht als Fehler "
+            f"gewertet.")
+    # Ein ausgelassener Host sagt nichts über die Seiten; dann bleibt die
+    # Liste, wie sie war, und neue Kampagnen rutschen nicht nach hinten.
+    if not core.host_gesperrt():
+        merk["gescheitert"] = fehlschlaege
+    return erfolge
+
+
+def _merk_laden(data_file: Path) -> dict:
+    """Was der Zweig über Läufe hinweg im _meta mitführt. Muss bei JEDEM
+    Speichern mitgehen: save_store baut _meta neu auf."""
+    meta = core.load_meta(data_file)
+    return {
+        "unbrauchbare": {
+            p: z for p, z in dict(meta.get("unbrauchbare") or {}).items()
+            if not _merk_abgelaufen(z, p)},
+        "entwuerfe": list(meta.get("entwuerfe") or []),
+        "gescheitert": (dict(meta["gescheitert"]) if isinstance(
+            meta.get("gescheitert"), dict) else {}),
+    }
+
+
+def _neue_seiten(entdeckt: dict, store: dict, merk: dict, args,
+                 ts: str) -> list[str]:
+    unbrauchbare = merk["unbrauchbare"]
+    merk["entwuerfe"] = _entwuerfe_vermerken(
+        entdeckt, store, unbrauchbare, merk["entwuerfe"], ts)
+    uebersprungen = [p for p in entdeckt
+                     if p not in store and p in unbrauchbare]
+    if uebersprungen:
+        log(f"{len(uebersprungen)} bekannte Test-/Entwurfsseite(n) "
+            f"übersprungen, davon {len(merk['entwuerfe'])} laut Übersicht.")
+    neu = [p for p in entdeckt if p not in store and p not in unbrauchbare]
+    return neu[:args.limit] if args.limit else neu
+
+
 def run(args) -> None:
     store = core.load_store(DATA_FILE)
     fetcher = core.Fetcher(delay=args.delay, headers=FETCH_HEADERS)
     ts = now_iso()
 
-    # Merkzettel unbrauchbarer Seiten. Ohne ihn kostete die Reparatur vom
-    # 4.8.2026 die Hälfte des Laufs: „unbrauchbar" zählte als Erfolg, also
-    # gegen DETAIL_BUDGET, und `known.sort()` schiebt Sätze ohne Volltext nach
-    # VORN — Test- und Entwurfsseiten bekommen nie einen Volltext und standen
-    # damit jeden Lauf wieder ganz oben. Am 8.8.2026 gemessen: 54 der 263
-    # Seiten sind unbrauchbar, das sind 54 von 120 Abrufen (45 %) für Seiten,
-    # die nie eine Petition werden. Dieselbe Verstopfung wie beim Ausfall
-    # davor, nur ohne den Abbruch.
-    #
-    # Der Merkzettel läuft ab: nach UNBRAUCHBAR_ERNEUT_NACH_TAGEN wird eine
-    # Seite wieder geprüft. Eine unfertige Kampagne, die jemand später
-    # ausfüllt, kommt so von selbst zurück — ohne Ablauf wäre der Merkzettel
-    # ein endgültiges Urteil über eine Seite, die sich ändern darf.
-    unbrauchbare = dict(core.load_meta(DATA_FILE).get("unbrauchbare") or {})
-    unbrauchbare = {p: z for p, z in unbrauchbare.items()
-                    if not _merk_abgelaufen(z, p)}
+    # Merkzettel unbrauchbarer Seiten. Ohne ihn kosteten Test- und
+    # Entwurfsseiten am 8.8.2026 54 von 120 Abrufen je Lauf. Er läuft ab
+    # (_merk_abgelaufen), damit eine später ausgefüllte Seite zurückkommt.
+    merk = _merk_laden(DATA_FILE)
 
     # ⚠️⚠️ Die Kennung braucht KEINEN Abruf. `_kampagne()` ist eine reine
     # Funktion des Seitennamens, und der Seitenname IST der Schlüssel im
@@ -506,74 +886,10 @@ def run(args) -> None:
         log(f"{nachgetragen} Kennung(en) ohne Abruf nachgetragen.")
 
     def save(quiet=True, **extra):
-        # unbrauchbare MUSS bei jedem Speichern mitgehen: save_store baut
-        # _meta neu auf, alles nicht Übergebene fiele weg.
-        core.save_store(store, DATA_FILE,
-                        extra_meta={"unbrauchbare": unbrauchbare, **extra},
+        core.save_store(store, DATA_FILE, extra_meta={**merk, **extra},
                         quiet=quiet)
 
-    known = list(store.keys())
-    # Datensaetze ohne Volltext nach vorne. Der Checkpoint deckelt die Menge pro
-    # Lauf ohnehin (siehe unten), also soll das Wenige dort landen, wo es etwas
-    # aendert. Solange der Rueckstand besteht, werden die vollstaendigen
-    # Datensaetze seltener nachgezaehlt - das ist der Preis und geht vorbei.
-    known.sort(key=lambda p: bool((store.get(p) or {}).get("description_full")))
-    # ⚠️ VOR dem Block, nicht darin: die Neu-Schleife unten liest beide
-    # Zähler weiter. Lagen sie innerhalb, waren sie bei `--no-recheck` oder
-    # `--limit` gar nicht definiert. `run_sprache` macht es genauso.
-    erfolge = fehler_in_folge = 0
-    if known and not args.no_recheck and not args.limit:
-        log(f"Prüfe {len(known)} bekannte Kampagne(n) …")
-        prog(phase="check-known", current=0, total=len(known),
-             message="Prüfe bekannte Kampagnen …")
-        unbrauchbar = 0
-        for k, page in enumerate(known, 1):
-            if erfolge >= DETAIL_BUDGET:
-                log(f"  Budget von {DETAIL_BUDGET} Abrufen erreicht – "
-                    f"Rest folgt beim nächsten Lauf.")
-                break
-            prog(current=k, total=len(known), message=page)
-            if core.skip_recent(store.get(page), args):
-                continue
-            status, rec = scrape_petition(fetcher, page)
-            if status == "error":
-                fehler_in_folge += 1
-                if fehler_in_folge >= ABBRUCH_NACH_FEHLERN:
-                    log(f"  {fehler_in_folge} Fehlschläge in Folge – vermutlich "
-                        f"der Checkpoint von WeMove. Lauf hier beendet; der "
-                        f"Rest folgt beim nächsten Mal.")
-                    break
-                continue
-            if status == "unbrauchbar":
-                # Die Seite hat geantwortet, wir sind also NICHT geblockt –
-                # der Zähler geht zurück auf null.
-                #
-                # Der Satz wird ENTFERNT, nicht abgestempelt (8.8.2026). Vorher
-                # blieb er als „online" liegen, obwohl derselbe Code ihn beim
-                # Entdecken gar nicht erst angelegt hätte — der Bestand trug
-                # also 54 Sätze, die er nach eigenen Regeln nicht tragen darf,
-                # meldete 263 statt 209 und schleppte sie täglich mit. Der
-                # Merkzettel verhindert, dass die Entdeckung sie sofort wieder
-                # als „neu" vorlegt.
-                unbrauchbar += 1
-                fehler_in_folge = 0
-                erfolge += 1
-                unbrauchbare[page] = ts
-                store.pop(page, None)
-                save()
-                continue
-            fehler_in_folge = 0
-            erfolge += 1
-            core.upsert(store, page, rec or {}, {}, status, ts,
-                        f"{BASE_URL}/sign/{page}")
-            save()
-            if status == "offline":
-                log(f"  OFFLINE: {page}")
-        if unbrauchbar:
-            log(f"  {unbrauchbar} Seite(n) ohne brauchbaren Titel "
-                f"(Test-/Entwurfsseiten) – abgestempelt, nicht als Fehler "
-                f"gewertet.")
-
+    fremd = _fremde_bestaende("de")
     log("Sammle Kampagnen (Startseite + Übersicht) …")
     discovered = discover_slugs(fetcher)
     # Vorläufiger Wert, überlebt jeden Abbruch; der Abschluss-Save ersetzt ihn
@@ -584,66 +900,10 @@ def run(args) -> None:
     # Jetzt werden sie über das Register `unbrauchbare` einsortiert und
     # ausgewiesen; der Nenner bleibt ehrlich.
     core.entdeckt_setzen(discovered)
-    # WeMove verlinkt seine Test- und Entwurfsseiten auf der Startseite mit,
-    # die Entdeckung findet sie also jeden Tag wieder. Ohne den Merkzettel
-    # würden sie hier als „neu" gelten und das Abrufbudget genauso auffressen
-    # wie vorher im bekannten Bestand — verschoben, nicht behoben.
-    uebersprungen = [p for p in discovered if p not in store and p in unbrauchbare]
-    new_pages = [p for p in discovered
-                 if p not in store and p not in unbrauchbare]
-    if uebersprungen:
-        log(f"{len(uebersprungen)} bekannte Test-/Entwurfsseite(n) übersprungen "
-            f"(Merkzettel, erneute Prüfung nach "
-            f"{UNBRAUCHBAR_ERNEUT_NACH_TAGEN} Tagen).")
-    if args.limit:
-        new_pages = new_pages[:args.limit]
-    log(f"{len(new_pages)} neue Kampagnen zum Scrapen "
-        f"(Gesamt im Store: {len(store)}).")
-    prog(phase="scrape", current=0, total=len(new_pages),
-         message="Beginne Scrape …")
-
-    # ⚠️⚠️ 19.10.2026: Diese Schleife hatte als EINZIGE der drei weder den
-    # Budget- noch den Abbruchwächter — `run_sprache` hat beide (dort in der
-    # Neu-Schleife), die Bestandsschleife oben ebenfalls. Folge: war der
-    # Checkpoint mitten im Lauf zu, lief de trotzdem jeden restlichen
-    # Kandidaten durch, bekam lauter "error" — und "error" ist der EINE
-    # Status, der keinen Merkzettel-Eintrag hinterlässt (siehe unten). Die
-    # Seiten kamen also im nächsten Lauf als "offen" wieder, und der Zweig
-    # befragte einen Host weiter, der schon abwies. Am 19.10. standen so 30
-    # Kandidaten offen, während alle sechs Sprachzweige bei 2 lagen.
-    # Die Zählweise ist absichtlich dieselbe wie in der Bestandsschleife:
-    # "unbrauchbar" heißt „der Host hat geantwortet" → Fehlerzähler auf null,
-    # und es zählt gegen das Budget (so entschieden am 8.8.2026, s. o.).
-    for i, page in enumerate(new_pages, 1):
-        if erfolge >= DETAIL_BUDGET:
-            log(f"  Budget von {DETAIL_BUDGET} Abrufen erreicht – "
-                f"Rest folgt beim nächsten Lauf.")
-            break
-        log(f"({i}/{len(new_pages)}) {page}")
-        prog(current=i, total=len(new_pages), message=page)
-        status, rec = scrape_petition(fetcher, page)
-        # "unbrauchbar" hier ebenfalls überspringen: eine Test- oder
-        # Entwurfsseite soll gar nicht erst als Datensatz entstehen. Sie kommt
-        # zusätzlich auf den Merkzettel, damit der nächste Lauf sie nicht
-        # erneut abruft.
-        if status == "unbrauchbar":
-            unbrauchbare[page] = ts
-            fehler_in_folge = 0
-            erfolge += 1
-            continue
-        if status == "error":
-            fehler_in_folge += 1
-            if fehler_in_folge >= ABBRUCH_NACH_FEHLERN:
-                log(f"  {fehler_in_folge} Fehlschläge in Folge – vermutlich "
-                    f"der Checkpoint von WeMove. Lauf hier beendet; der "
-                    f"Rest folgt beim nächsten Mal.")
-                break
-            continue
-        fehler_in_folge = 0
-        erfolge += 1
-        core.upsert(store, page, rec or {}, {}, status, ts,
-                    f"{BASE_URL}/sign/{page}")
-        save()
+    new_pages = _neue_seiten(discovered, store, merk, args, ts)
+    _abarbeiten(args, store, new_pages, "de", fetcher, merk, save, ts,
+                _kampagnen_staende(store, "de", fremd))
+    zaehler_teilen(store, _kampagnen_staende(store, "de", fremd))
 
     # Einmal je Lauf, VOR dem Abschluss-Save — sonst fehlte
     # der Befund im _meta und damit im Dashboard.
@@ -658,7 +918,7 @@ def run(args) -> None:
     # was überhaupt eine Petition werden kann — die bekannten Test- und
     # Entwurfsseiten gehören nicht dazu. Sonst stünde WeMove dauerhaft bei
     # 209 von 263 = 79 % und meldete Rückstand für einen korrekten Zustand.
-    erreichbar = [p for p in discovered if p not in unbrauchbare]
+    erreichbar = [p for p in discovered if p not in merk["unbrauchbare"]]
     save(quiet=False, new_petitions_last_run=new_petitions,
          available=len(erreichbar))
     core.write_list_html(PLATFORM)
@@ -767,6 +1027,7 @@ def discover_sprache_slugs(fetcher: core.Fetcher, lang: str) -> dict[str, dict]:
                 if page.upper().endswith(suffix) and page not in found:
                     found[page] = {}
                     added += 1
+            _titel_eintragen(found, resp.text)
         log(f"{label}: +{added} (gesamt {len(found)}).")
         prog(current=i, total=len(sources),
              message=f"{label} geprüft · {len(found)} Kampagnen bisher")
@@ -806,80 +1067,19 @@ def run_sprache(args, lang: str = "en") -> None:
     fetcher = core.Fetcher(delay=args.delay, headers=_sprach_headers(lang))
     ts = now_iso()
 
-    unbrauchbare = dict(core.load_meta(data_file).get("unbrauchbare") or {})
-    unbrauchbare = {p: z for p, z in unbrauchbare.items()
-                    if not _merk_abgelaufen(z, p)}
+    merk = _merk_laden(data_file)
 
     def save(quiet=True, **extra):
-        core.save_store(store, data_file,
-                        extra_meta={"unbrauchbare": unbrauchbare, **extra},
+        core.save_store(store, data_file, extra_meta={**merk, **extra},
                         quiet=quiet)
 
-    def hole(page: str) -> str:
-        """Ein Detailabruf samt Buchführung; gibt den Status zurück."""
-        status, rec = scrape_petition(fetcher, page, sprache=lang)
-        if status == "unbrauchbar":
-            unbrauchbare[page] = ts
-            store.pop(page, None)
-        elif status != "error":
-            core.upsert(store, page, rec or {}, {}, status, ts,
-                        f"{BASE_URL}/sign/{page}")
-        return status
-
-    known = list(store.keys())
-    # Wie im deutschen Zweig: Sätze ohne Volltext nach vorn, damit das knappe
-    # Budget dort landet, wo es etwas ändert.
-    known.sort(key=lambda p: bool((store.get(p) or {}).get("description_full")))
-    erfolge = fehler_in_folge = 0
-    if known and not args.no_recheck and not args.limit:
-        log(f"Prüfe {len(known)} bekannte englische Kampagne(n) …")
-        prog(phase="check-known", current=0, total=len(known), message="…")
-        for k, page in enumerate(known, 1):
-            if erfolge >= DETAIL_BUDGET:
-                log(f"  Budget von {DETAIL_BUDGET} Abrufen erreicht – "
-                    f"Rest folgt beim nächsten Lauf.")
-                break
-            prog(current=k, total=len(known), message=page)
-            if page in unbrauchbare or core.skip_recent(store.get(page), args):
-                continue
-            status = hole(page)
-            if status == "error":
-                fehler_in_folge += 1
-                if fehler_in_folge >= ABBRUCH_NACH_FEHLERN:
-                    log(f"  {fehler_in_folge} Fehlschläge in Folge – vermutlich "
-                        f"der Checkpoint von WeMove. Lauf hier beendet.")
-                    break
-                continue
-            fehler_in_folge = 0
-            erfolge += 1
-            save()
-
+    fremd = _fremde_bestaende(lang)
     entdeckt = discover_sprache_slugs(fetcher, lang)
     core.entdeckt_setzen(entdeckt)   # überlebt Abbruch, trägt die Bilanz
-    neu_slugs = [p for p in entdeckt
-                 if p not in store and p not in unbrauchbare]
-    if args.limit:
-        neu_slugs = neu_slugs[:args.limit]
-    log(f"{len(neu_slugs)} neue Kampagne(n) ({lang}) zum Scrapen "
-        f"(Gesamt im Store: {len(store)}).")
-    prog(phase="scrape", current=0, total=len(neu_slugs), message="Beginne …")
-
-    for i, page in enumerate(neu_slugs, 1):
-        if erfolge >= DETAIL_BUDGET:
-            log(f"  Budget von {DETAIL_BUDGET} Abrufen erreicht – "
-                f"Rest folgt beim nächsten Lauf.")
-            break
-        prog(current=i, total=len(neu_slugs), message=page)
-        status = hole(page)
-        if status == "error":
-            fehler_in_folge += 1
-            if fehler_in_folge >= ABBRUCH_NACH_FEHLERN:
-                log(f"  {fehler_in_folge} Fehlschläge in Folge – Lauf beendet.")
-                break
-            continue
-        fehler_in_folge = 0
-        erfolge += 1
-        save()
+    neu_slugs = _neue_seiten(entdeckt, store, merk, args, ts)
+    erfolge = _abarbeiten(args, store, neu_slugs, lang, fetcher, merk, save,
+                          ts, _kampagnen_staende(store, lang, fremd))
+    zaehler_teilen(store, _kampagnen_staende(store, lang, fremd))
 
     neu = [s for s, r in store.items() if r.get("first_seen") == ts]
     if neu:

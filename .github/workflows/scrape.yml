@@ -276,7 +276,10 @@ jobs:
           # Frische der Plattformen ist gestaffelt. Ungefragt dazugenommen
           # fielen hinten Plattformen heraus, ohne dass jemand einen Fehler
           # sähe. Die Übersetzungen holt der eigene Schritt unten.
-          timeout --signal=INT "$rest" python3 monitor.py --keine-sprachen
+          # Mit dem Haken "sprachen" gibt Change.org English 150 min ab, sonst
+          # füllte es die Restzeit und der Schritt darunter käme nicht dran.
+          timeout --signal=INT "$rest" python3 monitor.py --keine-sprachen \
+            --schluss-reserve-min ${{ inputs.sprachen && 150 || 0 }}
           code=$?
           set -e
           # 124/130 = Frist erreicht; alles andere ist ein echter Fehler und
@@ -339,8 +342,14 @@ jobs:
               break
             fi
             rest=$(( AUFHOL - $(date +%s) ))
+            # Allein die Entdeckung braucht rund 4 min. Ein zweiter Durchgang
+            # mit weniger Zeit würde mittendrin abgeschnitten.
+            if [ "$rest" -lt 480 ]; then
+              echo "Noch ${rest} s – zu wenig für einen weiteren Durchgang."
+              break
+            fi
             set +e
-            timeout --signal=INT "$rest" python3 monitor.py --platform changeorg
+            timeout --signal=INT "$rest" python3 monitor.py --platform changeorg --frist-epoch "$AUFHOL"
             code=$?
             set -e
             if [ $code -eq 124 ] || [ $code -eq 130 ]; then

@@ -112,6 +112,14 @@ PHASEN_EN: dict[int, str] = {
 
 DETAIL_HREF_RE = re.compile(
     r'href="(/petitionen/_(\d{4})/_(\d{2})/_(\d{2})/Petition_(\d+)\.nc\.html)"')
+# Statuszeile der Detailseite. Am 26.12.2026 an vier Seiten gemessen: gelistete
+# stehen auf „in der Mitzeichnung", abgelaufene auf „in der Prüfung".
+LAEUFT_RE = re.compile(r"Status\s+in der Mitzeichnung\b")
+# Wortlaute am 26.12.2026 an acht Seiten gemessen: „in der Prüfung" und
+# „Abgeschlossen". Ohne erkannte Statuszeile sagt die Seite nichts (Wartung).
+# Ein unbekannter Wortlaut beendet erst mit der Frist.
+ENDE_RE = re.compile(r"Status\s+(?:in der Prüfung|abgeschlossen)\b", re.I)
+FRIST_RE = re.compile(r"Mitzeichnungsfrist\s+(\d{2})\.(\d{2})\.(\d{4})")
 MZ_COUNT_RE = re.compile(r"Anzahl Online-Mitzeichnungen\s*([\d.]+)")
 DEADLINE_RE = re.compile(r"(\d{13})")   # ms-Timestamps in der Frist-Zelle
 
@@ -280,7 +288,16 @@ def parse_detail(html: str, url: str) -> dict:
         text = re.sub(r"^Text der Petition\s*", "", text)
         rec["summary"] = (text[:200] + "…") if len(text) > 200 else text or None
 
-    m = MZ_COUNT_RE.search(soup.get_text(" ", strip=True))
+    seitentext = soup.get_text(" ", strip=True)
+    if LAEUFT_RE.search(seitentext):
+        rec["phase"] = "mitzeichnung"
+        rec["closed"] = False
+        if frist := FRIST_RE.search(seitentext):
+            rec["deadline"] = "-".join(reversed(frist.groups()))
+    elif ENDE_RE.search(seitentext):
+        rec["closed"] = True
+
+    m = MZ_COUNT_RE.search(seitentext)
     sig = core.zahl(m.group(1)) if m else None
     if sig is not None:
         rec["signatures"] = sig
@@ -299,7 +316,7 @@ def scrape_petition(fetcher: core.Fetcher, pid: str,
         return "error", None
     if resp.status_code in (404, 410):
         return "offline", None
-    if not resp.ok:
+    if resp.status_code != 200:      # auch 202: angenommen, aber keine Seite
         return "error", None
     return "online", parse_detail(resp.text, url)
 
@@ -307,6 +324,16 @@ def scrape_petition(fetcher: core.Fetcher, pid: str,
 # ----------------------------------------------------------------------------
 # Volltext-Warteschlange (beendete/archivierte Petitionen)
 # ----------------------------------------------------------------------------
+def frist_vorbei(rec: dict | None, heute: _dt.date | None = None) -> bool:
+    """True, wenn die Mitzeichnungsfrist nachweislich abgelaufen ist. Ohne
+    lesbare `deadline` False — dann gilt der normale Prüfabstand."""
+    try:
+        ende = _dt.date.fromisoformat(str((rec or {}).get("deadline"))[:10])
+    except ValueError:
+        return False
+    return ende < (heute or _dt.date.today())
+
+
 def _needs_text(rec: dict | None) -> bool:
     """True, solange der Petitionstext einer Detailseite noch fehlt."""
     return not (rec or {}).get("description_full")
@@ -437,14 +464,27 @@ def run(args) -> None:
                  message="Prüfe abgelaufene Petitionen …")
         for k, pid in enumerate(missing, 1):
             prog(current=k, total=len(missing), message=f"Petition {pid}")
-            if core.skip_recent(store.get(pid), args):
+            # Frist vorbei UND nicht mehr gelistet → sofort prüfen (hours=0).
+            # Der Listenabgleich oben hat last_checked bis zuletzt täglich
+            # erneuert, die Staffel (72 h, bei stillstehender Zahl 7 oder 14
+            # Tage) hielt Beendete deshalb so lange als „offen": am 26.12.2026
+            # elf Petitionen mit Fristende 22.–24.12. Zeitbudget und --force
+            # gelten in skip_recent unverändert weiter.
+            if core.skip_recent(store.get(pid), args,
+                                hours=0 if frist_vorbei(store.get(pid)) else None):
                 continue
             url = store[pid].get("url") or f"{BASE_URL}/petitionen/Petition_{pid}.nc.html"
             status, rec = scrape_petition(fetcher, pid, url)
             if status == "error":
                 continue
-            if rec is not None:
-                # Frist vorbei, Seite noch online → als beendet kennzeichnen.
+            # ⚠️ Nicht gelistet heißt nicht beendet: fehlt eine Listenseite,
+            # fehlen auch laufende Petitionen. Sagt die Detailseite „in der
+            # Mitzeichnung", bleibt der Satz offen und bekommt deren Frist.
+            # Sagt sie gar nichts (Wartungsseite), entscheidet die Frist.
+            vorbei = frist_vorbei(store[pid])
+            if (rec is not None and rec.get("phase") != "mitzeichnung"
+                    and (rec.get("closed") or vorbei)):
+                # Seite noch online → als beendet kennzeichnen.
                 rec["closed"] = True
                 rec["phase"] = "beendet"
                 rec.setdefault("updates", []).append(
@@ -452,7 +492,10 @@ def run(args) -> None:
                      "text": "Nicht mehr in der Mitzeichnungsliste "
                              "(Frist abgelaufen oder abgeschlossen)"})
             core.upsert(store, pid, rec or {}, {}, status, ts, url)
-            if status == "offline":       # offline-Zweig kopiert keine Felder
+            # offline-Zweig kopiert keine Felder. Ein einzelnes 404 vor Fristende
+            # ist noch kein Ende: erst upserts Bestätigung in Folge zählt.
+            if status == "offline" and (
+                    vorbei or store[pid].get("status") == "offline"):
                 store[pid]["closed"] = True
                 store[pid]["phase"] = "beendet"
                 log(f"  OFFLINE: {pid}")
@@ -474,6 +517,7 @@ def run(args) -> None:
         if status == "error":
             continue
         rec = rec or {}
+        rec.pop("closed", None)       # gelistet: die Liste sagt, dass sie läuft
         if hint.get("deadline"):
             rec.setdefault("updates", []).append(
                 {"timestamp": ts[:19],

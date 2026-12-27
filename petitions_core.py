@@ -619,6 +619,12 @@ def budget_start(plattformen: int, frist_epoch=None,
     _BUDGET["frist"] = frist
 
 
+def budget_frist_vorziehen(sekunden: float) -> None:
+    """Zieht die Gesamtfrist vor, um Zeit für einen späteren Schritt zu lassen."""
+    if _BUDGET["frist"] is not None:
+        _BUDGET["frist"] -= sekunden
+
+
 def budget_plattform_beginnt() -> None:
     """Setzt die Teilfrist der Plattform, die JETZT anfängt, und zählt die
     verbleibenden herunter.
@@ -1589,6 +1595,10 @@ FIELD_META = {
         "signatures_history": "Zeitreihe [{checked_at,count}]",
         "milestones": "Meilenstein-Marken [{threshold,timestamp}]",
         "updates": "Neuigkeiten [{timestamp,text}]",
+        "signatures_von": "WeMove: Zahl stammt aus einer anderen Sprachfassung "
+                          "derselben Kampagne {zweig,seite,checked_at}",
+        "zaehler_geprueft": "WeMove: wann der Zähler DIESER Seite zuletzt "
+                            "selbst gelesen wurde",
         "goal": "aktuelles Unterschriften-Ziel (falls die Plattform eines zeigt)",
         "start_date": "Startdatum (plattformabhängig ermittelt)",
         "notice_url": "amtliches Begleitdokument je Sprache {sprache: adresse}; "
@@ -1613,7 +1623,7 @@ def load_store(data_file: Path) -> dict:
             data = json.loads(data_file.read_text(encoding="utf-8"))
             data.pop("_meta", None)
             return data
-        except (ValueError, OSError) as exc:
+        except (ValueError, OSError, TypeError, AttributeError) as exc:
             log(f"WARNUNG: {data_file} unlesbar ({exc}). Backup wird angelegt.")
             data_file.rename(data_file.with_suffix(".corrupt.json"))
     return {}
@@ -1623,7 +1633,8 @@ def load_meta(data_file: Path) -> dict:
     if data_file and data_file.exists():
         try:
             return json.loads(data_file.read_text(encoding="utf-8")).get("_meta", {})
-        except (ValueError, OSError):
+        # AttributeError: eine Datei mit „[]" hielt sonst den ganzen Sammellauf an.
+        except (ValueError, OSError, AttributeError):
             pass
     return {}
 

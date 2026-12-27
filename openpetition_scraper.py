@@ -95,6 +95,24 @@ GOAL_RE = re.compile(r"([\d.]+)\s*für Sammelziel", re.I)
 # einzigen Altersklasse zeigt immer nur eine davon und sieht dabei heil aus.
 STARTED_TAG_RE   = re.compile(r"Gestartet\s+(\d{1,2})\.(\d{1,2})\.(\d{4})")
 STARTED_MONAT_RE = re.compile(r"Gestartet\s+([A-Za-zÄÖÜäöüß]+)\s+(\d{4})")
+# Zustand der Sammlung in derselben Leiste. Am 26.12.2026 an 20 Detailseiten
+# abgelesen: laufend immer „Sammlung noch 5 Tage"/„noch > 3 Monate"; beendet
+# immer „Sammlung beendet", egal was folgt (Einreichung vorbereiten,
+# Eingereicht, Dialog, Erfolg). Alles andere bleibt ohne Aussage.
+SAMMLUNG_RE = re.compile(r"Sammlung\s+(noch|beendet)\b", re.I)
+# Enddatum in der Listenkarte: title="Montag, 1. März 2027"
+LANGDATUM_RE = re.compile(r"(\d{1,2})\.\s+([A-Za-zÄÖÜäöü]+)\s+(\d{4})")
+
+# Widerspricht die Liste dem Bestand (nicht mehr gelistet, aber nicht als
+# beendet bekannt, oder umgekehrt), entscheidet die Detailseite nach einem Tag
+# statt erst nach bis zu 14. Je Lauf gedeckelt: am 26.12.2026 standen 1.607
+# solcher Sätze an, rund 1,8 s je Abruf.
+WIDERSPRUCH_STUNDEN = 24
+WIDERSPRUCH_MAX = 300
+# Zahlen aus der Liste höchstens einmal am Tag übernehmen: die Zeitreihe wird
+# nie gekürzt, und der Pflegelauf kommt etwa alle vier Stunden vorbei.
+LISTENZAHL_STUNDEN = 20
+
 STARTER_RE = re.compile(r"Vielen Dank für Ihre Unterstützung,\s*(.+?)\s*$")
 RECIPIENT_RE = re.compile(r"Petition richtet sich an:\s*(.+)", re.S)
 
@@ -131,8 +149,50 @@ FETCH_HEADERS = {
 # ----------------------------------------------------------------------------
 # Entdeckung der Petitionen
 # ----------------------------------------------------------------------------
+def _listenkarten(html: str) -> dict[str, dict]:
+    """{slug: {signatures, deadline}} aus den Karten einer Listenseite.
+
+    ⚠️ „über Partner" gehört dazu: die Detailseite zeigt die SUMME (436.590
+    + 40.952 = 477.542). Am 26.12.2026 an neun Petitionen gleichzeitig
+    verglichen, 9 von 9 gleich. Steht ein Zusatz da, den wir nicht kennen,
+    bleibt die Zahl weg — sonst spränge die Zeitreihe hin und her."""
+    karten: dict[str, dict] = {}
+    for karte in BeautifulSoup(html, "html.parser").select(
+            ".module-petition-summary"):
+        link = karte.find("a", href=PETITION_HREF_RE)
+        links = karte.select_one(".box-bottom-left")
+        if not link or not links:
+            continue
+        daten: dict = {}
+        zahl = links.find("strong")
+        zahl = zahl.get_text(strip=True) if zahl else ""
+        rest = links.find("span")
+        zusatz = rest.get_text(" ", strip=True) if rest else ""
+        if re.fullmatch(r"\d{1,3}(\.\d{3})*", zahl):
+            partner = re.fullmatch(r"\(\+\s*(\d{1,3}(?:\.\d{3})*)\)", zusatz)
+            if partner and "Partner" in (rest.get("title") or ""):
+                daten["signatures"] = _num(zahl) + _num(partner.group(1))
+            elif re.fullmatch(r"Unterschrift(en)?", zusatz):
+                daten["signatures"] = _num(zahl)
+        rechts = karte.select_one(".box-bottom-right")
+        # Laufend: „64 Tage verbleibend" oder „letzter Tag"; die Liste der
+        # Erfolge nennt an derselben Stelle ein „beendet".
+        if rechts and "beendet" not in rechts.get_text(" ", strip=True):
+            ende = rechts.find(title=LANGDATUM_RE)
+            m = LANGDATUM_RE.search(ende["title"]) if ende else None
+            monat = GERMAN_MONTHS.get(m.group(2).lower()) if m else None
+            if monat:
+                try:
+                    daten["deadline"] = _dt.date(
+                        int(m.group(3)), monat, int(m.group(1))).isoformat()
+                except ValueError:
+                    pass
+        karten[PETITION_HREF_RE.search(link["href"]).group(1)] = daten
+    return karten
+
+
 def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
-    """{slug: {}} aus der paginierten Gesamtliste. Stoppt, sobald eine Seite
+    """{slug: Kartendaten} aus der paginierten Gesamtliste. Stoppt, sobald eine Seite
     keine NEUEN Slugs mehr liefert (Seiten dahinter wiederholen Seite 1)."""
     found: dict[str, dict] = {}
     prog(phase="discover", current=0, total=0, message="Sammle Petitionen …")
@@ -152,10 +212,13 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
         if resp is None or not resp.ok:
             break
         added = 0
+        karten = _listenkarten(resp.text)
+        # Entdeckt wird weiter über die Links: ein Umbau der Karten kostet dann
+        # nur Zahl und Enddatum, nicht die Petition.
         for m in PETITION_HREF_RE.finditer(resp.text):
             slug = m.group(1)
             if slug not in found:
-                found[slug] = {}
+                found[slug] = karten.get(slug, {})
                 added += 1
         if added == 0:
             break
@@ -175,6 +238,15 @@ def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
     core.entdeckung("Paginierte Gesamtliste", len(found), erwartet_min=100,
                     name_en="paginated full list",
                     abrufe=abrufe, abrufe_ok=nutzseiten)
+    mit_zahl = sum("signatures" in d for d in found.values())
+    if found and mit_zahl < len(found) * 0.5:
+        core.befund("warnung", "openPetition: Listenkarten unlesbar",
+                    f"Nur {mit_zahl} von {len(found)} Karten mit lesbarer "
+                    f"Unterschriftenzahl. Die Zahlen kommen jetzt allein von den "
+                    f"Detailseiten; _listenkarten() prüfen.",
+                    thema_en="openPetition: list cards unreadable",
+                    text_en=f"Only {mit_zahl} of {len(found)} cards have a "
+                            f"readable count; check _listenkarten().")
     return found
 
 
@@ -338,9 +410,13 @@ def parse_detail(html: str, url: str, lang: str = "de") -> dict:
     # trägt auch die Übersetzungsfassung keinen leeren Schlüssel.
     bar = soup.select_one(".module-petition-status-bar")
     if bar:
-        datum = _startdatum(bar.get_text(" ", strip=True))
+        leiste = bar.get_text(" ", strip=True)
+        datum = _startdatum(leiste)
         if datum:
             rec["start_date"] = datum
+        sammlung = SAMMLUNG_RE.search(leiste)
+        if sammlung:
+            rec["closed"] = sammlung.group(1).lower() == "beendet"
     return rec
 
 
@@ -460,6 +536,92 @@ def scrape_petition(fetcher: core.Fetcher, slug: str) -> tuple[str, dict | None]
     return "online", rec
 
 
+def _vorzuziehen(store: dict, gelistet: dict, args) -> set[str]:
+    """Sätze, bei denen Liste und Bestand uneins sind → Detailseite früher
+    fragen, höchstens WIDERSPRUCH_MAX, die am längsten ungeprüften zuerst.
+
+    Die Reihenfolge ist der Punkt: laufende, die dauerhaft in der Liste fehlen,
+    sind nach 24 h wieder fällig und nähmen sonst den beendeten den Platz weg.
+    ⚠️ „nicht gelistet" ist nur der ANLASS, nie die Aussage: eine Listenseite
+    kann fehlen."""
+    if not gelistet:
+        return set()
+    stunden = min(WIDERSPRUCH_STUNDEN,
+                  args.min_interval_hours or WIDERSPRUCH_STUNDEN)
+    faellig = [s for s, r in store.items()
+               if r.get("status") != "offline"
+               and (s in gelistet) == bool(r.get("closed"))
+               and core.skip_recent(r, args)
+               and not core.skip_recent(r, args, hours=stunden)]
+    faellig.sort(key=lambda s: str(store[s].get("last_checked") or ""))
+    return set(faellig[:WIDERSPRUCH_MAX])
+
+
+def _mit_bestand_abgleichen(alt: dict | None, rec: dict | None,
+                            karte: dict | None = None, ts: str = "") -> None:
+    """Vor dem upsert: was die neue Seite SCHLECHTER weiß, nicht übernehmen.
+
+    · Startdatum: nach einigen Monaten nennt die Quelle nur noch den Monat,
+      wir füllen mit 01 auf. In 18 Tagen verloren so 141 Sätze ihren Tag
+      (11.9. → 1.9.). Steht im Bestand ein Tag desselben Monats, bleibt er.
+    · Enddatum: ein Datum in der Zukunft an einer beendeten Sammlung ist
+      falsch (vorzeitig beendet); die App zeigte sonst „beendet 1.3.2027".
+    · Messpunkt: hat die Liste in DIESEM Lauf schon einen gesetzt und nennt die
+      Detailseite eine andere Zahl, gilt ihre – nicht zwei zur selben Zeit."""
+    if rec is None:
+        return
+    reihe = (alt or {}).get("signatures_history") or []
+    if (rec.get("signatures") is not None and reihe
+            and reihe[-1].get("checked_at") == ts
+            and reihe[-1].get("count") != rec["signatures"]):
+        reihe.pop()
+    if karte and karte.get("deadline"):
+        rec["deadline"] = karte["deadline"]
+    vorher = str((alt or {}).get("start_date") or "")
+    neu = str(rec.get("start_date") or "")
+    if len(vorher) == 10 and neu.endswith("-01") and vorher[:7] == neu[:7]:
+        rec["start_date"] = vorher
+    if rec.get("closed"):
+        heute = _dt.date.today().isoformat()
+        if str(rec.get("deadline") or "") > heute:
+            del rec["deadline"]
+        if alt and str(alt.get("deadline") or "") > heute:
+            del alt["deadline"]
+
+
+def _liste_uebernehmen(store: dict, gelistet: dict[str, dict], ts: str) -> int:
+    """Unterschriften und Enddatum aus der Liste in bekannte Sätze schreiben.
+
+    ⚠️⚠️ `last_checked` bleibt unberührt: skip_recent ließe sonst die
+    Detailseite aus, und nur sie weiß, ob die Sammlung beendet ist (derselbe
+    Fehler hielt beim Bundestag beendete Petitionen offen). Deshalb auch kein
+    upsert. Beendete und verschwundene Sätze entscheidet allein die
+    Detailseite. Gibt die Zahl neuer Messpunkte zurück."""
+    jetzt = _dt.datetime.fromisoformat(ts)
+    neu = 0
+    for slug, karte in gelistet.items():
+        rec = store.get(slug)
+        if (not isinstance(rec, dict) or rec.get("closed")
+                or rec.get("status") == "offline"):
+            continue
+        if karte.get("deadline"):
+            rec["deadline"] = karte["deadline"]
+        zahl = karte.get("signatures")
+        if zahl is None or zahl == rec.get("signatures"):
+            continue
+        reihe = rec.setdefault("signatures_history", [])
+        try:
+            alter = jetzt - _dt.datetime.fromisoformat(reihe[-1]["checked_at"])
+        except (IndexError, KeyError, TypeError, ValueError):
+            alter = None
+        if alter is not None and alter < _dt.timedelta(hours=LISTENZAHL_STUNDEN):
+            continue
+        rec["signatures"] = zahl
+        reihe.append({"checked_at": ts, "count": zahl})
+        neu += 1
+    return neu
+
+
 # ----------------------------------------------------------------------------
 # Ablauf eines Laufs
 # ----------------------------------------------------------------------------
@@ -472,17 +634,35 @@ def run(args) -> None:
         core.save_store(store, DATA_FILE, extra_meta=extra, quiet=quiet)
 
     known_slugs = list(store.keys())
+
+    # Die Liste zuerst (26.12.2026): sie liefert Zahlen und Enddaten aller
+    # laufenden Petitionen und zeigt, welche Sätze die Nachprüfung vorzieht.
+    log("Sammle Petitions-Slugs aus der Gesamtliste …")
+    discovered = discover_slugs(fetcher)
+    # Überlebt jeden Abbruch (s. save_store: _TLS.lauf_meta, 24.8.2026).
+    # Seit 19.9.2026 die MENGE statt nur ihrer Anzahl — daraus rechnet
+    # save_store die Bilanz (s. core.entdeckt_setzen).
+    core.entdeckt_setzen(discovered)
+    if not args.limit:
+        log(f"{_liste_uebernehmen(store, discovered, ts)} neue "
+            f"Unterschriftenstände aus der Liste übernommen.")
+        save()
+
     if known_slugs and not args.no_recheck and not args.limit:
         log(f"Prüfe {len(known_slugs)} bekannte Petition(en) …")
         prog(phase="check-known", current=0, total=len(known_slugs),
              message="Prüfe bekannte Petitionen …")
+        frueher = _vorzuziehen(store, discovered, args)
         for k, slug in enumerate(known_slugs, 1):
             prog(current=k, total=len(known_slugs), message=slug)
-            if core.skip_recent(store.get(slug), args):
+            alt = store.get(slug)
+            if core.skip_recent(alt, args) and (
+                    slug not in frueher or core.budget_erschoepft()):
                 continue
             status, rec = scrape_petition(fetcher, slug)
             if status == "error":
                 continue
+            _mit_bestand_abgleichen(alt, rec, discovered.get(slug), ts)
             core.upsert(store, slug, rec or {}, {}, status, ts,
                         f"{BASE_URL}/petition/online/{slug}")
             save()
@@ -491,12 +671,6 @@ def run(args) -> None:
     elif args.no_recheck:
         log("Prüfung bekannter Petitionen übersprungen (--no-recheck).")
 
-    log("Sammle Petitions-Slugs aus der Gesamtliste …")
-    discovered = discover_slugs(fetcher)
-    # Überlebt jeden Abbruch (s. save_store: _TLS.lauf_meta, 24.8.2026).
-    # Seit 19.9.2026 die MENGE statt nur ihrer Anzahl — daraus rechnet
-    # save_store die Bilanz (s. core.entdeckt_setzen).
-    core.entdeckt_setzen(discovered)
     known_set = set(known_slugs)
     new_slugs = [s for s in discovered if s not in known_set]
     if args.limit:
@@ -513,6 +687,7 @@ def run(args) -> None:
         if status == "error":
             log("  übersprungen (Fehler) – Datensatz bleibt unverändert.")
             continue
+        _mit_bestand_abgleichen(None, rec, discovered[slug])
         core.upsert(store, slug, rec or {}, {}, status, ts,
                     f"{BASE_URL}/petition/online/{slug}")
         save()

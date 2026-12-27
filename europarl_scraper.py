@@ -5,12 +5,12 @@
 # =============================================================================
 #
 #  Scrapt die Petitionen des Petitionsportals des Europäischen Parlaments,
-#  gefiltert auf Petitionen aus DEUTSCHLAND mit Status "AVAILABLE" (für
+#  gefiltert auf Status "AVAILABLE", alle Länder und Jahrgänge (für
 #  Unterstützer*innen offen). Nutzt petitions_core.py; Einstieg monitor.py.
 #
 #  QUELLEN (öffentliches Portal, server-gerendert, keine robots-Sperre):
-#    - /petitions/en/show-petitions?countries=DE&statuses=AVAILABLE&page=N
-#      (20 pro Seite, page 0-basiert; "results <N>" im HTML)
+#    - /petitions/en/show-petitions?years=JJJJ&statuses=AVAILABLE&pageSize=N
+#      (die Seite nennt den Zähler: "Search results <N>")
 #    - /petitions/en/petition/content/html?petitionNumber=NNNN%252FYYYY
 #      (Achtung: der Schrägstrich der Petitionsnummer ist DOPPELT kodiert)
 #
@@ -56,54 +56,36 @@ DATA_FILE = Path("europarl_petitions.json")
 HTML_FILE = Path("europarl_petitions.html")
 
 # Paginierung läuft über ein WACHSENDES pageSize ("Load more"-Button), nicht
-# über page=N (das wird ignoriert). Daher direkt mit großem pageSize anfragen
-# und bei Bedarf weiter erhöhen.
+# über page=N (das wird ignoriert).
 LIST_URL = (f"{BASE_URL}/petitions/de/show-petitions?keyWords=&_years=1"
             "&_searchThemes=1&_statuses=1&statuses=AVAILABLE&_countries=1"
-            "&countries={land}&searchRequest=true&resSize=20&pageSize={size}")
-PAGE_SIZE_START = 200
+            "&searchRequest=true&resSize=20&pageSize={size}")
+PAGE_SIZE_START = 500
 PAGE_SIZE_MAX   = 1000
 
 # ----------------------------------------------------------------------------
-# Alle Mitgliedstaaten (Nutzerauftrag 4.9.2026 „alles holen was da ist")
+# Entdeckung je JAHRGANG (seit 26.12.2026, vorher je Mitgliedstaat)
 # ----------------------------------------------------------------------------
-# Bis dahin stand `countries=DE` fest in der Adresse und die App kannte genau
-# ein Land. Jetzt wird JE LAND gesucht.
+# Eine Suche über alles geht nicht: `pageSize` ist bei 1000 gedeckelt, offen
+# sind rund 2.400. Vom 4.9. bis 26.12.2026 wurde deshalb je Mitgliedstaat
+# gesucht. Das ließ jede Petition aus, die keinem der 27 zugeordnet ist, und
+# niemand sah es: 1.949 gefunden, 2.396 gezählt.
+# Das Jahr steht in jeder Petitionsnummer, die Jahrgänge decken also alles ab
+# und überschneiden sich nicht. Größter Jahrgang am 26.12.2026: 380 (2025).
 #
-# ⚠️ Warum je Land und nicht einfach ohne Filter: ohne `countries` liefert die
-# Suche ≥ 999 Treffer, und `pageSize` ist bei 1000 gedeckelt (PAGE_SIZE_MAX).
-# Man erführe also nie, ob noch mehr da ist — die Zahl wäre eine Obergrenze,
-# kein Ergebnis. Je Land bleibt jede Antwort weit unter dem Deckel.
-#
-# Am 4.9.2026 gemessen, mit Kontrolle gegen die dokumentierten Zahlen:
-#   DE 91 (deckt sich mit dem 8.8. und 30.8.) · AT 19 (deckt sich mit dem 30.8.)
-#   · NL 20 · ES 467 (gemessen am 30.8.)
-#
-# ⚠️⚠️ ZWEI ÜBERRASCHUNGEN, beide am 4.9.2026 gemessen und beide wichtig:
-#
-# 1. Die Ergebnismengen ÜBERSCHNEIDEN sich. DE∩AT = 5, DE∩NL = 5, AT∩NL = 3;
-#    91+19+20 = 130 Treffer ergeben nur 120 verschiedene Petitionen. Wer die
-#    Länderzahlen addiert, zählt doppelt.
-#
-# 2. `countries=X` ist NICHT das Land der Petition, sondern eine Zuordnung.
-#    Beleg: Petition 0020-2022 erscheint unter DE UND AT, ihr Landfeld sagt
-#    „Denmark". Gegenprobe an zwei Petitionen, die NUR unter DE erscheinen:
-#    beide sagen „Germany". Der bisherige Kommentar bei rec["country"], es
-#    stehe „bei JEDER Petition dasselbe, weil die Liste auf countries=DE
-#    filtert", war also eine unbelegte Annahme — und die 91 „deutschen"
-#    Petitionen waren nie durchweg deutsche.
-#
-# Folge für den Bau: die Länderschleife ist reine ENTDECKUNG (sie findet mehr
-# Petitionen), das LAND kommt weiterhin aus dem Feld der Detailseite. Diese
-# Trennung ist der ganze Grund, warum hier nichts geraten werden muss.
-#
+# ⚠️ Das LAND kommt aus dem Feld der Detailseite, nie aus der Suche:
+# `countries=X` ist eine Zuordnung (0020-2022 erscheint unter DE und AT, ihr
+# Landfeld sagt „Denmark").
+JAHR_AB = 2013                       # ältester Jahrgang der Auswahl
+JAHR_OPTION_RE = re.compile(r'<option[^>]*value="(20\d\d)"')
+# „Suchergebnisse 2396" — der Zähler, den die Quelle selbst nennt
+ZAEHLER_RE = re.compile(r"(?:Suchergebnisse|Search results)\s*([\d.,\s]*\d)")
+NEUE_JE_LAUF_MINDESTENS = 50
+
 # ⚠️⚠️ europarl ist aus der CI NICHT scrapebar (AWS-WAF antwortet dort mit
 # HTTP 202 auf alles), vom Rechner des Nutzers dagegen mit 200. Diese
-# Erweiterung braucht deshalb einen LOKALEN Lauf und den Workflow-Schalter
+# Entdeckung braucht deshalb einen LOKALEN Lauf und den Workflow-Schalter
 # `store_aus_repo`. Siehe pm_europarl_waf_gesperrt.
-EU_LAENDER = ("DE", "AT", "BE", "BG", "CY", "CZ", "DK", "EE", "ES", "FI",
-              "FR", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT",
-              "NL", "PL", "PT", "RO", "SE", "SI", "SK")
 
 NUMBER_HREF_RE = re.compile(r"petitionNumber=(\d{4})%25?2F(\d{4})")
 
@@ -128,8 +110,7 @@ FELD_LABEL_RE = re.compile(r"(?:^|\|)([^|]{2,40})\|:\|")
 # ⚠️ 30.8.2026 GEÄNDERT: „Land / Country" stand hier als verworfen, weil es
 # konstant „Germany" ist. Es wird jetzt als rec["country"] MITGESCHRIEBEN —
 # nicht als Schlagwort (dort verdrängte es nur ein echtes Stichwort), sondern
-# als eigenes Feld. Solange countries=DE in LIST_URL steht, ändert das nichts;
-# es macht nur die spätere Lockerung des Filters umsonst statt teuer.
+# als eigenes Feld.
 #   · Nummer der Petition — steckt schon im Slug
 #   · Kurztitel / Summary title — daraus entsteht bereits der Titel
 BEKANNTE_FELDER = {
@@ -189,8 +170,7 @@ BEKANNTE_FELDER = {
 # denselben Weg, den vorher Englisch genommen hat. Die Schleife unten
 # überspringt nur die Hauptsprache, sie ist richtungsblind.
 # ⚠️ LIST_URL bleibt auf /de/ — die Entdeckung liefert in beiden Sprachen
-# dieselbe MENGE (oben belegt), und der Filter ist ein LÄNDER-Filter
-# (countries=DE), kein Sprachfilter.
+# dieselbe MENGE (oben belegt).
 HAUPTSPRACHE = "en"
 SPRACHEN = ("de", "en")
 
@@ -581,85 +561,107 @@ def _mitteilung_anreichern(fetcher: core.Fetcher, rec: dict, slug: str,
 # ----------------------------------------------------------------------------
 # Entdeckung
 # ----------------------------------------------------------------------------
-def _suche_land(fetcher: core.Fetcher, land: str,
-                found: dict[str, dict]) -> tuple[int, bool]:
-    """Eine Länder-Suche; ergänzt `found`. Gibt (neue Treffer, Nutzseite?)
-    zurück — `Nutzseite` heißt: mindestens ein Abruf kam mit HTTP 200 an.
-    pageSize wird erhöht, bis keine neuen Treffer mehr kommen."""
-    vorher = len(found)
-    size = PAGE_SIZE_START
-    nutzseite = False
+def _zaehler(html: str) -> int | None:
+    m = ZAEHLER_RE.search(html)
+    return int(re.sub(r"\D", "", m.group(1))) if m else None
+
+
+def _suche_jahr(fetcher: core.Fetcher, jahr: int,
+                found: dict[str, dict]) -> tuple[int, int | None, bool]:
+    """Eine Jahrgangs-Suche; ergänzt `found`. Gibt (Zeilen, Zähler der Quelle,
+    Nutzseite?) zurück. pageSize wächst, bis der Jahrgang vollständig ist.
+
+    ⚠️ Zeilen, nicht Petitionen: die Quelle führt 0025/2024 doppelt und zählt
+    sie auch doppelt (181 Zeilen, 180 Nummern). Gegen Nummern verglichen,
+    meldete der Abgleich dauerhaft eine Lücke, die keine ist."""
+    treffer: set[str] = set()
+    zeilen = 0
+    zaehler, nutzseite, size = None, False, PAGE_SIZE_START
     while size <= PAGE_SIZE_MAX:
-        resp = fetcher.get(LIST_URL.format(land=land, size=size))
-        if resp is None or not resp.ok:
+        resp = fetcher.get(LIST_URL.format(size=size) + f"&years={jahr}")
+        # ⚠️⚠️ Nur 200 zählt, nicht `resp.ok`: die AWS-WAF antwortet am Laufort
+        # mit 202. Begründung und Messwerte in core.entdeckung.
+        if resp is None or resp.status_code != 200:
             break
-        # ⚠️⚠️ Nicht `resp.ok` als Nutzseiten-Kennzeichen nehmen: `ok` ist
-        # jedes `status < 400`, also auch die **202** der AWS-WAF am Laufort —
-        # genau der Zustand, der hier unterscheidbar werden soll. Verwertbar
-        # ist nur 200. Begründung und Messwerte in core.entdeckung.
-        nutzseite = nutzseite or resp.status_code == 200
-        added = treffer = 0
-        for m in NUMBER_HREF_RE.finditer(resp.text):
-            treffer += 1
-            slug = f"{m.group(1)}-{m.group(2)}"
-            if slug not in found:
-                found[slug] = {}
-                added += 1
-        # ⚠️ Abbruch am TREFFER dieser Seite, nicht an len(found): letzteres
-        # zählt über alle Länder mit und stünde nach ein paar Ländern immer
-        # über `size` — die Schleife liefe dann für jedes Land bis zum Deckel.
-        if added == 0 or treffer < size:
-            break                        # alle Ergebnisse dieses Landes erfasst
+        nutzseite = True
+        zaehler = _zaehler(resp.text)
+        treffer |= {f"{m.group(1)}-{m.group(2)}"
+                    for m in NUMBER_HREF_RE.finditer(resp.text)}
+        zeilen = max(len(treffer), len(_LIST_TITEL_RE.findall(resp.text)))
+        # Fertig, wenn die Seite nicht voll ist oder der Zähler erreicht.
+        if zeilen < size or (zaehler is not None and zeilen >= zaehler):
+            break
         size *= 2
-    return len(found) - vorher, nutzseite
+    for slug in sorted(treffer, reverse=True):
+        found.setdefault(slug, {})
+    return zeilen, zaehler, nutzseite
 
 
 def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
-    """{slug: {}} über ALLE Mitgliedstaaten (Status AVAILABLE).
+    """{slug: {}} über alle Jahrgänge (Status AVAILABLE), neueste zuerst.
 
-    ⚠️ Je Land eine eigene Suche — Begründung bei EU_LAENDER: ohne Länderfilter
-    deckelt pageSize bei 1000 und man erführe nie, ob mehr da ist."""
+    Der erste Abruf ist die Suche OHNE Jahr: sie nennt den Gesamtzähler, an dem
+    sich das Ergebnis messen lässt, und die Jahrgänge der Auswahl."""
     found: dict[str, dict] = {}
-    prog(phase="discover", current=0, total=len(EU_LAENDER),
-         message="Sammle Petitionen …")
-    je_land: dict[str, int] = {}
+    resp = fetcher.get(LIST_URL.format(size=20))
+    gesamt, jahre = None, set(range(JAHR_AB, date.today().year + 1))
     nutzseiten = 0
-    for i, land in enumerate(EU_LAENDER, 1):
-        je_land[land], nutzseite = _suche_land(fetcher, land, found)
+    if resp is not None and resp.status_code == 200:
+        nutzseiten = 1
+        gesamt = _zaehler(resp.text)
+        # Vereinigt, nicht ersetzt: im Januar fehlt der neue Jahrgang der
+        # Auswahl womöglich noch, und ein Umbau der Auswahl kostet so nichts.
+        jahre |= {int(j) for j in JAHR_OPTION_RE.findall(resp.text)}
+    prog(phase="discover", current=0, total=len(jahre),
+         message="Sammle Petitionen …")
+    je_jahr: dict[int, int] = {}
+    luecken: list[str] = []
+    for i, jahr in enumerate(sorted(jahre, reverse=True), 1):
+        n, zaehler, nutzseite = _suche_jahr(fetcher, jahr, found)
+        je_jahr[jahr] = n
         nutzseiten += nutzseite
-        prog(current=i, total=len(EU_LAENDER),
-             message=f"{land} · {len(found)} Petitionen bisher")
-    # Die Aufschlüsselung gehört ins Protokoll: ein Land, das plötzlich 0
-    # liefert, ist in einer Gesamtzahl nicht zu sehen.
-    log("Suche je Land: " + " ".join(f"{k}·{v}" for k, v in je_land.items() if v))
-    leer = [k for k, v in je_land.items() if not v]
-    if leer:
-        log(f"  ohne Treffer: {', '.join(leer)}")
-    log(f"Suche: {len(found)} Petitionen aus {len(EU_LAENDER)} Ländern "
-        f"(AVAILABLE). Nutzseiten (HTTP 200): "
-        f"{nutzseiten}/{len(EU_LAENDER)}.")
-    # Diese Suche ist die einzige Entdeckung – es gibt keinen zweiten Zweig,
-    # der ihren Ausfall auffangen und damit verdecken würde. Heikel ist dabei
-    # die Abbruchbedingung oben: greift NUMBER_HREF_RE nach einem Umbau der
-    # Trefferliste nicht mehr, ist added == 0, die Schleife endet ORDENTLICH,
-    # und der Lauf meldet keinen Fehler – er findet nur nichts.
-    # Schwelle: bis 4.9.2026 stand hier 10, gemessen an den 91 deutschen
-    # Petitionen. Mit 27 Ländern ist der Sockel deutlich höher — allein DE 91,
-    # AT 19, NL 20, ES 467 (gemessen). 50 liegt weit unter jeder plausiblen
-    # Summe und meldet trotzdem, wenn die Suche reihenweise ausfällt.
-    # ⚠️ Eine Gesamtzahl verdeckt den Ausfall EINZELNER Länder; die stehen
-    # deshalb oben im Protokoll, Land für Land.
-    # ⚠️⚠️ `abrufe`/`abrufe_ok` trennen „Muster greift nicht mehr" von „gar
-    # nicht angekommen". Anlass ist der Bericht vom 30.11.2026: dort stand
-    # „0 Treffer – Zweig vermutlich ausgefallen (Seitenumbau?)", während von
-    # hier dieselbe Adresse HTTP 200 mit 89 DE-Slugs lieferte — am Laufort
-    # antwortet die WAF mit 202. Die Zeile erscheint überhaupt nur, wenn der
-    # Host NICHT ausgelassen wurde (core.host_gesperrt), die robots.txt war
-    # also lesbar und der Lauf lief weiter.
-    core.entdeckung("Länder-Suche (Status AVAILABLE)", len(found),
+        if not nutzseite:
+            luecken.append(f"{jahr} nicht erreicht")
+        elif zaehler is not None and n < zaehler:
+            luecken.append(f"{jahr} {n} von {zaehler}")
+        prog(current=i, total=len(jahre),
+             message=f"{jahr} · {len(found)} Petitionen bisher")
+    abrufe = len(jahre) + 1
+    log("Suche je Jahrgang: " + " ".join(f"{k}·{v}" for k, v in je_jahr.items()))
+    log(f"Suche: {len(found)} Petitionen aus {len(jahre)} Jahrgängen "
+        f"(AVAILABLE), Zähler der Quelle: {gesamt}. "
+        f"Nutzseiten (HTTP 200): {nutzseiten}/{abrufe}.")
+    # Schwelle 50: weit unter jeder plausiblen Summe (rund 2.400), meldet aber,
+    # wenn die Suche ganz ausfällt oder NUMBER_HREF_RE nicht mehr greift.
+    # `abrufe`/`abrufe_ok` trennen dabei Umbau von „gar nicht angekommen"
+    # (Bericht vom 30.11.2026: WAF-202 sah aus wie ein Seitenumbau).
+    core.entdeckung("Jahrgangs-Suche (Status AVAILABLE)", len(found),
                     erwartet_min=50,
-                    name_en="per-country search (status AVAILABLE)",
-                    abrufe=len(EU_LAENDER), abrufe_ok=nutzseiten)
+                    name_en="per-year search (status AVAILABLE)",
+                    abrufe=abrufe, abrufe_ok=nutzseiten)
+    # Teilausfall: den sieht die Schwelle oben nicht. Ist gar nichts gefunden,
+    # hat entdeckung() schon gemeldet.
+    # Ohne Toleranz: am 26.12.2026 stimmten Zeilen und Zähler je Jahrgang genau.
+    # Fällt während der Suche eine Petition weg, war nur der Zähler vom Anfang
+    # zu hoch – dann entscheidet ein zweiter Blick darauf.
+    summe = sum(je_jahr.values())
+    if found and not luecken and (gesamt or 0) > summe:
+        resp = fetcher.get(LIST_URL.format(size=20))
+        if resp is not None and resp.status_code == 200:
+            gesamt = _zaehler(resp.text) or gesamt
+    fehlt = (gesamt or 0) - summe
+    if found and gesamt is None:
+        luecken.append("Gesamtzähler nicht lesbar")
+    if found and (luecken or fehlt > 0):
+        core.befund("warnung", "Europarl: Entdeckung unvollständig",
+                    f"{len(found)} gefunden, die Quelle zählt "
+                    f"{gesamt if gesamt is not None else '?'}. "
+                    f"Auffällig: {', '.join(luecken) or 'kein Jahrgang'}. "
+                    f"Der Bestand bleibt unberührt, es fehlen nur neue.",
+                    thema_en="Europarl: discovery incomplete",
+                    text_en=f"{len(found)} found, the source counts "
+                            f"{gesamt if gesamt is not None else '?'}. Existing "
+                            f"records are unaffected, only new ones are missing.")
     return found
 
 
@@ -715,7 +717,7 @@ def parse_detail(html: str, url: str, slug: str,
                         for m3 in FELD_LABEL_RE.finditer(text))
 
     rec["category"] = field(L["themen"])
-    # ✅ 4.9.2026: Der Filter IST gelockert (Suche je Land, siehe EU_LAENDER) —
+    # ✅ 4.9.2026: Der Länderfilter ist weg —
     # hier steht jetzt wirklich das Land der Petition, nicht mehr bei jeder
     # dasselbe. Genau dafür wurde der Wert am 30.8. vorsorglich mitgeschrieben,
     # als die Trefferliste noch auf countries=DE stand.
@@ -905,11 +907,11 @@ def _listentitel(fetcher: core.Fetcher, slug: str, lang: str) -> str | None:
     6.7.2026 nur „Petition 0227/2022" ohne Text).
 
     Kostet EINEN Abruf und nur im Fehlerfall: die Liste wird über `keyWords`
-    gezielt nach der Nummer gefragt, nicht Land für Land geholt.
+    gezielt nach der Nummer gefragt.
     ⚠️ Die Suche liefert auch ähnliche Nummern — deshalb wird die Nummer
     verglichen, statt den ersten Treffer zu nehmen."""
     num, jahr = slug.split("-")
-    url = (LIST_URL.format(land="", size=20)
+    url = (LIST_URL.format(size=20)
            .replace("/petitions/de/", f"/petitions/{lang}/", 1)
            .replace("keyWords=", f"keyWords={quote(f'{num}/{jahr}')}", 1))
     resp = fetcher.get(url)
@@ -1069,7 +1071,7 @@ def run(args) -> None:
             if status == "offline":
                 log(f"  OFFLINE: {slug}")
 
-    log("Sammle deutsche Petitionen (Status AVAILABLE) …")
+    log("Sammle Petitionen (Status AVAILABLE) …")
     discovered = discover_slugs(fetcher)
     # Überlebt jeden Abbruch: save_store schreibt _TLS.lauf_meta bei jeder
     # Zwischenspeicherung mit (24.8.2026); der Abschluss-Save gewinnt.
@@ -1083,6 +1085,15 @@ def run(args) -> None:
          message="Beginne Scrape …")
 
     for i, slug in enumerate(new_slugs, 1):
+        # Ein großer Nachschub (26.12.2026: rund 450 auf einmal) darf den
+        # Sammellauf nicht über seine Frist ziehen. Der Rest steht nicht im
+        # Bestand und kommt im nächsten Lauf von selbst wieder. Der Sockel
+        # sorgt dafür, dass neue auch dann drankommen, wenn die Nachprüfung
+        # den Zeitanteil jedes Mal aufbraucht.
+        if i > NEUE_JE_LAUF_MINDESTENS and core.budget_erschoepft():
+            log(f"Zeitbudget erschöpft – {len(new_slugs) - i + 1} neue "
+                f"Petitionen folgen im nächsten Lauf.")
+            break
         log(f"({i}/{len(new_slugs)}) {slug}")
         prog(current=i, total=len(new_slugs), message=slug)
         status, rec = scrape_petition(fetcher, slug)
@@ -1108,19 +1119,16 @@ def run(args) -> None:
 
 
 def check(fetcher):
-    # ⚠️ Die Erreichbarkeitsprüfung bleibt bewusst auf DEUTSCHLAND: sie soll
-    # billig sein (eine Anfrage) und eine bekannte Sollzahl haben. Seit dem
-    # 8.8.2026 sind das 91 Petitionen, die Schwelle 10 liegt weit darunter.
-    # Über alle 27 Länder zu prüfen kostete 27 Anfragen für dieselbe Aussage.
-    return core.check_source(fetcher, LIST_URL.format(land="DE", size=20),
-                             NUMBER_HREF_RE, 10, "DE-Petitionen")
+    # Billig (eine Anfrage), Seitengröße 20 → Sollzahl 20, Schwelle 10.
+    return core.check_source(fetcher, LIST_URL.format(size=20),
+                             NUMBER_HREF_RE, 10, "Petitionen")
+
 
 PLATFORM = Platform(
     key="europarl",
     # Land steht je Petition in rec["country"], als WORTLAUT der Seite
     # („Deutschland"/„Germany"); core.land_code() vereinheitlicht das beim
-    # Veröffentlichen. Heute liefert die Trefferliste nur DE (countries=DE im
-    # LIST_URL) — dahinter liegen 27 Mitgliedstaaten, gemessen AT 19, ES 467.
+    # Veröffentlichen. Die Suche kennt keinen Länderfilter mehr (seit 26.12.2026).
     country_scope="mehrere",
     # 8.8.2026 auf "de", 11.8.2026 zurück auf "en" — Begründung bei
     # HAUPTSPRACHE oben. Kurz: fachlich waren beide Werte vertretbar (das
@@ -1147,7 +1155,7 @@ PLATFORM = Platform(
                      "server-rendered; quirks (load-more pagination, doubly "
                      "encoded URLs) and no public supporter count.",
     name="Europäisches Parlament",
-    eyebrow="EU-Parlament (PETI) · Petitionen aus Deutschland, offen zur Unterstützung",
+    eyebrow="EU-Parlament (PETI) · Petitionen, offen zur Unterstützung",
     source_url=f"https://www.europarl.europa.eu/petitions/{HAUPTSPRACHE}/home",
     data_file=DATA_FILE,
     html_file=HTML_FILE,

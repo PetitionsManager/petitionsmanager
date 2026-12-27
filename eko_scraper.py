@@ -94,6 +94,14 @@ _EN_WORDS = re.compile(
     r"\b(the|and|for|with|our|your|this|that|are|from|now|stop|tell|they|"
     r"their|has|have|will|must|need|before|about|into|over|been|being)\b", re.I)
 
+DE_LIST_URL = f"{WWW_URL}/de/campaigns"
+DE_MAX_SEITEN = 30          # Deckel gegen Endlosschleife (heute 5 Seiten)
+
+# Aktionsadressen im JSON des Kopfmenüs (s. _menue_aktionen).
+MENUE_URL_RE = re.compile(
+    r'"url":"https://actions?\.eko\.org/a/([a-z0-9\-]+)(?=["?#/])')
+
+# NUR NOCH ERSATZWEG, falls das Blättern ausfällt (s. discover_slugs).
 # Die Kampagnen-Suche (eko.org/de/campaigns?query=…) ist serverseitig hart auf
 # 27 Treffer gedeckelt – aber verschiedene Begriffe fördern verschiedene
 # Kampagnen zutage. Union über viele deutsche Themenbegriffe hebt die
@@ -291,57 +299,142 @@ BEKANNTE_FELDER = {
 }
 
 
-def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
-    """Kandidaten aus der Kampagnen-Startseite PLUS der Union vieler deutscher
-    Suchbegriffe (die Suche cappt bei 27/Begriff, liefert aber je nach Begriff
-    andere Kampagnen).
+def _karten_einlesen(html: str, found: dict[str, dict]) -> tuple[int, int]:
+    """(Karten auf der Seite, davon neu in `found`). Trägt die Karten ein.
 
-    Rückgabe: {slug: karten-daten}. Die Karten sind wichtig geworden, weil Eko
-    die Detailseiten nach action.eko.org (Vercel) umzieht, wo ein
-    Bot-Schutz-Checkpoint sitzt – dann ist die Karte die einzige Quelle."""
+    ⚠️ Das Auffangmuster (jeder Link auf /a/<slug>) greift nur noch, wenn die
+    Seite GAR KEINE Karte hat. Neben den Karten fand es am 26.12.2026
+    ausschließlich das Kopfmenü: 17 englische Aktionen, die der deutsche Zweig
+    danach einzeln abrief und verwarf."""
+    soup = BeautifulSoup(html, "html.parser")
+    # Die Übersicht ist bei eko die Stelle, die WIRKLICH jeden Lauf gesehen
+    # wird — die Detailseiten nur bei fälliger Nachprüfung.
+    core.felder_aus_meta(soup)
+    vorher = len(found)
+    karten = [p for p in map(_parse_card, soup.select(CARD_SEL)) if p]
+    for slug, daten in karten:
+        found.setdefault(slug, daten)
+    return len(karten), len(found) - vorher
+
+
+def _links_einlesen(html: str, found: dict[str, dict]) -> None:
+    for m in ACTION_HREF_RE.finditer(html):
+        if m.group(1) not in NON_ACTION_SLUGS:
+            found.setdefault(m.group(1), {})
+
+
+KARTEN_JE_SEITE = 9
+# Zähler unter der Liste: „Anzeigen 28 - 29 of 29 Kampagnen", hinter dem Ende
+# „Anzeigen 0 of 29 Kampagnen" (en: „Showing 0 of 30 Campaigns"). Am 26.12.2026
+# an /de Seite 5 und 99 und /en Seite 99 gemessen.
+LEERE_LISTE_RE = re.compile(r"(?<![\d-])\s0 of (\d[\d.,]*)")
+
+
+def _ist_listenende(html: str, karten_bisher: int, vorseite: int) -> bool:
+    """Ist diese Seite OHNE Karten das Ende der Liste — oder kaputt?
+
+    HTTP 200 genügt nicht, so antwortet auch eine Fehlerseite. Ende heißt: die
+    Seite sagt selbst „0 of N" und N ist im Wesentlichen gesehen, oder schon
+    die Vorseite war nicht mehr voll."""
+    text = re.sub(r"\s+", " ",
+                  BeautifulSoup(html, "html.parser").get_text(" "))
+    m = LEERE_LISTE_RE.search(text)
+    if m:
+        # „0 of 0" sagt eine gestörte Suche, kein Listenende: die Liste war nie
+        # leer. Also weiter wie bei einer kaputten Seite.
+        anzahl = int(re.sub(r"\D", "", m.group(1)))
+        return anzahl > 0 and karten_bisher >= 0.9 * anzahl
+    return 0 < vorseite < KARTEN_JE_SEITE
+
+
+def _melde_unvollstaendig(name: str, name_en: str, gefunden: int) -> None:
+    """Listenende nicht gesehen. Unter fünf Treffern meldet core.entdeckung
+    schon selbst, bei ausgelassenem Host der robots-Befund."""
+    if gefunden < 5 or core.host_gesperrt():
+        return
+    core.befund("warnung", f"{name} unvollständig",
+                f"Das Ende der Liste war nicht zu sehen, {gefunden} Aktionen "
+                f"gefunden. Neue Aktionen können fehlen.",
+                thema_en=f"{name_en} incomplete",
+                text_en=f"The end of the list was not reached, {gefunden} "
+                        f"actions found. New actions may be missing.")
+
+
+def _liste_blaettern(fetcher: core.Fetcher, liste: str, max_seiten: int,
+                     found: dict[str, dict]) -> tuple[int, int, bool, str]:
+    """Blättert <liste>/page/N bis zur ersten Seite ohne Karten.
+
+    Rückgabe: (Abrufe, davon HTTP 200, vollständig, HTML der ersten Seite).
+    ⚠️⚠️ „Vollständig" heißt: das Ende wurde GESEHEN (_ist_listenende) — nach
+    mindestens einer Seite mit Karten. Ein Abruffehler,
+    eine Seite, die nur schon Bekanntes wiederholt (Blättern wirkungslos), und
+    der Deckel sind kein Ende."""
+    abrufe = ok = gesamt = vorseite = 0
+    erste = ""
+    for seite in range(1, max_seiten + 1):
+        resp = fetcher.get(liste if seite == 1 else f"{liste}/page/{seite}")
+        abrufe += 1
+        # ⚠️⚠️ HTTP 200, nicht `resp.ok` — siehe core.entdeckung.
+        if resp is None or resp.status_code != 200:
+            return abrufe, ok, False, erste
+        ok += 1
+        if seite == 1:
+            erste = resp.text
+        karten, neu = _karten_einlesen(resp.text, found)
+        if not karten:
+            return (abrufe, ok,
+                    _ist_listenende(resp.text, gesamt, vorseite), erste)
+        if not neu:
+            return abrufe, ok, False, erste
+        gesamt, vorseite = gesamt + karten, karten
+        prog(current=seite, total=max_seiten,
+             message=f"Seite {seite} · {len(found)} Kampagnen bisher")
+    return abrufe, ok, False, erste
+
+
+def discover_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
+    """{slug: karten-daten} der deutschen Kampagnenliste.
+
+    Die Liste ist paginiert (/de/campaigns/page/N, 9 Karten je Seite). Am
+    26.12.2026 gemessen: 9 + 9 + 9 + 1 = 28 Karten, Seite 5 leer — dieselben
+    28, die vorher 26 Abrufe (Startseite + 25 Suchbegriffe) brachten.
+
+    Absicherung: Wird das Ende der Liste nicht gesehen, obwohl die erste Seite
+    antwortet, laufen die Suchbegriffe wie früher als Ersatzweg. Antwortet
+    schon die erste Seite nicht, ist die Quelle weg — dann wären 25 weitere
+    Abrufe nur Last."""
     found: dict[str, dict] = {}
-    sources = ["", *[f"?query={t}" for t in SEARCH_TERMS]]
-    total = len(sources)
-    prog(phase="discover", current=0, total=total, message="Suche Kampagnen …")
-    nutzseiten = 0
-    for i, qs in enumerate(sources, 1):
-        resp = fetcher.get(f"{WWW_URL}/de/campaigns{qs}")
-        # ⚠️⚠️ HTTP 200, nicht `resp.ok` — siehe core.entdeckung. Die
-        # Auswertung darunter bleibt bei `resp.ok`, hier wird NUR gezählt.
-        nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
-        if resp is not None and resp.ok:
-            soup = BeautifulSoup(resp.text, "html.parser")
-            # Die Übersicht ist bei eko die Stelle, die WIRKLICH jeden Lauf
-            # gesehen wird — die Detailseiten sind fast alle abgewandert.
-            core.felder_aus_meta(soup)
-            for card in soup.select(CARD_SEL):
-                parsed = _parse_card(card)
-                if parsed and parsed[0] not in found:
-                    found[parsed[0]] = parsed[1]
-            # Sicherheitsnetz, falls das Karten-Markup wieder wechselt.
-            for m in ACTION_HREF_RE.finditer(resp.text):
-                if m.group(1) not in NON_ACTION_SLUGS:
-                    found.setdefault(m.group(1), {})
-        label = "Startseite" if qs == "" else qs[7:]
-        prog(current=i, total=total,
-             message=f"„{label}“ · {len(found)} Kandidaten bisher")
+    prog(phase="discover", current=0, total=DE_MAX_SEITEN,
+         message="Deutsche Kampagnen …")
+    abrufe, nutzseiten, komplett, erste = _liste_blaettern(
+        fetcher, DE_LIST_URL, DE_MAX_SEITEN, found)
+    if not komplett and nutzseiten:
+        log("  Kampagnenliste nicht bis zum Ende lesbar – "
+            "nehme zusätzlich die Suchbegriffe.")
+        if not found:
+            _links_einlesen(erste, found)
+        for i, begriff in enumerate(SEARCH_TERMS, 1):
+            resp = fetcher.get(f"{DE_LIST_URL}?query={begriff}")
+            abrufe += 1
+            if resp is not None and resp.status_code == 200:
+                nutzseiten += 1
+                karten, _ = _karten_einlesen(resp.text, found)
+                if not karten and not any(found.values()):
+                    _links_einlesen(resp.text, found)
+            prog(current=i, total=len(SEARCH_TERMS),
+                 message=f"„{begriff}“ · {len(found)} Kandidaten bisher")
     german = sum(1 for d in found.values() if d.get("german"))
-    log(f"Kampagnen-Suche: {len(found)} eindeutige Aktionen gefunden "
-        f"({german} davon deutschsprachig).")
-    # Der Zweig bündelt 26 Abrufe (Startseite + 25 Suchbegriffe) und hat mit
-    # _parse_card und ACTION_HREF_RE zwei Ebenen — fällt die Karte aus, fängt
-    # das Muster noch etwas auf. Genau das macht einen Teilausfall hier LEISE:
-    # es kommt weiter etwas, nur viel weniger.
-    # Schwelle gemessen am 8.8.2026: 42 eindeutige Aktionen. 5 ist bewusst weit
-    # darunter — die Zahl schwankt mit dem Kampagnenbestand, aber dass 26
-    # Abfragen zusammen unter 5 Treffer ergeben, ist kein Kampagnenstand mehr,
-    # sondern ein Defekt.
+    log(f"Kampagnen-Liste: {len(found)} eindeutige Aktionen gefunden "
+        f"({german} davon deutschsprachig erkannt).")
+    # Schwelle: 28 Karten am 26.12.2026. 5 liegt bewusst weit darunter — die
+    # Zahl schwankt mit dem Kampagnenbestand, unter 5 ist es ein Defekt.
     # ⚠️⚠️ `abrufe`/`abrufe_ok` trennen „das Muster greift nicht mehr" von
-    # „es kam gar nichts an": EIN Abruf ist hier eine Listenseite (Startseite
-    # oder ein Suchbegriff), verwertbar ist sie bei HTTP 200.
+    # „es kam gar nichts an".
     core.entdeckung("Kampagnen-Suche", len(found), erwartet_min=5,
                     name_en="campaign search",
-                    abrufe=len(sources), abrufe_ok=nutzseiten)
+                    abrufe=abrufe, abrufe_ok=nutzseiten)
+    if not komplett:
+        _melde_unvollstaendig("Kampagnenliste", "Campaign list", len(found))
     return found
 
 
@@ -459,7 +552,7 @@ def _parse_next_template(props: dict, html: str, url: str,
     if count is None:
         return None
     rec: dict = {}
-    rec["title"] = props.get("title")
+    rec["title"] = str(props["title"]).strip()
     rec["signatures"] = count
     rec["goal"] = _goal_for(count)
     rec["summary"] = props.get("meta_description") or None
@@ -528,9 +621,12 @@ def _parse_legacy_template(html: str, url: str,
     return rec
 
 
-def scrape_petition(fetcher: core.Fetcher, slug: str,
-                    sprache: str = "de") -> tuple[str, dict | None]:
+def scrape_petition(fetcher: core.Fetcher, slug: str, sprache: str = "de",
+                    ohne_spenden: bool = False) -> tuple[str, dict | None]:
     """(status, record) – status: online | offline | error | skip.
+
+    `ohne_spenden` sortiert reine Spendenaufrufe als „skip" aus. Nur für NEUE
+    Kandidaten gedacht: im deutschen Zweig löscht „skip" Bestandssätze.
 
     `sprache` ist die Hauptsprache des Datensatzes: "de" für den deutschen
     Eintrag, "en" für den englischen Zwilling (PLATFORM_EN). Die Detailseite
@@ -545,7 +641,7 @@ def scrape_petition(fetcher: core.Fetcher, slug: str,
     if not resp.ok:
         return "error", None
     rec = parse_detail(resp.text, url, sprache)
-    if rec is None:
+    if rec is None or (ohne_spenden and ist_spendenaufruf(resp.text)):
         return "skip", None
     i18n.setze_hauptsprache(rec, sprache)
     # Sprachneutral: die Zahl steht in window.champaign.page und ist bei allen
@@ -785,8 +881,8 @@ PLATFORM = Platform(
                   "fehlen dann. Ein technisch möglicher Umweg über die "
                   "numerische Seiten-ID wäre eine Umgehung des Bot-Schutzes "
                   "und wird bewusst nicht genutzt.",
-    openness_note_en="Moderate: German campaigns are covered via the home page "
-                     "+ search (capped at 27 per term → union of many terms); "
+    openness_note_en="Moderate: German campaigns are covered via the paginated "
+                     "campaign list; "
                      "two page templates, an overall sitemap without a "
                      "language marker — completeness is not guaranteed.",
     # Eigenschreibweise der Plattform ist „Ekō" (mit Makron, seit der
@@ -817,48 +913,66 @@ PLATFORM = Platform(
 EN_DATA_FILE = Path("eko_en_petitions.json")
 EN_HTML_FILE = Path("eko_en_petitions.html")
 EN_LIST_URL = f"{WWW_URL}/en/campaigns"
-EN_MAX_SEITEN = 12          # Sicherheitsnetz, falls der Abbruch nie greift
+EN_MAX_SEITEN = 30          # Sicherheitsnetz, falls der Abbruch nie greift
 FETCH_HEADERS_EN = dict(FETCH_HEADERS, **{"Accept-Language": "en-US,en;q=0.9"})
 
 
+def _menue_aktionen(html: str) -> list[str]:
+    """Slugs der Aktionen, die nur im Kopfmenü der Seite stehen.
+
+    Das Menü steckt als (maskiertes) JSON im Seitentext, nicht als Link. Am
+    26.12.2026 standen dort 16 Aktionen, 10 davon in keiner Karte — sieben
+    echte Petitionen und drei Spendenaufrufe (s. ist_spendenaufruf)."""
+    return [s for s in dict.fromkeys(
+                MENUE_URL_RE.findall(html.replace('\\"', '"')))
+            if s not in NON_ACTION_SLUGS]
+
+
+def ist_spendenaufruf(html: str) -> bool:
+    """Reiner Spendenaufruf ohne Unterschriftenformular?
+
+    Zwei Merkmale aus den Seitendaten, die BEIDE zutreffen müssen: das
+    Schlagwort „*Fundraiser" und das Fehlen des Blocks `petition`. An zehn
+    Seiten gemessen (26.12.2026): 3 Spendenaufrufe tragen beides, 7 Petitionen
+    keines davon. ⚠️ `fundraiser` allein taugt nicht — den Block hat jede
+    Petition auch, für die Spendenbitte nach dem Unterschreiben."""
+    m = NEXT_DATA_RE.search(html)
+    if not m:
+        return False
+    try:
+        props = json.loads(m.group(1))["props"]["pageProps"]
+        namen = {t.get("name") for t in props.get("tags") or []
+                 if isinstance(t, dict)}
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return False
+    return "*Fundraiser" in namen and not props.get("petition")
+
+
 def discover_en_slugs(fetcher: core.Fetcher) -> dict[str, dict]:
-    """{slug: karten-daten} des englischen Kampagnenbaums."""
+    """{slug: karten-daten} des englischen Kampagnenbaums, dazu die Aktionen
+    aus dem Kopfmenü (ohne Kartendaten, `menue: True`)."""
     found: dict[str, dict] = {}
     prog(phase="discover", current=0, total=EN_MAX_SEITEN,
          message="Englische Kampagnen …")
-    seite = 0
-    nutzseiten = 0
-    while seite < EN_MAX_SEITEN:
-        seite += 1
-        url = EN_LIST_URL if seite == 1 else f"{EN_LIST_URL}/page/{seite}"
-        resp = fetcher.get(url)
-        # ⚠️⚠️ HTTP 200, nicht `resp.ok` — siehe core.entdeckung. Vor dem
-        # Abbruch gezählt, denn der Abruf hat stattgefunden; die
-        # Abbruchbedingung darunter bleibt unverändert.
-        nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
-        if resp is None or not resp.ok:
-            break
-        karten = BeautifulSoup(resp.text, "html.parser").select(CARD_SEL)
-        if not karten:
-            break
-        for card in karten:
-            parsed = _parse_card(card)
-            if parsed and parsed[0] not in found:
-                found[parsed[0]] = parsed[1]
-        prog(current=seite, total=EN_MAX_SEITEN,
-             message=f"Seite {seite} · {len(found)} Kampagnen bisher")
-    log(f"Englische Kampagnen-Liste: {len(found)} Aktionen auf {seite} Seite(n).")
+    abrufe, nutzseiten, komplett, erste = _liste_blaettern(
+        fetcher, EN_LIST_URL, EN_MAX_SEITEN, found)
+    # ⚠️⚠️ VOR dem Menü gezählt: die Menü-Aktionen stehen auf jeder Seite und
+    # würden einen Ausfall der Karten sonst verdecken.
+    karten = len(found)
+    for slug in _menue_aktionen(erste):
+        found.setdefault(slug, {"menue": True})
+    log(f"Englische Kampagnen-Liste: {karten} Aktionen auf {abrufe} Seite(n), "
+        f"dazu {len(found) - karten} nur im Kopfmenü"
+        f"{'' if komplett else ' – Listenende nicht gesehen'}.")
     # Gemessen am 12.8.2026: 30. Die Schwelle liegt bewusst weit darunter — der
     # Bestand schwankt, aber unter 5 ist kein Kampagnenstand mehr, sondern ein
     # Defekt (dieselbe Logik wie im deutschen Zweig).
-    # ⚠️⚠️ `abrufe`/`abrufe_ok` trennen „das Muster greift nicht mehr" von
-    # „es kam gar nichts an": EIN Abruf ist hier eine Listenseite der
-    # Paginierung. `seite` ist dabei genau die Zahl der ABGESETZTEN Abrufe —
-    # die Erhöhung steht VOR dem `fetcher.get`, und beide Abbrüche
-    # (nicht-ok, keine Karten) liegen DAHINTER.
-    core.entdeckung("Englische Kampagnen-Liste", len(found), erwartet_min=5,
+    core.entdeckung("Englische Kampagnen-Liste", karten, erwartet_min=5,
                     name_en="English campaign list",
-                    abrufe=seite, abrufe_ok=nutzseiten)
+                    abrufe=abrufe, abrufe_ok=nutzseiten)
+    if not komplett:
+        _melde_unvollstaendig("Englische Kampagnenliste",
+                              "English campaign list", karten)
     return found
 
 
@@ -915,12 +1029,23 @@ def run_en(args) -> None:
     prog(phase="scrape", current=0, total=len(karten), message="Beginne …")
 
     aus_karte = 0
+    verworfen: set[str] = set()     # geprüft und aussortiert, nie im Bestand
     for i, (slug, card) in enumerate(sorted(karten.items()), 1):
         prog(current=i, total=len(karten), message=slug)
         if core.skip_recent(store.get(slug), args):
             continue
-        status, rec = scrape_petition(fetcher, slug, sprache="en")
+        if slug in store:
+            status, rec = scrape_petition(fetcher, slug, sprache="en")
+        else:
+            status, rec = scrape_petition(fetcher, slug, sprache="en",
+                                          ohne_spenden=True)
         if status == "skip":
+            if slug not in store:
+                verworfen.add(slug)
+            continue
+        if card.get("menue") and slug not in store and status != "online":
+            # Ohne lesbare Seite ist weder Sprache noch Art der Aktion belegt,
+            # und eine Karte als Ersatz gibt es für Menü-Aktionen nicht.
             continue
         if status == "error":
             # Detailseite blockiert (der Checkpoint auf action.eko.org). Für
@@ -952,7 +1077,9 @@ def run_en(args) -> None:
     # datiert, jüngstes dort ebenfalls 2026-10-05 — war die Warnung sachlich
     # RICHTIG: Ekō veröffentlicht nichts Neueres. Sie gehört also eingeordnet,
     # nicht stummgeschaltet; die Schwellen bleiben unberührt.
-    quell_start = _quell_startdatum(store, karten)
+    core.entdeckt_klassifizieren(verworfen=verworfen)
+    gelistet = set(karten) - verworfen
+    quell_start = _quell_startdatum(store, gelistet)
     if quell_start:
         core.lauf_meta_setzen(quell_startdatum=quell_start)
 
@@ -965,7 +1092,7 @@ def run_en(args) -> None:
     # hier nach threefifty_en, wo sie als dessen Befund erschienen.
     core.felder_melden(BEKANNTE_FELDER)
     prog(message="Speichere & baue HTML …")
-    save(quiet=False, new_petitions_last_run=neu, available=len(karten))
+    save(quiet=False, new_petitions_last_run=neu, available=len(gelistet))
     core.write_list_html(PLATFORM_EN)
     log("Fertig (Ekō English).")
 

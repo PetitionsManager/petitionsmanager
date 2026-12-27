@@ -113,6 +113,15 @@ LANG_CODE = "Language: German"
 # einer einzigen Abfrage. Ohne diese Gegenprobe wäre nicht zu unterscheiden,
 # ob der Parameter ignoriert wird.
 EN_LANG_CODE = "Language: English"
+# Zusätzliche Regionen NUR für Englisch, je mit „low bar". Gemessen am
+# 26.12.2026 (elf Regionen): diese sechs bringen 16 Aktionen, die Europa und
+# „ohne Region" nicht zeigen — die beiden werden nach etwa 20 Einträgen
+# gekappt, ältere laufende Aktionen fallen heraus. Worldwide, United States,
+# North America und Oceania lieferten viermal dieselben sieben, alle bekannt.
+# Für Deutsch bleibt es dabei, dass weitere Regionen nichts bringen.
+EN_ZUSATZ_REGIONEN = ["Region: Africa", "Region: Asia", "Region: Caribbean",
+                      "Region: Latin America", "Region: Canada",
+                      "Region: Pacific"]
 EN_DATA_FILE = Path("threefifty_en_petitions.json")
 EN_HTML_FILE = Path("threefifty_en_petitions.html")
 TIME_FILTERS = ["Get involved page: low bar",
@@ -242,6 +251,24 @@ def _page_id(obj: dict) -> str | None:
     return m.group(1) if m else None
 
 
+# Der Sprachfilter der Quelle ist nicht lückenlos: unter „English" steht für
+# Lateinamerika auch eine rein spanische Petition (ID 12395).
+_EN_WORT = re.compile(r"\b(the|and|for|with|our|your|to|of|is|are|we|now|on)\b",
+                      re.I)
+_ROMAN_WORT = re.compile(r"\b(el|la|los|las|del|de|que|por|para|una|en|y|"
+                         r"os|da|do|das|dos|não|uma|com|pour|les|des|et)\b",
+                         re.I)
+
+
+def _wirkt_englisch(obj: dict) -> bool:
+    """False nur bei klarem Gegenbefund: mindestens drei romanische
+    Funktionswörter UND mehr davon als englische. Eigennamen („Los Angeles",
+    „Rio de Janeiro") allein reichen so nicht zum Aussortieren."""
+    text = f"{obj.get('title') or ''} {obj.get('description') or ''}"
+    fremd = len(_ROMAN_WORT.findall(text))
+    return fremd < 3 or fremd <= len(_EN_WORT.findall(text))
+
+
 def discover(fetcher: core.Fetcher, lang_code: str = LANG_CODE,
              sprachname: str = "Deutsch") -> dict[str, dict]:
     """{page_id: api_obj} über alle Zeitstufen × Regionsvarianten.
@@ -252,19 +279,25 @@ def discover(fetcher: core.Fetcher, lang_code: str = LANG_CODE,
     **2 Byte** und null Einträgen, Englisch dagegen 20 Aktionen."""
     found: dict[str, dict] = {}
     abfragen = [(r, tf) for r in REGIONS for tf in TIME_FILTERS]
+    if lang_code == EN_LANG_CODE:
+        abfragen += [(r, TIME_FILTERS[0]) for r in EN_ZUSATZ_REGIONEN]
     prog(phase="discover", current=0, total=len(abfragen),
          message=f"Lade Aktionsliste ({sprachname}) …")
     nutzseiten = 0
+    gescheitert: list[str] = []
     for i, (region, tf) in enumerate(abfragen, 1):
         resp = fetcher.get(_api_url(tf, region, lang_code))
         # ⚠️⚠️ HTTP 200, nicht `resp.ok` — siehe core.entdeckung.
         nutzseiten += 1 if resp is not None and resp.status_code == 200 else 0
         added = 0
+        lesbar = False
+        vorher = set(found)
         if resp is not None and resp.ok:
             try:
                 data = json.loads(resp.text)
             except ValueError:
-                data = {}
+                data = None
+            lesbar = resp.status_code == 200 and data is not None
             items = data.items() if isinstance(data, dict) else []
             for key, val in items:
                 if key == "langcode" and isinstance(val, list):
@@ -276,7 +309,17 @@ def discover(fetcher: core.Fetcher, lang_code: str = LANG_CODE,
                     pid = str(key) if str(key).isdigit() else _page_id(val)
                     if pid and pid not in found:
                         found[pid] = val; added += 1
-        log(f"  {region or 'ohne Region'} / {tf}: +{added} (gesamt {len(found)}).")
+        if region in EN_ZUSATZ_REGIONEN:
+            for pid in [p for p, o in found.items() if not _wirkt_englisch(o)]:
+                if pid in vorher:
+                    continue
+                log(f"  nicht englisch, ausgelassen: {pid}")
+                del found[pid]
+                added -= 1
+        if not lesbar:
+            gescheitert.append(region or "ohne Region")
+        log(f"  {region or 'ohne Region'} / {tf}: +{added} (gesamt {len(found)})"
+            f"{'' if lesbar else ' – NICHT lesbar'}.")
         prog(current=i, total=len(abfragen),
              message=f"{len(found)} Aktionen bisher")
     # Bewusst EIN Melder über alle sechs Abfragen statt einer je Unterzweig.
@@ -298,6 +341,18 @@ def discover(fetcher: core.Fetcher, lang_code: str = LANG_CODE,
                     erwartet_min=5,
                     name_en="action lists (region × time filter)",
                     abrufe=len(abfragen), abrufe_ok=nutzseiten)
+    # Einzelne Aussetzer heilt der nächste Lauf, offline geht dadurch nichts.
+    # Ab einem Viertel der Abfragen (en 3 von 12, de 2 von 6) ist es kein
+    # Aussetzer mehr. Unter fünf Treffern hat entdeckung() schon gemeldet.
+    if (len(found) >= 5 and 4 * len(gescheitert) >= len(abfragen)
+            and not core.host_gesperrt()):
+        namen = ", ".join(dict.fromkeys(gescheitert))
+        core.befund("warnung", "Aktionslisten teilweise ausgefallen",
+                    f"{len(gescheitert)} von {len(abfragen)} Abfragen nicht "
+                    f"lesbar ({namen}). Neue Aktionen können fehlen.",
+                    thema_en="Action lists partly failed",
+                    text_en=f"{len(gescheitert)} of {len(abfragen)} queries "
+                            f"unreadable. New actions may be missing.")
     return found
 
 
@@ -676,7 +731,8 @@ def _lauf(args, data_file, plattform, lang_code: str, sprache: str,
                 or f"{BASE_URL}/cms/view_by_page_id/{page_id}")
 
     log(f"Sammle {sprachname.lower()}sprachige 350.org-Aktionen "
-        f"(Europa + ohne Regionsfilter) …")
+        f"({'mehrere Regionen' if sprache == 'en' else 'Europa'} "
+        f"+ ohne Regionsfilter) …")
     discovered = discover(fetcher, lang_code, sprachname)
     # Überlebt jeden Abbruch (s. save_store: _TLS.lauf_meta, 24.8.2026).
     core.entdeckt_setzen(discovered)

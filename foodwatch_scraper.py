@@ -26,6 +26,7 @@
 
 from __future__ import annotations
 
+import datetime as _dt
 import re
 from pathlib import Path
 
@@ -91,6 +92,116 @@ def _slug(pfad: str) -> str:
     und die Kachel hätte „alles offen" gemeldet. Eine Stelle, ein Ergebnis.
     """
     return pfad.rstrip("/").rsplit("/", 1)[-1]
+
+
+# Ein Parameter, der sagt, WELCHE Seite gemeint ist (?id=2, …[uid]=7): er
+# bleibt. Heute trägt ihn keine foodwatch-Adresse. ⚠️ Bewusst keine Liste der
+# Werbeparameter: am 26.12.2026 standen 17 verschiedene Namen im Bestand
+# (cHash, gad_campaignid, f[2], bloc, wiz_source, ns_ira_cr_arg …), und jeder
+# neue ergäbe wieder Dubletten.
+# ⚠️ Dieselbe Regel steht in webapp/app.js (seitenUrl).
+INHALT_PARAM_RE = re.compile(
+    r"(?:^|(?<!utm)(?<!mtm)_|\[|%5B)(?:u?id|petition)(?:\]|%5D)?$", re.I)
+
+
+def _ohne_parameter(url: str | None) -> str:
+    """Adresse ohne Fragment und ohne Parameter, außer INHALT_PARAM_RE.
+
+    ⚠️⚠️ foodwatch schreibt zeitweise Werbe- und Technikparameter in sein
+    eigenes <link rel="canonical"> (?gad_campaignid=…&cHash=…, ?bot_detected=1,
+    ?cookieLevel=…). fr und nl bilden daraus den SCHLÜSSEL — jede Variante
+    wurde ein eigener Satz. Am 26.12.2026 im ausgelieferten Bestand gemessen:
+    fr 65 Sätze für 26 Petitionen, nl 31 für 17."""
+    pfad, _, abfrage = (url or "").strip().split("#", 1)[0].partition("?")
+    inhalt = [p for p in abfrage.split("&")
+              if INHALT_PARAM_RE.search(p.partition("=")[0])]
+    return pfad + ("?" + "&".join(sorted(inhalt)) if inhalt else "")
+
+
+def dubletten_zusammenfuehren(store: dict) -> int:
+    """Führt Sätze zusammen, deren Schlüssel sich nur in Parametern
+    unterscheiden (Altlast, s. _ohne_parameter). Rückgabe: Zahl der
+    weggefallenen Sätze. Ein bereinigter Bestand bleibt unverändert.
+
+    ⚠️ Es gewinnt der ZULETZT GEPRÜFTE Satz, nicht der mit dem sauberen
+    Schlüssel: core.merge_records() füllt im Ziel nur Lücken, ein veralteter
+    Zähler dort bliebe also stehen. Und die Messreihen werden VEREINIGT statt
+    wie dort am Überlapp gekappt — hier ist es dieselbe Seite mit demselben
+    Zähler, die Punkte widersprechen sich nicht."""
+    gruppen: dict[str, list[str]] = {}
+    for key, rec in store.items():
+        if key.startswith("_") or not isinstance(rec, dict) or _ist_at(key):
+            continue
+        sauber = _slug(_ohne_parameter(key))
+        # Ein Schrägstrich im Parameterwert zerlegt den Schlüssel: dann bleibt
+        # nur sein Rest übrig, die Adresse kennt den ganzen Pfad.
+        if re.search(r"[?#&=]", key):
+            sauber = _slug(_ohne_parameter(rec.get("url"))) or sauber
+        if sauber:
+            gruppen.setdefault(sauber, []).append(key)
+
+    def zeit(wert) -> _dt.datetime:
+        try:
+            d = _dt.datetime.fromisoformat(str(wert))
+        except ValueError:
+            return _dt.datetime.min.replace(tzinfo=_dt.timezone.utc)
+        return d if d.tzinfo else d.replace(tzinfo=_dt.timezone.utc)
+
+    weg = 0
+    for sauber, keys in gruppen.items():
+        if keys == [sauber]:
+            rec = store[sauber]
+            if rec.get("url"):
+                rec["url"] = _ohne_parameter(rec["url"])
+            continue
+        # Gleicher letzter Pfadteil, aber verschiedene Adressen: das sind zwei
+        # Petitionen. Dann lieber eine Dublette stehen lassen.
+        adressen = [a for k in keys
+                    if (a := _ohne_parameter(store[k].get("url")).rstrip("/"))]
+        if len(set(adressen)) > 1:
+            continue
+        punkte = {(e.get("checked_at"), e.get("count")): e for k in keys
+                  for e in store[k].get("signatures_history") or []}
+        listen = {f: [e for k in keys for e in store[k].get(f) or []]
+                  for f in ("updates", "milestones")}
+        # Bei gleichem Prüfzeitpunkt zählt der höhere Stand.
+        neuester = max(keys, key=lambda k: (zeit(store[k].get("last_checked")),
+                                            store[k].get("signatures") or 0))
+        url = _ohne_parameter(store[neuester].get("url")) or (
+            adressen[0] if adressen else "")
+        if neuester != sauber:
+            # Plätze tauschen, damit der frischeste Satz das Ziel ist.
+            frisch, alt = store.pop(neuester), store.pop(sauber, None)
+            frisch["slug"] = sauber
+            store[sauber] = frisch
+            if alt is not None:
+                store[neuester] = alt
+            else:
+                frisch["merged_slugs"] = sorted(
+                    {*(frisch.get("merged_slugs") or []), neuester})
+        # merge_records füllt Lücken aus dem älteren Satz. Ob die Petition noch
+        # läuft, weiß aber nur der jüngste.
+        stand = store[sauber].get("closed")
+        for k in keys:
+            core.merge_records(store, k, sauber)
+        rec = store[sauber]
+        if not stand and rec.get("closed"):
+            rec["closed"] = False
+        for f, eintraege in listen.items():
+            if eintraege:
+                rec[f] = sorted((e for i, e in enumerate(eintraege)
+                                 if e not in eintraege[:i]),
+                                key=lambda e: str(e.get("timestamp") or ""))
+        if url:
+            rec["url"] = url
+        # Nur Änderungen führen, wie core.upsert() es tut.
+        reihe: list[dict] = []
+        for e in sorted(punkte.values(), key=lambda e: zeit(e.get("checked_at"))):
+            if not reihe or reihe[-1].get("count") != e.get("count"):
+                reihe.append(e)
+        rec["signatures_history"] = reihe
+        weg += len(keys) - 1
+    return weg
 
 
 def _url_fuer(key: str) -> str:
@@ -325,8 +436,8 @@ def parse_detail(html: str, url: str, muster: re.Pattern = None) -> dict:
     # canonical auf …/de/sorry-die-seite…), der Riegel ist hier Vorsorge.
     canon = soup.find("link", rel="canonical")
     rec["url"] = core.eigene_adresse(
-        (canon.get("href") if canon else None) or _meta(soup, "og:url"), url,
-        muster)
+        _ohne_parameter((canon.get("href") if canon else None)
+                        or _meta(soup, "og:url")), url, muster)
 
     counter = soup.select_one("#form-counter")
     if counter:
@@ -843,6 +954,15 @@ def run_zweig(args, lang: str) -> None:
 
     def save(quiet=True, **extra):
         core.save_store(store, data_file, extra_meta=extra, quiet=quiet)
+
+    # Altlast aus Canonical-Adressen mit Parametern. Steht VOR der Entdeckung:
+    # sie wirkt auch, wenn die Quelle heute nicht antwortet.
+    vorher = len(store)
+    weg = dubletten_zusammenfuehren(store)
+    if weg:
+        log(f"{lang}: {weg} Dublette(n) mit Parametern in der Adresse "
+            f"zusammengeführt ({vorher} → {len(store)} Sätze).")
+        save()
 
     # ---- Entdeckung
     pfade: set[str] = set()
