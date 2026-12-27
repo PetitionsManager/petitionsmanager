@@ -486,12 +486,12 @@ window.PM_PLATFORMS_EN = {
      350.org und OpenPetition heissen auf Englisch genauso. Was hier fehlt,
      faellt wie ueberall in diesem Block auf das Deutsche zurueck. */
   weact: {
-    opennessWunsch: "The records carry no start date: two of 1,907 have one, so sorting by "
-                      + "recency is impossible. A date in the markup — or a sitemap with "
-                      + "lastmod — would be enough.",
-    opennessNote: "Open: complete listings via categories + pagination, but " +
-      "technical hurdles (custom elements instead of links, a hidden cpage " +
-      "parameter, two different page templates).",
+    opennessWunsch: "There is no sitemap of the petitions. The categories are fully "
+                      + "available as JSON, but those addresses are not linked anywhere — "
+                      + "a documented entry point would be enough.",
+    opennessNote: "Open: complete listings per category as JSON, including " +
+      "start date and signature count. Hurdles: the addresses are " +
+      "undocumented, and the petition pages use two different templates.",
     wikipedia: "https://en.wikipedia.org/wiki/Campact",
     tagline: "Petition platform run by Campact",
     about: {
@@ -619,7 +619,7 @@ window.PM_PLATFORMS_EN = {
                       + "ordinary browsers outside data centres as well. That is why all 39 "
                       + "records lack the full text. An exception for read access or a "
                       + "machine-readable index would be enough.",
-    opennessNote: "Moderate: German campaigns are covered via the home page + search (capped at 27 per term \u2192 union of many terms); two page templates, an overall sitemap without a language marker \u2014 completeness is not guaranteed.",
+    opennessNote: "Moderate: German campaigns are covered via the paginated campaign list; two page templates, an overall sitemap without a language marker \u2014 completeness is not guaranteed.",
     wikipedia: "https://en.wikipedia.org/wiki/Ek%C5%8D_%28organization%29",
     tagline: "Campaign platform critical of corporations",
     about: {

@@ -231,6 +231,31 @@ jobs:
               + `(${Object.keys(P).length} Plattformen)`);
           '
 
+      # „Unterschrieben" und „archiviert" hängen an der Adresse. foodwatch hat
+      # seine am 26.12.2026 um Werbeparameter bereinigt; alte Markierungen
+      # müssen weiter gelten. Geprüft werden die ECHTEN Funktionen aus app.js.
+      - name: Markierungen unter alten foodwatch-Adressen prüfen
+        run: |
+          node -e '
+            const src = require("fs").readFileSync("webapp/app.js", "utf8");
+            const von = src.indexOf("  function seitenUrl(u)");
+            const bis = src.indexOf("  // Von der Quelle beendet", von);
+            if (von < 0 || bis < 0) throw new Error("seitenUrl nicht gefunden");
+            const alt = "https://www.foodwatch.org/fr/p/x";
+            const f = new Function("state", src.slice(von, bis) +
+              "return { isSigned: isSigned, isArchived: isArchived };")({
+                signed: new Map([[alt + "?cHash=1&f%5B2%5D=3", {}],
+                                 [alt + "n?id=1", {}],
+                                 ["https://a.example/?x=1", {}]]),
+                archived: new Set([alt + "?bot_detected=1"]) });
+            const ist = [f.isSigned(alt), f.isArchived(alt),
+              f.isSigned(alt + "n?id=1&cHash=2"), f.isSigned(alt + "n?id=2"),
+              f.isSigned(alt + "y"), f.isSigned("https://a.example/")].join();
+            if (ist !== "true,true,true,false,false,false")
+              throw new Error("Markierungen falsch zugeordnet: " + ist);
+            console.log("Markierungen: " + ist);
+          '
+
       # ⚠️ Seit 17.9.2026 steht jeder ENGLISCHE Offenheitssatz ZWEIMAL im Repo:
       # in platforms.js liest ihn die App, in openness_note_en das Dashboard
       # (petitions_core._openness_badge). Zwei Fassungen derselben Angabe laufen

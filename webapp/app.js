@@ -1117,14 +1117,41 @@
     });
     LS.setItem("signedPetitions", JSON.stringify(arr));
   }
-  function isSigned(u) { return state.signed.has(u); }
-  function isArchived(u) { return state.archived.has(u); }
+  /* foodwatch-Adressen trugen bis 26.12.2026 Werbeparameter (?cHash=…); seither
+     führt der Bestand jede Petition nur noch unter der sauberen Adresse. Eine
+     Markierung unter der alten soll weiter gelten. Sie wird deshalb beim
+     VERGLEICHEN zugeordnet und nie umgeschrieben: gespeicherte Einträge bleiben,
+     wie sie sind, und auch ein älterer Datenstand zeigt sie richtig.
+     ⚠️ Dieselbe Regel steht in foodwatch_scraper.py (INHALT_PARAM_RE). */
+  function seitenUrl(u) {
+    u = String(u || "");
+    if (!/^https?:\/\/(www\.)?foodwatch\.org\//i.test(u) ||
+        !/[?#]/.test(u)) return u;
+    var teile = u.split("#")[0].split("?");
+    var inhalt = teile.slice(1).join("?").split("&").filter(function (p) {
+      var n = p.split("=")[0];
+      return !/^[um]tm_/i.test(n) &&
+        /(^|_|\[|%5B)(u?id|petition)(\]|%5D)?$/i.test(n);
+    }).sort();
+    return teile[0] + (inhalt.length ? "?" + inhalt.join("&") : "");
+  }
+  // Alle gespeicherten Schreibweisen derselben Seite (Map oder Set).
+  function markierungen(menge, u) {
+    if (!/foodwatch\.org\//i.test(u || "")) return menge.has(u) ? [u] : [];
+    var ziel = seitenUrl(u);
+    return Array.from(menge.keys()).filter(function (k) {
+      return seitenUrl(k) === ziel;
+    });
+  }
+  function isSigned(u) { return markierungen(state.signed, u).length > 0; }
+  function isArchived(u) { return markierungen(state.archived, u).length > 0; }
   // Von der Quelle beendet (Frist abgelaufen/archiviert) – nicht mehr
   // unterschreibbar. Das ist etwas anderes als "offline" (Seite weg) und als
   // "archiviert" (das ist das persönliche Archiv des Nutzers).
   function isClosed(r) { return !!(r && r.closed); }
   function toggleSigned(u, meta) {
-    if (state.signed.has(u)) state.signed.delete(u);
+    var alte = markierungen(state.signed, u);
+    if (alte.length) alte.forEach(function (k) { state.signed.delete(k); });
     else state.signed.set(u, {
       ts: new Date().toISOString(),
       title: (meta && meta.title) || null,
@@ -1134,6 +1161,7 @@
       date: (meta && meta.date) || null
     });
     saveSigned();
+    mzMarkierungGeaendert();
   }
   /* Zu einer gespeicherten Unterschrift den AKTUELLEN Datensatz suchen. Der
      Abzug in der Unterschrift ist vom Tag des Markierens; liegt die Liste der
@@ -1143,12 +1171,21 @@
   function signedRecord(url, v) {
     var arr = (v && v.platform) ? state.dataCache[v.platform] : null;
     if (!arr) return null;
-    for (var i = 0; i < arr.length; i++) if (arr[i].url === url) return arr[i];
+    // Andere Schreibweisen derselben Seite gibt es nur bei foodwatch; die
+    // großen Listen (Change.org: 14.000 Zeilen) vergleichen direkt.
+    var fw = /foodwatch\.org\//i.test(url), ziel = fw ? seitenUrl(url) : url;
+    for (var i = 0; i < arr.length; i++) {
+      if ((fw ? seitenUrl(arr[i].url) : arr[i].url) === ziel) return arr[i];
+    }
     return null;
   }
   function setArchived(u, on) {
-    if (on) state.archived.add(u); else state.archived.delete(u);
+    if (on) state.archived.add(u);
+    else markierungen(state.archived, u).forEach(function (k) {
+      state.archived.delete(k);
+    });
     saveSet("archivedPetitions", state.archived);
+    mzMarkierungGeaendert();
   }
   /* Alle Live-Plattformen, IMMER alphabetisch (Nutzerwunsch 6.8.2026).
      Die Sortierung sitzt hier und nicht bei den Aufrufern: sie stand vorher an
@@ -2536,11 +2573,23 @@
      braucht — er zeigt dann eben eine Folie weniger). */
   /* Folien-Auswahl der Slider (7.8.26, Nutzerwunsch): NIE archivierte,
      unterschriebene oder beendete Sätze — der Slider wirbt, und was ich
-     unterschrieben oder weggelegt habe, braucht keine Werbung mehr. */
+     unterschrieben oder weggelegt habe, braucht keine Werbung mehr.
+     Seit 26.12.26 zählt dabei die KAMPAGNE, nicht die Adresse: WeMove und
+     Avaaz führen dieselbe je Sprache unter eigener Adresse, publish.py
+     verknüpft sie als „translation". */
+  function mzErledigt(u) { return isArchived(u) || isSigned(u); }
   function mzSliderKandidat(r) {
-    return r.image_url && !isClosed(r) && !isArchived(r.url) &&
-      !isSigned(r.url);
+    return r.image_url && !isClosed(r) && !mzErledigt(r.url) &&
+      !(r.related || []).some(function (rel) {
+        return rel && rel.rel === "translation" && mzErledigt(rel.url);
+      });
   }
+  /* Der Slider steht über der Liste, in der markiert wird. Ohne Nachführen
+     bliebe die eben unterschriebene Petition darin stehen, bis die Seite neu
+     aufgebaut wird (Nutzerwunsch 26.12.26: „andere nachrutschen").
+     toggleSigned und setArchived rufen deshalb hier an. */
+  var mzNachfuehren = null;
+  function mzMarkierungGeaendert() { if (mzNachfuehren) mzNachfuehren(); }
   /* Trend-Maß „meiste Unterschriften in kurzer Zeit": Unterschriften je
      Tag seit Start. Ohne Unterschriftenzahl (Europarl) oder ohne
      Startdatum (WeAct teilweise) zählt ersatzweise die Neuheit als
@@ -3750,13 +3799,21 @@
       mzDetailBox = el('<div class="mz-herobox mz-herobox--ph"></div>');
       content.appendChild(mzDetailBox);
       loadPlatformData(key).then(function (arr) {
+       var gezeigt = null;                 // Adressen der jetzigen Folien
+       var zeichneHero = function () {
         var mitBild = arr.filter(mzSliderKandidat);
         mitBild.sort(function (a, b) {
           return String(b.start_date || "")
             .localeCompare(String(a.start_date || ""));
         });
         mitBild = mitBild.slice(0, 5);
-        if (!mitBild.length) { mzDetailBox.remove(); return; }
+        var adressen = mitBild.map(function (r) { return r.url; }).join("\n");
+        if (adressen === gezeigt) return;
+        gezeigt = adressen;
+        /* Wer beim dritten Bild steht, soll dort bleiben. */
+        var alt = mzDetailBox.querySelector(".mz-hero__scroll");
+        var stand = alt ? alt.scrollLeft : 0;
+        mzDetailBox.innerHTML = "";
         var hero = mzHero(mitBild.map(function (r) {
           return {
             image_url: r.image_url, title: r.title,
@@ -3773,7 +3830,10 @@
             onTap: function () { openPetitionInApp(key, r.url); }
           };
         }));
-        if (!hero) { mzDetailBox.remove(); return; }
+        /* Leer statt entfernt: wird eine Markierung zurückgenommen, kommt
+           die Petition wieder. */
+        mzDetailBox.style.display = hero ? "" : "none";
+        if (!hero) return;
         mzDetailBox.classList.remove("mz-herobox--ph");
         /* Überschrift „Neuste" ÜBER dem Slider (8.8.2026, Nutzerwunsch
            „der slider soll auch eine überschrift bekommen") — dieselbe
@@ -3786,8 +3846,17 @@
         mzDetailBox.appendChild(el('<div class="mz-sechead">' +
           esc(T("platform.heroTitle", "Neuste")) + "</div>"));
         mzDetailBox.appendChild(hero);
+        if (stand) hero.querySelector(".mz-hero__scroll").scrollLeft = stand;
         /* Ohne Zwischentitel „Alle Petitionen" (Nutzerwunsch 7.8.26):
            die Zählzeile darunter sagt dasselbe genauer. */
+       };
+       zeichneHero();
+       var box = mzDetailBox;
+       /* Eine verspätet geladene Seite, die niemand mehr sieht, darf der
+          sichtbaren das Nachführen nicht wegnehmen. */
+       if (document.contains(box)) mzNachfuehren = function () {
+         if (document.contains(box)) zeichneHero(); else mzNachfuehren = null;
+       };
       }, function () { if (mzDetailBox) mzDetailBox.remove(); });
     }
 
@@ -4297,6 +4366,13 @@
       // Ziel-Petition (nach In-App-Navigation) nach vorne holen, damit sie
       // sicher innerhalb der ersten LIST_MAX gerendert wird.
       if (state.openPetitionUrl) {
+        // Eine alte foodwatch-Schreibweise auf die im Bestand umstellen.
+        if (!rows.some(function (r) { return r.url === state.openPetitionUrl; })) {
+          var zielUrl = seitenUrl(state.openPetitionUrl);
+          var treffer = rows.find(function (r) {
+            return seitenUrl(r.url) === zielUrl; });
+          if (treffer) state.openPetitionUrl = treffer.url;
+        }
         var ti = active.findIndex(function (r) { return r.url === state.openPetitionUrl; });
         if (ti > 0) active.unshift(active.splice(ti, 1)[0]);
       }
