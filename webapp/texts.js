@@ -279,6 +279,17 @@ window.PM_TEXTS = {
         digital: "Digitales & Datenschutz"
       }
     },
+    neuplat: {
+      titelEine: "Neue Plattform in der App",
+      titelMehr: "{n} neue Plattformen in der App",
+      text: "Ein- und Ausschalten geht jederzeit in den Einstellungen.",
+      rest: "Dazu {n} weitere, zu finden in den Einstellungen.",
+      einschalten: "Einschalten",
+      einschaltenName: "{name} einschalten",
+      an: "Eingeschaltet",
+      schliessen: "Schließen"
+    },
+
     favorites: {
       title: "Favoriten",
       howTitle: "Favoriten anlegen",
@@ -1051,6 +1062,17 @@ window.PM_TEXTS = {
         digital: "Digital & privacy"
       }
     },
+    neuplat: {
+      titelEine: "New platform in the app",
+      titelMehr: "{n} new platforms in the app",
+      text: "Platforms can be switched on and off in the settings at any time.",
+      rest: "Plus {n} more, available in the settings.",
+      einschalten: "Switch on",
+      einschaltenName: "Switch on {name}",
+      an: "Switched on",
+      schliessen: "Close"
+    },
+
     favorites: {
       title: "Favorites",
       howTitle: "Adding favorites",

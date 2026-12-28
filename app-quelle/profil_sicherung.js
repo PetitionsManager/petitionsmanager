@@ -4,6 +4,7 @@
   // Schlüssel werden gesichert/wiederhergestellt.
   var BACKUP_KEYS = ["enabledPlatforms", "favorites", "signedPetitions",
                      "archivedPetitions", "dataBase",
+                     "bekanntePlattformen",
                      "rundeLaufend", "rundenHistorie",
                      "prefs"].concat(HINT_KEYS);
 

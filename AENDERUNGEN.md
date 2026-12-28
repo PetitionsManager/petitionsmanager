@@ -3,6 +3,12 @@
 Neueste Fassung zuerst. Die Nummer ist `CACHE` in
 `webapp/sw.js`; sie steigt mit jeder Änderung an der App.
 
+## v73
+
+- Kommt eine neue Plattform dazu, meldet das eine Infobox auf der Startseite.
+  Sie bleibt, bis sie geschlossen wird; einschalten lässt sich die Plattform
+  direkt darin.
+
 ## v72
 
 - Die Suche nach Updates ist jetzt auch auf Englisch beschriftet.

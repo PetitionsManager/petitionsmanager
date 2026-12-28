@@ -313,6 +313,40 @@
       pruefe("Kurze Liste ohne Knopf", stand(), [6, null]);
     },
 
+    "Neue Plattform": async function () {
+      function box() { return $(".neuplat"); }
+      function namen() { return alle(".neuplat__l li").map(function (l) {
+        return l.textContent.replace(/\s+/g, " ").trim(); }); }
+      await start({ speicher: { enabledPlatforms: '["alpha"]' } });
+      pruefe("Erster Start: alles gilt als bekannt",
+        [!!box(), gespeichert("bekanntePlattformen").length], [false, 5]);
+
+      await start({ speicher: { enabledPlatforms: '["alpha"]',
+        bekanntePlattformen: '["alpha","delta","gamma"]' } });
+      // Epsilon ist deutsch wie Alpha und steht deshalb vor Beta (englisch).
+      pruefe("Neue Plattformen gemeldet", [text(".neuplat .hint-title"), namen()],
+        ["2 neue Plattformen in der App",
+         ["Epsilon DeutschEinschalten", "Beta EnglischEinschalten"]]);
+      await start({ behalten: true });
+      pruefe("Neustart lässt die Box stehen", !!box(), true);
+      await reiter("einstellungen"); await reiter("liste");
+      pruefe("Reiterwechsel auch", !!box(), true);
+      $(".neuplat__b").click();
+      pruefe("Einschalten wirkt, Box bleibt",
+        [gespeichert("enabledPlatforms"), !!kachel("Epsilon"), namen()[0]],
+        [["alpha", "epsilon"], true, "Epsilon Deutsch Eingeschaltet"]);
+      $(".neuplat .hint-dismiss").click();
+      pruefe("Schließen entfernt sie", !!box(), false);
+      await start({ behalten: true });
+      pruefe("Und zwar dauerhaft, Beta bleibt aus",
+        [!!box(), gespeichert("enabledPlatforms")], [false, ["alpha", "epsilon"]]);
+
+      await start({ speicher: { enabledPlatforms: "[]",
+        bekanntePlattformen: '["alpha","beta","delta","gamma"]' }, bis: ".neuplat" });
+      pruefe("Auch ohne eingeschaltete Plattform", text(".neuplat .hint-title"),
+        "Neue Plattform in der App");
+    },
+
     "Sprache": async function () {
       /* Jeder fest geschriebene Textschlüssel braucht beide Sprachen, sonst
          steht deutscher Rückfalltext in der englischen Oberfläche. */

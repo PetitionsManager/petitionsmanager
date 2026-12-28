@@ -1,4 +1,76 @@
   // ---- Rendering: Liste ------------------------------------------------------
+  /* Infobox „Neue Plattform" (Nutzerwunsch 28.12.2026). Wer schon eine Auswahl
+     gespeichert hat, bekommt eine neue Plattform ausgeschaltet; ohne Hinweis
+     erführe das niemand. Die Box geht NUR über „Schließen" weg, auch nicht
+     durch das Einschalten. Beim ersten Mal gilt alles Vorhandene als bekannt. */
+  function neuePlattformen() {
+    var live = livePlatforms(), bekannt = null;
+    try { bekannt = JSON.parse(LS.getItem("bekanntePlattformen")); } catch (e) {}
+    if (!Array.isArray(bekannt)) {
+      if (live.length) plattformenMerken([], live);
+      return [];
+    }
+    return live.filter(function (p) { return bekannt.indexOf(p.key) < 0; });
+  }
+  // Einmal bekannt bleibt bekannt, auch wenn eine Plattform zeitweise fehlt.
+  function plattformenMerken(bekannt, dazu) {
+    merken("bekanntePlattformen", JSON.stringify(bekannt.concat(
+      dazu.map(function (p) { return p.key; }))));
+  }
+  var NEUPLAT_MAX = 4;
+  function neuPlattformBox() {
+    var neu = neuePlattformen();
+    if (!neu.length) return null;
+    // Sprachen, aus denen schon etwas eingeschaltet ist, stehen vorn.
+    var genutzt = {};
+    livePlatforms().forEach(function (p) {
+      if (neu.indexOf(p) < 0 && isEnabled(p.key)) genutzt[platMainLanguage(p)] = 1; });
+    neu.sort(function (a, b) {
+      return (genutzt[platMainLanguage(b)] || 0) - (genutzt[platMainLanguage(a)] || 0); });
+    var rest = neu.length - NEUPLAT_MAX;
+    var box = el('<section class="favtip neuplat" aria-labelledby="neuplat-t">' +
+      '<i class="fa-solid fa-bullhorn" aria-hidden="true"></i><div>' +
+      '<h2 class="hint-title" id="neuplat-t" tabindex="-1">' + esc(neu.length === 1
+        ? T("neuplat.titelEine", "Neue Plattform in der App")
+        : fill(T("neuplat.titelMehr", "{n} neue Plattformen in der App"),
+               { n: neu.length })) + "</h2>" +
+      "<p>" + esc(T("neuplat.text",
+        "Ein- und Ausschalten geht jederzeit in den Einstellungen.")) + "</p>" +
+      '<ul class="neuplat__l"></ul>' +
+      (rest > 0 ? "<p>" + esc(fill(T("neuplat.rest",
+        "Dazu {n} weitere, zu finden in den Einstellungen."), { n: rest })) + "</p>" : "") +
+      '<button class="hint-dismiss" type="button">' +
+      '<i class="fa-solid fa-xmark" aria-hidden="true"></i> ' +
+      esc(T("neuplat.schliessen", "Schließen")) + "</button></div></section>");
+    neu.slice(0, NEUPLAT_MAX).forEach(function (p) {
+      var name = platformName(p.key) || p.name, an = isEnabled(p.key);
+      var li = el('<li><span class="neuplat__n">' + esc(name) +
+        ' <span class="neuplat__s">' + esc(langInfo(platMainLanguage(p)).name) +
+        "</span></span>" + (an
+          ? '<span class="neuplat__an"><i class="fa-solid fa-check" aria-hidden="true">' +
+            "</i> " + esc(T("neuplat.an", "Eingeschaltet")) + "</span>"
+          : '<button class="neuplat__b" type="button" aria-label="' +
+            esc(fill(T("neuplat.einschaltenName", "{name} einschalten"),
+                     { name: name })) + '">' +
+            esc(T("neuplat.einschalten", "Einschalten")) + "</button>") + "</li>");
+      var knopf = li.querySelector(".neuplat__b");
+      if (knopf) knopf.addEventListener("click", function () {
+        ensureSet().add(p.key); saveEnabled(); render();
+        // render() baut die Box neu; ohne das spränge der Fokus an den Seitenanfang.
+        var titel = document.getElementById("neuplat-t");
+        if (titel) titel.focus();
+      });
+      box.querySelector(".neuplat__l").appendChild(li);
+    });
+    box.querySelector(".hint-dismiss").addEventListener("click", function () {
+      var bekannt = [];
+      try { bekannt = JSON.parse(LS.getItem("bekanntePlattformen")) || []; } catch (e) {}
+      plattformenMerken(bekannt, neu);
+      box.remove();
+    });
+    return box;
+  }
+
   function renderListe() {
     titleEl.textContent = state.platform ? platformName(state.platform)
                                          : T("nav.petitions", "Petitionen");
@@ -6,8 +78,10 @@
 
     var live = livePlatforms().filter(function (p) { return isEnabled(p.key); })
       .sort(function (a, b) { return a.name.localeCompare(b.name, "de"); });
+    var neuBox = neuPlattformBox();
     if (!live.length) {
       content.innerHTML = "";
+      if (neuBox) content.appendChild(neuBox);
       content.appendChild(el('<div class="empty">' +
         T("msg.noPlatforms", "Keine Plattform aktiviert.<br>" +
           "Wähle in den <b>Einstellungen</b> aus, welche du sehen möchtest.") +
@@ -23,6 +97,7 @@
        style.css selbst aus, sonst bliebe eine leere Zeile stehen. */
     titleEl.textContent = "";
 
+    if (neuBox) content.appendChild(neuBox);
     content.appendChild(rundeStartknopf());
 
     // Volltextsuche über alle aktivierten Plattformen (Feld + Button).

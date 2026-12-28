@@ -1395,6 +1395,20 @@ section.langgroup:not(.bottomacc):not(.crossgroup)
    aber auf --hot-soft statt auf der Seitenflaeche – deshalb die eigene Regel
    fuer Farbe und Abstand. */
 .favtip .hint-dismiss{margin-top:.625rem}
+/* Infobox „Neue Plattform": Zeilen mit Name und Knopf. */
+.neuplat>div{flex:1;min-width:0}
+.neuplat .hint-title:focus{outline:0}
+.neuplat__l{list-style:none;margin:.5rem 0 0;padding:0}
+.neuplat__l li{display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;gap:.25rem .75rem;min-height:2.75rem}
+.neuplat__l li+li{margin-top:.5rem}
+.neuplat__n{font-weight:700;overflow-wrap:anywhere}
+.neuplat__s{font-weight:400;font-size:.8125rem}
+.neuplat__b{min-height:2.75rem;padding:.5rem 1rem;border-radius:999px;
+  border:.09375rem solid currentColor;background:transparent;color:var(--ink);
+  font:inherit;font-weight:700;font-size:.8125rem;cursor:pointer}
+.neuplat__an{font-size:.8125rem;font-weight:700}
+.neuplat .hint-dismiss{min-height:2.75rem}
 
 /* ---- Ersteinrichtung (Wizard) ---- */
 body.wizard-open{overflow:hidden}
