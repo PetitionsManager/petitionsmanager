@@ -128,8 +128,14 @@ def record_from_signable(sig: dict) -> dict:
         text = frag.get_text(" ", strip=True)
         rec["summary"] = (text[:200] + "…") if len(text) > 200 else text or None
 
-    inits = [i.get("displayName") for i in sig.get("initiators") or []
-             if isinstance(i, dict) and i.get("displayName")]
+    # Dieselbe Regel, nach der innn.it „Gestartet von:“ anzeigt (28.12.2026 aus
+    # dem Programmcode der Seite): `initiators`, sonst `_initiators`; je Eintrag
+    # `name`, sonst `displayName`. Bei 72 von 2.422 Petitionen führt das
+    # Listen-API den Namen nur in `_initiators[].name`.
+    inits = [str(n) for n in (
+        i.get("name") if "name" in i else i.get("displayName")
+        for i in sig.get("initiators") or sig.get("_initiators") or []
+        if isinstance(i, dict)) if n]
     rec["started_by"] = ", ".join(inits)[:200] or None
     targets = [t.get("name") for t in sig.get("targets") or []
                if isinstance(t, dict) and t.get("name")]

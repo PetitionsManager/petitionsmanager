@@ -275,11 +275,17 @@ FAELLE = [
      {"_status": "online", "title": TITEL, "signatures": 5510, "goal": 10000,
       "start_date": "2022-12-05T09:16:36", "category": "Menschenrechte",
       "recipient": f"{ZIEL}, Oberbürgermeisterin Musterstadt",
-      "url": f"https://innn.it/{SLUG}",
+      "started_by": PERSON, "url": f"https://innn.it/{SLUG}",
       "description_full": Enthaelt("<p>", "Parkbänke")},
      [('"signatureCount":', '"signCount":', "signatures"),
       ('"signatureTarget":', '"signTarget":', "goal"),
+      ('"name":"Erika Beispiel"', '"title":"Erika Beispiel"', "started_by"),
       ('"signable":', '"petition":', "_status")]),
+    # So liefert das Listen-API 72 der 2.422 Petitionen.
+    ("innnit", "Name nur in _initiators", [
+        (ORDNER / "innnit_petition.html").read_text(encoding="utf-8")
+        .replace('"initiators":[{', '"initiators":[],"alt":[{')],
+     {"_status": "online", "started_by": PERSON}, []),
 
     ("openpetition", "laufend", ["openpetition_petition.html"],
      {"_status": "online", "title": TITEL, "signatures": 2280, "goal": 2500,
@@ -329,16 +335,10 @@ FAELLE = [
       ("article>", "section>", "description_full")]),
 ]
 
-# Bekannte Mängel, gemessen am 27.12.2026 an den echten Seiten.
+# Bekannte Mängel, an den echten Seiten gemessen; derzeit keine.
 # (Plattform, Text, Dateien, Ersetzung oder None, Feld, heutiger Wert,
 #  zulässige richtige Werte)
-LUECKEN = [
-    # Bewusst offen: „name" ist oft ein Privatname. Erst übernehmen, wenn
-    # belegt ist, dass innn.it ihn auf der Seite auch zeigt.
-    ("innnit", "Starter fehlt: diese Seite führt nur initiators[].name, kein "
-     "displayName",
-     ["innnit_petition.html"], None, "started_by", None, [PERSON]),
-]
+LUECKEN: list[tuple] = []
 
 
 def feld(rec: dict, pfad: str):
