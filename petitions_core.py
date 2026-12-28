@@ -1871,6 +1871,34 @@ def mitzeichenbar(rec: dict) -> bool:
     return rec.get("status", "online") == "online" and not rec.get("closed")
 
 
+NEU_START_TAGE = 30
+
+
+def neu_dazu(rec: dict, jetzt: _dt.datetime) -> bool:
+    """In den letzten 24 Stunden gefunden UND vor höchstens NEU_START_TAGE
+    gestartet. Ohne den zweiten Teil zählen nachgeholte alte Petitionen mit:
+    am 27.12.2026 beim Europaparlament 446 auf einmal, viele von 2014 bis 2017.
+
+    24 Stunden, nicht der letzte Lauf: es laufen zwei am Tag, und fand der
+    zweite nichts, meldete die App „Heute nichts Neues“ trotz Neuzugängen vom
+    Morgen. Ohne brauchbares Startdatum entscheidet allein der Fund. Steht nur
+    das Jahr da (Europaparlament), zählt sein letzter Tag."""
+    try:
+        gefunden = _dt.datetime.fromisoformat(rec.get("first_seen") or "")
+        if not jetzt - _dt.timedelta(hours=24) < gefunden <= jetzt:
+            return False
+    except (TypeError, ValueError):   # auch: Stempel ohne Zeitzone
+        return False
+    start = str(rec.get("start_date") or "")[:10]
+    if len(start) == 4:
+        start += "-12-31"
+    try:
+        tag = _dt.date.fromisoformat(start)
+    except ValueError:
+        return True
+    return (jetzt.date() - tag).days <= NEU_START_TAGE
+
+
 # Was eine Zwischenspeicherung vom letzten ABGESCHLOSSENEN Lauf behalten muss.
 VORSTAND_FELDER = ("bilanz", "lauf_verlauf", "verlauf_felder_ab")
 

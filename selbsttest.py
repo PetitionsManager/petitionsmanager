@@ -5874,7 +5874,10 @@ def _db_meta(vor=3, **mehr) -> dict:
 _DB_SAETZE = {"a": {"title": "A", "first_seen": _db_vor(2)},
               "b": {"title": "B", "closed": True, "first_seen": _db_vor(200)},
               "c": {"title": "C", "status": "offline", "first_seen": _db_vor(200)},
-              "d": {"title": "", "first_seen": _db_vor(2)}}
+              "d": {"title": "", "first_seen": _db_vor(2)},
+              # heute nachgeholt, aber alt: zählt nicht als neu
+              "e": {"title": "E", "first_seen": _db_vor(2),
+                    "start_date": "2014-05-01"}}
 
 
 def _db_plattformen(ordner, abweichend: dict) -> list:
@@ -6035,17 +6038,25 @@ pruefe("Dashboard: Schnappschuss ohne Listenlink und Startknopf, Server mit",
 
 
 # --- „Neu“ zählt 24 Stunden, nicht den letzten Lauf -------------------------
-import publish as _nh                                          # noqa: E402
 from datetime import datetime as _nh_dt                        # noqa: E402
 
 _nh_jetzt = _nh_dt.fromisoformat("2026-12-22T23:00:00+00:00")
 pruefe("neu: beide Läufe des Tages zählen, ältere und künftige nicht",
-       _nh.neu_heute([{"first_seen": z} for z in (
+       [core.neu_dazu({"first_seen": z}, _nh_jetzt) for z in (
            "2026-12-22T08:16:00-06:00", "2026-12-22T16:10:00-06:00",
            "2026-12-21T22:59:00+00:00", "2026-12-23T01:00:00+00:00",
-           None, "kaputt")], _nh_jetzt), 2)
+           None, "kaputt", "2026-12-22T20:00:00")],
+       [True, True] + [False] * 5)
+pruefe("neu: nachgeholte alte Petitionen zählen nicht, unbekannter Start schon",
+       {s: core.neu_dazu({"first_seen": "2026-12-22T20:00:00+00:00",
+                          "start_date": s}, _nh_jetzt) for s in (
+           "2026-12-22", "2026-11-22", "2026-11-21", "2014-05-01", "2025",
+           "2026", "2026-11-22T10:00:00", "", None, "kaputt")},
+       {"2026-12-22": True, "2026-11-22": True, "2026-11-21": False,
+        "2014-05-01": False, "2025": False, "2026": True,
+        "2026-11-22T10:00:00": True, "": True, None: True, "kaputt": True})
 pruefe("offene je Land: Beendete, Verschwundene und Sätze ohne Land zählen nicht",
-       _nh.offene_je_land([
+       _publish.offene_je_land([
            {"country": "DE", "status": "online"}, {"country": "DE"},
            {"country": "AT", "status": "online", "closed": True},
            {"country": "CH", "status": "offline"}, {"status": "online"}]),

@@ -1046,7 +1046,6 @@ def _bestandslage(platform: core.Platform, schnappschuss: bool = False) -> dict:
     store = core.store_zur_anzeige(platform.data_file)
     meta = core.load_meta(platform.data_file)
     jetzt = _dt.datetime.now(_dt.timezone.utc)
-    seit24 = jetzt - _dt.timedelta(hours=24)
 
     # ---- Gezählt wird, was publish.py ausliefert ---------------------------
     # Maßstab ist core.brauchbarer_titel, dieselbe Bedingung wie dort. Bis zum
@@ -1066,8 +1065,7 @@ def _bestandslage(platform: core.Platform, schnappschuss: bool = False) -> dict:
         anzahl += 1
         erreichbar += r.get("status", "online") == "online"
         offen += core.mitzeichenbar(r)
-        zuerst = _schema_zeit(r.get("first_seen"))
-        neu24 += zuerst is not None and seit24 < zuerst <= jetzt
+        neu24 += core.neu_dazu(r, jetzt)
 
     befunde = [b for b in (meta.get("befunde") or []) if isinstance(b, dict)]
     kz = meta.get("kennzahlen") or {}

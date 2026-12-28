@@ -672,17 +672,6 @@ def offene_je_land(items: list[dict]) -> dict[str, int]:
                         if r.get("country") and core.mitzeichenbar(r)))
 
 
-def neu_heute(saetze, jetzt: datetime) -> int:
-    """Sätze, die in den letzten 24 Stunden dazukamen.
-
-    Nicht die Zahl des letzten Laufs: es laufen zwei am Tag, und fand der
-    zweite nichts, meldete die App „Heute nichts Neues“ trotz Neuzugängen
-    vom Morgen."""
-    ab = jetzt.timestamp() - 24 * 3600
-    return sum(ab < _stamp(r.get("first_seen")) <= jetzt.timestamp()
-               for r in saetze)
-
-
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     jetzt = datetime.now(timezone.utc)
@@ -754,7 +743,7 @@ def main() -> None:
             # Titellose Datensätze bleiben im Store, gehen aber nicht in die
             # App — siehe brauchbarer_titel().
             brauchbar = [r for r in data.values() if brauchbarer_titel(r)]
-            entry["new"] = neu_heute(brauchbar, jetzt)
+            entry["new"] = sum(core.neu_dazu(r, jetzt) for r in brauchbar)
             # Jüngster gelungener Abruf. `generated_at` taugt dafür nicht: es
             # wird auch erneuert, wenn die Quelle gesperrt war.
             entry["zuletzt"] = max((r["last_checked"] for r in brauchbar
