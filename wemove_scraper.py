@@ -710,6 +710,15 @@ def _einpflegen(store: dict, page: str, rec: dict, status: str,
 # ----------------------------------------------------------------------------
 # Ablauf eines Laufs
 # ----------------------------------------------------------------------------
+def nicht_dran(rec: dict | None, args) -> bool:
+    """core.skip_recent, nur dass ein Satz sofort dran ist, dessen Text noch mit
+    der Sprachauswahl der Seite beginnt (bis 27.12.2026 mitgelesen). Sonst
+    stünde sie bis zu 14 Tage weiter in der App. Das Zeitbudget gilt weiter."""
+    if ((rec or {}).get("summary") or "").startswith("Deutsch English "):
+        return core.budget_erschoepft()
+    return core.skip_recent(rec, args)
+
+
 def _warteschlange(store: dict, neu: list[str], bekannte: list[str],
                    staende: dict, gescheitert: dict) -> list[str]:
     """Reihenfolge der Abrufe: neue Kampagnen, dann bekannte mit dem ältesten
@@ -766,7 +775,7 @@ def _abarbeiten(args, store: dict, neu: list[str], lang: str, fetcher,
     bekannt = bool(store) and not args.no_recheck and not args.limit
     # Nur Fällige: Übersprungene dazwischen rückten die Gescheiterten sonst
     # wieder zu fünf in Folge zusammen.
-    faellig = ([p for p in store if not core.skip_recent(store[p], args)]
+    faellig = ([p for p in store if not nicht_dran(store[p], args)]
                if bekannt else [])
     schlange = _warteschlange(store, neu, faellig, staende,
                               merk["gescheitert"])
@@ -784,7 +793,7 @@ def _abarbeiten(args, store: dict, neu: list[str], lang: str, fetcher,
                 f"Rest folgt beim nächsten Lauf.")
             break
         prog(current=k, total=len(schlange), message=page)
-        if page not in neue and core.skip_recent(store.get(page), args):
+        if page not in neue and nicht_dran(store.get(page), args):
             continue
         status, rec = scrape_petition(fetcher, page, sprache=lang)
         if status == "error":

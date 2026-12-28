@@ -3036,6 +3036,11 @@ pruefe("eko-Quelldatum: beide Zweige melden es",
        [inspect.getsource(_eko.run).count("lauf_meta_setzen("),
         inspect.getsource(_eko.run_en).count("lauf_meta_setzen(")], [1, 1])
 
+_wm_jetzt = datetime.now(timezone.utc).isoformat()
+pruefe("wemove: Text mit Sprachauswahl ist sofort dran, sauberer nicht",
+       [_wm.nicht_dran({"last_checked": _wm_jetzt, "summary": s}, None) for s in
+        ("Deutsch English Français An die Kommission", "An die Kommission", None)],
+       [False, True, True])
 pruefe("Startdatum: wemove-Zweige gelten als monatsgenau",
        [core.startdatum_monatsgenau(k)
         for k in ("wemove", "wemove_en", "wemove_pl", "wemove_es")],
