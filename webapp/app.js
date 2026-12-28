@@ -1599,14 +1599,7 @@
   }
   function reloadData() {
     datenVergessen(); state.manifest = null;
-    content.innerHTML = '<div class="empty">' +
-      esc(T("msg.loading", "Lade Daten …")) + "</div>";
-    return resolveBase().then(loadManifest).then(function () { render(); })
-      .catch(function () {
-        content.innerHTML = '<div class="empty">' +
-          T("msg.loadError", "Daten konnten nicht geladen werden.<br>" +
-            "Prüfe die <b>Datenquelle</b> in den Einstellungen.") + "</div>";
-      });
+    datenHolen();
   }
 
   /* ---- Datenstand auffrischen, wenn die App zurückkommt (29.8.2026) --------
@@ -9027,6 +9020,7 @@
     document.querySelectorAll(".tab").forEach(function (t) {
       t.classList.toggle("active", t.dataset.tab === state.tab);
     });
+    if (!state.manifest && ladeFehler) { ladeFehlerZeigen(); return; }
     if (!state.manifest) { content.innerHTML =
       '<div class="empty">' + esc(T("msg.loading", "Lade Daten …")) +
       "</div>"; return; }
@@ -9211,6 +9205,29 @@
       });
       updateTop();
     }
+    datenHolen();
+  }
+
+  /* Daten laden und anzeigen: beim Start, nach „Erneut versuchen" und nach
+     einem Wechsel der Datenquelle. ladeFehler merkt sich den Fehlschlag, sonst
+     zeigte render() beim nächsten Reiterwechsel dauerhaft „Lade Daten …". */
+  var ladeFehler = false;
+  function ladeFehlerZeigen() {
+    content.innerHTML = '<div class="empty"><p role="alert">' +
+      esc(T("msg.loadError")) + "</p></div>";
+    var b = el('<button class="btn-secondary" type="button">' +
+      esc(T("runde.retry")) + "</button>");
+    b.addEventListener("click", function () {
+      datenHolen().then(function () {
+        // Wieder gescheitert: der angetippte Knopf ist weg, Fokus auf den neuen.
+        var neu = ladeFehler && content.querySelector(".empty button");
+        if (neu) neu.focus();
+      });
+    });
+    content.firstChild.appendChild(b);
+  }
+  function datenHolen() {
+    ladeFehler = false;
     render();   // zeigt "Lade Daten …"
     /* Marken-Bogen parallel zu den Daten holen: die elf Dateien liegen im
        Cache des Service Workers, kosten also normalerweise keine Wartezeit.
@@ -9219,7 +9236,7 @@
        Liste nicht verhindern — platLogo() nimmt dann wieder die Maske. */
     var marken = loadLogoSprite().catch(function () {});
     // resolveBase() vor loadManifest(): erst danach steht fest, woher geladen wird.
-    resolveBase().then(loadManifest).then(function () {
+    return resolveBase().then(loadManifest).then(function () {
       return marken;
     }).then(function () {
       render();
@@ -9228,9 +9245,8 @@
       else offlineVorrat();
       scheduleNotify();
     }).catch(function () {
-      content.innerHTML = '<div class="empty">' +
-        T("msg.loadError", "Daten konnten nicht geladen werden.<br>" +
-          "Prüfe die <b>Datenquelle</b> in den Einstellungen.") + "</div>";
+      ladeFehler = true;
+      ladeFehlerZeigen();
     });
   }
 

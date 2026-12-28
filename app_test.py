@@ -29,7 +29,7 @@ HIER = Path(__file__).resolve().parent
 TESTS = HIER / "app-test"
 # So viele Prüfungen müssen gelaufen sein. Wer eine ergänzt, zählt hier mit;
 # weniger heißt: eine Gruppe ist still ausgefallen.
-SOLL = 135
+SOLL = 139
 GRENZE_S = 120
 CSP = re.compile(r'<meta http-equiv="Content-Security-Policy"[^>]*>')
 ARTEN = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",
@@ -105,6 +105,8 @@ class Anfrage(http.server.BaseHTTPRequestHandler):
   Object.defineProperty(navigator, "language", { value: s[0] || "" });
   var echt = window.fetch;
   window.fetch = function (u) {
+    if (localStorage.getItem("testOhneDaten") && /manifest\\.json/.test(u))
+      return Promise.reject(new TypeError("kein Netz"));
     var p = echt.apply(window, arguments);
     return String(u).indexOf("manifest.json") < 0 ? p : p.then(function (r) {
       return r.json(); }).then(function (m) {

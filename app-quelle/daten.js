@@ -220,14 +220,7 @@
   }
   function reloadData() {
     datenVergessen(); state.manifest = null;
-    content.innerHTML = '<div class="empty">' +
-      esc(T("msg.loading", "Lade Daten …")) + "</div>";
-    return resolveBase().then(loadManifest).then(function () { render(); })
-      .catch(function () {
-        content.innerHTML = '<div class="empty">' +
-          T("msg.loadError", "Daten konnten nicht geladen werden.<br>" +
-            "Prüfe die <b>Datenquelle</b> in den Einstellungen.") + "</div>";
-      });
+    datenHolen();
   }
 
   /* ---- Datenstand auffrischen, wenn die App zurückkommt (29.8.2026) --------

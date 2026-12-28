@@ -605,6 +605,31 @@
       pruefe("Guter Volltext unverändert", box.innerHTML, roh.innerHTML);
       pruefe("Absätze, Listen, Links, Fettdruck da", ["p", "li", "a[href]", "strong, b", "img"]
         .map(function (s) { return alle(s, box).length; }), [2, 2, 2, 2, 1]);
+    },
+
+    async ladefehler() {
+      for (var g of [["de", "Petitionen konnten nicht geladen werden. " +
+          "Bitte die Internetverbindung prüfen.", "Erneut versuchen"],
+        ["en", "Petitions could not be loaded. " +
+          "Please check the internet connection.", "Try again"]]) {
+        await start({ seite: "/geraet.html?de", bis: ".empty button",
+          prefs: { lang: g[0] }, speicher: { testOhneDaten: "1" } });
+        var zeige = function () { return [text(".empty [role=alert]"), text(".empty button")]; };
+        pruefe("Meldung mit Knopf " + g[0], zeige(), g.slice(1));
+        if (g[0] === "en") break;
+        await reiter("profil");
+        pruefe("Meldung bleibt beim Reiterwechsel", zeige(), g.slice(1));
+        await reiter("liste");
+        var alt = $(".empty button");
+        alt.click();
+        await warte("neue Meldung", function () {
+          var b = $(".empty button"); return b && b !== alt && d.activeElement === b; });
+        localStorage.removeItem("testOhneDaten");
+        $(".empty button").click();
+        await warte("Petitionen", function () { return $(".plat"); });
+        pruefe("Erneut versuchen lädt die Petitionen",
+          [!!kachel("Alpha"), !!$(".empty [role=alert]")], [true, false]);
+      }
     }
   };
 

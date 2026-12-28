@@ -3,6 +3,12 @@
 Neueste Fassung zuerst. Die Nummer ist `CACHE` in
 `webapp/sw.js`; sie steigt mit jeder Änderung an der App.
 
+## v81
+
+- Lassen sich keine Petitionen laden, nennt die Meldung jetzt die
+  Internetverbindung und bietet „Erneut versuchen“ an. Bisher verwies sie auf
+  eine Einstellung, die es nicht zu sehen gibt.
+
 ## v80
 
 - Ekō: lesbare Kategorien statt technischer Namen, zum Beispiel „Tierrechte“
