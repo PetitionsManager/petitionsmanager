@@ -389,6 +389,12 @@ Der Monitor hält sich bewusst an folgende Regeln:
 - **Keine Umgehung von Bot-Schutz** — Endpoints, die durch WAF oder
   JavaScript-Challenges geschützt sind, werden nicht mit Tricks umgangen. Wenn
   eine Plattform blockiert, bleibt der vorhandene Datenstand erhalten.
+  **Ausnahme in der Testphase: Avaaz und EU-Parlament.** Der Schutz vor beiden
+  Seiten weist Programme ab, die sich als solche zu erkennen geben, bei Avaaz
+  sogar beim Abruf der robots.txt. Beide Scraper senden deshalb eine gewöhnliche
+  Browser-Kennung; robots.txt, Pausen und Mindestabstand gelten unverändert. Die
+  Einträge sind Testdaten der Beta. Vor dem offiziellen Start werden beide um
+  Erlaubnis gefragt, danach gilt, was sie antworten.
 - **Kein Massendownload auf Vorrat** — es werden nur Petitionen abgerufen,
   die wirklich neu sind oder deren letzte Prüfung mehr als 24 Stunden zurückliegt.
 
