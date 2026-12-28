@@ -1254,18 +1254,36 @@ def ortszahl_uebernehmen(store: dict, slug: str, fund: dict, ts: str) -> bool:
     return True
 
 
-def aelteste_zuerst(store: dict) -> list[str]:
-    """Slugs nach last_checked, nie Geprüfte vorn.
+def _geprueft_am(rec: dict) -> float:
+    """last_checked als Zeitpunkt, 0 für nie Geprüfte.
 
-    ⚠️ Als Zeitpunkt, nicht als Text: CI (+00:00) und Rechner (−06:00) schreiben
+    ⚠️ Nicht als Text vergleichen: CI (+00:00) und Rechner (−06:00) schreiben
     verschiedene Zonen."""
-    def zeit(slug):
-        try:
-            z = _dt.datetime.fromisoformat(str(store[slug].get("last_checked")))
-        except ValueError:
-            return 0.0
-        return (z if z.tzinfo else z.replace(tzinfo=_dt.timezone.utc)).timestamp()
-    return sorted(store, key=zeit)
+    try:
+        z = _dt.datetime.fromisoformat(str(rec.get("last_checked")))
+    except ValueError:
+        return 0.0
+    return (z if z.tzinfo else z.replace(tzinfo=_dt.timezone.utc)).timestamp()
+
+
+def aelteste_zuerst(store: dict) -> list[str]:
+    """Slugs nach last_checked, nie Geprüfte vorn."""
+    return sorted(store, key=lambda slug: _geprueft_am(store[slug]))
+
+
+# Bis hierhin las der Crawler nicht, ob eine Petition beendet ist. Beendete
+# stehen still und kämen nach EN_STAFFEL erst in bis zu 60 Tagen dran. Wer
+# zuletzt davor geprüft wurde, ist deshalb sofort fällig: einmal rund 27.700
+# Abrufe, etwa 6 Tage. Danach trifft die Bedingung niemanden mehr und kann weg.
+ZUSTAND_GELESEN_AB = _dt.datetime(2026, 12, 28, 6,
+                                  tzinfo=_dt.timezone.utc).timestamp()
+
+
+def en_ueberspringen(rec: dict, args) -> bool:
+    """Kürzlich genug geprüft (oder kein Zeitanteil mehr)?"""
+    zustand_fehlt = _geprueft_am(rec) < ZUSTAND_GELESEN_AB
+    return core.skip_recent(rec, args, hours=0 if zustand_fehlt else None,
+                            staffel=EN_STAFFEL)
 
 
 def en_pruefliste(store: dict) -> list[str]:
@@ -1684,7 +1702,7 @@ def run_en(args) -> None:
             geprueft = erstmals = 0
             erstmals_fremd: list[str] = []
             for k, slug in enumerate(known, 1):
-                if core.skip_recent(store.get(slug), args, staffel=EN_STAFFEL):
+                if en_ueberspringen(store[slug], args):
                     continue
                 prog(current=k, total=len(known), message=slug)
                 merker = {}

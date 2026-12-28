@@ -5051,6 +5051,33 @@ pruefe("en: Dauer-Umbau löscht auch einen Bestand nicht, der ganz markiert ist"
        {a for a, _ in _c_en_laeufe(0, 100, 10, n=400, umbau=range(10))[0]}, {400})
 
 
+def _c_en_einmal_alle(o):
+    """Stillstand seit 90 Tagen: fällig nur, wer vor dem Stichtag geprüft ist."""
+    ab, echt = changeorg.ZUSTAND_GELESEN_AB, core.budget_erschoepft
+    jetzt = _wmdt.datetime.now(_wmdt.timezone.utc)
+    satz = {"title": "T", "last_checked":
+            (jetzt - timedelta(days=5)).isoformat(),
+            "signatures_history": [{"count": 5, "checked_at": (
+                jetzt - timedelta(days=90)).isoformat()}]}
+    args = SimpleNamespace(force=False,
+                           min_interval_hours=core.DEFAULT_MIN_INTERVAL_HOURS)
+    aus = []
+    try:
+        for tage, erschoepft in ((1, False), (9, False), (1, True)):
+            changeorg.ZUSTAND_GELESEN_AB = (
+                jetzt - timedelta(days=tage)).timestamp()
+            core.budget_erschoepft = lambda e=erschoepft: e
+            aus.append(changeorg.en_ueberspringen(satz, args))
+    finally:
+        changeorg.ZUSTAND_GELESEN_AB, core.budget_erschoepft = ab, echt
+    return aus
+
+
+pruefe("en: vor dem Stichtag Geprüfte sofort fällig, danach gilt die Staffel; "
+       "der Zeitanteil geht vor",
+       _c_buehne(_c_en_einmal_alle), [False, True, True])
+
+
 def _c_en_ohne_nenner(o):
     """Abbruch hinterließ 12 Verdächtige, der nächste Lauf liest keine Seite."""
     core.save_store({f"k{i}": {"title": "T", "status": "online", "fremd_seit":
