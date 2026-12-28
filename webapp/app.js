@@ -266,12 +266,18 @@
      Plattformen und bekam deutsche. Er bedeutet aber „die QUELLE nennt kein
      Land" — Avaaz auf Deutsch ist eine internationale Plattform mit deutschen
      Petitionen und steht zu Recht darin. Der Name sagt das jetzt. */
+  // Länder ohne eigenen Eintrag in texts.js nennt der Browser selbst.
+  function landName(code) {
+    try {
+      return new Intl.DisplayNames([SPRACHE], { type: "region" }).of(code) || code;
+    } catch (e) { return code || "—"; }
+  }
   function landInfo(code) {
     if (code === LAND_INTL)
       return { name: T("land.intl", "Weltweit"), flag: "🌍" };
     if (code === LAND_UNERHOBEN)
       return { name: T("land.offen", "Noch nicht zugeordnet"), flag: "🏳️" };
-    return { name: T("land." + code, code || "—"), flag: landFlagge(code) };
+    return { name: T("land." + code, landName(code)), flag: landFlagge(code) };
   }
 
   // Kennt die QUELLE dieser Plattform die Größe Land überhaupt nicht?
@@ -392,6 +398,27 @@
     if (platLandneutral(p)) return wahl.has(LAND_INTL);
     if (!r || !r.country) return true;
     return wahl.has(r.country);
+  }
+
+  /* Die gespeicherte Länderwahl (prefs.laender, null = alle Länder) auf eine
+     Petition anwenden. Die Plattformwahl geht vor: ist eine Plattform an, die zu
+     keinem der Länder passt, wurde sie von Hand dazugenommen und zeigt alles.
+     „EU" betrifft jedes Mitgliedsland. */
+  function landwahl() {
+    var l = state.prefs && state.prefs.laender;
+    return l && l.length ? new Set(l) : null;
+  }
+  // Liefert die Prüfung je Plattform, damit lange Listen die Vorfrage nur einmal
+  // stellen (Change.org: 28.000 Zeilen).
+  function landFilter(key) {
+    var wahl = landwahl();
+    var p = wahl && ((state.manifest && state.manifest.platforms) || [])
+      .filter(function (x) { return x.key === key; })[0];
+    if (!p || platLandneutral(p) || !platPasstZuLand(p, wahl))
+      return function () { return false; };
+    return function (r) {
+      return r.country !== "EU" && !petitionPasstZuLand(r, p, wahl);
+    };
   }
 
   /* ---- Sprachgruppe mit Flaggenkreis (11.8.2026) --------------------------
@@ -882,6 +909,7 @@
          Speicher), ein Neustart nicht. */
       settingsOpen: true,
       wizardDone: false,
+      laender: null,              // null = alle, sonst Länderkürzel
       name: "",
       photo: null,                // Data-URL des Profilbilds
       notify: { on: false, time: "09:00", quiet: true, lastDate: null }
@@ -937,6 +965,11 @@
           if (typeof o.descImages === "boolean") p.descImages = o.descImages;
           if (typeof o.settingsOpen === "boolean") p.settingsOpen = o.settingsOpen;
           if (o.wizardDone) p.wizardDone = true;
+          if (Array.isArray(o.laender)) {
+            var kuerzel = o.laender.filter(function (c) {
+              return /^[A-Z]{2}$/.test(c); });
+            if (kuerzel.length) p.laender = kuerzel;
+          }
           if (typeof o.name === "string") p.name = o.name;
           if (typeof o.photo === "string") p.photo = o.photo;
           if (o.notify && typeof o.notify === "object") {
@@ -1258,6 +1291,13 @@
      samt alter Beschriftung. */
   function hatOffeneZahl(p) { return typeof p.signable === "number"; }
   function platZahl(p) { return hatOffeneZahl(p) ? p.signable : (p.online || 0); }
+  // Dieselbe Zahl nach Abzug der abgewählten Länder: so viele stehen in der Liste.
+  function platZahlHier(p) {
+    var z = p.signable_counts || {}, fremd = landFilter(p.key);
+    return Object.keys(z).reduce(function (n, c) {
+      return fremd({ country: c }) ? n - z[c] : n;
+    }, platZahl(p));
+  }
   function toggleSigned(u, meta) {
     var alte = markierungen(state.signed, u);
     if (alte.length) alte.forEach(function (k) { state.signed.delete(k); });
@@ -2313,7 +2353,7 @@
     // Klasse, NICHT in der Reihenfolge – die Liste bleibt alphabetisch. In
     // den anderen beiden Layouts hängt an den Klassen keine Regel.
     var rank = plats.slice().sort(function (a, b) {
-      return platZahl(b) - platZahl(a);
+      return platZahlHier(b) - platZahlHier(a);
     });
     // Ein oder zwei Plattformen ergeben kein Raster: dann laufen alle über die
     // volle Breite, sonst stünde eine halbe Kachel im Leeren (Favoriten!).
@@ -2390,7 +2430,7 @@
              anderen Layouts sind beide Spans ungestylte Inline-Elemente,
              der Textfluss bleibt woertlich derselbe. */
           '<span class="plat__meta"><span class="plat__num">' +
-            nf.format(platZahl(p)) + '</span><span class="plat__unit"> ' +
+            nf.format(platZahlHier(p)) + '</span><span class="plat__unit"> ' +
             esc(hatOffeneZahl(p) ? T("liste.offeneUnit", "offene Petitionen")
                                  : T("liste.petitionsUnit", "Petitionen")) + "</span>" +
             newLabel + mehrsprachig + '</span>' +
@@ -2634,10 +2674,11 @@
     for (var k = 0; k < keys.length && pool.length < AC_POOL; k++) {
       var arr = state.dataCache[keys[k]];
       if (!arr) continue;
+      var fremd = landFilter(keys[k]);
       for (var i = 0; i < arr.length && pool.length < AC_POOL; i++) {
         var t = txt(arr[i], "title") || "";
         var p = t.toLowerCase().indexOf(q);
-        if (p > -1) pool.push({ t: t, pos: p, key: keys[k], url: arr[i].url });
+        if (p > -1 && !fremd(arr[i])) pool.push({ t: t, pos: p, key: keys[k], url: arr[i].url });
       }
     }
     pool.sort(function (a, b) {
@@ -2739,9 +2780,11 @@
   function trendAuswahl(daten, plats, jePlat) {
     var alle = [];
     plats.forEach(function (p) {
+      var fremd = landFilter(p.key);
       ((daten.plattformen || {})[p.key] || []).forEach(function (r) {
         var schwestern = (daten.kampagnen || {})[r.campaign_id] || [];
-        if (!mzSliderKandidat(r) || schwestern.some(mzErledigt)) return;
+        if (!mzSliderKandidat(r) || fremd(r) ||
+            schwestern.some(mzErledigt)) return;
         alle.push({ r: r, plat: p.key,
           eigen: (r.lang || p.language || "de") === SPRACHE ||
                  !!(r.i18n && r.i18n[SPRACHE]) });
@@ -3908,6 +3951,11 @@
     });
     content.appendChild(head);
     content.appendChild(phead);
+    var pMeta = ((state.manifest && state.manifest.platforms) || [])
+      .filter(function (p) { return p.key === key; })[0] || {};
+    var standText = platStand(pMeta);
+    if (standText)
+      content.appendChild(el('<p class="count-note pstand">' + esc(standText) + "</p>"));
     content.appendChild(aboutBox);
 
     /* NUR MAGAZIN: Aufmacher-Slider der Plattform (siehe mzHero) —
@@ -3923,7 +3971,9 @@
       loadPlatformData(key).then(function (arr) {
        var gezeigt = null;                 // Adressen der jetzigen Folien
        var zeichneHero = function () {
-        var mitBild = arr.filter(mzSliderKandidat);
+        var fremd = landFilter(key);
+        var mitBild = arr.filter(function (r) {
+          return mzSliderKandidat(r) && !fremd(r); });
         mitBild.sort(function (a, b) {
           return String(b.start_date || "")
             .localeCompare(String(a.start_date || ""));
@@ -4083,8 +4133,6 @@
        Geräts: sonst verlöre ein lange offline genutztes Gerät den Knopf,
        obwohl seine Daten in sich stimmig sind.
        Die Entscheidung fällt erst in buildTools(), wo die Daten vorliegen. */
-    var pMeta = ((state.manifest && state.manifest.platforms) || [])
-      .filter(function (p) { return p.key === key; })[0] || {};
     var neuN = pMeta["new"] || 0;
     var neuBtn = null;
     if (neuN > 0) {
@@ -4398,7 +4446,10 @@
       // Beendete Petitionen aus der aktiven Liste heraushalten: beim Bundestag
       // stehen ~7.800 abgelaufene gegen ~57 laufende – sonst wäre die Liste
       // praktisch nur noch Archiv.
-      var active = online.filter(function (r) { return !isClosed(r); });
+      var laufende = online.filter(function (r) { return !isClosed(r); });
+      var fremd = landFilter(key);
+      var active = laufende.filter(function (r) { return !fremd(r); });
+      var fremde = laufende.filter(fremd);
       var closedRows = online.filter(isClosed);
       var offline = notArch.filter(function (r) { return (r.status || "online") === "offline"; });
       var archived = rows.filter(function (r) { return isArchived(r.url); });
@@ -4412,6 +4463,8 @@
       var wortBeendet = T("liste.reasonClosed", "beendet");
       var wortArchiv = T("liste.reasonArchived", "im Archiv");
       var wortOffline = T("liste.reasonOffline", "offline");
+      if (fremde.length)
+        gruende.push(zahl(fremde.length, T("liste.reasonLand"), T("liste.reasonLand")));
       if (closedRows.length)
         gruende.push(zahl(closedRows.length, wortBeendet, wortBeendet));
       if (archived.length)
@@ -4559,6 +4612,9 @@
         sec.appendChild(hd); sec.appendChild(bd);
         listWrap.appendChild(sec);
       }
+      if (fremde.length)
+        bottomSection("pet-land", "fa-earth-europe", esc(T("bottom.land")),
+                      fremde, "landOpen", "");
       // Nur zeigen, wo die Quelle beendete Petitionen kennt (bisher Bundestag).
       if (closedRows.length)
         bottomSection("pet-beendet", "fa-flag-checkered",
@@ -4700,8 +4756,9 @@
       plats.forEach(function (p) {
         var arr = state.dataCache[p.key];
         if (!arr) return;
+        var fremd = landFilter(p.key);
         var hits = arr.filter(function (r) {
-          return !isArchived(r.url) && !isClosed(r) &&
+          return !isArchived(r.url) && !isClosed(r) && !fremd(r) &&
                  (r.status || "online") !== "offline" && crossMatch(r, v);
         });
         if (!hits.length) return;
@@ -4987,6 +5044,59 @@
     return box;
   }
 
+  /* Länderwahl. „Alle Länder" hebt die Einschränkung auf; das erste angetippte
+     Land schränkt ein, das letzte abgewählte hebt wieder auf. */
+  function landBereich() {
+    var kasten = el('<div class="landwahl"></div>'), offen = false;
+    function zeichnen() {
+      var da = {}, wahl = landwahl();
+      livePlatforms().forEach(function (p) {
+        if (isEnabled(p.key)) platCountries(p).forEach(function (c) {
+          if (c !== "EU") da[c] = true; });
+      });
+      (state.prefs.laender || []).forEach(function (c) { da[c] = true; });
+      var codes = Object.keys(da).sort(function (a, b) {
+        return landRank(a) - landRank(b) ||
+          landInfo(a).name.localeCompare(landInfo(b).name); });
+      kasten.innerHTML = "";
+      if (codes.length < 2) return;
+      kasten.appendChild(setSection(T("settings.laender")));
+      var namen = wahl ? Array.from(wahl).map(function (c) {
+        return landInfo(c).name; }).join(", ") : T("settings.laenderAlle");
+      var box = el('<details class="langrest"' + (offen ? " open" : "") +
+        '><summary class="langrest__h"><span>' + esc(namen) + "</span>" +
+        '<i class="fa-solid fa-chevron-down langsec__c" aria-hidden="true"></i>' +
+        '</summary><p class="count-note">' + esc(T("settings.laenderHinweis")) +
+        '</p><div class="wiz__chips"></div></details>');
+      box.addEventListener("toggle", function () { offen = box.open; });
+      var reihe = box.querySelector(".wiz__chips");
+      function chip(code, name, flagge, an, tippen) {
+        var c = el('<button class="chip' + (an ? " on" : "") +
+          '" type="button" aria-pressed="' + an + '" data-land="' + code + '">' +
+          '<span class="chip__flag flag" aria-hidden="true">' + flagge + "</span>" +
+          '<span class="chip__l">' + esc(name) + "</span></button>");
+        c.addEventListener("click", function () {
+          tippen(); zeichnen();
+          var neu = kasten.querySelector('[data-land="' + code + '"]');
+          if (neu) neu.focus({ preventScroll: true });
+        });
+        reihe.appendChild(c);
+      }
+      chip("alle", T("settings.laenderAlle"), "🌍", !wahl, function () {
+        state.prefs.laender = null; savePrefs(); });
+      codes.forEach(function (c) {
+        chip(c, landInfo(c).name, landFlagge(c), !!wahl && wahl.has(c), function () {
+          var neu = new Set(wahl || []);
+          if (neu.has(c)) neu["delete"](c); else neu.add(c);
+          landwahlSetzen(Array.from(neu), codes);
+        });
+      });
+      kasten.appendChild(box);
+    }
+    zeichnen();
+    return kasten;
+  }
+
   function renderEinstellungen() {
     titleEl.textContent = T("nav.settings", "Einstellungen");
     var live = livePlatforms()
@@ -5239,7 +5349,7 @@
         '<div class="opt__meta">' + esc(p.live
           ? fill(hatOffeneZahl(p) ? T("settings.platOffen", "{n} offene Petitionen")
                                   : T("settings.platMeta", "{lang} · {n} Petitionen"),
-                 { lang: finfo.name, n: nf.format(platZahl(p)) })
+                 { lang: finfo.name, n: nf.format(platZahlHier(p)) })
           : fill(T("settings.platSoon", "{lang} · in Vorbereitung"),
                  { lang: finfo.name })) + "</div></div>" +
         platLogo(p.key, p.name) +
@@ -5293,6 +5403,7 @@
        Einleitungsblock (.welcome), der als einziges per innerHTML gesetzt wird
        und deshalb sicher das erste Kind ist. */
     content.insertBefore(acc, content.firstElementChild.nextSibling);
+    content.insertBefore(landBereich(), acc.nextSibling);
 
     // ---- Benachrichtigungen --------------------------------------------------
     content.appendChild(setSection(
@@ -6168,6 +6279,18 @@
     return new Date(t).toISOString().slice(0, 10) === m[0] ? t / 864e5 : null;
   }
   var berlinFmt = null;
+  // „Zuletzt aktualisiert gestern": der jüngste gelungene Abruf der Plattform.
+  function platStand(p) {
+    var t = new Date((p && p.zuletzt) || NaN);
+    if (isNaN(t.getTime())) return "";
+    var tag = t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" +
+      ("0" + t.getDate()).slice(-2), jetzt = new Date();
+    var n = Math.round((new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate()) -
+      new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
+    return n <= 0 ? T("platform.standHeute") : n === 1 ? T("platform.standGestern")
+      : fill(T("platform.standTage"), { n: n, datum: fmtDate(tag) });
+  }
+
   function heuteInDeutschland() {
     var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
     try {
@@ -6789,6 +6912,12 @@
     wizardSel.landsManuell = false;
     wizardSprachvorwahl();
     wizardLandvorwahl();
+    if (state.prefs.laender) {        // erneut geöffnet: die eigene Wahl zeigen
+      wizardSel.lands = new Set(state.prefs.laender.concat(
+        Array.from(wizardSel.lands).filter(function (c) {
+          return c === LAND_INTL || c === LAND_UNERHOBEN; })));
+      wizardSel.landsManuell = true;
+    }
     wizardSel.plats = new Set(state.enabled === null
       ? livePlatforms().map(function (p) { return p.key; })
       : Array.from(state.enabled));
@@ -6837,10 +6966,22 @@
      und Tag-Filter weg. Nach einer neuen Plattform-Auswahl wäre ein noch
      stehender Filter aus der Zeit davor das Erste, was man sieht — und er
      könnte auf eine Plattform zeigen, die man gerade abgewählt hat. */
+  /* `alle` sind die Länder, die zur Auswahl standen. Wer jedes davon nimmt, will
+     keine Einschränkung, auch nicht für Länder, die erst später dazukommen. */
+  function landwahlSetzen(wahl, alle) {
+    var echt = function (c) { return /^[A-Z]{2}$/.test(c); };
+    wahl = wahl.filter(echt); alle = alle.filter(echt);
+    state.prefs.laender = wahl.length && alle.some(function (c) {
+      return wahl.indexOf(c) < 0; }) ? wahl : null;
+    savePrefs();
+  }
+
   function closeWizard(save, zielListe) {
     if (save) {
       state.enabled = new Set(wizardSel.plats);
       saveEnabled();
+      if (wizardSel.lands) landwahlSetzen(Array.from(wizardSel.lands),
+                                          wizardCountries());
     } else if (!state.prefs.wizardDone && state.enabled === null) {
       /* Beim ersten Start übersprungen: nicht alle Plattformen in dreizehn
          Sprachen, sondern die Vorauswahl nach Sprache und Land. */
@@ -8229,7 +8370,9 @@
       var p = offen.shift();
       if (!p) return;
       loadPlatformData(p.key).then(function (arr) {
-        return themenIndex(Array.isArray(arr) ? arr : []);
+        var fremd = landFilter(p.key);
+        return themenIndex((Array.isArray(arr) ? arr : []).filter(function (r) {
+          return !fremd(r); }));
       }).then(function (arr) { r.geladen[p.key] = arr; }, function () { r.fehlt.push(p.key); }).then(function () {
         r.rest--;
         if (runde !== r) return;      // inzwischen geschlossen

@@ -138,8 +138,63 @@
           return !$("#wizard") && $(".plat"); });
         await pause(60);
         pruefe("Nur " + land, alle(".plat__name").map(function (n) {
-          return n.textContent; }), [land === "Deutschland" ? "Alpha" : "Beta"]);
+          return n.textContent; }).sort(),
+          [land === "Deutschland" ? "Alpha" : "Beta", "Epsilon"]);
+        pruefe(land + " ist gespeichert", gespeichert("prefs").laender,
+          [land === "Deutschland" ? "DE" : "AT"]);
+        pruefe(land + ": Zahl an der Kachel", text(".plat__num", kachel("Epsilon")),
+          land === "Deutschland" ? "2" : "3");
       }
+    },
+
+    "Stand": async function () {
+      for (var p of [["Alpha", /^Zuletzt aktualisiert heute$/],
+                     ["Beta", /^Zuletzt aktualisiert gestern$/],
+                     ["Epsilon", /^Zuletzt aktualisiert vor 5 Tagen \(\d\d\.\d\d\.\d{4}\)$/]]) {
+        await start(); await oeffne(p[0]);
+        pruefe(p[0], p[1].test(text(".pstand")) || text(".pstand"), true);
+      }
+      await start(); await oeffne("Gamma");
+      pruefe("Ohne Angabe keine Zeile", $(".pstand"), null);
+    },
+
+    "Länderwahl": async function () {
+      var ALLE = ["Seebad öffnen", "Almweg erhalten", "Bergbahn fahren lassen", "Offener Brief"];
+      async function waehle(code) {
+        await reiter("einstellungen");
+        $('.landwahl [data-land="' + code + '"]').click();
+        await reiter("liste");
+        await oeffne("Epsilon");
+      }
+      await start(); await oeffne("Epsilon");
+      pruefe("Ohne Wahl alle Länder", [titel(), $("#pet-land")], [ALLE, null]);
+      await waehle("DE");
+      pruefe("Nur Deutschland, ohne Angabe bleibt", titel(), [ALLE[0], ALLE[3]]);
+      $("#pet-land .acc-head").click();
+      pruefe("Der Rest steht darunter", titel("#pet-land"), [ALLE[1], ALLE[2]]);
+      await start({ behalten: true });
+      async function sucheAlle() {
+        await reiter("liste");
+        $(".mainsearch__in").value = "erhalten"; $(".mainsearch__btn").click();
+        await warte("Treffer", function () { return $("#crosslist .pet"); });
+        return titel("#crosslist");
+      }
+      pruefe("Suche über alle lässt es weg", await sucheAlle(), [OFFEN[2]]);
+      await start({ behalten: true });
+      await oeffne("Alpha");
+      pruefe("Plattform mit einem Land unberührt", titel(), OFFEN);
+      await start({ behalten: true });
+      await waehle("AT");
+      pruefe("Zwei Länder: wieder alles", [titel(), gespeichert("prefs").laender], [ALLE, null]);
+      await waehle("AT");
+      pruefe("Nur Österreich", titel(), [ALLE[1], ALLE[2], ALLE[3]]);
+      await waehle("alle");
+      pruefe("Alle Länder hebt es auf", [titel(), gespeichert("prefs").laender], [ALLE, null]);
+      pruefe("Suche über alle findet es wieder", await sucheAlle(), [OFFEN[2], ALLE[1]]);
+      await start({ prefs: { laender: ["FR"] } }); await oeffne("Epsilon");
+      pruefe("Plattform ohne passendes Land zeigt alles", titel(), ALLE);
+      await start({ prefs: { laender: ["<b>", 7] } }); await oeffne("Epsilon");
+      pruefe("Unbrauchbare Angabe zählt nicht", titel(), ALLE);
     },
 
     "Sortierung": async function () {

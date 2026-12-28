@@ -197,6 +197,7 @@ window.PM_TEXTS = {
       alsoIn: "Liegt auch auf {sprachen} vor",
       newBadge: "+{n} neu",
       countOf: "{n} von {total} Petitionen",
+      reasonLand: "aus anderen Ländern",
       reasonClosed: "beendet",
       reasonArchived: "im Archiv",
       reasonOffline: "offline",
@@ -388,6 +389,9 @@ window.PM_TEXTS = {
     ],
 
     platform: {
+      standHeute: "Zuletzt aktualisiert heute",
+      standGestern: "Zuletzt aktualisiert gestern",
+      standTage: "Zuletzt aktualisiert vor {n} Tagen ({datum})",
       /* Überschrift über dem Slider der Plattformseite (8.8.2026,
          Nutzerwunsch). Der Slider dort ist nach Startdatum absteigend
          sortiert — „Neuste" beschreibt ihn also wörtlich. Auf der
@@ -486,6 +490,9 @@ window.PM_TEXTS = {
       refreshFailed: "Nicht erreichbar.",
       platformsTitle: "Plattformen",
       activeCount: "{n}/{total} aktiv",
+      laender: "Länder",
+      laenderAlle: "Alle Länder",
+      laenderHinweis: "Gilt für Petitionen, bei denen ein Land angegeben ist. Alle anderen Petitionen bleiben sichtbar, und was hier nicht gewählt ist, steht unter der Liste im Abschnitt „Aus anderen Ländern“.",
       moreLangs: "Weitere Sprachen",
       allOff: "Alle deaktivieren",
       allOn: "Alle aktivieren",
@@ -802,6 +809,7 @@ window.PM_TEXTS = {
 
     /* Die drei Ausklapper unter der Liste (Beendet / Archiv / Offline). */
     bottom: {
+      land: "Aus anderen Ländern",
       closed: "Beendet",
       closedEmpty: "Keine beendeten Petitionen.",
       archive: "Archiv",
@@ -954,6 +962,7 @@ window.PM_TEXTS = {
       alsoIn: "Also available in {sprachen}",
       newBadge: "+{n} new",
       countOf: "{n} of {total} petitions",
+      reasonLand: "from other countries",
       reasonClosed: "closed",
       reasonArchived: "in the archive",
       reasonOffline: "offline",
@@ -1122,6 +1131,9 @@ window.PM_TEXTS = {
     ],
 
     platform: {
+      standHeute: "Last updated today",
+      standGestern: "Last updated yesterday",
+      standTage: "Last updated {n} days ago ({datum})",
       /* Heading above the slider on the platform page (8 Aug 2026, at the
          user's request). That slider is sorted by start date, newest
          first — so “Newest” describes it literally. On the home page the
@@ -1216,6 +1228,9 @@ window.PM_TEXTS = {
       refreshFailed: "Not reachable.",
       platformsTitle: "Platforms",
       activeCount: "{n}/{total} active",
+      laender: "Countries",
+      laenderAlle: "All countries",
+      laenderHinweis: "Applies to petitions that state a country. All others stay visible, and anything not chosen here appears below the list under “From other countries”.",
       moreLangs: "More languages",
       allOff: "Switch all off",
       allOn: "Switch all on",
@@ -1481,6 +1496,7 @@ window.PM_TEXTS = {
     },
 
     bottom: {
+      land: "From other countries",
       closed: "Closed",
       closedEmpty: "No closed petitions.",
       archive: "Archive",

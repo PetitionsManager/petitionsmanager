@@ -3,6 +3,15 @@
 Neueste Fassung zuerst. Die Nummer ist `CACHE` in
 `webapp/sw.js`; sie steigt mit jeder Änderung an der App.
 
+## v70
+
+- Die Länderwahl gilt jetzt wirklich: Sie bleibt gespeichert, wirkt auf Listen,
+  Suche, „Im Trend“ und die Unterschriften-Runde und lässt sich in den
+  Einstellungen ändern. Abgewähltes steht unter der Liste in einem eigenen
+  Abschnitt.
+- „Neu“ zählt die letzten 24 Stunden statt nur den letzten Lauf.
+- Auf der Plattformseite steht, wann zuletzt aktualisiert wurde.
+
 ## v69
 
 - Eine eingespielte Sicherung bestimmt nicht mehr, woher die App ihre Daten

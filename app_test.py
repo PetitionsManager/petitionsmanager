@@ -29,7 +29,7 @@ HIER = Path(__file__).resolve().parent
 TESTS = HIER / "app-test"
 # So viele Prüfungen müssen gelaufen sein. Wer eine ergänzt, zählt hier mit;
 # weniger heißt: eine Gruppe ist still ausgefallen.
-SOLL = 73
+SOLL = 92
 GRENZE_S = 120
 CSP = re.compile(r'<meta http-equiv="Content-Security-Policy"[^>]*>')
 ARTEN = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",
@@ -132,7 +132,9 @@ def laufen(server, nur):
         if os.environ.get("CI"):
             befehl.append("--no-sandbox")
         proc = subprocess.Popen(befehl + [ziel], stdout=subprocess.DEVNULL,
-                                stderr=subprocess.DEVNULL, start_new_session=True)
+                                stderr=subprocess.DEVNULL, start_new_session=True,
+                                # wie daten(): derselbe Kalendertag auf jedem Rechner
+                                env={**os.environ, "TZ": "Europe/Berlin"})
         try:
             ende = time.monotonic() + GRENZE_S
             while not server.fertig.wait(0.2):

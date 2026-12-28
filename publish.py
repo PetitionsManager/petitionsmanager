@@ -667,6 +667,22 @@ def _stamp(iso: str | None) -> float:
         return 0.0
 
 
+def offene_je_land(items: list[dict]) -> dict[str, int]:
+    return dict(Counter(r["country"] for r in items
+                        if r.get("country") and core.mitzeichenbar(r)))
+
+
+def neu_heute(saetze, jetzt: datetime) -> int:
+    """Sätze, die in den letzten 24 Stunden dazukamen.
+
+    Nicht die Zahl des letzten Laufs: es laufen zwei am Tag, und fand der
+    zweite nichts, meldete die App „Heute nichts Neues“ trotz Neuzugängen
+    vom Morgen."""
+    ab = jetzt.timestamp() - 24 * 3600
+    return sum(ab < _stamp(r.get("first_seen")) <= jetzt.timestamp()
+               for r in saetze)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     jetzt = datetime.now(timezone.utc)
@@ -720,7 +736,6 @@ def main() -> None:
                 continue
             meta = data.pop("_meta", {})
             entry["generated_at"] = meta.get("generated_at")
-            entry["new"] = len(meta.get("new_petitions_last_run") or [])
             # ---- Bilanz maschinenlesbar mitgeben (19.9.2026) ---------------
             # ⚠️ Bis hierher war im Manifest KEINE Angabe zur Vollständigkeit.
             # Die Balken des Dashboards wurden beim Seitenbau aus den Beständen
@@ -739,6 +754,12 @@ def main() -> None:
             # Titellose Datensätze bleiben im Store, gehen aber nicht in die
             # App — siehe brauchbarer_titel().
             brauchbar = [r for r in data.values() if brauchbarer_titel(r)]
+            entry["new"] = neu_heute(brauchbar, jetzt)
+            # Jüngster gelungener Abruf. `generated_at` taugt dafür nicht: es
+            # wird auch erneuert, wenn die Quelle gesperrt war.
+            entry["zuletzt"] = max((r["last_checked"] for r in brauchbar
+                                    if r.get("last_checked")),
+                                   key=_stamp, default=None)
             verworfen = len(data) - len(brauchbar)
             if verworfen:
                 print(f"  {p.key}: {verworfen} Datensatz/Datensätze ohne "
@@ -818,6 +839,9 @@ def main() -> None:
                         zaehl[c] = zaehl.get(c, 0) + 1
                 entry["countries"] = sorted(zaehl)
                 entry["country_counts"] = zaehl
+                # Offene je Land: die App zieht abgewählte Länder an der
+                # Kachel ab.
+                entry["signable_counts"] = offene_je_land(items)
             else:
                 entry["countries"] = []
                 entry["country_counts"] = {}
