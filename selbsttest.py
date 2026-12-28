@@ -2570,8 +2570,7 @@ pruefe("melder: in der CI wird NICHT gefiltert (None = alles zählt)",
        gepflegt_bei(True), None)
 # Lokal: genau die Bestände, die dieser Rechner wirklich pflegt …
 pruefe("melder: lokal gelten die lokal gepflegten Bestände",
-       {"europarl", "openpetition", "changeorg"} <= (gepflegt_bei(False) or set()),
-       True)
+       gepflegt_bei(False), {"europarl", "openpetition"})
 # … und eben NICHT die, deren Kopie hier absichtlich alt ist. Ohne diese
 # Gegenprobe bestünde der Test auch bei einer Funktion, die alles zurückgibt.
 pruefe("melder: Gegenprobe – CI-gepflegte Bestände stehen nicht drin",
@@ -2616,10 +2615,10 @@ pruefe("übernahme: älterer Repo-Stand verliert wie bisher",
 pruefe("übernahme: schrumpft() ohne Gegenstück urteilt nicht",
        (ci_stores.schrumpft(None, kunst_store(9, None)),
         ci_stores.schrumpft(kunst_store(9, None), None)), (False, False))
-# Die beiden Bestände, die seit dem 4.10.2026 lokal gepflegt werden, müssen in
+# Die beiden Bestände, die lokal gepflegt werden, müssen in
 # der Übernahmemenge stehen — sonst läuft der PC-Timer ins Leere.
-pruefe("übernahme: changeorg und openpetition sind übernahmefähig",
-       {"changeorg", "openpetition"} <= ci_stores.uebernahme_menge(), True)
+pruefe("übernahme: genau die lokal gepflegten Bestände sind übernahmefähig",
+       ci_stores.uebernahme_menge(), {"europarl", "openpetition"})
 
 
 # ---------------------------------------------------------------------------
@@ -2691,20 +2690,21 @@ try:
         changeorg.EN_DATA_FILE = o / "changeorg_en_petitions.json"
         core.ARCHIV_DIR = o / "archiv"
         # Ausgangsbestand mit drei Feldern: zwei, die der Sweep NICHT erheben
-        # kann und deshalb auch nicht einkassieren darf — und ein `sweep_offset`
-        # als Altlast, die er beim Speichern WEGFALLEN lassen muss.
+        # kann und deshalb auch nicht einkassieren darf.
         core.save_store({}, changeorg.DATA_FILE, quiet=True,
                         extra_meta={"available": 16081,
                                     "verworfen": {"frueher": "tr/TR"},
                                     "sweep_offset": 1500})
         core.save_store({}, changeorg.EN_DATA_FILE, quiet=True)
         _args_sweep = SimpleNamespace(sprachsweep=4, delay=0)
+        sweep_vorher = changeorg.DATA_FILE.read_bytes()
         changeorg.sprachsweep(_args_sweep)
         archiv_keys = core.archiv_schluessel(changeorg.PLATFORM.key)
         geholt1 = list(_sweep_geholt)
         _sweep_geholt.clear()
         changeorg.sprachsweep(_args_sweep)          # zweiter Durchgang
         geholt2 = list(_sweep_geholt)
+        sweep_gleich = changeorg.DATA_FILE.read_bytes() == sweep_vorher
         sweep_meta = core.load_meta(changeorg.DATA_FILE)
         sweep_bestand = len(core.load_store(changeorg.DATA_FILE))
 finally:
@@ -2721,8 +2721,9 @@ pruefe("sweep-lauf: Lauf 1 sieht alle vier an",
 # die drei archivierten dürfen NICHT dabei sein.
 pruefe("sweep-lauf: Lauf 2 holt NUR den unlesbaren erneut",
        geholt2, ["skaputt"])
-pruefe("sweep-lauf: der Alt-Versatz ist aus dem _meta verschwunden",
-       "sweep_offset" in sweep_meta, False)
+# Bis 28.12.2026 schrieb er ihn neu und legte so täglich 55 MB ins Repo.
+pruefe("sweep-lauf: der deutsche Bestand bleibt byte-gleich",
+       sweep_gleich, True)
 pruefe("sweep-lauf: `available` übersteht das Speichern",
        sweep_meta.get("available"), 16081)
 pruefe("sweep-lauf: das Verwerfungs-Register übersteht das Speichern",
@@ -5672,6 +5673,154 @@ for _k_d in sorted((Path(__file__).parent / "webapp").glob("*.js")):
     pruefe(f"schlank: {_k_d.name} ist danach kommentarfrei und stabil",
            [any(a == "kommentar" for a, _ in _schlank.stuecke(_k_neu, True)),
             _schlank.schlank(_k_neu, True) == _k_neu], [False, True])
+
+
+# ---- Crawler entlasten (28.12.2026) -----------------------------------------
+_e_std = core.DEFAULT_MIN_INTERVAL_HOURS
+pruefe("staffel en: bewegt 72 h, 10 Tage still 30 Tage, 40 Tage still 60 Tage",
+       [core.min_interval_fuer(satz_mit_stillstand(t), staffel=changeorg.EN_STAFFEL)
+        for t in (1, 10, 40, None)], [_e_std, 720, 1440, _e_std])
+pruefe("staffel en: nach 20 Tagen ausgelassen, allgemein wäre der Satz dran",
+       [core.skip_recent(satz_mit_stillstand(40, geprueft_vor=20), _args72,
+                         staffel=st) for st in (changeorg.EN_STAFFEL, ())],
+       [True, False])
+pruefe("staffel en: steht am Plattform-Eintrag, damit der Melder mitrechnet",
+       [p.key for p in monitor.PLATFORMS if p.nachpruef_staffel],
+       ["changeorg_en"])
+
+
+def _e_melder(melder, **meta):
+    """Warnzeilen eines Melders für EINEN Kunstbestand, wie in der CI."""
+    import contextlib
+    import io
+    saetze = meta.pop("saetze", {})
+    echt = monitor.PLATFORMS, core.in_github_actions
+    aus = io.StringIO()
+    with tempfile.TemporaryDirectory() as o:
+        pfad = Path(o) / "x_petitions.json"
+        pfad.write_text(json.dumps({"_meta": {"da": 1, **meta}, **saetze}))
+        monitor.PLATFORMS = [SimpleNamespace(
+            key="x", name="X", is_live=True, data_file=pfad,
+            nachpruef_staffel=_e_melder.staffel)]
+        core.in_github_actions = lambda: True
+        try:
+            with contextlib.redirect_stdout(aus):
+                melder()
+        finally:
+            monitor.PLATFORMS, core.in_github_actions = echt
+    return aus.getvalue().count("::warning")
+
+
+_e_vor = lambda tage: [{"zeit": (datetime.now(timezone.utc)
+                                 - timedelta(days=tage, hours=1)).isoformat()}]
+_e_melder.staffel = ()
+pruefe("eingefroren: 5 Tage still, 6 und 40 Tage melden, Entdeckung 0 meldet",
+       [_e_melder(monitor.melde_eingefrorene, lauf_verlauf=_e_vor(5)),
+        _e_melder(monitor.melde_eingefrorene, lauf_verlauf=_e_vor(6)),
+        _e_melder(monitor.melde_eingefrorene, lauf_verlauf=_e_vor(40)),
+        _e_melder(monitor.melde_eingefrorene, lauf_verlauf=_e_vor(0), available=0)],
+       [0, 1, 1, 1])
+_e_still = {f"s{i}": satz_mit_stillstand(100, geprueft_vor=50) for i in range(4)}
+_e_alt = _e_melder(monitor.melde_veraltete_unterschriften, saetze=_e_still)
+_e_melder.staffel = changeorg.EN_STAFFEL
+pruefe("veraltet: 50 Tage alte Zahlen melden allgemein, mit EN-Staffel nicht",
+       [_e_alt, _e_melder(monitor.melde_veraltete_unterschriften, saetze=_e_still)],
+       [1, 0])
+
+
+def _e_cloud(in_ci, verlauf):
+    echt = core.in_github_actions
+    core.in_github_actions = lambda: in_ci
+    try:
+        with tempfile.TemporaryDirectory() as o:
+            pfad = Path(o) / "e.json"
+            pfad.write_text(json.dumps({"_meta": {"lauf_verlauf": verlauf}}))
+            return [p.key for p in monitor.ohne_nur_lokale(
+                [SimpleNamespace(key=k, data_file=pfad)
+                 for k in ("europarl", "weact")])]
+    finally:
+        core.in_github_actions = echt
+
+
+pruefe("nur lokal: Cloud lässt europarl aus, der Rechner nicht",
+       [_e_cloud(True, _e_vor(1)), _e_cloud(False, _e_vor(1))],
+       [["weact"], ["europarl", "weact"]])
+pruefe("nur lokal: bleibt der Rechner aus, versucht es die Cloud wieder",
+       [_e_cloud(True, _e_vor(9)), _e_cloud(True, [])],
+       [["europarl", "weact"]] * 2)
+
+
+def _e_sparsam(ende):
+    """Zahl der Sätze in der Datei nach 1, 5 und allen Zwischenspeicherungen."""
+    with tempfile.TemporaryDirectory() as o:
+        pfad, store, stand = Path(o) / "x_petitions.json", {}, []
+        core.sparsam_speichern()
+        try:
+            for i in range(5):
+                store[f"s{i}"] = {"slug": f"s{i}"}
+                core.save_store(store, pfad, extra_meta={"nr": i}, quiet=True)
+                if i in (0, 4):
+                    stand.append(len(core.load_store(pfad)))
+            if ende == "nachholen":
+                core.ausstehendes_speichern()
+            else:
+                core._TLS.zuletzt_gespeichert[pfad] -= core.SPEICHERN_ABSTAND_S
+                core.save_store(store, pfad, extra_meta={"nr": 9}, quiet=True)
+        finally:
+            core.sparsam_speichern(False)
+        return stand + [len(core.load_store(pfad)), core.load_meta(pfad)["nr"]]
+
+
+pruefe("sparsam: erste sofort, dann Pause, das Ende holt den letzten Stand nach",
+       _e_sparsam("nachholen"), [1, 1, 5, 4])
+pruefe("sparsam: nach einer Minute wird wieder geschrieben",
+       _e_sparsam("minute"), [1, 1, 5, 9])
+
+
+def _e_abbruch(fehler_art):
+    """Bricht die Plattform ab, steht das Geholte trotzdem in der Datei?"""
+    echt = (monitor.PLATFORMS, sys.argv, core.write_dashboard,
+            core.write_placeholder_pages, monitor.melde_eingefrorene,
+            monitor.melde_veraltete_unterschriften)
+    with tempfile.TemporaryDirectory() as o:
+        pfad = Path(o) / "x_petitions.json"
+
+        def lauf(args):
+            store = {}
+            for i in range(7):
+                store[f"s{i}"] = {"slug": f"s{i}"}
+                core.save_store(store, pfad, quiet=True)
+            raise fehler_art("Test")
+
+        monitor.PLATFORMS = [SimpleNamespace(key="x", name="X", is_live=True,
+                                             data_file=pfad, run=lauf)]
+        core.write_dashboard = core.write_placeholder_pages = lambda *a, **k: None
+        monitor.melde_eingefrorene = lambda: None
+        monitor.melde_veraltete_unterschriften = lambda: None
+        sys.argv = ["monitor.py", "--platform", "x"]
+        try:
+            monitor.main()
+        finally:
+            (monitor.PLATFORMS, sys.argv, core.write_dashboard,
+             core.write_placeholder_pages, monitor.melde_eingefrorene,
+             monitor.melde_veraltete_unterschriften) = echt
+        return len(core.load_store(pfad))
+
+
+pruefe("sparsam: Absturz und Abbruch der Frist verlieren nichts",
+       [_e_abbruch(RuntimeError), _e_abbruch(KeyboardInterrupt)], [7, 7])
+
+pruefe("robots: unzerlegbare Adresse wird ausgelassen statt abzustürzen",
+       core.Fetcher(delay=0).get("https://[kaputt/p/x"), None)
+_e_bs = core.BeautifulSoup
+try:
+    core.BeautifulSoup = lambda *a, **k: (_ for _ in ()).throw(ValueError("Test"))
+    _e_tags = core.make_tags({"title": "Parkbank", "description_full":
+                              "<p>Spielplatz <b>Spielplatz</b></p>"})
+finally:
+    core.BeautifulSoup = _e_bs
+pruefe("schlagwörter: unlesbares HTML kostet nicht den Satz",
+       _e_tags, ["Spielplatz", "Parkbank"])
 
 
 print()

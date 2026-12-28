@@ -1183,6 +1183,14 @@ LOCATION_LOC_RE = re.compile(r"<loc>(https://www\.change\.org/r/[^<]+)</loc>")
 EN_ORTE_JE_LAUF = 100
 EN_NEUE_JE_LAUF = 500
 EN_VERDACHT_JE_LAUF = 50
+# Eigene Nachprüf-Staffel (28.12.2026): steht die Zahl seit 7 Tagen still, alle
+# 30 Tage nachsehen, nach 30 Tagen Stillstand alle 60. In den Läufen 291 und 292
+# füllte dieser Zweig die Frist beide Male ganz (295 min, davor 125 bis 225);
+# in 292 liefen 227 min davon für 3 neue Petitionen. 27.700 Sätze mit der
+# Verteilung aus petitions_core (26/66/8 %) sind so rund 3.000 statt 5.200
+# Abrufe am Tag. Was in der App unter „Im Trend" steht, bewegt sich und bleibt
+# deshalb bei 72 Stunden; Ortsseiten frischen Zahlen nebenbei auf.
+EN_STAFFEL = ((30, 60 * 24), (7, 30 * 24))
 
 
 # Zählstand aus der Ortsseite. Am 26.12.2026 an 12 Petitionen (537–8.353
@@ -1411,7 +1419,6 @@ def sprachsweep(args) -> None:
     würde derselbe Vorrat Wochen brauchen: 54.000 Abrufe sind 22,5 h.
     """
     anzahl = int(getattr(args, "sprachsweep", 0) or 0)
-    meta = core.load_meta(DATA_FILE)
     fetcher = core.Fetcher(delay=args.delay, headers=FETCH_HEADERS)
     ts = now_iso()
 
@@ -1510,18 +1517,8 @@ def sprachsweep(args) -> None:
         log(f"Sweep: {nicht_vermerkt} von {len(fenster)} Kandidaten ohne "
             f"Archiveintrag (error/unklar); die werden im nächsten Lauf erneut "
             f"abgerufen. Bleibt die Zahl groß, blockieren sie das Fenster.")
-    # ⚠️ Der Sweep speichert nur, um `verworfen`/`available` NICHT zu verlieren
-    # (save_store baut das _meta bei jedem Schreiben neu auf). Er entdeckt
-    # nichts und zählt nichts — jedes Feld, das er hier nicht durchreicht,
-    # verliert der Bestand. `sweep_offset` steht bewusst NICHT mehr dabei:
-    # damit verschwindet der Altwert beim ersten Speichern von selbst, ohne
-    # Eingriff in die Datendatei.
-    core.save_store(core.load_store(DATA_FILE), DATA_FILE,
-                    extra_meta={k: v for k, v in meta.items()
-                                if k in ("verworfen", "archiv_fehlversuche",
-                                         "archiv_offen", "orte_offset",
-                                         "available")},
-                    quiet=True)
+    # Der Bestand bleibt unangetastet: bis 28.12.2026 schrieb der Sweep ihn neu,
+    # änderte dabei nur den Zeitstempel und legte so täglich 55 MB ins Repo.
     log(f"Sweep fertig: {dict(sorted(urteile.items()))} · {len(fuers_archiv)} "
         f"ins Archiv ({len(monate)} Monatsdatei(en)).")
 
@@ -1663,7 +1660,7 @@ def run_en(args) -> None:
             geprueft = erstmals = 0
             erstmals_fremd: list[str] = []
             for k, slug in enumerate(known, 1):
-                if core.skip_recent(store.get(slug), args):
+                if core.skip_recent(store.get(slug), args, staffel=EN_STAFFEL):
                     continue
                 prog(current=k, total=len(known), message=slug)
                 merker = {}
@@ -1775,6 +1772,7 @@ PLATFORM_EN = Platform(
     eyebrow="Change.org · englische Petitionen (Ortsseiten)",
     source_url="https://www.change.org/?lang=en-US",
     data_file=EN_DATA_FILE,
+    nachpruef_staffel=EN_STAFFEL,
     html_file=EN_HTML_FILE,
     run=run_en,
     check=check_en,

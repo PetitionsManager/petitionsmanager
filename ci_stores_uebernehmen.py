@@ -62,7 +62,7 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 # WARUM core.LOKALE_PFLEGE der richtige Schalter ist — und warum er allein
 # nicht reicht:
-# LOKALE_PFLEGE sagt in petitions_core.py DREI Dinge auf einmal:
+# LOKALE_PFLEGE sagt in plattform_regeln.py DREI Dinge auf einmal:
 #   (1) die Quelle sperrt automatische Abrufe aus der CI dauerhaft (WAF),
 #   (2) die Dashboard-Kachel trägt den Vermerk „wird manuell per lokalem
 #       Lauf aufgefüllt",
@@ -74,59 +74,16 @@ from pathlib import Path
 # Übernahme steuern. Ein zweiter Schalter für dieselbe Menge wäre eine
 # Dublette, die auseinanderliefe.
 #
-# Ein Bestand, der nur AUF ZEIT lokal gepflegt wird — Change.org soll
-# einmalig lokal den Kandidatenrückstand abtragen —, gehört dort aber NICHT
-# hinein:
-#   - (1) wäre unwahr: die CI erreicht Change.org täglich,
-#   - (3) würde vier Tage nach dem Ende der Aktion dauerhaft rot warnen,
-#     obwohl nichts kaputt ist (ein Melder, der immer schreit, ist keiner),
-#   - und (2) trägt nichts bei: welche Zweige der PC-Timer scrapt, steht
-#     ohnehin als eigene, fest verdrahtete Liste in lokaler_pflege_lauf.sh —
-#     ein Eintrag in LOKALE_PFLEGE startet dort gar nichts.
-# Deshalb hier ein ZWEITER, ausdrücklicher Schalter. Er steht bewusst in
-# DIESER Datei: er betrifft nur die Übernahme, nicht die Anzeige.
-#
-# ⚠️ Jeder Eintrag ist ein Versprechen: „für diesen Bestand ist der
-# Repo-Stand gepflegt und darf den Cache-Stand ersetzen, sobald sein
-# lauf_verlauf jünger ist." Nach dem Ende der Aktion gehört er wieder RAUS —
-# sonst schlägt ein alter lokaler Stand irgendwann einen frischen CI-Stand.
-#
-# WARUM changeorg am 4.10.2026 aufgenommen wurde — mit Messung, nicht aus
-# Gefühl: Die ausgelieferten Change.org-Daten sind eine echte TEILMENGE des
-# lokalen Stands (13.209 von 13.219 Sätzen live; 13 der 14 am 3./4.10. lokal
-# erstmals gesehenen Sätze stehen live). Der Rechner pflegt den Bestand also
-# ohne Frist weiter, die CI übernahm ihn aber nicht — BEFRISTET_LOKAL war leer
-# — und meldete seit Tagen genau das in einer ::warning: „changeorg: von der CI
-# gepflegt, deshalb NICHT übernommen – der Repo-Stand (13218 Sätze) gälte nach
-# der alten Regel aber als der jüngere."
-#
-# ⚠️ Die Gefahr aus der Warnung oben („ein alter lokaler Stand schlägt einen
-# frischen CI-Stand") ist damit NICHT mehr nur eine Frage der Disziplin: seit
-# dem 4.10.2026 lehnt entscheide() jede Übernahme ab, deren Repo-Stand WENIGER
-# Sätze hat als der Cache-Stand (siehe schrumpft()). Ein vergessener Eintrag
-# hier kann den Bestand also nicht mehr schrumpfen lassen — er kann nur noch
-# einen gleich großen oder größeren, aber älteren Stand durchlassen. Raus
-# gehört changeorg nach dem Ende der Aktion trotzdem.
-BEFRISTET_LOKAL: frozenset[str] = frozenset({"changeorg"})
-
-# Der Import darf den Schritt nicht kippen (Exit 0 ist zugesagt). Scheitert
-# er, läuft der Schritt OHNE Geltungsbereich weiter — und das heißt hier
-# „nichts übernehmen", nicht „über alles laufen": ohne LOKALE_PFLEGE ist
-# nicht entscheidbar, welcher Bestand lokal gepflegt wird, und der
-# Cache-Stand ist die sichere Vorgabe.
-try:
-    from petitions_core import LOKALE_PFLEGE as _LOKALE_PFLEGE
-    _IMPORT_FEHLER: Exception | None = None
-except Exception as _e:  # ImportError, fehlende Abhängigkeit, Syntaxfehler …
-    _LOKALE_PFLEGE = frozenset()
-    _IMPORT_FEHLER = _e
+# Ein Bestand, der nur AUF ZEIT lokal gepflegt wird, gehört nicht hinein,
+# sondern in BEFRISTET_LOKAL (beides in plattform_regeln.py).
+from plattform_regeln import BEFRISTET_LOKAL, LOKALE_PFLEGE
 
 SUFFIX = "_petitions.json"
 
 
 def uebernahme_menge() -> frozenset[str]:
     """Plattform-Schlüssel, deren Repo-Stand übernommen werden darf."""
-    return frozenset(_LOKALE_PFLEGE) | BEFRISTET_LOKAL
+    return frozenset(LOKALE_PFLEGE) | BEFRISTET_LOKAL
 
 
 def schluessel(name: str) -> str:
@@ -216,10 +173,6 @@ def main() -> int:
         return 0
 
     menge = uebernahme_menge()
-    if _IMPORT_FEHLER is not None:
-        print(f"::warning title=Store-Übernahme::petitions_core nicht "
-              f"importierbar ({_IMPORT_FEHLER}) – ohne LOKALE_PFLEGE wird "
-              f"nichts übernommen, der Cache-Stand gilt.")
     fehlend = sorted(menge - {schluessel(n) for n in namen})
     if fehlend:
         # Nicht still: ein lokal gepflegter Bestand ohne versionierte Datei

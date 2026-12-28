@@ -30,7 +30,10 @@ from pathlib import Path
 
 import i18n_helfer as i18n
 import petitions_core as core
+import plattform_regeln as regeln
 from petitions_core import Platform
+from plattform_regeln import (BEENDETE_UNGEPRUEFT, DAUER_MIN, DAUER_SONST,
+                              SCHLUSSLICHT)
 
 import weact_scraper
 import avaaz_scraper
@@ -218,22 +221,11 @@ def _abschlussmarke(p) -> tuple[int, datetime]:
 
 
 # ---- Einordnung nach dem Rundlauf (26.12.2026) ------------------------------
-# Change.org (English) läuft immer zuletzt und erbt die Restzeit: gemessen an
-# Lauf 287 endete der Sammellauf nach 125 von 300 min, während 23.916 der 27.714
-# englischen Sätze überfällig waren.
-SCHLUSSLICHT = "changeorg_en"
 # Der Bot-Schutz von WeMove greift nach rund 40 Abrufen und lässt nach etwa
 # 14 min wieder zu (abgeleitet aus Lauf 287). Die sieben Zweige sollen deshalb
 # mindestens so weit auseinander liegen.
 WEMOVE_ABSTAND_MIN = 15.0
 WEMOVE_DAUER_MIN = 2.0      # so lange braucht ein Zweig, der durchkommt
-# Minuten je Zweig aus Lauf 287, soweit über einer Minute; sonst DAUER_SONST.
-# Nur zum Verteilen – Fristen rechnet allein core.budget_*.
-DAUER_MIN = {"changeorg": 73.0, "weact": 17.0, "openpetition": 4.0,
-             "eko": 2.3, "innnit": 1.1, "europarl": 1.1, "foodwatch_fr": 1.4}
-DAUER_SONST = 0.3
-
-
 def _zuletzt_geprueft(p) -> datetime:
     """Jüngstes last_checked im Bestand = wann der Zweig zuletzt durchkam.
 
@@ -289,6 +281,27 @@ def _verteilt(rest: list[Platform], wemove: list[Platform]) -> list[Platform]:
         ergebnis += [platz[n] for n, l in enumerate(luecken) if l == j]
         ergebnis += rest[j:j + 1]
     return ergebnis
+
+
+def ohne_nur_lokale(targets: list[Platform]) -> list[Platform]:
+    """Lässt im Cloud-Sammellauf weg, was von dort nie durchkommt (NUR_LOKAL).
+
+    Fehlt der Pflege-Rechner zu lange, bleibt die Plattform drin: ein sicher
+    scheiternder Versuch, der gemeldet wird, ist besser als Stille."""
+    if not core.in_github_actions():
+        return targets
+    grenze = datetime.now(timezone.utc) - timedelta(
+        days=regeln.LOKALE_PFLEGE_MAX_TAGE)
+    weg = []
+    for p in targets:
+        if p.key in regeln.NUR_LOKAL:
+            verlauf = core.load_meta(p.data_file).get("lauf_verlauf") or [{}]
+            if _zeitpunkt(verlauf[-1].get("zeit")) > grenze:
+                weg.append(p)
+    if weg:
+        core.log("Nur lokal gepflegt, hier ausgelassen: "
+                 + ", ".join(p.key for p in weg))
+    return [p for p in targets if p not in weg]
 
 
 def laufreihenfolge(targets: list[Platform]) -> list[Platform]:
@@ -376,18 +389,7 @@ def hier_gepflegt() -> set[str] | None:
     jeder Bestand (die Melder verhalten sich dann wie vor dem 4.10.2026)."""
     if core.in_github_actions():
         return None
-    schluessel = set(core.LOKALE_PFLEGE)
-    try:
-        import ci_stores_uebernehmen as _ci_stores
-        schluessel |= set(_ci_stores.BEFRISTET_LOKAL)
-    except Exception as exc:
-        # Fehlt das Modul, zählt höchstens eine befristete Ausnahme in die
-        # Sammelzeile statt einzeln zu warnen – kein Fall geht verloren.
-        # Aber nicht STILL: ein verschwiegener Importfehler ist genau der
-        # abgefangene Absturz, der nirgends auffällt.
-        core.log(f"ℹ️ BEFRISTET_LOKAL nicht lesbar ({exc!r}) – befristet "
-                 "lokal gepflegte Bestände stehen in der Sammelzeile.")
-    return schluessel
+    return set(regeln.LOKALE_PFLEGE | regeln.BEFRISTET_LOKAL)
 
 
 def melde_eingefrorene() -> None:
@@ -497,14 +499,6 @@ def spiegle_ins_archiv(nur: str | None = None) -> None:
     core.log(f"Archiv aufgefrischt: {gesamt} Sätze gespiegelt.")
 
 
-# Plattformen, deren Scraper beendete Sätze (`closed`) absichtlich nie wieder
-# abruft: deren Zahl steht fest, ihr Alter ist kein Befund. Am 26.12.2026 waren
-# das beim Bundestag 8.110 von 8.159 Sätzen, der Melder stand dauerhaft auf 99 %.
-# ⚠️ foodwatch setzt `closed` ebenfalls, prüft diese Sätze aber weiter nach und
-# gehört deshalb NICHT hierher. Wer etwas einträgt, belegt es am Scraper.
-BEENDETE_UNGEPRUEFT = frozenset({"bundestag"})
-
-
 def melde_veraltete_unterschriften() -> None:
     """Warnt, wenn die Unterschriftenzahlen einer Plattform veralten.
 
@@ -565,7 +559,8 @@ def melde_veraltete_unterschriften() -> None:
                 ohne += 1
                 continue
             # Grenze je Satz: sein eigener Mindestabstand mal der Toleranz.
-            if jetzt - zp > timedelta(hours=core.min_interval_fuer(r) * toleranz):
+            if jetzt - zp > timedelta(hours=core.min_interval_fuer(
+                    r, staffel=getattr(p, "nachpruef_staffel", ())) * toleranz):
                 alt += 1
                 if aeltestes is None or zp < aeltestes:
                     aeltestes = zp
@@ -1114,7 +1109,7 @@ def main() -> None:
         # und die Aufholschritte in scrape.yml (Change.org, Übersetzungen)
         # rufen bewusst EINE Plattform auf – die soll auch die sein.
         if not args.platform:
-            targets = laufreihenfolge(targets)
+            targets = laufreihenfolge(ohne_nur_lokale(targets))
             # ---- Zeitbudget, NUR für den Sammellauf ------------------------
             # Anlass (gemessen 4.10.2026): CI-Lauf #118 lief 303 min und
             # bearbeitete NUR changeorg – die anderen 40 Plattformen blieben
@@ -1187,7 +1182,12 @@ def main() -> None:
                     core.budget_frist_vorziehen(args.schluss_reserve_min * 60)
                 core.budget_plattform_beginnt()
                 try:
-                    p.run(args)
+                    core.sparsam_speichern()
+                    try:
+                        p.run(args)
+                    finally:        # auch bei Absturz und SIGINT der Frist
+                        core.ausstehendes_speichern()
+                        core.sparsam_speichern(False)
                 except Exception as exc:   # eine Plattform darf den Lauf nicht kippen
                     core.log(f"!! {p.name} fehlgeschlagen: {exc!r} – übersprungen, "
                              "die übrigen Plattformen laufen weiter.")

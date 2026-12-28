@@ -281,11 +281,7 @@ STARTER_RE = re.compile(
 
 
 def _goal_for(count: int) -> int:
-    for t in TARGETS:
-        if count < t:
-            return t
-    # jenseits der Staffel: nächstes Vielfaches von TARGET_INCREMENT
-    return ((count // TARGET_INCREMENT) + 1) * TARGET_INCREMENT
+    return core.naechstes_ziel(count, TARGETS, TARGET_INCREMENT)
 
 
 def _ms_to_iso(ms: str | int) -> str | None:
@@ -470,12 +466,7 @@ def archive_candidates(fetcher: core.Fetcher) -> list[str]:
 # ----------------------------------------------------------------------------
 # Detailseite parsen
 # ----------------------------------------------------------------------------
-def _meta(soup: BeautifulSoup, prop: str) -> str | None:
-    tag = (soup.find("meta", property=prop)
-           or soup.find("meta", attrs={"name": prop}))
-    if tag and tag.get("content"):
-        return tag["content"].strip()
-    return None
+_meta = core.meta_inhalt
 
 
 def _doc_title(soup: BeautifulSoup) -> str | None:

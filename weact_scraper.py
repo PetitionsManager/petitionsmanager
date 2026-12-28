@@ -423,12 +423,7 @@ def discover_slugs(fetcher: core.Fetcher, category_slugs: list[str]) -> dict[str
 # ----------------------------------------------------------------------------
 # Detailseite parsen
 # ----------------------------------------------------------------------------
-def _meta(soup: BeautifulSoup, prop: str) -> str | None:
-    tag = (soup.find("meta", property=prop)
-           or soup.find("meta", attrs={"name": prop}))
-    if tag and tag.get("content"):
-        return tag["content"].strip()
-    return None
+_meta = core.meta_inhalt
 
 
 def _sanitize_desc(node) -> str:

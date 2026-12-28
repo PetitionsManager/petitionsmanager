@@ -126,10 +126,7 @@ TARGET_INCREMENT = 100000
 
 
 def _goal_for(count: int) -> int:
-    for t in TARGETS:
-        if count < t:
-            return t
-    return ((count // TARGET_INCREMENT) + 1) * TARGET_INCREMENT
+    return core.naechstes_ziel(count, TARGETS, TARGET_INCREMENT)
 
 FETCH_HEADERS = {
     "User-Agent": ("Mozilla/5.0 (X11; Linux x86_64; rv:128.0) "
@@ -457,12 +454,7 @@ def record_from_card(slug: str, card: dict) -> dict:
 # ----------------------------------------------------------------------------
 # Detailseite parsen
 # ----------------------------------------------------------------------------
-def _meta(soup: BeautifulSoup, prop: str) -> str | None:
-    tag = (soup.find("meta", property=prop)
-           or soup.find("meta", attrs={"name": prop}))
-    if tag and tag.get("content"):
-        return tag["content"].strip()
-    return None
+_meta = core.meta_inhalt
 
 
 # ---------------------------------------------------------------------------

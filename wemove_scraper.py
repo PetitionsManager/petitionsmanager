@@ -134,10 +134,7 @@ ABBRUCH_NACH_FEHLERN = 5   # Leerantworten in Folge = Checkpoint erreicht
 
 
 def _goal_for(count: int) -> int:
-    for t in TARGETS:
-        if count < t:
-            return t
-    return ((count // TARGET_INCREMENT) + 1) * TARGET_INCREMENT
+    return core.naechstes_ziel(count, TARGETS, TARGET_INCREMENT)
 
 
 # ----------------------------------------------------------------------------
@@ -328,12 +325,7 @@ def _kampagne(page: str) -> str:
     return f"wemove:{page}"
 
 
-def _meta(soup: BeautifulSoup, prop: str) -> str | None:
-    tag = (soup.find("meta", property=prop)
-           or soup.find("meta", attrs={"name": prop}))
-    if tag and tag.get("content"):
-        return tag["content"].strip()
-    return None
+_meta = core.meta_inhalt
 
 
 # Meta-Namen, die wir GESEHEN und ENTSCHIEDEN haben. Was hier fehlt, meldet

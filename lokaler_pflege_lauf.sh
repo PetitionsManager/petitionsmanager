@@ -1,7 +1,7 @@
 #!/bin/bash
 # Täglicher lokaler Pflege-Lauf: scrapt die Plattformen, die nur ein
 # gewöhnlicher Anschluss erreicht (WAF sperrt Rechenzentren — siehe
-# LOKALE_PFLEGE in petitions_core.py), und pusht die Stores. Die CI
+# LOKALE_PFLEGE in plattform_regeln.py), und pusht die Stores. Die CI
 # übernimmt sie automatisch, wenn sie jünger sind (ci_stores_uebernehmen.py).
 #
 # Gestartet vom systemd-User-Timer petitionsmanager-pflege.timer
@@ -95,7 +95,7 @@ MARKER="$KLON/PFLEGE-LAUF-KLEMMT.txt"
 # wemove möglicherweise nicht mehr; dann konkurrieren PC und CI um dasselbe
 # Fenster.
 # 🔴🔴 15.10.2026: die fünf wemove-Zweige sind RAUS. Die vollständige Messreihe
-# steht bei `LOKALE_PFLEGE` in petitions_core.py — kurz: der PC trug NULL
+# steht bei `LOKALE_PFLEGE` in plattform_regeln.py — kurz: der PC trug NULL
 # veröffentlichte Sätze bei (alle nur-lokalen Sätze sind leere offline-Hüllen),
 # die CI war bei den Unterschriftenzahlen auf 57 Sätzen frischer gegen 19 des
 # PC, und nl/pl bekamen in jedem Lauf 0 Abrufe. Er war ein Konkurrent um das
@@ -214,40 +214,6 @@ main() {
         sag "PFLEGE_NUR_PRUEFEN=1 – Scrapen übersprungen."
     fi
 
-    # ---- Change.org aufholen: EIN Durchgang je Lauf ----------------------
-    # Nutzerauftrag 20.9.2026 („automatisch immer laufen lassen"). Change.org
-    # ist NICHT WAF-gesperrt wie die Zweige oben — es steht hier, weil die CI
-    # zu wenig Zeit hat: sie bricht ihre Aufholschleife bei FRIST+15 min ab,
-    # übrig blieben ~18 Sätze am Tag bei 12.200 offenen Kandidaten. Dieser
-    # Rechner hat keine Frist.
-    #
-    # ⚠️ Genau EIN Durchgang (~22 min), nicht „bis fertig": der Pflege-Lauf
-    # würde sonst länger als sein eigener Takt. Der Vorrat wird über viele
-    # Läufe abgearbeitet, nicht in einem.
-    # ⚠️ Ein Fehlschlag darf den Lauf NICHT beenden — die Stores der Zweige
-    # oben sind dann schon geschrieben und müssen noch committet werden.
-    # changeorg_aufholen.py hört von sich aus auf: bei HTTP 403/429, bei zu
-    # hoher Fehlerquote, bei fehlendem Fortschritt und wenn der lokale Stand
-    # hinter dem veröffentlichten zurückliegt.
-    # ⚠️ Seit 5.10.2026 ist der Schritt meist ein NULLSCHRITT (Sekunden statt
-    # 22 min): `offen` steht auf 1, und unter AUFHOL_SCHWELLE verzichtet das
-    # Skript. Der Rückstand von ~13.500, für den es am 19.9. gebaut wurde, ist
-    # abgearbeitet. Stehen lassen — es greift wieder, wenn die Entdeckung
-    # einmal einen großen Schwung findet.
-    # ⚠️ Abschalten ohne Codeänderung: PFLEGE_OHNE_CHANGEORG=1.
-    if [ "${PFLEGE_NUR_PRUEFEN:-0}" != "1" ] \
-       && [ "${PFLEGE_OHNE_CHANGEORG:-0}" != "1" ]; then
-        sag "Change.org aufholen (ein Durchgang) …"
-        read -r ZW_WALL ZW_MONO < <(uhren)
-        if python3 changeorg_aufholen.py --durchgaenge 1 >>"$LOG" 2>&1; then
-            ZCODE=0
-        else
-            ZCODE=$?
-            sag "Change.org-Aufholen endete mit Code $ZCODE – weiter, die Stores werden trotzdem gesichert."
-        fi
-        zeitzeile "aufholen:changeorg" "$ZW_WALL" "$ZW_MONO" "$ZCODE"
-    fi
-
     # ---- Sprach-Sweep: der blinde Fleck der Sitemaps ----------------------
     # Nutzerentscheidung 4.10.2026 („alles aufnehmen"). Die deutsche Entdeckung
     # sieht nur, was GERMAN_SLUG_RE passiert; alles andere wurde nie angesehen.
@@ -293,42 +259,8 @@ main() {
     # sie auf diesem Rechner liegen und wäre beim nächsten frischen Klon weg.
     GEAENDERT="$(git status --porcelain -- '*_petitions.json' texts_index.json archiv)"
 
-    # ---- Den großen Store höchstens EINMAL AM TAG committen ---------------
-    # Gemessen 4.10.2026: 145 Commits auf changeorg_petitions.json (55 MB)
-    # seit dem 20.9., rund 2,3 MB Zuwachs je Commit — das Repo liegt auf
-    # GitHub bei 341 MB. Gebraucht wird davon EIN Stand pro Tag: mehr holt
-    # sich ci_stores_uebernehmen.py nicht ab, es übernimmt je CI-Lauf immer
-    # nur den aktuellen HEAD-Stand. Jeder weitere Commit am selben Tag kostet
-    # also nur Repo-Größe.
-    #
-    # ⚠️ Entschieden wird das aus git selbst, nicht über eine Merkdatei: eine
-    # zusätzliche Datei im Klon wäre ein zweiter Zustand, der mit dem Repo
-    # auseinanderlaufen kann (und ein .gitignore-Eintrag dazu). `git log
-    # --since=<heute 00:00>` liest die Wahrheit direkt aus der Historie —
-    # leere Ausgabe heißt „heute noch nicht committet". Nach einem `git pull`
-    # zählt auch ein Commit aus der CI mit; das ist gewollt, denn dann liegt
-    # für heute schon ein Stand vor.
-    # ⚠️ Die KLEINEN Stores bleiben bei „je Lauf": sie wachsen um Kilobytes,
-    # und ihr Zweck ist die zeitnahe Übernahme (europarl, wemove_*).
-    CHANGEORG_ZURUECK=""
-    if printf '%s\n' "$GEAENDERT" | grep -q 'changeorg_petitions\.json' \
-       && [ -n "$(git log --since="$(date '+%F') 00:00" --oneline -- changeorg_petitions.json)" ]; then
-        CHANGEORG_ZURUECK="ja"
-        GEAENDERT="$(printf '%s\n' "$GEAENDERT" | grep -v 'changeorg_petitions\.json' || true)"
-        sag "changeorg_petitions.json wurde heute schon committet – diesen Lauf nicht erneut stagen (die Änderungen bleiben im Arbeitsbaum und gehen morgen mit)."
-    fi
-
     if [ -z "$GEAENDERT" ]; then
-        # ⚠️ Beide Wege müssen hier landen, sonst würde unten ein leeres
-        # `git add` auf einen leeren Commit laufen: entweder hat sich nichts
-        # geändert, oder die EINZIGE Änderung war der zurückgehaltene große
-        # Store. Die Meldungen bleiben getrennt — „keine Änderungen" und
-        # „absichtlich nichts gestaget" sind im Log zwei verschiedene Befunde.
-        if [ -n "$CHANGEORG_ZURUECK" ]; then
-            sag "Nur changeorg_petitions.json geändert und heute schon committet – nichts zu pushen, fertig."
-        else
-            sag "Keine Store-Änderungen – fertig."
-        fi
+        sag "Keine Store-Änderungen – fertig."
         exit 0
     fi
     # Nur genau die Store-Dateien stagen — nie pauschal (geteilte Repo-Disziplin).

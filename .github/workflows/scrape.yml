@@ -78,6 +78,7 @@ on:
 
 permissions:
   contents: read
+  actions: read          # letzte Sicherung holen, falls der Cache fehlt
   pages: write
   id-token: write
 
@@ -121,6 +122,29 @@ jobs:
           restore-keys: |
             petition-stores-
 
+      # Zweites Netz (28.12.2026): Im Repo liegen nur 21 der 41 Bestände, und
+      # texts_index.json dort ist vom Juli. Fehlt der Cache, kommt deshalb
+      # zuerst die letzte Sicherung zum Zug (Artefakt „bestaende", siehe unten).
+      - name: "Cache leer: letzte Sicherung einspielen"
+        id: sicherung
+        if: ${{ !steps.zustand.outputs.cache-matched-key }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          lauf=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=bestaende&per_page=100" \
+                 --jq '[.artifacts[] | select(.expired | not)] | max_by(.created_at) | .workflow_run.id // empty')
+          if [ -z "$lauf" ]; then
+            echo "::warning title=Sicherung::Weder Cache noch Sicherung vorhanden – es gilt der ältere Stand im Repo."
+            exit 0
+          fi
+          gh run download "$lauf" -R "$GITHUB_REPOSITORY" -n bestaende -D "$RUNNER_TEMP/bestaende"
+          n=$(ls "$RUNNER_TEMP"/bestaende/*_petitions.json | wc -l)
+          cp "$RUNNER_TEMP"/bestaende/*.json .
+          echo "eingespielt=ja" >> "$GITHUB_OUTPUT"
+          echo "::warning title=Sicherung::Cache leer – $n Bestände aus der Sicherung von Lauf $lauf eingespielt."
+
       # Automatische Übernahme lokal gepflegter Stores: europarl und
       # openpetition werden auf dem Rechner des Nutzers gescrapt (bei europarl
       # sperrt die WAF Rechenzentren, openpetition ist von hier netzwerkseitig
@@ -128,7 +152,7 @@ jobs:
       # ⚠️ Die fünf wemove-Zweige standen hier bis zum 15.10.2026 ebenfalls.
       # Sie sind aus der lokalen Pflege entfernt, weil der PC nachweislich
       # NULL veröffentlichte Sätze beitrug und nur WAF-Fensterbudget verbrauchte
-      # — die Messreihe steht bei LOKALE_PFLEGE in petitions_core.py.
+      # — die Messreihe steht bei LOKALE_PFLEGE in plattform_regeln.py.
       # Genommen wird die Repo-Fassung NUR, wenn ihr letzter
       # ABGESCHLOSSENER Lauf (lauf_verlauf, nicht generated_at!) jünger ist
       # als der des Cache-Stands — ein später doch erfolgreicher CI-Scrape
@@ -199,7 +223,8 @@ jobs:
       # irgendetwas ausgeliefert wird.
       - name: "Ohne Cache nicht veröffentlichen"
         if: ${{ inputs.nur_veroeffentlichen &&
-                !steps.zustand.outputs.cache-matched-key }}
+                !steps.zustand.outputs.cache-matched-key &&
+                steps.sicherung.outputs.eingespielt != 'ja' }}
         run: |
           echo "::error::Kein Scraper-Zustand im Cache (Caches verfallen nach 7 Tagen)."
           echo "Ein reiner Veröffentlichungslauf würde den veralteten Repo-Stand"
@@ -544,6 +569,20 @@ jobs:
             *_petitions.json
             texts_index.json
           key: petition-stores-${{ github.run_id }}
+
+      # Der Cache verfällt nach 7 Tagen Stillstand und lässt sich nicht von
+      # Hand zurückholen; diese Sicherung schon (Lauf öffnen, „bestaende" laden).
+      - name: "Alle Bestände sichern (14 Tage)"
+        if: ${{ always() && !inputs.nur_veroeffentlichen }}
+        continue-on-error: true
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7
+        with:
+          name: bestaende
+          path: |
+            *_petitions.json
+            texts_index.json
+          retention-days: 14
+          if-no-files-found: warn
 
       - name: Pages konfigurieren
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6

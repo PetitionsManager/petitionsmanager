@@ -47,6 +47,12 @@ from urllib.parse import (urljoin, urlparse, parse_qs, quote, unquote,
 import requests
 from bs4 import BeautifulSoup, Comment
 
+# Sonderregeln je Plattform; der Kern reicht sie unter ihrem alten Namen weiter.
+from plattform_regeln import (LOKALE_PFLEGE, LOKALE_PFLEGE_MAX_TAGE,
+                              STARTDATUM_KURATIERT_PRAEFIX,
+                              STARTDATUM_MONATSGENAU_PRAEFIX,
+                              STARTDATUM_VERFAHRENSDATUM)
+
 # ----------------------------------------------------------------------------
 # Gemeinsame Konfiguration
 # ----------------------------------------------------------------------------
@@ -165,6 +171,11 @@ class Platform:
     openness_wunsch: str = ""
     language: str = "de"           # Sprache der angezeigten Petitionen (ISO 639-1;
                                    # für Gruppierung/Flagge in der App)
+
+    # Eigene Stufen für den Nachprüfungsabstand, siehe min_interval_fuer().
+    # Leer = die allgemeine Staffel (nach 7 Tagen Stillstand alle 7 Tage, nach
+    # 30 alle 14). Der Melder für veraltete Zahlen rechnet mit derselben.
+    nachpruef_staffel: tuple = ()
 
     # ---- Landachse (4.9.2026) ------------------------------------------------
     # Zwilling zu `language`, aber mit einem Unterschied, der alles trägt:
@@ -354,8 +365,12 @@ STAFFEL_STUNDEN = (14 * 24, 7 * 24)   # zugehöriger Mindestabstand
 
 
 def min_interval_fuer(rec: dict | None,
-                      basis: float = DEFAULT_MIN_INTERVAL_HOURS) -> float:
+                      basis: float = DEFAULT_MIN_INTERVAL_HOURS,
+                      staffel: tuple = ()) -> float:
     """Mindestabstand in Stunden für GENAU DIESEN Satz.
+
+    `staffel` ersetzt die allgemeinen Stufen: ((Tage Stillstand, Stunden), …),
+    absteigend. Gesetzt wird sie als Platform.nachpruef_staffel.
 
     Grundlage ist die letzte ÄNDERUNG der Unterschriftenzahl, nicht das Alter
     des Satzes: eine zehn Jahre alte Petition, deren Zahl gestern gestiegen
@@ -385,7 +400,8 @@ def min_interval_fuer(rec: dict | None,
         return basis
     jetzt = _dt.datetime.now(zp.tzinfo) if zp.tzinfo else _dt.datetime.now()
     tage = (jetzt - zp).days
-    for schwelle, stunden in zip(STAFFEL_STILL_TAGE, STAFFEL_STUNDEN):
+    for schwelle, stunden in (staffel or zip(STAFFEL_STILL_TAGE,
+                                            STAFFEL_STUNDEN)):
         if tage >= schwelle:
             return max(basis, stunden) if basis else basis
     return basis
@@ -680,7 +696,7 @@ def budget_erschoepft() -> bool:
 
 
 def skip_recent(rec: dict | None, args=None,
-                hours: float | None = None) -> bool:
+                hours: float | None = None, staffel: tuple = ()) -> bool:
     """True, wenn dieser Datensatz innerhalb des Mindestabstands bereits geprüft
     wurde und daher übersprungen werden soll. So werden Petitionen bei mehreren
     Läufen pro Tag nur ~alle 24 h erneut gescrapt (spart Anfragen).
@@ -713,7 +729,7 @@ def skip_recent(rec: dict | None, args=None,
     # verlangt hat. `--min-interval-hours N` ist eine Ansage des Aufrufers und
     # wird nicht hinterrücks verlängert (Begründung bei min_interval_fuer).
     if hours == DEFAULT_MIN_INTERVAL_HOURS:
-        hours = min_interval_fuer(rec, hours)
+        hours = min_interval_fuer(rec, hours, staffel)
     lc = (rec or {}).get("last_checked")
     if not lc:
         return False
@@ -1244,7 +1260,25 @@ _URL_RE = re.compile(r"https?://\S+|www\.\S+|\S+\.(?:de|com|org|net|eu|info)\b\S
 def _strip_html(html: str | None) -> str:
     if not html:
         return ""
-    return BeautifulSoup(html, "html.parser").get_text(" ", strip=True)
+    try:
+        return BeautifulSoup(html, "html.parser").get_text(" ", strip=True)
+    except Exception:      # z. B. ParserRejectedMarkup bei abgeschnittenem HTML
+        return re.sub(r"<[^>]*>", " ", html)
+
+
+def meta_inhalt(soup: BeautifulSoup, prop: str) -> str | None:
+    """Inhalt eines <meta property|name=prop>, sonst None."""
+    tag = (soup.find("meta", property=prop)
+           or soup.find("meta", attrs={"name": prop}))
+    if tag and tag.get("content"):
+        return tag["content"].strip()
+    return None
+
+
+def naechstes_ziel(count: int, stufen: list[int], schritt: int) -> int:
+    """Nächste Stufe über `count`; jenseits der letzten in `schritt`-Schritten."""
+    return next((t for t in stufen if count < t),
+                (count // schritt + 1) * schritt)
 
 
 def make_tags(rec: dict, max_tags: int = 10) -> list[str]:
@@ -1523,7 +1557,11 @@ class Fetcher:
     def allowed(self, url: str) -> bool:
         if not RESPECT_ROBOTS:
             return True
-        rules = self._robots_for(url)
+        try:
+            rules = self._robots_for(url)
+        except ValueError as exc:       # unzerlegbare Adresse („Invalid IPv6 URL")
+            log(f"Adresse nicht lesbar ({exc}): {url[:80]}")
+            return False
         if rules is None:
             return True
         try:
@@ -1800,6 +1838,51 @@ def _vorstand(meta: dict) -> dict:
     return out
 
 
+# ---- Seltener speichern (28.12.2026) ----------------------------------------
+# Fast jede Schleife ruft nach JEDER Petition save(): bei openPetition 19 MB,
+# bei Change.org 55 MB für einen geänderten Satz. Im Sammellauf schreibt eine
+# Zwischenspeicherung deshalb höchstens einmal je Minute; die jeweils letzte
+# ausgelassene wartet hier und wird nachgeholt, wenn die Plattform endet, auch
+# bei Absturz oder Abbruch (monitor.py ruft dann ausstehendes_speichern()).
+# Ein hart getöteter Prozess verliert so höchstens eine Minute Arbeit.
+# Ohne sparsam_speichern() schreibt jeder Aufruf sofort, wie bisher.
+SPEICHERN_ABSTAND_S = 60.0
+
+
+def sparsam_speichern(an: bool = True) -> None:
+    _TLS.sparsam = an
+    _TLS.wartet = None
+    _TLS.zuletzt_gespeichert = {}
+
+
+def _speichern_zurueckstellen(store, data_file, extra_meta) -> bool:
+    """True, wenn dieser Zwischenstand warten kann."""
+    if not getattr(_TLS, "sparsam", False):
+        return False
+    wartet = getattr(_TLS, "wartet", None)
+    if wartet and wartet[1] != data_file:
+        ausstehendes_speichern()
+    jetzt = time.monotonic()
+    # Die erste Zwischenspeicherung schreibt sofort: sie belegt den Lauf.
+    if jetzt - _TLS.zuletzt_gespeichert.get(data_file, float("-inf")) \
+            >= SPEICHERN_ABSTAND_S:
+        _TLS.zuletzt_gespeichert[data_file] = jetzt
+        _TLS.wartet = None
+        return False
+    _TLS.wartet = (store, data_file, extra_meta)
+    return True
+
+
+def ausstehendes_speichern() -> None:
+    """Holt die letzte zurückgestellte Zwischenspeicherung nach."""
+    wartet = getattr(_TLS, "wartet", None)
+    if not wartet:
+        return
+    _TLS.wartet = None
+    _TLS.zuletzt_gespeichert.pop(wartet[1], None)
+    save_store(*wartet, quiet=True)
+
+
 def save_store(store: dict, data_file: Path, extra_meta: dict | None = None,
                quiet: bool = False) -> None:
     """Atomar (Temp-Datei + Rename): ein Abbruch mitten im Schreiben hinterlässt
@@ -1811,6 +1894,10 @@ def save_store(store: dict, data_file: Path, extra_meta: dict | None = None,
     die Spuren bekannter Ausfälle geprüft, die Kennzahlen des Laufs wandern in
     eine Zeitreihe, und was sich VERSCHLECHTERT hat, geht ins CI. Dieser eine
     Punkt erreicht alle elf Scraper — jeder von ihnen endet hier."""
+    if quiet and _speichern_zurueckstellen(store, data_file, extra_meta):
+        return
+    if not quiet:
+        _TLS.wartet = None          # der Abschluss enthält alles Zurückgestellte
     online_now = sum(1 for r in store.values()
                      if isinstance(r, dict) and r.get("status") == "online")
     # ⚠️ Zentrales Lauf-Wissen (24.8.2026): was der laufende Scrape über sich
@@ -2784,85 +2871,9 @@ STARTDATUM_MAX_ALTER = 30
 # Sätze als verdächtig gelten (Prüfung (e) in _bestandspruefung). Am 29.8.2026
 # an allen 17 Beständen gemessen; die Begründung der Zahl steht dort.
 
-# Plattformen, deren start_date ein VERFAHRENSdatum ist statt „seit wann läuft
-# die Petition". Für sie schweigen BEIDE Stufen von Prüfung (e); an ihre Stelle
-# tritt ein Hinweis (Stufe „hinweis"), damit die Ausnahme im Betrieb sichtbar
-# bleibt und nicht nur im Code steht.
-#
-# ⚠️⚠️ Warum überhaupt eine Ausnahme: Bei europarl ist start_date seit dem
-# 5.9.2026 das ZULÄSSIGKEITSdatum aus der Mitteilung an die Mitglieder. Dieses
-# Dokument entsteht erst mit der Kommissionsantwort, also Monate nach der
-# Zulässigkeit — am 5.9.2026 an den zwölf jüngsten Petitionen gemessen: das
-# frischeste Zulässigkeitsdatum war 82 Tage alt. Stufe 1 (30 Tage) hätte damit
-# bei praktisch jedem Lauf gemeldet, Stufe 2 (90 Tage) stand acht Tage davor.
-# Das ist kein Befund, sondern die Bauart der Quelle: der Melder fragt
-# „veraltet der Bestand?", das Feld antwortet „wann wurde sie zulässig?".
-#
-# ⚠️ Preis dieser Ausnahme, bewusst in Kauf genommen: bräche die
-# Datumsermittlung, fiele es diesem Melder nicht mehr auf. Die übrigen
-# Prüfungen (Deckung, Titel, Torsi, Quelltext im Text) bleiben scharf.
-STARTDATUM_VERFAHRENSDATUM = {"europarl"}
-
-# Plattformen, deren start_date nur MONATSGENAU ist — zweite Ausnahmeart,
-# und eine andere als oben: europarl liefert ein fachlich anderes Datum
-# (Zulässigkeit statt Start), WeMove liefert das richtige Datum zu grob.
-#
-# ⚠️⚠️ Warum: `wemove_scraper.PAGE_DATE_RE` liest nur `YYYY-MM` **aus dem
-# Slug**, `parse_detail` setzt `-01` dazu. Am 6.10.2026 an den ausgelieferten
-# Paketen gegengeprüft: **848 von 848** Startdaten der Zweige wemove,
-# wemove_en und wemove_pl liegen auf dem **1.** des Monats (Kontrolle:
-# openPetition 68,8 % — das Kriterium unterscheidet also). Ein so gebildetes
-# Datum ist im Mittel 15 Tage zu alt und kann die 30-Tage-Stufe strukturell
-# nie unterschreiten: die Warnung „Startdatum rückt nicht nach" war bei
-# wemove_pl eine Aussage über die Granularität, nicht über den Bestand.
-#
-# ⚠️ PRÄFIX, nicht Aufzählung: die Sprachzweige entstehen in einer Factory
-# (`_platform_fuer`), und eine Liste einzelner Schlüssel würde beim nächsten
-# neuen Zweig still veralten — genau die Falle, die den Melder hier erst
-# nötig gemacht hat.
-# ⚠️ Preis, bewusst in Kauf genommen: bräche die Datumsermittlung bei WeMove
-# ganz, fiele es diesem Melder nicht mehr auf. Die Deckungsprüfung (wie viele
-# Sätze überhaupt ein Datum tragen) bleibt scharf und würde das zeigen.
-STARTDATUM_MONATSGENAU_PRAEFIX = ("wemove",)
-
-
 def startdatum_monatsgenau(platform: str) -> bool:
     """Trägt diese Plattform ein nur monatsgenaues start_date?"""
     return str(platform or "").startswith(STARTDATUM_MONATSGENAU_PRAEFIX)
-
-
-# DRITTE Ausnahmeart (19.10./20.10.2026): Plattformen, deren Quelle KURATIERT
-# veröffentlicht — das Alter des Bestands ist dort keine Aussage über den
-# Scraper und auch keine über die Quelle, sondern über deren Redaktion.
-#
-# ⚠️⚠️ An der Quelle gemessen, nicht angenommen. avaaz (deutsch) hat am
-# 20.10.2026 über ALLE VIER Entdeckungsquellen (Startseite, Übersicht,
-# Beliebt-Feed, Neu-Feed) genau 8 Petitionen angeboten, und **alle acht
-# standen schon im Bestand** (`bilanz`: gefunden 11 = im_bestand 11, offen 0;
-# die 11 sind 8 Petitionen + 3 Kampagnen). Die jüngste davon ist vom
-# 2026-05-05, also 168 Tage alt. Der Scraper liest also korrekt.
-# 🔴 Entscheidend: der „Neu-Feed" (`recent_petitions.json`) ist NICHT
-# chronologisch — er lieferte Petitionen von 2020, 2021, 2023 und 2024. Es
-# gibt bei Avaaz also gar keinen Frischekanal, und die Alterungswarnung ist
-# von der Quelle her NIE erfüllbar.
-#
-# ⚠️ Warum nicht der bundestag-Weg (`quell_startdatum`, s. u.): die Feeds
-# tragen **kein Datumsfeld** — nur `id`, `number_of_signatures`,
-# `petition_image`, `petition_name`, `petition_url`. Über Zweige gegengeprüft
-# (de, it je 6 Einträge; id, ja leer): in KEINER Sprache ein Datum. Ein
-# Quelldatum wäre nur mit einem Zusatzabruf je Petition zu haben, und das
-# Abrufbudget ist bei Avaaz schon der Engpass. Die Lücke ist also strukturell,
-# nicht Nachlässigkeit.
-#
-# ⚠️ PRÄFIX, nicht Aufzählung — wie bei WeMove: die 19 Avaaz-Zweige entstehen
-# in einer Factory, eine Schlüsselliste würde beim nächsten still veralten.
-# Das Präfix ist hier zusätzlich durch das FEED-SCHEMA gedeckt, das für alle
-# Sprachen gleich ist; die Chronologie selbst ist an `de` gemessen.
-# ⚠️ Preis, bewusst in Kauf genommen: bräche die Datumsermittlung bei Avaaz
-# ganz, fiele es DIESEM Melder nicht mehr auf. Scharf bleiben die
-# Deckungsprüfung (wie viele Sätze überhaupt ein Datum tragen), die
-# Entdeckungs-Warnung je Zweig und `bilanz.offen`.
-STARTDATUM_KURATIERT_PRAEFIX = ("avaaz",)
 
 
 def startdatum_kuratiert(platform: str) -> bool:
@@ -4749,64 +4760,6 @@ def _kachel_rahmen(platform: Platform, schnappschuss: bool,
             '<div class="mini-progress__fill"></div></div>'
             '<span class="mini-progress__text"></span></div>',
             _zs("Zur Liste →", "View list →", klasse="card-btn"))
-
-
-# Plattformen, deren Quelle automatische Abrufe aus der CI sperrt (WAF), die
-# aber von einem gewöhnlichen Anschluss aus erreichbar sind: ihr Bestand wird
-# per lokalem monitor.py-Lauf + store_aus_repo gepflegt. eko gehört NICHT
-# hierher — dort sperrt der Checkpoint jeden, ein lokaler Lauf hilft nicht.
-# ⚠️ openpetition dazu am 4.10.2026: dort sperrt kein WAF, die CI kommt
-# netzwerkseitig gar nicht an den Host. Anmerkung aus Lauf #117: „Host
-# ausgelassen (robots.txt nicht lesbar): www.openpetition.de … Failed to
-# establish a new connection". Folge: bilanz = gefunden 0 / offen 0 bei 2.380
-# ausgelieferten Sätzen — in der CI kann dort keine neue Petition mehr
-# entdeckt werden, und die Kachel sieht dabei ruhig aus. Von diesem Rechner
-# antwortet dieselbe Seite mit HTTP 200 und 18 Slugs auf Seite 1 (gemessen
-# 4.10.2026), der lokale Lauf trägt den Bestand also.
-# 🔴🔴 15.10.2026: die fünf wemove-Zweige sind hier RAUS. Sie standen seit dem
-# 5.9.2026 drin, und die Pflege hat über diese Zeit nachweislich nichts
-# beigetragen. Fünf Messungen, keine Annahme:
-#   1. NULL veröffentlichte Sätze kamen vom PC. Jeder Satz, den der lokale
-#      Store führt und die Auslieferung nicht, hat `status=offline`,
-#      `title=None`, `signatures=None` — leere Hüllen, die publish zu Recht
-#      filtert (fr 8, it 5, en 1, nl 1, pl 0). Umgekehrt führt die
-#      Auslieferung 4+1+2+1 Sätze, die der PC NICHT hat.
-#   2. Die Unterschriftenzahlen auch nicht: bei wemove_en ist die CI auf
-#      57 Sätzen frischer, der PC auf 19 — und dort jeweils um EINE
-#      Unterschrift (53000/52999). Die 38–46 Detailabrufe, die der erste
-#      Zweig je Lauf verbraucht, kaufen nichts Messbares.
-#   3. wemove_nl/_pl bekamen in JEDEM Lauf 0 Abrufe (Host mit 202
-#      ausgelassen) und konnten sich ihr `unbrauchbare`-Register nie
-#      verdienen; das am 13.10. aus der CI übertragene verfällt ab 18.10.
-#      (UNBRAUCHBAR_ERNEUT_NACH_TAGEN = 30).
-#   4. Natürliches Experiment: `wemove` (de) und `wemove_es` waren NIE lokal
-#      gepflegt und sind gesund (offen 0, Satzzahlen auf Höhe der anderen).
-#      Wäre CI-only unzureichend, müssten genau sie verrotten.
-#   5. Kosten: 38–46 Detailabrufe plus fünf robots.txt-Abrufe je Lauf aus
-#      demselben ~35–40er-WAF-Fenster, das die CI braucht — der PC war ein
-#      Konkurrent um das Budget, kein Zulieferer.
-#
-# ⚠️⚠️ WAS DAGEGEN SPRICHT, und warum es die Entscheidung trotzdem nicht
-# kippt: die CI ist STOSSWEISE erfolgreich. Die Registereinträge klumpen in
-# KW41 (nl 52 von 55, pl 44 von 47), davor fast nichts, und am 12.10. hat sie
-# vier wemove-Zweige ausgelassen. Es ist also NICHT belegt, dass die CI nach
-# dem Wegfall des Konkurrenten häufiger durchkommt — belegt ist nur, dass der
-# PC den Ausfall nicht abdeckt. Er pflegte leere Hüllen.
-# ⏰ ⬜ NACHKONTROLLE, an der diese Entscheidung kippt: je wemove-Zweig
-# `bilanz.offen` und das jüngste `start_date` beobachten. Steigt `offen`
-# dauerhaft über ~10 oder altert das jüngste Startdatum über 30 Tage, war der
-# Ausbau falsch und die Zweige gehören zurück.
-# ⚠️ Nebenwirkung, bewusst in Kauf genommen: diese Menge steuert auch den
-# 🔄-Vermerk der Kachel und die rote Warnung LOKALE_PFLEGE_MAX_TAGE. Die
-# wemove-Kacheln verlieren beides — richtig, aber sichtbar.
-LOKALE_PFLEGE = {"europarl", "openpetition"}
-
-# Wächter für den PC-Upload: der Timer auf dem Rechner des Nutzers läuft
-# täglich (Persistent=true holt Verpasstes nach). Liegt der letzte
-# ABGESCHLOSSENE Lauf (lauf_verlauf — generated_at frischt auch ohne frische
-# Daten auf) weiter zurück, klemmt die Kette PC → Push → Auto-Übernahme,
-# und die Kachel muss es sagen, statt still zu altern.
-LOKALE_PFLEGE_MAX_TAGE = 4
 
 
 def _live_card(platform: Platform, schnappschuss: bool = False,
