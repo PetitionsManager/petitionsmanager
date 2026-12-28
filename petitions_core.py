@@ -1760,6 +1760,24 @@ def _bilanz(store: dict, entdeckt, meta: dict, zeit: str,
     return bilanz
 
 
+def mitzeichenbar(rec: dict) -> bool:
+    """Erreichbar und nicht beendet: dieselbe Regel wie die Hauptliste der App."""
+    return rec.get("status", "online") == "online" and not rec.get("closed")
+
+
+# Was eine Zwischenspeicherung vom letzten ABGESCHLOSSENEN Lauf behalten muss.
+VORSTAND_FELDER = ("bilanz", "lauf_verlauf", "verlauf_felder_ab")
+
+
+def _vorstand(meta: dict) -> dict:
+    """Die Felder aus _meta, die bis zum nächsten Abschluss mitreisen."""
+    out = {f: meta[f] for f in VORSTAND_FELDER if meta.get(f)}
+    kennzahlen = meta.get("kennzahlen") or meta.get("kennzahlen_vorlauf")
+    if kennzahlen:
+        out["kennzahlen_vorlauf"] = kennzahlen
+    return out
+
+
 def save_store(store: dict, data_file: Path, extra_meta: dict | None = None,
                quiet: bool = False) -> None:
     """Atomar (Temp-Datei + Rename): ein Abbruch mitten im Schreiben hinterlässt
@@ -1793,16 +1811,25 @@ def save_store(store: dict, data_file: Path, extra_meta: dict | None = None,
     # Gegenmaßnahme dort ist eine Zeile ganz oben in run(), hier muss sie
     # zentral stehen, weil keine Bilanz aus dem Scraper kommt.
     # Der Vorstand wird EINMAL je Plattform gelesen, nicht bei jedem Speichern.
-    if "bilanz" not in meta_extra:
-        vorher = getattr(_TLS, "bilanz_vorher", _UNGELESEN)
-        if vorher is _UNGELESEN:
-            vorher = load_meta(data_file).get("bilanz")
-            _TLS.bilanz_vorher = vorher
-        if vorher:
-            meta_extra["bilanz"] = vorher
+    # ⚠️⚠️ Seit 27.12.2026 gilt das auch für das LAUFGEDÄCHTNIS (VORSTAND_FELDER).
+    # Bis dahin fiel lauf_verlauf bei der ersten Zwischenspeicherung weg, und
+    # der Abschluss las seinen Vergleichswert aus genau dieser Datei: die
+    # Zeitreihe begann bei jedem Lauf neu (europarl: 1 bis 4 statt 30 Einträge)
+    # und der Einbruch-Melder verglich gegen nichts.
+    # ⚠️ `kennzahlen` selbst wird NICHT weitergereicht: ihr Fehlen ist für
+    # monitor._abschlussmarke() der Beleg „nicht zu Ende gekommen". Die Werte
+    # des letzten Abschlusses reisen deshalb als `kennzahlen_vorlauf` mit.
+    vorher = getattr(_TLS, "meta_vorher", _UNGELESEN)
+    if vorher is _UNGELESEN or vorher[0] != data_file:
+        vorher = (data_file, _vorstand(load_meta(data_file)))
+        _TLS.meta_vorher = vorher
+    for feld, wert in vorher[1].items():
+        if feld == "bilanz" or quiet:
+            meta_extra.setdefault(feld, wert)
     if not quiet:
         prev = load_meta(data_file)
-        vor_kennzahlen = prev.get("kennzahlen") or {}
+        vor_kennzahlen = (prev.get("kennzahlen")
+                          or prev.get("kennzahlen_vorlauf") or {})
         # Rückfall für Bestände, die noch vor der Selbstmeldung entstanden
         # sind: dort gibt es nur online_count. Ohne das wäre der erste Lauf
         # nach der Umstellung blind für den Online-Einbruch.
@@ -1846,7 +1873,6 @@ def save_store(store: dict, data_file: Path, extra_meta: dict | None = None,
                          getattr(_TLS, "entdeckt_zusatz", None))
         if bilanz is not None:
             meta_extra["bilanz"] = bilanz
-            _TLS.bilanz_vorher = bilanz      # ab jetzt gilt die neue
         # ⚠️⚠️ Ab wann tragen die Einträge "herkunft" und "neu"? Die Grenze muss
         # im Bestand STEHEN, sonst kann ein späterer Auswerter „vor der
         # Umstellung" nicht von „Feld ging verloren" unterscheiden — und würde
@@ -1868,6 +1894,7 @@ def save_store(store: dict, data_file: Path, extra_meta: dict | None = None,
         meta_extra["health_warning"] = (
             f"{erste['thema']}: {erste['text']}" if erste else None)
         meta_extra["online_count"] = online_now
+        _TLS.meta_vorher = (data_file, _vorstand(meta_extra))  # ab jetzt neu
         _melde_an_ci(data_file.stem.replace("_petitions", ""), befunde)
 
     out = {"_meta": {**FIELD_META, "generated_at": now_iso(),
@@ -2033,7 +2060,7 @@ def set_progress_platform(key: str) -> None:
     _TLS.entdeckt_zusatz = {}
     # Der gemerkte Vorstand gehört zur VORIGEN Plattform — sonst trüge der
     # nächste Bestand die Bilanz seines Vorgängers.
-    _TLS.bilanz_vorher = _UNGELESEN
+    _TLS.meta_vorher = _UNGELESEN
 
 
 def lauf_meta_setzen(**felder) -> None:
@@ -4754,11 +4781,16 @@ def _live_card(platform: Platform, schnappschuss: bool = False,
     store = load_store(platform.data_file)
     online = sum(1 for r in store.values() if r.get("status", "online") == "online")
     offline = len(store) - online
+    laufend = sum(1 for r in store.values() if mitzeichenbar(r))
     meta = load_meta(platform.data_file)
     new_count = len(meta.get("new_petitions_last_run", []))
     cat_count = len(meta.get("categories", {}))
     generated = meta.get("generated_at")
-    cats = str(cat_count) if cat_count else "—"
+    # Nur zeigen, wenn die Quelle Kategorien liefert: vorher stand auf 40 von
+    # 41 Kacheln „—".
+    kategorien = (f'<div class="cs"><div class="n">{cat_count}</div>'
+                  + _zs("Kategorien", "Categories", klasse="l", tag="div")
+                  + "</div>") if cat_count else ""
 
     # Verworfene Kandidaten (nur Change.org führt ein solches Register): sie
     # sind GEPRÜFT und bewusst aussortiert (fremdsprachig), gehören also zum
@@ -5128,9 +5160,10 @@ def _live_card(platform: Platform, schnappschuss: bool = False,
       {_openness_badge(platform)}
       <div class="card-stats">
         <div class="cs"><div class="n">{len(store)}</div>{_zs("Petitionen", "Petitions", klasse="l", tag="div")}</div>
-        <div class="cs"><div class="n">{online}</div>{_zs("Online", "Online", klasse="l", tag="div")}</div>
+        <div class="cs"><div class="n">{laufend}</div>{_zs("Laufend", "Active", klasse="l", tag="div")}</div>
+        <div class="cs"><div class="n">{online - laufend}</div>{_zs("Beendet", "Ended", klasse="l", tag="div")}</div>
         <div class="cs"><div class="n">{offline}</div>{_zs("Offline", "Offline", klasse="l", tag="div")}</div>
-        <div class="cs"><div class="n">{cats}</div>{_zs("Kategorien", "Categories", klasse="l", tag="div")}</div>
+        {kategorien}
       </div>
       <div class="completeness {comp_cls}">
         <div class="completeness__head">{_zs("Abgearbeitet", "Processed")}
@@ -5159,9 +5192,9 @@ def _placeholder_card(platform: Platform, schnappschuss: bool = False) -> str:
       {_openness_badge(platform)}
       <div class="card-stats">
         <div class="cs"><div class="n">—</div>{_zs("Petitionen", "Petitions", klasse="l", tag="div")}</div>
-        <div class="cs"><div class="n">—</div>{_zs("Online", "Online", klasse="l", tag="div")}</div>
+        <div class="cs"><div class="n">—</div>{_zs("Laufend", "Active", klasse="l", tag="div")}</div>
+        <div class="cs"><div class="n">—</div>{_zs("Beendet", "Ended", klasse="l", tag="div")}</div>
         <div class="cs"><div class="n">—</div>{_zs("Offline", "Offline", klasse="l", tag="div")}</div>
-        <div class="cs"><div class="n">—</div>{_zs("Kategorien", "Categories", klasse="l", tag="div")}</div>
       </div>
       <p class="card-sub">{_zs("Noch keine Daten – Scraper in Vorbereitung.",
                                "No data yet – scraper in preparation.")}</p>

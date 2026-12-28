@@ -1154,6 +1154,12 @@
   // unterschreibbar. Das ist etwas anderes als "offline" (Seite weg) und als
   // "archiviert" (das ist das persönliche Archiv des Nutzers).
   function isClosed(r) { return !!(r && r.closed); }
+  /* Zahl an den Plattform-Kacheln: nur, was man noch mitzeichnen kann. `online`
+     zählt Beendete mit (Bundestag: 8.159 statt 38). Ein älteres Manifest, etwa
+     im App-Paket, kennt `signable` nicht; dann bleibt es bei der alten Zahl
+     samt alter Beschriftung. */
+  function hatOffeneZahl(p) { return typeof p.signable === "number"; }
+  function platZahl(p) { return hatOffeneZahl(p) ? p.signable : (p.online || 0); }
   function toggleSigned(u, meta) {
     var alte = markierungen(state.signed, u);
     if (alte.length) alte.forEach(function (k) { state.signed.delete(k); });
@@ -1276,6 +1282,52 @@
     });
     datenAbruf[id].then(weg, weg);
     return datenAbruf[id];
+  }
+
+  /* Offline-Vorrat der INSTALLIERTEN Web-App: die Listen der aktivierten
+     Plattformen einmal je Datenstand in den Cache des Service Workers legen.
+     Früher geschah das nebenbei, weil „Im Trend" jede Liste lud. Jetzt läuft
+     es nach dem Start, eine Liste nach der anderen und ohne sie einzulesen.
+     Im Browser-Tab, bei „Daten sparen" und in der APK (bringt ihre Daten mit)
+     passiert nichts.
+     Der Cache wird mit abgefragt: ein App-Update räumt ihn leer (sw.js,
+     activate), der Merker im localStorage wüsste davon nichts. */
+  var VORRAT_NACH_MS = 5000;
+  var vorratLaeuft = false;
+  function installiert() {
+    return navigator.standalone === true || !!(window.matchMedia &&
+      window.matchMedia("(display-mode: standalone)").matches);
+  }
+  function offlineVorrat() {
+    if (vorratLaeuft || !installiert() || !state.online || !window.caches ||
+        // Fremde Herkunft reicht der Service Worker nur durch (sw.js, fetch).
+        new URL(state.base, location.href).origin !== location.origin ||
+        !navigator.serviceWorker ||
+        !navigator.serviceWorker.controller ||
+        (navigator.connection && navigator.connection.saveData)) return;
+    vorratLaeuft = true;
+    setTimeout(function () {
+      var stand = {};
+      try { stand = JSON.parse(LS.getItem("offlineVorrat")) || {}; }
+      catch (e) {}
+      livePlatforms().filter(function (p) { return isEnabled(p.key); })
+        .reduce(function (kette, p) {
+          var url = state.base + "/" + p.key + ".json";
+          return kette.then(function () {
+            return caches.match(url);
+          }).then(function (da) {
+            if (da && stand[p.key] === p.generated_at) return;
+            return fetch(url).then(function (res) {
+              if (!res.ok) return;
+              return res.blob().then(function () {
+                stand[p.key] = p.generated_at;
+                LS.setItem("offlineVorrat", JSON.stringify(stand));
+              });
+            });
+          })["catch"](function () {});
+        }, Promise.resolve())
+        .then(function () { vorratLaeuft = false; });
+    }, VORRAT_NACH_MS);
   }
 
   /* Jüngster Scrape-Zeitpunkt eines Manifests, in Millisekunden.
@@ -1439,6 +1491,7 @@
          sich gerade geändert haben. Zweimal meldet sie deswegen nicht: tick()
          steigt bei n.lastDate === today sofort wieder aus. */
       scheduleNotify();
+      offlineVorrat();
     });
   }
 
@@ -1519,69 +1572,31 @@
         esc(T("liste.searchHint", "")) + "</p>"));
     }
 
-    /* NUR MAGAZIN: Aufmacher-Slider über den Gruppen (siehe mzHero).
-       Die Daten liegen beim Start bewusst NICHT vor (Lazy-Prinzip der
-       Hauptseite) — der Kasten reserviert deshalb sofort seine Höhe
-       (CLS-Lehre: nichts nachträglich einschieben) und füllt sich, wenn
-       die Listen eintreffen. Bundestag/Europarl liefern nie Bilder,
-       darum werden so viele Plattformen angefragt, bis genug Folien da
-       sind — sortiert nach Bestandsgröße.
+    /* NUR MAGAZIN: Aufmacher-Slider „Im Trend" über den Gruppen (siehe mzHero).
+       Die Auswahl kommt fertig gerechnet aus trend.json (publish.py). Bis zum
+       27.12.2026 lud die Startseite dafür die Listen ALLER aktivierten
+       Plattformen, 20 bis 45 MB bei jedem Start, auch hinter dem Assistenten.
+       Der Kasten reserviert sofort seine Höhe, damit nichts springt.
 
-       ⚠️ ANZAHL-LOGIK vom Nutzer vorgegeben (8.8.2026): bei HÖCHSTENS
-       fünf aktivierten Plattformen je ZWEI Petitionen, bei mehr als
-       fünf je EINE. Gedanke dahinter: wer wenige Plattformen gewählt
-       hat, soll trotzdem einen gefüllten Slider sehen; wer viele
-       gewählt hat, bekommt Vielfalt statt Wiederholung. `live` ist
-       bereits auf die aktivierten gefiltert (siehe oben), seine Länge
-       ist also genau die Zahl, die der Nutzer in den Einstellungen
-       sieht.
-       Der frühere feste Deckel („nur die vier größten Plattformen,
-       höchstens sechs Folien") ist damit HINFÄLLIG — er würde die neue
-       Regel sofort wieder aushebeln: bei fünf Plattformen à zwei
-       Folien hätte er von zehn Folien vier weggeschnitten und aus
-       „je zwei pro Plattform" wieder eine willkürliche Auswahl
-       gemacht. */
+       ⚠️ ANZAHL-LOGIK vom Nutzer vorgegeben (8.8.2026): bei HÖCHSTENS fünf
+       aktivierten Plattformen je ZWEI Petitionen, bei mehr als fünf je EINE.
+       Kein fester Deckel darüber, der würde die Verteilung wieder
+       zerschneiden. */
     if (state.prefs.layout === "magazin" && state.online) {
       var mzBox = el('<div class="mz-herobox mz-herobox--ph"></div>');
       content.appendChild(mzBox);
-      var mzProPlat = (live.length <= 5) ? 2 : 1;
-      var mzQuellen = live.slice().sort(function (a, b) {
-        return (b.online || 0) - (a.online || 0); });
-      Promise.all(mzQuellen.map(function (p) {
-        return loadPlatformData(p.key).then(function (arr) {
-          /* Je Plattform die stärksten nach Trend (Unterschriften je
-             Tag, siehe mzTrend) — wie viele, entscheidet mzProPlat
-             oben: zwei bei bis zu fünf Plattformen, sonst eine. So
-             dominiert keine Plattform den Slider. */
-          return arr.filter(mzSliderKandidat)
-            .map(function (r) { return { r: r, plat: p.key,
-              score: mzTrend(r) }; })
-            .sort(function (a, b) { return b.score - a.score; })
-            .slice(0, mzProPlat);
-        }, function () { return []; });
-      })).then(function (teile) {
-        var rows = [].concat.apply([], teile);
-        /* Reihenfolge im Slider nach Trend über alle Plattformen
-           hinweg; WIE VIELE je Plattform hineinkommen, hat mzProPlat
-           schon oben entschieden. Hier wird bewusst NICHT mehr
-           gedeckelt (früher: sechs) — der Deckel würde die vom Nutzer
-           gewünschte Verteilung wieder zerschneiden. */
-        rows.sort(function (a, b) { return b.score - a.score; });
+      loadPlatformData("trend").then(function (daten) {
+        var rows = trendAuswahl(daten, live, (live.length <= 5) ? 2 : 1);
         if (!rows.length) { mzBox.remove(); return; }
         var hero = mzHero(rows.map(function (e) {
           return {
             image_url: e.r.image_url, title: txt(e.r, "title"),
             chip: platformName(e.plat),
-            /* Der Trend darf sich zeigen: „~N/Tag" nur, wenn er aus
-               echten Werten gerechnet ist (Unterschriften UND Datum). */
-            meta: (typeof e.r.signatures === "number")
+            meta: (typeof e.r.signatures === "number"
               ? fill(T("platform.signatures", "{n} Unterschriften"),
-                     { n: nf.format(e.r.signatures) }) +
-                (e.r.start_date && e.score >= 1
-                  ? " · " + fill(T("platform.perDay", "~{n}/Tag"),
-                                 { n: nf.format(Math.round(e.score)) })
-                  : "")
-              : "",
+                     { n: nf.format(e.r.signatures) }) + " · " : "") +
+              fill(T("platform.perDay", "~{n}/Tag"),
+                   { n: nf.format(e.r.trend) }),
             /* Öffnet die ANGEKLICKTE PETITION, nicht bloß ihre
                Plattform (Nutzerbefund 7.8.26: „ich komme auf den
                falschen Bereich, es erscheint nicht die angeklickte
@@ -1598,7 +1613,7 @@
         mzBox.appendChild(el('<div class="mz-sechead">' +
           esc(T("liste.heroTitle", "Aktuelle Petitionen")) + "</div>"));
         mzBox.appendChild(hero);
-      });
+      })["catch"](function () { mzBox.remove(); });
     }
 
     /* NUR MAGAZIN (7.8.26, Nutzerwunsch): EIN durchgehendes Bento-Raster
@@ -2161,7 +2176,7 @@
     // Klasse, NICHT in der Reihenfolge – die Liste bleibt alphabetisch. In
     // den anderen beiden Layouts hängt an den Klassen keine Regel.
     var rank = plats.slice().sort(function (a, b) {
-      return (b.online || 0) - (a.online || 0);
+      return platZahl(b) - platZahl(a);
     });
     // Ein oder zwei Plattformen ergeben kein Raster: dann laufen alle über die
     // volle Breite, sonst stünde eine halbe Kachel im Leeren (Favoriten!).
@@ -2238,8 +2253,9 @@
              anderen Layouts sind beide Spans ungestylte Inline-Elemente,
              der Textfluss bleibt woertlich derselbe. */
           '<span class="plat__meta"><span class="plat__num">' +
-            nf.format(p.online) + '</span><span class="plat__unit"> ' +
-            esc(T("liste.petitionsUnit", "Petitionen")) + "</span>" +
+            nf.format(platZahl(p)) + '</span><span class="plat__unit"> ' +
+            esc(hatOffeneZahl(p) ? T("liste.offeneUnit", "offene Petitionen")
+                                 : T("liste.petitionsUnit", "Petitionen")) + "</span>" +
             newLabel + mehrsprachig + '</span>' +
           (tagline ? '<span class="plat__tag">' + esc(tagline) + "</span>" : "") +
         '</span>' +
@@ -2608,20 +2624,41 @@
      toggleSigned und setArchived rufen deshalb hier an. */
   var mzNachfuehren = null;
   function mzMarkierungGeaendert() { if (mzNachfuehren) mzNachfuehren(); }
-  /* Trend-Maß „meiste Unterschriften in kurzer Zeit": Unterschriften je
-     Tag seit Start. Ohne Unterschriftenzahl (Europarl) oder ohne
-     Startdatum (WeAct teilweise) zählt ersatzweise die Neuheit als
-     schwaches Signal — so bleibt jede Plattform vertreten, ohne dass
-     ein fehlender Wert eine Ordnung vortäuscht (gleiche Vorsicht wie
-     bei den Sortier-Chips). */
-  function mzTrend(r) {
-    var tage = 1;
-    if (r.start_date) {
-      var t = (Date.now() - new Date(r.start_date).getTime()) / 864e5;
-      if (t > 1) tage = t;
-    }
-    if (typeof r.signatures === "number") return r.signatures / tage;
-    return r.start_date ? 1 / tage : 0;
+  /* Trend = gemessene Unterschriften je Tag, gerechnet in publish.py
+     (trend_je_tag). Fehlt das Feld, ist der Zuwachs unbekannt oder null; hier
+     wird nichts geschätzt. */
+  function mzTrend(r) { return r.trend || 0; }
+
+  /* Welche Petitionen „Im Trend" zeigt. Jede Kampagne nur EINMAL: Avaaz und
+     WeMove führen dieselbe je Sprache als eigene Petition. Vorrang hat die
+     Fassung in der Sprache der App, dann der stärkere Zuwachs. */
+  function trendAuswahl(daten, plats, jePlat) {
+    var alle = [];
+    plats.forEach(function (p) {
+      ((daten.plattformen || {})[p.key] || []).forEach(function (r) {
+        var schwestern = (daten.kampagnen || {})[r.campaign_id] || [];
+        if (!mzSliderKandidat(r) || schwestern.some(mzErledigt)) return;
+        alle.push({ r: r, plat: p.key,
+          eigen: (r.lang || p.language || "de") === SPRACHE ||
+                 !!(r.i18n && r.i18n[SPRACHE]) });
+      });
+    });
+    var nachTrend = function (a, b) { return mzTrend(b.r) - mzTrend(a.r); };
+    var gesehen = {}, jeKey = {};
+    return alle.sort(function (a, b) {
+      return (b.eigen - a.eigen) || nachTrend(a, b);
+    }).filter(function (e) {
+      // Nicht themaNorm(): das wirft kyrillische und asiatische Schrift weg.
+      var titel = "t:" + String(e.r.title || "").toLowerCase()
+        .replace(/\s+/g, " ").trim();
+      var kampagne = e.r.campaign_id ? "k:" + e.r.campaign_id : titel;
+      if (gesehen[titel] || gesehen[kampagne]) return false;
+      gesehen[titel] = gesehen[kampagne] = true;
+      return true;
+    }).sort(nachTrend).filter(function (e) {
+      jeKey[e.plat] = (jeKey[e.plat] || 0) + 1;
+      return jeKey[e.plat] <= jePlat;
+    });
   }
 
   function mzHero(items) {
@@ -5142,8 +5179,9 @@
            Sprachgruppen der Hauptliste (siehe .flag in style.css). */
         '<div class="opt__body"><div class="opt__name">' + esc(p.name) + '</div>' +
         '<div class="opt__meta">' + esc(p.live
-          ? fill(T("settings.platMeta", "{lang} · {n} Petitionen"),
-                 { lang: finfo.name, n: nf.format(p.online) })
+          ? fill(hatOffeneZahl(p) ? T("settings.platOffen", "{n} offene Petitionen")
+                                  : T("settings.platMeta", "{lang} · {n} Petitionen"),
+                 { lang: finfo.name, n: nf.format(platZahl(p)) })
           : fill(T("settings.platSoon", "{lang} · in Vorbereitung"),
                  { lang: finfo.name })) + "</div></div>" +
         platLogo(p.key, p.name) +
@@ -5950,9 +5988,12 @@
     // Umfang: zählt NUR die Live-Plattformen, so wie die Liste sie auch zeigt.
     var pl = (m && m.platforms) ? m.platforms.filter(function (p) { return p.live; }) : [];
     var summe = pl.reduce(function (s, p) { return s + (p.count || 0); }, 0);
+    var offen = pl.reduce(function (s, p) { return s + platZahl(p); }, 0);
     zeilen.push([T("about.factScope", "Umfang"),
-      fill(T("about.scopeWert", "{n} Petitionen auf {m} Plattformen"),
-           { n: nf.format(summe), m: pl.length })]);
+      fill(pl.length && pl.every(hatOffeneZahl)
+             ? T("about.scopeOffen", "{o} offene Petitionen auf {m} Plattformen, {n} mit den beendeten")
+             : T("about.scopeWert", "{n} Petitionen auf {m} Plattformen"),
+           { n: nf.format(summe), m: pl.length, o: nf.format(offen) })]);
 
     /* Datenquelle: state.baseAuto/baseWhy rechnet resolveBase() längst aus,
        gezeigt wurde es bisher nirgends — außer im ausgeblendeten
@@ -6914,8 +6955,9 @@
           platLogo(p.key, p.name) +
           '<span class="wplat__body"><span class="wplat__n">' + esc(p.name) +
           "</span><span class=\"wplat__m\">" +
-          esc(fill(T("wizard.platCount", "{n} Petitionen"),
-                   { n: nf.format(p.online) })) +
+          esc(fill(hatOffeneZahl(p) ? T("wizard.platOffen", "{n} offene Petitionen")
+                                    : T("wizard.platCount", "{n} Petitionen"),
+                   { n: nf.format(platZahl(p)) })) +
           /* Das Landzeichen sitzt IN der Meta-Zeile, nicht als eigene Zeile:
              die Kachel trägt schon Logo, Name und Zahl, eine vierte Zeile
              hätte die Liste auf mobilen Geräten unnötig gestreckt.
@@ -8818,6 +8860,7 @@
       render();
       // Beim allerersten Start durch die Ersteinrichtung führen.
       if (!state.prefs.wizardDone) startWizard();
+      else offlineVorrat();
       scheduleNotify();
     }).catch(function () {
       content.innerHTML = '<div class="empty">' +

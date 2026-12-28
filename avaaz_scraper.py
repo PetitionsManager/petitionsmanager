@@ -744,7 +744,32 @@ _GENERIC_H1 = {
     "freunde und bekannte informieren",
     # englisch
     "share", "tell your friends", "sign now", "sign the petition",
+    # die übrigen Zweige (27.12.2026), wörtlich aus dem ausgelieferten Bestand:
+    # 35 Kampagnen hießen so. Neue Titel hält schon der Ort (#social_container,
+    # siehe parse_detail) sauber; hier steht der Wortlaut, damit nicht_dran()
+    # die alten Titel erkennt.
+    "διάδωσέ το παντού", "cuéntaselo a tus amigos y amigas",
+    "parlez-en à vos amis", "spargi la voce", "공유하기", "vertel het verder",
+    "powiadom znajomych", "compartilhe nas redes", "spune-le și prietenilor tăi",
+    "рассказать друзьям", "arkadaşlarına söyle", "розкажіть вашим друзям",
+    "分享給朋友", "友達に伝えよう",
 }
+
+
+def _ist_knopftext(titel: str | None) -> bool:
+    """Steht dort die Beschriftung des Teilen-Blocks statt eines Titels?"""
+    return (titel or "").lower().strip(" !！") in _GENERIC_H1
+
+
+def nicht_dran(rec: dict | None, args) -> bool:
+    """core.skip_recent, nur dass ein Satz mit falschem Titel sofort dran ist.
+
+    Sonst stünde der Knopftext trotz behobener Ursache bis zu 14 Tage weiter in
+    der App (Staffel in core.min_interval_fuer), dort sogar unter „Im Trend".
+    ⚠️ Das Zeitbudget gilt weiter: nur der Mindestabstand entfällt."""
+    if _ist_knopftext((rec or {}).get("title")):
+        return core.budget_erschoepft()
+    return core.skip_recent(rec, args)
 # ⚠️ „freunde und bekannte informieren" ergänzt am 24.8.2026. Es ist die
 # deutsche Entsprechung von „tell your friends", das seit dem 8.8. drinsteht —
 # diesmal fehlte also die DEUTSCHE Seite, während die englische sauber
@@ -819,7 +844,7 @@ def parse_campaign(html: str, url: str,
     if h1 is not None and h1.find_parent(id="social_container") is not None:
         h1 = None
     h1_text = h1.get_text(strip=True) if h1 else None
-    if h1_text and h1_text.lower().strip() in _GENERIC_H1:
+    if _ist_knopftext(h1_text):
         h1_text = None
     # <title> VOR og:title (2026-08-03). Bei den Dauerkampagnen
     # ("..._evergreen_...") verwendet Avaaz dieselbe URL für wechselnde
@@ -957,7 +982,7 @@ def run(args) -> None:
         skip_slugs, geprueft = [], 0
         for k, slug in enumerate(known_slugs, 1):
             prog(current=k, total=len(known_slugs), message=slug)
-            if core.skip_recent(store.get(slug), args):
+            if nicht_dran(store.get(slug), args):
                 continue
             kind = store[slug].get("kind", "petition")
             status, rec, url = _scrape_any(fetcher, slug, kind)
@@ -1238,7 +1263,7 @@ def run_sprache(args, sprache: str = "en") -> None:
         weg, geprueft = [], 0
         for k, slug in enumerate(known, 1):
             prog(current=k, total=len(known), message=slug)
-            if core.skip_recent(store.get(slug), args):
+            if nicht_dran(store.get(slug), args):
                 continue
             kind = (store.get(slug) or {}).get("kind") or "petition"
             if kind == "campaign":

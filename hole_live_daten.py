@@ -130,7 +130,9 @@ def dateiliste(manifest: dict) -> list[str]:
     Datensätze). Auf Pages lagen sie die ganze Zeit mit HTTP 200 bereit; wer
     eine europarl-Petition auf Deutsch aufklappte, sah trotzdem keinen Text.
     Wer hier ein Feld ergänzt, ergänzt es auch in `verweise_aus_saetzen`."""
-    namen = []
+    # Ältere Datenstände haben noch keine trend.json; dann nennt das Manifest
+    # das Feld nicht.
+    namen = ["trend.json"] if manifest.get("trend") is not None else []
     for p in manifest["platforms"]:
         namen.append(f"{p['key']}.json")
         for nummer in (p.get("tv") or {}):
@@ -215,6 +217,13 @@ def pruefe(manifest: dict, ordner: Path) -> int:
     """Vollständigkeit und innere Stimmigkeit. Gibt die Zahl der Sätze zurück."""
     probleme: list[str] = []
     summe = 0
+    trend: dict[str, list] = {}
+    if manifest.get("trend") is not None:
+        try:
+            trend = json.loads((ordner / "trend.json").read_text(
+                encoding="utf-8"))["plattformen"]
+        except (ValueError, OSError, KeyError, TypeError) as exc:
+            probleme.append(f"trend.json unlesbar ({exc})")
     for p in manifest["platforms"]:
         key = p["key"]
         try:
@@ -228,6 +237,14 @@ def pruefe(manifest: dict, ordner: Path) -> int:
         summe += len(saetze)
         if p.get("count") is not None and len(saetze) != p["count"]:
             probleme.append(f"{key}: {len(saetze)} Sätze, Manifest sagt {p['count']}")
+
+        # Eine Folie „Im Trend" öffnet die Petition in der Liste ihrer Plattform.
+        bekannte = {r.get("url") for r in saetze if isinstance(r, dict)}
+        fremd = [r.get("url") for r in trend.get(key) or []
+                 if r.get("url") not in bekannte]
+        if fremd:
+            probleme.append(f"{key}: {len(fremd)} Trend-Petition(en) stehen "
+                            f"nicht in der Liste: {fremd[:2]}")
 
         gebraucht = verweise_aus_saetzen(key, saetze)
 

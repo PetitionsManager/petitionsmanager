@@ -903,6 +903,9 @@
    opennessNote und opennessWunsch. Vorher fuehrte PM_PLATFORMS_EN nur die
    elf Grundschluessel, und uebersetzung() loest den Grundschluessel nicht
    auf — englische Nutzer sahen dort den deutschen Satz (platforms.js) */
+/* v66: Kacheln, Einstellungen und Assistent zeigen die Zahl der noch offenen
+   Petitionen statt aller erreichbaren; „Im Trend" kommt aus trend.json statt
+   aus allen Listen (app.js, texts.js) */
 /* v65: Frist laufender Petitionen auf der Karte (app.js, texts.js, style.css,
    layouts.css) */
 /* v64: Grün statt Koralle als Standardfarbe, Logo immer grün (app.js,
@@ -912,7 +915,7 @@
 /* v62: Unterschrieben- und Archiv-Markierungen gelten auch, wenn foodwatch die
    Adresse einer Petition um Werbeparameter bereinigt hat (app.js); dazu die
    Unterschriften-Runde auf der Startseite (app.js, style.css, texts.js) */
-var CACHE = "pm-cache-v65";
+var CACHE = "pm-cache-v66";
 /* Versionsunabhängig – überlebt das Hochzählen von CACHE. Diese Zahl sollte ab
    jetzt NICHT mehr steigen: seit die Pakete eine Inhaltskennung tragen ("?v=",
    siehe oben) holt sich jedes geänderte Paket von selbst neu. Ein Sprung wäre

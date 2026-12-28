@@ -194,7 +194,8 @@ window.PM_TEXTS = {
         text: "Deine Auswahl ist gespeichert. Tippe auf eine Plattform, um ihre aktuellen Petitionen zu sehen — und wische eine Petition nach rechts, wenn du unterschrieben hast."
       },
       /* Zahl unter dem Plattformnamen im Auswahl-Schritt. */
-      platCount: "{n} Petitionen"
+      platCount: "{n} Petitionen",
+      platOffen: "{n} offene Petitionen"
     },
 
     liste: {
@@ -208,6 +209,7 @@ window.PM_TEXTS = {
       /* „Petitionen" steht in der Kachel in einem EIGENEN Span unter der
          Zahl (Magazin setzt die Zahl gross) — deshalb nur die Einheit. */
       petitionsUnit: "Petitionen",
+      offeneUnit: "offene Petitionen",
       /* Flaggen-Hinweis auf der Plattform-Kachel. Zeigt die WEITEREN
          Sprachen, in denen diese Plattform ihre Petitionen fuehrt —
          die Gruppenueberschrift nennt nur die Hauptsprache. */
@@ -510,6 +512,7 @@ window.PM_TEXTS = {
          {lang} wird weiter übergeben und bleibt hier verfügbar — wer die
          Sprache je Zeile zurückhaben will, ergänzt nur diesen Text. */
       platMeta: "{n} Petitionen",
+      platOffen: "{n} offene Petitionen",
       platSoon: "in Vorbereitung",
       favMark: "Als Favorit markieren"
     },
@@ -630,7 +633,7 @@ window.PM_TEXTS = {
     about: {
       title: "Über die App",
       text: "PetitionsManager bündelt Petitionen von 11 unabhängigen Plattformen an einem Ort. Du kannst filtern, suchen, Petitionen als unterzeichnet markieren und archivieren. Die App ist kostenlos, enthält keine Werbung und speichert alle deine Daten ausschließlich lokal auf deinem Gerät — es gibt kein Konto und keinen Server.",
-      dataNote: "Die Petitionsdaten werden einmal täglich automatisch von den jeweiligen Plattformen abgeglichen und stehen danach offline zur Verfügung.",
+      dataNote: "Die Petitionsdaten werden einmal täglich automatisch von den jeweiligen Plattformen abgeglichen. In der installierten App stehen die Listen der aktivierten Plattformen danach auch offline zur Verfügung.",
       disclaimer: "Der PetitionsManager ist ein unabhängiges Werkzeug und gehört zu keiner der gelisteten Plattformen. Petitionen werden ausschließlich auf der jeweiligen Plattform selbst unterzeichnet — die App übermittelt keine Unterschriften und handelt nicht in deinem Namen.",
       /* Fakten-Liste (12.8.2026). „Bau" ist der versionCode: er zaehlt mit
          jedem Bau-Lauf hoch und unterscheidet zwei APKs, die dieselbe Fassung
@@ -641,6 +644,7 @@ window.PM_TEXTS = {
       factData: "Datenstand",
       factScope: "Umfang",
       scopeWert: "{n} Petitionen auf {m} Plattformen",
+      scopeOffen: "{o} offene Petitionen auf {m} Plattformen, {n} mit den beendeten",
       factSource: "Datenquelle",
       quelleLive: "Tagesaktuell von GitHub Pages",
       quellePaket: "Aus dem App-Paket",
@@ -972,7 +976,8 @@ window.PM_TEXTS = {
         title: "All set.",
         text: "Your selection is saved. Tap a platform to see its current petitions — and swipe a petition to the right once you have signed it."
       },
-      platCount: "{n} petitions"
+      platCount: "{n} petitions",
+      platOffen: "{n} open petitions"
     },
 
     liste: {
@@ -984,6 +989,7 @@ window.PM_TEXTS = {
       emptyFiltered: "No petitions found. Change your search term or check your filters.",
       loading: "Loading petitions…",
       petitionsUnit: "petitions",
+      offeneUnit: "open petitions",
       alsoIn: "Also available in {sprachen}",
       newBadge: "+{n} new",
       countOf: "{n} of {total} petitions",
@@ -1252,6 +1258,7 @@ window.PM_TEXTS = {
       allOff: "Switch all off",
       allOn: "Switch all on",
       platMeta: "{n} petitions",
+      platOffen: "{n} open petitions",
       platSoon: "in preparation",
       favMark: "Mark as a favorite"
     },
@@ -1366,7 +1373,7 @@ window.PM_TEXTS = {
     about: {
       title: "About the app",
       text: "PetitionsManager brings together petitions from 11 independent platforms in one place. You can filter, search, mark petitions as signed and archive them. The app is free, contains no advertising and stores all your data locally on your device only — there is no account and no server.",
-      dataNote: "The petition data is synchronized automatically once a day with the respective platforms and is available offline afterwards.",
+      dataNote: "The petition data is synchronized automatically once a day with the respective platforms. In the installed app, the lists of the enabled platforms are then also available offline.",
       disclaimer: "PetitionsManager is an independent tool and does not belong to any of the platforms listed. Petitions are signed exclusively on the respective platform itself — the app does not transmit any signatures and does not act on your behalf.",
       factVersion: "Version",
       versionMitBau: "{v} (build {b})",
@@ -1374,6 +1381,7 @@ window.PM_TEXTS = {
       factData: "Data as of",
       factScope: "Scope",
       scopeWert: "{n} petitions across {m} platforms",
+      scopeOffen: "{o} open petitions across {m} platforms, {n} including ended ones",
       factSource: "Data source",
       quelleLive: "Updated daily from GitHub Pages",
       quellePaket: "From the app package",

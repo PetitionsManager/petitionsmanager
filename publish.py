@@ -38,7 +38,7 @@ import json
 import math
 import re
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import monitor
@@ -210,6 +210,97 @@ def slim(rec: dict) -> dict:
         if knapp:
             out["i18n"] = knapp
     return out
+
+
+# ----------------------------------------------------------------------------
+# „Im Trend": gemessener Zuwachs (27.12.2026)
+# ----------------------------------------------------------------------------
+# Vorher teilte die App alle Unterschriften durch das Alter der Petition und
+# setzte ohne Startdatum EINEN Tag an: eine Avaaz-Kampagne mit 1.086.549
+# Unterschriften stand dadurch als „~1.086.549/Tag" ganz vorn. Außerdem musste
+# sie dafür beim Start jede Liste laden (20 bis 45 MB).
+TREND_TAGE = 7          # Fenster
+TREND_FRISCH_TAGE = 21  # ältere Messungen sagen nichts über heute; der
+                        # gestaffelte Prüfabstand reicht bis 14 Tage
+TREND_JE_PLATTFORM = 15  # Reserve: die App sortiert Unterschriebenes selbst aus
+
+
+def _zeitpunkt(wert) -> datetime | None:
+    try:
+        z = datetime.fromisoformat(str(wert))
+    except ValueError:
+        return None
+    return z if z.tzinfo else z.replace(tzinfo=timezone.utc)
+
+
+def trend_je_tag(rec: dict, jetzt: datetime) -> int | None:
+    """Unterschriften je Tag, gemessen über rund TREND_TAGE. None = unbekannt.
+
+    Unbekannt heißt: weniger als zwei Messpunkte, weniger als ein Tag Abstand
+    oder die letzte Messung ist zu alt. Geschätzt wird nichts. Nur wenn die
+    Petition selbst jünger als das Fenster ist, zählt ihr Startdatum als
+    Messpunkt 0.
+
+    ⚠️ signatures_history bekommt nur bei GEÄNDERTER Zahl einen Eintrag. Steht
+    die Zahl still, sagt allein last_checked, dass weiter gemessen wurde; ohne
+    diesen Wert bliebe eine eingeschlafene Petition mit ihrem letzten Schub
+    stehen."""
+    punkte = sorted(
+        (z, h["count"]) for h in rec.get("signatures_history") or []
+        if isinstance(h.get("count"), int)
+        and (z := _zeitpunkt(h.get("checked_at"))) is not None)
+    if not punkte:
+        return None
+    ende = max(punkte[-1][0], _zeitpunkt(rec.get("last_checked"))
+               or punkte[-1][0])
+    if jetzt - ende > timedelta(days=TREND_FRISCH_TAGE):
+        return None
+    fenster = timedelta(days=TREND_TAGE)
+    start = _zeitpunkt(rec.get("start_date"))
+    if start and start < punkte[0][0] and ende - start <= fenster:
+        punkte.insert(0, (start, 0))
+    davor = [p for p in punkte if p[0] <= ende - fenster]
+    basis = davor[-1] if davor else punkte[0]
+    tage = (ende - basis[0]).total_seconds() / 86400
+    if tage < 1:
+        return None
+    return max(0, round((punkte[-1][1] - basis[1]) / tage))
+
+
+def trend_paket(by_platform: dict[str, list[dict]]) -> dict:
+    """Inhalt von trend.json: je Plattform die stärksten Zuwächse mit Bild.
+
+    `kampagnen` nennt zu jeder vorkommenden Kampagne alle Adressen. Daran
+    erkennt die App, dass jemand die Kampagne in einer anderen Sprache schon
+    unterschrieben hat, ohne die Listen zu laden."""
+    plattformen: dict[str, list[dict]] = {}
+    for key, items in by_platform.items():
+        stark = sorted((r for r in items if r.get("trend") and r.get("url")
+                        and r.get("image_url") and core.mitzeichenbar(r)),
+                       key=lambda r: -r["trend"])[:TREND_JE_PLATTFORM]
+        if not stark:
+            continue
+        plattformen[key] = []
+        for r in stark:
+            satz = {f: r[f] for f in ("url", "title", "image_url", "signatures",
+                                      "trend", "lang", "campaign_id")
+                    if r.get(f) is not None}
+            titel = {lg: {"title": blk["title"]}
+                     for lg, blk in (r.get("i18n") or {}).items()
+                     if (blk or {}).get("title")}
+            if titel:
+                satz["i18n"] = titel
+            plattformen[key].append(satz)
+    gefragt = {r["campaign_id"] for liste in plattformen.values()
+               for r in liste if r.get("campaign_id")}
+    adressen: dict[str, set] = defaultdict(set)
+    for items in by_platform.values():
+        for r in items:
+            if r.get("campaign_id") in gefragt and r.get("url"):
+                adressen[r["campaign_id"]].add(r["url"])
+    return {"plattformen": plattformen,
+            "kampagnen": {k: sorted(v) for k, v in sorted(adressen.items())
+                          if len(v) > 1}}
 
 
 # ----------------------------------------------------------------------------
@@ -513,6 +604,7 @@ def _stamp(iso: str | None) -> float:
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    jetzt = datetime.now(timezone.utc)
     manifest = {"platforms": [], "generated_at": None, "format": 2}
     # Je Zweig das Register der unbrauchbaren Kandidaten — wird unten als
     # eigene Datei veröffentlicht, damit die Kachelzahl nachprüfbar ist.
@@ -543,6 +635,7 @@ def main() -> None:
             "live": p.is_live,
             "count": 0,
             "online": 0,
+            "signable": 0,
             "new": 0,
             "generated_at": None,
             # ⚠️ Im GERÜST, nicht erst im Erfolgsfall: ein Zweig ohne
@@ -594,12 +687,22 @@ def main() -> None:
                  for r in brauchbar),
                 key=lambda t: t[0].get("signatures") or -1, reverse=True)
             items = [a for a, _, _ in pairs]
+            # slim() lässt die Messreihe weg, deshalb hier aus dem Rohsatz.
+            roh = {r.get("url"): r for r in brauchbar}
+            for a in items:
+                je_tag = trend_je_tag(roh[a.get("url")], jetzt)
+                if je_tag:
+                    a["trend"] = je_tag
             by_platform[p.key] = items
             texts_by_platform[p.key] = [b for _, b, _ in pairs]
             i18n_texts_by_platform[p.key] = [c for _, _, c in pairs]
             entry["count"] = len(items)
             entry["online"] = sum(1 for r in items
                                   if r.get("status", "online") == "online")
+            # Die Zahl für die Kacheln (27.12.2026): `online` heißt nur „Seite
+            # erreichbar" und zählt Beendete mit. Beim Bundestag waren das 8.159
+            # angekündigte bei 38 mitzeichenbaren Petitionen.
+            entry["signable"] = sum(1 for r in items if core.mitzeichenbar(r))
             # ---- Welche Sprachen liefert diese Plattform WIRKLICH? ---------
             # "language" nennt EINE Sprache je Plattform und war bis zum
             # 8.8.2026 richtig. Seither liefern sieben der elf zwei Sprachen,
@@ -710,6 +813,14 @@ def main() -> None:
     INDEX_FILE.write_text(
         json.dumps(text_index, ensure_ascii=False, sort_keys=True),
         encoding="utf-8")
+
+    trend = trend_paket(by_platform)
+    (OUT_DIR / "trend.json").write_text(
+        json.dumps(trend, ensure_ascii=False), encoding="utf-8")
+    # Steht im Manifest, damit hole_live_daten.py die Datei in die APK nimmt.
+    manifest["trend"] = sum(len(v) for v in trend["plattformen"].values())
+    print(f"  trend.json: {manifest['trend']} Petitionen von "
+          f"{len(trend['plattformen'])} Plattformen")
 
     (OUT_DIR / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")

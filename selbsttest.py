@@ -28,7 +28,7 @@ import json
 import sys
 import tempfile
 import time
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -1860,7 +1860,7 @@ def _avaaz_folge(laeufe: list[dict], vorbestand: dict | None = None) -> list:
             for lauf in laeufe:
                 jetzt.clear()
                 jetzt.update(lauf)
-                core._TLS.bilanz_vorher = core._UNGELESEN   # neuer Lauf
+                core._TLS.meta_vorher = core._UNGELESEN   # neuer Lauf
                 _av.run(args)
                 metas.append((core.load_meta(_av.DATA_FILE),
                               core.load_store(_av.DATA_FILE)))
@@ -1972,7 +1972,7 @@ def _foodwatch_folge(laeufe: list[dict],
             for lauf in laeufe:
                 jetzt.clear()
                 jetzt.update(lauf)
-                core._TLS.bilanz_vorher = core._UNGELESEN   # neuer Lauf
+                core._TLS.meta_vorher = core._UNGELESEN   # neuer Lauf
                 _fw.run(args)
                 metas.append(core.load_meta(_fw.DATA_FILE))
     finally:
@@ -2093,7 +2093,7 @@ def _sprache_folge(laeufe: list[dict], vorbestand: dict | None = None) -> list:
             for lauf in laeufe:
                 jetzt.clear()
                 jetzt.update(lauf)
-                core._TLS.bilanz_vorher = core._UNGELESEN   # neuer Lauf
+                core._TLS.meta_vorher = core._UNGELESEN   # neuer Lauf
                 # Befunde eines Vorlaufs wegräumen: save_store schreibt sie ins
                 # _meta, ein Rest aus einem früheren Fall sähe hier wie ein
                 # Befund DIESES Laufs aus.
@@ -3262,7 +3262,7 @@ def _eko_folge(laeufe: list[dict], vorbestand: dict | None = None) -> list:
                 jetzt.clear()
                 jetzt.update(lauf)
                 core._TLS.platform = "eko"
-                core._TLS.bilanz_vorher = core._UNGELESEN   # neuer Lauf
+                core._TLS.meta_vorher = core._UNGELESEN   # neuer Lauf
                 _eko.run(args)
                 meta = core.load_meta(_eko.DATA_FILE)
                 raus.append(((meta.get("bilanz") or {}),
@@ -3304,7 +3304,7 @@ def _eko_en_lauf(vorbestand: dict, gelistet: dict, antwort, n: int = 1,
             core.save_store(dict(vorbestand), _eko.EN_DATA_FILE, quiet=True)
             for _ in range(n):
                 core._TLS.platform = "eko_en"
-                core._TLS.bilanz_vorher = core._UNGELESEN   # neuer Lauf
+                core._TLS.meta_vorher = core._UNGELESEN   # neuer Lauf
                 _eko.run_en(args)
             return core.load_store(_eko.EN_DATA_FILE)
     finally:
@@ -5430,6 +5430,134 @@ pruefe("innn.it: leere Seite mit totalCount 0 mitten im Blättern → gemeldet",
        _e_innnit([(500, 2520)] * 4 + [(0, 0)]), [True])
 pruefe("innn.it: eine Petition weniger als gezählt → still",
        _e_innnit([(500, 1501), (500, 1501), (500, 1501), (0, 1501)]), [False])
+
+
+# ---------------------------------------------------------------------------
+# Laufgedächtnis über Zwischenspeicherungen (27.12.2026). Bis dahin löschte die
+# erste Zwischenspeicherung lauf_verlauf und kennzahlen; der Abschluss verglich
+# gegen nichts, und die Zeitreihe begann bei jedem Lauf neu.
+# ---------------------------------------------------------------------------
+def _g_laeufe(schritte) -> dict:
+    """schritte: (Zahl der Online-Sätze, quiet, neuer Lauf?) → _meta am Ende."""
+    with tempfile.TemporaryDirectory() as d:
+        datei = Path(d) / "kunst_petitions.json"
+        for online, quiet, neuer_lauf in schritte:
+            if neuer_lauf:
+                core.set_progress_platform("kunst")
+                core.BEFUNDE.pop("kunst", None)
+            store = {f"p{i}": {"slug": f"p{i}", "url": f"https://x.test/p{i}",
+                               "title": f"Petition {i}",
+                               "status": "online" if i < online else "offline"}
+                     for i in range(100)}
+            core.save_store(store, datei, quiet=quiet)
+        meta = json.loads(datei.read_text(encoding="utf-8"))["_meta"]
+        meta["marke"] = monitor._abschlussmarke(SimpleNamespace(data_file=datei))[0]
+        return meta
+
+
+_g = _g_laeufe([(100, True, True), (100, False, False)] * 3)
+pruefe("Gedächtnis: drei Läufe mit Zwischenspeicherung ergeben drei Einträge",
+       (len(_g["lauf_verlauf"]), "kennzahlen_vorlauf" in _g), (3, False))
+_g = _g_laeufe([(100, False, True), (100, True, True)])
+pruefe("Gedächtnis: Abbruch behält Verlauf und Vergleichswert, gilt aber als offen",
+       (len(_g["lauf_verlauf"]), _g["kennzahlen_vorlauf"]["online"],
+        "kennzahlen" in _g, _g["marke"]), (1, 100, False, 0))
+_g = _g_laeufe([(100, True, True)])
+pruefe("Gedächtnis: ohne Vorlauf wird keiner erfunden",
+       [f for f in ("lauf_verlauf", "kennzahlen_vorlauf") if f in _g], [])
+
+
+def _g_einbruch(schritte) -> bool:
+    return any(b["stufe"] == "warnung" for b in _g_laeufe(schritte)["befunde"])
+
+
+pruefe("Gedächtnis: Einbruch 100 → 40 wird trotz Zwischenspeicherung gemeldet",
+       _g_einbruch([(100, False, True), (40, True, True), (40, False, False)]), True)
+pruefe("Gedächtnis: Gegenprobe – ohne Einbruch bleibt es still",
+       _g_einbruch([(100, False, True), (100, True, True), (100, False, False)]), False)
+
+
+# ---- Avaaz: Knopftext als Titel ist sofort wieder dran ---------------------
+def _g_dran(titel, frist=None) -> bool:
+    core.budget_start(1 if frist else 0, frist)
+    try:
+        return not _av.nicht_dran(
+            {"title": titel, "last_checked": core.now_iso()},
+            SimpleNamespace(force=False,
+                            min_interval_hours=core.DEFAULT_MIN_INTERVAL_HOURS))
+    finally:
+        core.budget_start(0, None)
+
+
+pruefe("avaaz: frisch geprüfter Satz mit Knopftext ist trotzdem dran",
+       [_g_dran(t) for t in ("Powiadom znajomych", "Parlez-en à vos amis!",
+                             "友達に伝えよう！", "Arkadaşlarına söyle")], [True] * 4)
+pruefe("avaaz: Gegenprobe – echter Titel wartet den Abstand ab",
+       _g_dran("Mordowani za obronę własnej ziemi"), False)
+pruefe("avaaz: das Zeitbudget sticht auch hier",
+       _g_dran("Powiadom znajomych", time.time() - 1), False)
+
+
+# ---- Zahl an den Kacheln ---------------------------------------------------
+pruefe("mitzeichenbar: erreichbar und nicht beendet",
+       [core.mitzeichenbar(r) for r in (
+           {}, {"status": "online"}, {"status": "online", "closed": True},
+           {"status": "offline"})], [True, True, False, False])
+
+
+# ---- „Im Trend" (publish.trend_je_tag, trend_paket) -------------------------
+_t_jetzt = datetime(2026, 12, 27, tzinfo=timezone.utc)
+
+
+def _t_satz(*punkte, zuletzt=0, **mehr) -> dict:
+    """Punkte als (Tage her, Zahl)."""
+    def tag(n):
+        return (_t_jetzt - timedelta(days=n)).isoformat()
+    return {"url": "https://x.test/a", "title": "T", "image_url": "b.jpg",
+            "signatures": punkte[-1][1] if punkte else None,
+            "last_checked": tag(zuletzt),
+            "signatures_history": [{"checked_at": tag(n), "count": c}
+                                   for n, c in punkte], **mehr}
+
+
+def _t(*a, **k):
+    return _publish.trend_je_tag(_t_satz(*a, **k), _t_jetzt)
+
+
+pruefe("trend: Zuwachs über das Fenster, nicht seit Beginn",
+       _t((60, 0), (7, 1000), (0, 1700)), 100)
+pruefe("trend: EIN Messpunkt ohne Startdatum ist unbekannt (war 1.086.549/Tag)",
+       _t((0, 1086549)), None)
+pruefe("trend: große alte Petition ohne Bewegung hat keinen Trend",
+       _t((40, 1086549)), 0)
+pruefe("trend: junge Petition zählt ab ihrem Start",
+       _t((0, 500), start_date="2026-12-22"), 100)
+pruefe("trend: Gegenprobe – alter Start ersetzt keinen Messpunkt",
+       _t((0, 500), start_date="2026-01-01"), None)
+pruefe("trend: Stillstand seit dem letzten Schub zählt mit",
+       _t((20, 0), (14, 7000), (13, 7000)), 0)
+pruefe("trend: veraltete Messung gilt nicht",
+       _t((40, 0), (30, 9000), zuletzt=30), None)
+pruefe("trend: sinkende Zahl wird nicht negativ",
+       _t((7, 900), (0, 100)), 0)
+pruefe("trend: unter einem Tag Abstand wird nicht hochgerechnet",
+       _t((.5, 10), (0, 5000)), None)
+
+_t_basis = {"image_url": "b.jpg", "status": "online", "title": "T"}
+_t_paket = _publish.trend_paket({
+    "de": [{**_t_basis, "url": "d1", "trend": 5, "campaign_id": "k"},
+           {**_t_basis, "url": "d2", "trend": 9},
+           {**_t_basis, "url": "d3", "trend": 99, "closed": True},
+           {**_t_basis, "url": "d4", "trend": 99, "image_url": None},
+           {**_t_basis, "url": "d5"}],
+    "en": [{**_t_basis, "url": "e1", "campaign_id": "k"}]})
+pruefe("trend.json: stärkste zuerst, ohne Beendete, Bildlose, Trendlose",
+       {k: [r["url"] for r in v] for k, v in _t_paket["plattformen"].items()},
+       {"de": ["d2", "d1"]})
+pruefe("trend.json: nennt die Schwester-Adressen der Kampagne",
+       _t_paket["kampagnen"], {"k": ["d1", "e1"]})
+pruefe("hld: trend.json kommt mit, wenn das Manifest sie nennt",
+       hld.dateiliste({"platforms": [], "trend": 0}), ["trend.json"])
 
 
 print()
