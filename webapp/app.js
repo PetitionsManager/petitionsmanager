@@ -666,6 +666,13 @@
     var paket = PLATS_LANG[SPRACHE];
     return paket ? paket[key] : null;
   }
+  /* Angaben zur ORGANISATION (tagline, about, wikipedia) gelten für alle ihre
+     Spracheinträge: fehlt das Feld bei "avaaz_en", zählt das von "avaaz".
+     ⚠️ Nicht für name und opennessNote benutzen: die sind je Eintrag anders. */
+  function uebersetzungOrg(key, feld) {
+    var ueb = uebersetzung(key), basis = uebersetzung(basisKey(key));
+    return (ueb && ueb[feld]) || (basis && basis[feld]) || null;
+  }
   /* Wikipedia-Adresse in der gewaehlten Sprache. Eigene Funktion, weil das
      Feld auf der OBERSTEN Ebene der Plattform liegt und nicht in `about` -
      platAbout() ueberlagert nur das about-Unterobjekt und wuerde es nie
@@ -673,16 +680,14 @@
      keinen englischen Artikel), bleibt die deutsche Adresse: ein deutscher
      Artikel ist besser als gar keiner. */
   function platWiki(key) {
-    var paket = PLATS_LANG[SPRACHE];
-    var ueb = paket && paket[key] && paket[key].wikipedia;
-    return ueb || platInfo(key).wikipedia || "";
+    return uebersetzungOrg(key, "wikipedia") || platInfo(key).wikipedia || "";
   }
 
   function platAbout(key) {
     var basis = platInfo(key).about || {};
     var paket = PLATS_LANG[SPRACHE];
     if (!paket) return basis;                      // Deutsch: nichts zu tun
-    var ueb = (paket[key] && paket[key].about) || null;
+    var ueb = uebersetzungOrg(key, "about");
     var woerter = paket._linkLabels || null;
     if (!ueb && !woerter) return basis;
     var out = {}, k, hat = Object.prototype.hasOwnProperty;
@@ -701,8 +706,7 @@
     return out;
   }
   function platTagline(key) {
-    var ueb = uebersetzung(key);
-    return (ueb && ueb.tagline) || platInfo(key).tagline;
+    return uebersetzungOrg(key, "tagline") || platInfo(key).tagline;
   }
   // Marken-Monogramm; ohne platforms.js ein schlichtes Buchstaben-Badge.
   /* ---- Logo-Register ------------------------------------------------------

@@ -3,6 +3,11 @@
 Neueste Fassung zuerst. Die Nummer ist `CACHE` in
 `webapp/sw.js`; sie steigt mit jeder Änderung an der App.
 
+## v77
+
+- Auf Englisch sind Kurztext und Steckbrief jetzt auch bei Einträgen wie
+  „Avaaz (English)“ übersetzt.
+
 ## v76
 
 - Unter „Rechtliches“ steht ein Abschnitt zur Barrierefreiheit: was geht, was

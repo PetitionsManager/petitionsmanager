@@ -428,6 +428,18 @@
       pruefe("Barrierefreiheit englisch", b[0], [["What works",
         "What does not work yet or is still open"], [5, 3], 0, "mailto:" + post, post, 0]);
       pruefe("Zu Breites fiele auch dort auf", b[1], true);
+      /* Spracheinträge wie "avaaz_en" erben die Übersetzung ihrer Organisation. */
+      async function plattformtexte(lang) {
+        await start({ seite: "/geraet.html?en#avaaz_en,threefifty_en",
+          prefs: { lang: lang },
+          speicher: { enabledPlatforms: '["avaaz_en","threefifty_en"]' } });
+        return [text(".plat__tag", kachel("avaaz_en")),
+          d.body.textContent.indexOf("mit globalem Netzwerk") >= 0];
+      }
+      pruefe("Plattform-Texte englisch", await plattformtexte("en"),
+        ["Global citizens' movement", false]);
+      pruefe("Plattform-Texte deutsch", await plattformtexte("de"),
+        ["Globale Bürgerbewegung", true]);
       await start(); await reiter("einstellungen");
       var de = rahmen();
       pruefe("Deutsch", de, ["de", "Liste", "Einstellungen", "Einstellungen", "de"]);

@@ -29,7 +29,7 @@ HIER = Path(__file__).resolve().parent
 TESTS = HIER / "app-test"
 # So viele Prüfungen müssen gelaufen sein. Wer eine ergänzt, zählt hier mit;
 # weniger heißt: eine Gruppe ist still ausgefallen.
-SOLL = 126
+SOLL = 128
 GRENZE_S = 120
 CSP = re.compile(r'<meta http-equiv="Content-Security-Policy"[^>]*>')
 ARTEN = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",
@@ -95,7 +95,8 @@ class Anfrage(http.server.BaseHTTPRequestHandler):
                     raise ValueError("CSP-Zeile in index.html nicht gefunden")
                 inhalt = seite.encode()
             elif pfad == "geraet.html":    # geraet.html?fr-FR,fr = Gerätesprachen
-                # Mit fr im Gerät ist Beta eine französische Plattform.
+                # Mit fr im Gerät ist Beta eine französische Plattform;
+                # #avaaz_en,… hängt Plattformen mit diesen Schlüsseln an.
                 seite = CSP.sub("", (webapp / "index.html").read_text("utf-8"))
                 inhalt = seite.replace('<script src="texts.js">', """<script>
 (function () {
@@ -110,6 +111,8 @@ class Anfrage(http.server.BaseHTTPRequestHandler):
         m.platforms.forEach(function (x) { if (x.key === "beta" && /fr/.test(s)) {
           x.language = "fr"; x.country = "FR"; x.countries = ["FR"];
           x.country_counts = { FR: 2 }; } });
+        location.hash.slice(1).split(",").filter(Boolean).forEach(function (k) {
+          m.platforms.push(Object.assign({}, m.platforms[0], { key: k, name: k })); });
         return new Response(JSON.stringify(m)); });
   };
 })();
