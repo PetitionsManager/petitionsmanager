@@ -34,6 +34,7 @@ import json
 import re
 from pathlib import Path
 
+import dashboard
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog
 
@@ -357,7 +358,7 @@ def run(args) -> None:
     core.entdeckt_setzen(seen)
     save(quiet=False, new_petitions_last_run=new_petitions,
          available=(total_count if total_count is not None else len(seen)))
-    core.write_list_html(PLATFORM)
+    dashboard.write_list_html(PLATFORM)
     log("Fertig (Innn.it).")
 
 

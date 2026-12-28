@@ -59,6 +59,7 @@ from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 
 import i18n_helfer as i18n
+import dashboard
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog, sanitize_fragment
 
@@ -1168,7 +1169,7 @@ def run(args) -> None:
                     len(store) + len(arch_todo))
     save(quiet=False, new_petitions_last_run=new_petitions,
          available=available)
-    core.write_list_html(PLATFORM)
+    dashboard.write_list_html(PLATFORM)
     log("Fertig (Avaaz).")
 
 
@@ -1398,7 +1399,7 @@ def run_sprache(args, sprache: str = "en") -> None:
     # ⚠️ Bis 5.9.2026 stand hier fest PLATFORM_EN — die Listen-HTMLs der 16
     # anderen Sprachzweige wurden dadurch nie geschrieben (Kachel-Link lief
     # ins Leere), stattdessen überschrieb jeder Zweig die englische Liste.
-    core.write_list_html(PLATFORM_EN if sprache == "en"
+    dashboard.write_list_html(PLATFORM_EN if sprache == "en"
                          else PLATFORM_JE_SPRACHE[sprache])
     log(f"Fertig (Avaaz {sprache}).")
 

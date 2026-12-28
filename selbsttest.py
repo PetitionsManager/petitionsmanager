@@ -45,6 +45,7 @@ import europarl_scraper as europarl
 import hole_live_daten as hld
 import monitor
 import openpetition_scraper as openpetition
+import dashboard
 import petitions_core as core
 
 fehler: list[str] = []
@@ -1493,10 +1494,10 @@ class _Fetcher:
 
 
 _echte = (core.Fetcher, changeorg.discover_slugs, changeorg.heile_abgeschnittene,
-          changeorg.DATA_FILE, core.write_list_html)
+          changeorg.DATA_FILE, dashboard.write_list_html)
 runde = [0]
 core.Fetcher = _Fetcher
-core.write_list_html = lambda *a, **k: None
+dashboard.write_list_html = lambda *a, **k: None
 changeorg.heile_abgeschnittene = lambda store, discovered, save: []
 
 
@@ -1547,7 +1548,7 @@ try:
 finally:
     core.ARCHIV_DIR = _archiv_echt
     (core.Fetcher, changeorg.discover_slugs, changeorg.heile_abgeschnittene,
-     changeorg.DATA_FILE, core.write_list_html) = _echte
+     changeorg.DATA_FILE, dashboard.write_list_html) = _echte
 
 soll1 = ["hu1", "tr1", "tr2"]
 soll2 = sorted(soll1 + ["hu2", "tr3", "tr4"])
@@ -1837,9 +1838,9 @@ def _avaaz_folge(laeufe: list[dict], vorbestand: dict | None = None) -> list:
     Paar (_meta, Bestand) danach — der Bestand gehört dazu, weil die Bilanz
     allein den Fall „leerer Ersatzsatz statt Löschung" nicht sichtbar macht."""
     echt = (core.Fetcher, _av.discover_slugs, _av._scrape_any, _av.DATA_FILE,
-            core.write_list_html)
+            dashboard.write_list_html)
     core.Fetcher = lambda *a, **k: None
-    core.write_list_html = lambda *a, **k: None
+    dashboard.write_list_html = lambda *a, **k: None
     jetzt: dict = {}
     _av.discover_slugs = lambda f, *a, **k: ({s: {} for s in jetzt}, set())
 
@@ -1868,7 +1869,7 @@ def _avaaz_folge(laeufe: list[dict], vorbestand: dict | None = None) -> list:
                               core.load_store(_av.DATA_FILE)))
     finally:
         (core.Fetcher, _av.discover_slugs, _av._scrape_any, _av.DATA_FILE,
-         core.write_list_html) = echt
+         dashboard.write_list_html) = echt
     return metas
 
 
@@ -1950,9 +1951,9 @@ def _foodwatch_folge(laeufe: list[dict],
     """Mehrere foodwatch-Läufe auf DEMSELBEN Wegwerf-Bestand; Rückgabe: je Lauf
     das _meta danach (Bilanz UND Register)."""
     echt = (core.Fetcher, _fw.discover_slugs, _fw.scrape_petition,
-            _fw.DATA_FILE, core.write_list_html, _fw._fremdsprachen_holen)
+            _fw.DATA_FILE, dashboard.write_list_html, _fw._fremdsprachen_holen)
     core.Fetcher = lambda *a, **k: None
-    core.write_list_html = lambda *a, **k: None
+    dashboard.write_list_html = lambda *a, **k: None
     _fw._fremdsprachen_holen = lambda *a, **k: None
     jetzt: dict = {}
     _fw.discover_slugs = lambda f, *a, **k: {s: {} for s in jetzt}
@@ -1979,7 +1980,7 @@ def _foodwatch_folge(laeufe: list[dict],
                 metas.append(core.load_meta(_fw.DATA_FILE))
     finally:
         (core.Fetcher, _fw.discover_slugs, _fw.scrape_petition, _fw.DATA_FILE,
-         core.write_list_html, _fw._fremdsprachen_holen) = echt
+         dashboard.write_list_html, _fw._fremdsprachen_holen) = echt
     return metas
 
 
@@ -2069,9 +2070,9 @@ def _sprache_folge(laeufe: list[dict], vorbestand: dict | None = None) -> list:
     """Mehrere run_sprache('en')-Läufe auf DEMSELBEN Wegwerf-Bestand;
     Rückgabe: je Lauf ein Paar (_meta, Bestand)."""
     echt = (core.Fetcher, _av.discover_slugs, _av.scrape_petition,
-            _av.scrape_campaign, _av._sprach_dateien, core.write_list_html)
+            _av.scrape_campaign, _av._sprach_dateien, dashboard.write_list_html)
     core.Fetcher = lambda *a, **k: None
-    core.write_list_html = lambda *a, **k: None
+    dashboard.write_list_html = lambda *a, **k: None
     jetzt: dict = {}
     _av.discover_slugs = lambda f, *a, **k: ({s: {} for s in jetzt}, set())
 
@@ -2106,7 +2107,7 @@ def _sprache_folge(laeufe: list[dict], vorbestand: dict | None = None) -> list:
     finally:
         (core.Fetcher, _av.discover_slugs, _av.scrape_petition,
          _av.scrape_campaign, _av._sprach_dateien,
-         core.write_list_html) = echt
+         dashboard.write_list_html) = echt
     return metas
 
 
@@ -3234,9 +3235,9 @@ def _eko_folge(laeufe: list[dict], vorbestand: dict | None = None) -> list:
     """Mehrere eko-Laeufe auf DEMSELBEN Wegwerf-Bestand.
     Rueckgabe: je Lauf (bilanz, register)."""
     echt = (core.Fetcher, _eko.discover_slugs, _eko.scrape_petition,
-            _eko.DATA_FILE, core.write_list_html)
+            _eko.DATA_FILE, dashboard.write_list_html)
     core.Fetcher = lambda *a, **k: None
-    core.write_list_html = lambda *a, **k: None
+    dashboard.write_list_html = lambda *a, **k: None
     jetzt: dict = {}
     # ⚠️ Die Entdeckung liefert in JEDEM Lauf alle drei Karten — sonst waere
     # der Kernfall nicht pruefbar: ein geloeschter Satz muss im naechsten Lauf
@@ -3272,7 +3273,7 @@ def _eko_folge(laeufe: list[dict], vorbestand: dict | None = None) -> list:
                              meta.get(core.PER_SKIP_ENTFERNT) or {}))
     finally:
         (core.Fetcher, _eko.discover_slugs, _eko.scrape_petition,
-         _eko.DATA_FILE, core.write_list_html) = echt
+         _eko.DATA_FILE, dashboard.write_list_html) = echt
     return raus
 
 
@@ -3293,9 +3294,9 @@ def _eko_en_lauf(vorbestand: dict, gelistet: dict, antwort, n: int = 1,
     ⚠️ n > 1 ist noetig, wo core.OFFLINE_CONFIRMATIONS greift: ein einzelner
     Fehlschlag kippt einen Satz absichtlich NICHT auf offline."""
     echt = (core.Fetcher, _eko.discover_en_slugs, _eko.scrape_petition,
-            _eko.EN_DATA_FILE, core.write_list_html)
+            _eko.EN_DATA_FILE, dashboard.write_list_html)
     core.Fetcher = lambda *a, **k: None
-    core.write_list_html = lambda *a, **k: None
+    dashboard.write_list_html = lambda *a, **k: None
     _eko.discover_en_slugs = lambda f, *a, **k: {s: dict(c)
                                                  for s, c in gelistet.items()}
     _eko.scrape_petition = antwort
@@ -3312,7 +3313,7 @@ def _eko_en_lauf(vorbestand: dict, gelistet: dict, antwort, n: int = 1,
             return core.load_store(_eko.EN_DATA_FILE)
     finally:
         (core.Fetcher, _eko.discover_en_slugs, _eko.scrape_petition,
-         _eko.EN_DATA_FILE, core.write_list_html) = echt
+         _eko.EN_DATA_FILE, dashboard.write_list_html) = echt
 
 
 def _eko_satz(slug: str) -> dict:
@@ -3464,14 +3465,14 @@ pruefe("foodwatch Dubletten: zweiter Durchlauf ändert nichts",
 
 def _fw_zweig_laeufe(kanon_zusaetze: list[str]) -> list:
     """run_zweig('nl') auf einem Wegwerf-Bestand; je Lauf (Schlüssel, Befunde)."""
-    echt = (core.Fetcher, _fw._zweig_dateien, core.write_list_html)
+    echt = (core.Fetcher, _fw._zweig_dateien, dashboard.write_list_html)
     stand = []
     try:
         with tempfile.TemporaryDirectory() as ordner:
             datei = Path(ordner) / "foodwatch_nl_petitions.json"
             core.save_store(_fw_alt(), datei, quiet=False)
             _fw._zweig_dateien = lambda lang: (datei, Path(ordner) / "x.html")
-            core.write_list_html = lambda *a, **k: None
+            dashboard.write_list_html = lambda *a, **k: None
             for zusatz in kanon_zusaetze:
                 def get(url, _z=zusatz):
                     if url in _fw.ZWEIGE["nl"]["liste"]:
@@ -3489,7 +3490,7 @@ def _fw_zweig_laeufe(kanon_zusaetze: list[str]) -> list:
                                core.load_meta(datei).get("befunde") or []
                                if "eingebrochen" in b["thema"]]))
     finally:
-        core.Fetcher, _fw._zweig_dateien, core.write_list_html = echt
+        core.Fetcher, _fw._zweig_dateien, dashboard.write_list_html = echt
         core.set_progress_platform(None)
     return stand
 
@@ -3508,7 +3509,7 @@ def _bt_lauf(deadline: str | None, antwort: str = "online",
     `seite` = (HTTP-Status, HTML) läuft durch das echte scrape_petition.
     Rückgabe: (Abrufe, closed, phase)."""
     echt = (core.Fetcher, bundestag.discover_slugs, bundestag.scrape_petition,
-            bundestag.DATA_FILE, core.write_list_html, core.budget_erschoepft)
+            bundestag.DATA_FILE, dashboard.write_list_html, core.budget_erschoepft)
     abrufe = []
 
     def scrape(f, pid, url):
@@ -3531,7 +3532,7 @@ def _bt_lauf(deadline: str | None, antwort: str = "online",
             bundestag.DATA_FILE = Path(ordner) / "bundestag_petitions.json"
             core.save_store({"1": satz}, bundestag.DATA_FILE, quiet=True)
             core.Fetcher = lambda *a, **k: None
-            core.write_list_html = lambda *a, **k: None
+            dashboard.write_list_html = lambda *a, **k: None
             core.budget_erschoepft = lambda *a, **k: budget
             bundestag.discover_slugs = lambda *a, **k: {}
             bundestag.scrape_petition = scrape
@@ -3549,7 +3550,7 @@ def _bt_lauf(deadline: str | None, antwort: str = "online",
             return len(abrufe), r.get("closed"), r.get("phase")
     finally:
         (core.Fetcher, bundestag.discover_slugs, bundestag.scrape_petition,
-         bundestag.DATA_FILE, core.write_list_html, core.budget_erschoepft) = echt
+         bundestag.DATA_FILE, dashboard.write_list_html, core.budget_erschoepft) = echt
 
 
 _BT_HEUTE = datetime.now(ZoneInfo("Europe/Berlin")).date()   # wie der Crawler
@@ -3813,7 +3814,7 @@ def _a_eu_lauf(neue: int, budget_leer: bool) -> tuple:
         with _a_ersetzt(
                 (europarl, "DATA_FILE", datei),
                 (core, "Fetcher", lambda *a, **k: None),
-                (core, "write_list_html", lambda *a, **k: None),
+                (dashboard, "write_list_html", lambda *a, **k: None),
                 (core, "budget_erschoepft", lambda *a, **k: budget_leer),
                 (europarl, "discover_slugs", lambda f: {
                     f"{n:04d}-2026": {} for n in range(1, neue + 1)}),
@@ -3901,7 +3902,7 @@ def _a_op_lauf(satz: dict, karten: str | None, leiste: str | None,
                 (openpetition, "WIDERSPRUCH_MAX",
                  grenze or openpetition.WIDERSPRUCH_MAX),
                 (core, "Fetcher", lambda *a, **k: SimpleNamespace(get=get)),
-                (core, "write_list_html", lambda *a, **k: None)):
+                (dashboard, "write_list_html", lambda *a, **k: None)):
             for _ in range(laeufe):
                 openpetition.run(_a_args())
             return len(abrufe), core.load_store(datei)["a"]
@@ -3975,7 +3976,7 @@ def _a_op_neu(karte: str, leiste: str) -> dict:
         datei = Path(ordner) / "openpetition_petitions.json"
         with _a_ersetzt((openpetition, "DATA_FILE", datei),
                         (core, "Fetcher", lambda *a, **k: netz),
-                        (core, "write_list_html", lambda *a, **k: None)):
+                        (dashboard, "write_list_html", lambda *a, **k: None)):
             openpetition.run(_a_args())
             return core.load_store(datei)["a"]
 
@@ -4036,7 +4037,7 @@ def _a_innnit(bestand: int, ab_seite: int = 0, deckel: int = 10 ** 6,
                 (_a_in, "DATA_FILE", Path(ordner) / "innnit_petitions.json"),
                 (_a_in, "record_from_signable", lambda sig: {"title": sig["name"]}),
                 (core, "Fetcher", lambda *a, **k: SimpleNamespace(get=get)),
-                (core, "write_list_html", lambda *a, **k: None)):
+                (dashboard, "write_list_html", lambda *a, **k: None)):
             core.set_progress_platform("selbsttest")
             core.BEFUNDE.pop("selbsttest", None)
             _a_in.run(_a_args())
@@ -4086,12 +4087,12 @@ class _b_Netz:
 
 def _b_lauf(modul, attribut, funktion, netz, bestand, **arg) -> dict:
     """Ein echter Lauf gegen das Kunstnetz; Rückgabe: Bestand danach."""
-    echt = (core.Fetcher, getattr(modul, attribut), core.write_list_html)
+    echt = (core.Fetcher, getattr(modul, attribut), dashboard.write_list_html)
     core._TLS.platform = "selbsttest"
     try:
         with tempfile.TemporaryDirectory() as ordner:
             core.Fetcher = netz
-            core.write_list_html = lambda *a, **k: None
+            dashboard.write_list_html = lambda *a, **k: None
             setattr(modul, attribut, Path(ordner) / "b.json")
             core.save_store(json.loads(json.dumps(bestand)),
                             getattr(modul, attribut), quiet=True)
@@ -4102,7 +4103,7 @@ def _b_lauf(modul, attribut, funktion, netz, bestand, **arg) -> dict:
                 funktion(args)
             return core.load_store(getattr(modul, attribut))
     finally:
-        core.Fetcher, alt, core.write_list_html = echt
+        core.Fetcher, alt, dashboard.write_list_html = echt
         setattr(modul, attribut, alt)
 
 
@@ -4512,9 +4513,9 @@ class _CFetcher:
 def _c_buehne(rumpf):
     """Fährt `rumpf(ordner)` mit umgebogenen Pfaden und falschem Netz."""
     echt = (core.Fetcher, changeorg.discover_slugs, changeorg.DATA_FILE,
-            changeorg.EN_DATA_FILE, core.ARCHIV_DIR, core.write_list_html,
+            changeorg.EN_DATA_FILE, core.ARCHIV_DIR, dashboard.write_list_html,
             core.save_store, core.budget_erschoepft)
-    core.Fetcher, core.write_list_html = _CFetcher, lambda *a, **k: None
+    core.Fetcher, dashboard.write_list_html = _CFetcher, lambda *a, **k: None
     changeorg.discover_slugs = lambda f: {}
     _CFetcher.rufe, _CFetcher.grenze = [], 10 ** 9
     try:
@@ -4528,7 +4529,7 @@ def _c_buehne(rumpf):
             return rumpf(o)
     finally:
         (core.Fetcher, changeorg.discover_slugs, changeorg.DATA_FILE,
-         changeorg.EN_DATA_FILE, core.ARCHIV_DIR, core.write_list_html,
+         changeorg.EN_DATA_FILE, core.ARCHIV_DIR, dashboard.write_list_html,
          core.save_store, core.budget_erschoepft) = echt
         core.set_progress_platform("selbsttest")
 
@@ -4745,21 +4746,21 @@ pruefe("Reihenfolge: Englisch bleibt zuletzt, auch wenn es am ältesten ist",
 def _c_monitorfrist(*argv):
     """Welche Frist meldet monitor.main() für diesen Aufruf an?"""
     gemeldet = []
-    echt = (monitor.PLATFORMS, sys.argv, core.budget_start, core.write_dashboard,
-            core.write_placeholder_pages, monitor.melde_eingefrorene,
+    echt = (monitor.PLATFORMS, sys.argv, core.budget_start, dashboard.write_dashboard,
+            dashboard.write_placeholder_pages, monitor.melde_eingefrorene,
             monitor.melde_veraltete_unterschriften, os.environ.get("FRIST"))
     monitor.PLATFORMS = [SimpleNamespace(key="x", name="X", is_live=True,
                                          data_file=None, run=lambda a: None)]
     core.budget_start = lambda n, f=None, reserve_s=0: gemeldet.append((n, f, reserve_s))
-    core.write_dashboard = core.write_placeholder_pages = lambda *a, **k: None
+    dashboard.write_dashboard = dashboard.write_placeholder_pages = lambda *a, **k: None
     monitor.melde_eingefrorene = lambda: None
     monitor.melde_veraltete_unterschriften = lambda: None
     sys.argv, os.environ["FRIST"] = ["monitor.py", *argv], "99"
     try:
         monitor.main()
     finally:
-        (monitor.PLATFORMS, sys.argv, core.budget_start, core.write_dashboard,
-         core.write_placeholder_pages, monitor.melde_eingefrorene,
+        (monitor.PLATFORMS, sys.argv, core.budget_start, dashboard.write_dashboard,
+         dashboard.write_placeholder_pages, monitor.melde_eingefrorene,
          monitor.melde_veraltete_unterschriften, frist) = echt
         os.environ.pop("FRIST")
         if frist is not None:
@@ -4785,8 +4786,8 @@ def _c_sammellauf(*argv, frist=None, kaputt=False):
     """Fährt monitor.main() mit Attrappen aller Plattformen.
     Rückgabe [(Schlüssel, Sekunden bis zur Gesamtfrist)]."""
     lief = []
-    echt = (monitor.PLATFORMS, sys.argv, core.write_dashboard,
-            core.write_placeholder_pages, monitor.melde_eingefrorene,
+    echt = (monitor.PLATFORMS, sys.argv, dashboard.write_dashboard,
+            dashboard.write_placeholder_pages, monitor.melde_eingefrorene,
             monitor.melde_veraltete_unterschriften, dict(core._BUDGET),
             os.environ.pop("FRIST", None))
     with tempfile.TemporaryDirectory() as o:
@@ -4798,7 +4799,7 @@ def _c_sammellauf(*argv, frist=None, kaputt=False):
                 run=lambda a: lief.append((p.key, round(
                     (core._BUDGET["frist"] or 0) - time.time(), -1))))
         monitor.PLATFORMS = [attrappe(p) for p in echt[0]]
-        core.write_dashboard = core.write_placeholder_pages = lambda *a, **k: None
+        dashboard.write_dashboard = dashboard.write_placeholder_pages = lambda *a, **k: None
         monitor.melde_eingefrorene = lambda: None
         monitor.melde_veraltete_unterschriften = lambda: None
         sys.argv = ["monitor.py", *argv]
@@ -4807,8 +4808,8 @@ def _c_sammellauf(*argv, frist=None, kaputt=False):
         try:
             monitor.main()
         finally:
-            (monitor.PLATFORMS, sys.argv, core.write_dashboard,
-             core.write_placeholder_pages, monitor.melde_eingefrorene,
+            (monitor.PLATFORMS, sys.argv, dashboard.write_dashboard,
+             dashboard.write_placeholder_pages, monitor.melde_eingefrorene,
              monitor.melde_veraltete_unterschriften, budget, alt) = echt
             core._BUDGET.clear()
             core._BUDGET.update(budget)
@@ -5118,7 +5119,7 @@ def _d_lauf(stores: dict, titel: dict, antwort, lang: str = "nl",
     `antwort(page)` → Zahl | None (Seite da, Zähler nicht) | HTTP-Status als
     Text | "entwurf". Rückgabe: (abgerufene Seiten, Bestand, _meta, ob die
     fremden Dateien unverändert sind)."""
-    echt = (core.Fetcher, core.write_list_html, _d_os.getcwd())
+    echt = (core.Fetcher, dashboard.write_list_html, _d_os.getcwd())
     abrufe = []
 
     def get(url, **_k):
@@ -5158,7 +5159,7 @@ def _d_lauf(stores: dict, titel: dict, antwort, lang: str = "nl",
                         and f.suffix == ".json"}
             vorher = fremde()
             core.Fetcher = lambda *a, **k: SimpleNamespace(get=get)
-            core.write_list_html = lambda *a, **k: None
+            dashboard.write_list_html = lambda *a, **k: None
             core.set_progress_platform("selbsttest_wm")
             ns = SimpleNamespace(**{"delay": 0, "limit": None, "force": False,
                                     "no_recheck": False, **args})
@@ -5168,7 +5169,7 @@ def _d_lauf(stores: dict, titel: dict, antwort, lang: str = "nl",
             return (abrufe, core.load_store(datei), core.load_meta(datei),
                     fremde() == vorher)
         finally:
-            core.Fetcher, core.write_list_html = echt[:2]
+            core.Fetcher, dashboard.write_list_html = echt[:2]
             _d_os.chdir(echt[2])
             core.set_progress_platform(None)
 
@@ -5433,7 +5434,7 @@ def _e_innnit(seiten):
     _e_innnit.i = 0
     alt_e, alt_f, alt_d = core.entdeckung, core.Fetcher, _e_in.DATA_FILE
     # Ohne das überschriebe der Fall die echte Listenseite im Projektordner.
-    alt_h, core.write_list_html = core.write_list_html, lambda *a, **k: None
+    alt_h, dashboard.write_list_html = dashboard.write_list_html, lambda *a, **k: None
     core.entdeckung = lambda n, treffer, erwartet_min=0, **k: gemeldet.append(
         treffer < erwartet_min)
     core.Fetcher = lambda *a, **k: SimpleNamespace(get=get)
@@ -5445,7 +5446,7 @@ def _e_innnit(seiten):
                                       backfill=False, backfill_batch=0))
         finally:
             core.entdeckung, core.Fetcher, _e_in.DATA_FILE = alt_e, alt_f, alt_d
-            core.write_list_html = alt_h
+            dashboard.write_list_html = alt_h
     return gemeldet
 
 
@@ -5779,8 +5780,8 @@ pruefe("sparsam: nach einer Minute wird wieder geschrieben",
 
 def _e_abbruch(fehler_art):
     """Bricht die Plattform ab, steht das Geholte trotzdem in der Datei?"""
-    echt = (monitor.PLATFORMS, sys.argv, core.write_dashboard,
-            core.write_placeholder_pages, monitor.melde_eingefrorene,
+    echt = (monitor.PLATFORMS, sys.argv, dashboard.write_dashboard,
+            dashboard.write_placeholder_pages, monitor.melde_eingefrorene,
             monitor.melde_veraltete_unterschriften)
     with tempfile.TemporaryDirectory() as o:
         pfad = Path(o) / "x_petitions.json"
@@ -5794,15 +5795,15 @@ def _e_abbruch(fehler_art):
 
         monitor.PLATFORMS = [SimpleNamespace(key="x", name="X", is_live=True,
                                              data_file=pfad, run=lauf)]
-        core.write_dashboard = core.write_placeholder_pages = lambda *a, **k: None
+        dashboard.write_dashboard = dashboard.write_placeholder_pages = lambda *a, **k: None
         monitor.melde_eingefrorene = lambda: None
         monitor.melde_veraltete_unterschriften = lambda: None
         sys.argv = ["monitor.py", "--platform", "x"]
         try:
             monitor.main()
         finally:
-            (monitor.PLATFORMS, sys.argv, core.write_dashboard,
-             core.write_placeholder_pages, monitor.melde_eingefrorene,
+            (monitor.PLATFORMS, sys.argv, dashboard.write_dashboard,
+             dashboard.write_placeholder_pages, monitor.melde_eingefrorene,
              monitor.melde_veraltete_unterschriften) = echt
         return len(core.load_store(pfad))
 

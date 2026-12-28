@@ -86,6 +86,7 @@ import requests
 from bs4 import BeautifulSoup
 
 import i18n_helfer as i18n
+import dashboard
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog
 
@@ -807,7 +808,7 @@ def _lauf(args, data_file, plattform, lang_code: str, sprache: str,
     prog(message="Speichere & baue HTML …")
     save(quiet=False, new_petitions_last_run=new_petitions,
          available=len(discovered))
-    core.write_list_html(plattform)
+    dashboard.write_list_html(plattform)
     log(f"Fertig (350.org {sprachname}).")
 
 

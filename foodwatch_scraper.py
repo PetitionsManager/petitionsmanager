@@ -33,6 +33,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 import i18n_helfer as i18n
+import dashboard
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog, sanitize_fragment
 
@@ -745,7 +746,7 @@ def run(args) -> None:
     core.entdeckt_klassifizieren(unbrauchbar=inhaltsseiten)
     save(quiet=False, new_petitions_last_run=new_petitions,
          available=len(discovered) - len(inhaltsseiten))
-    core.write_list_html(PLATFORM)
+    dashboard.write_list_html(PLATFORM)
     log("Fertig (foodwatch).")
 
 
@@ -867,7 +868,7 @@ def run_en(args) -> None:
     core.entdeckt_klassifizieren(unbrauchbar=keine_aktion_slugs)
     save(quiet=False, new_petitions_last_run=neu,
          available=len(seiten) - len(keine_aktion_slugs))
-    core.write_list_html(PLATFORM_EN)
+    dashboard.write_list_html(PLATFORM_EN)
     log(f"Fertig (foodwatch English, {gesehen} Aktion(en) bestätigt).")
 
 
@@ -1056,7 +1057,7 @@ def run_zweig(args, lang: str) -> None:
                                  dublette=zweitpfad_slugs)
     save(quiet=False, new_petitions_last_run=neu,
          available=len(pfade) - len(keine_aktion_slugs) - len(zweitpfad_slugs))
-    core.write_list_html(PLATFORM_JE_ZWEIG[lang])
+    dashboard.write_list_html(PLATFORM_JE_ZWEIG[lang])
     log(f"Fertig (foodwatch {lang}, {gesehen} Aktion(en) bestätigt).")
 
 

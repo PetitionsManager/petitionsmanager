@@ -35,6 +35,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 import i18n_helfer as i18n
+import dashboard
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog, sanitize_fragment
 
@@ -913,7 +914,7 @@ def run(args) -> None:
     erreichbar = [p for p in discovered if p not in merk["unbrauchbare"]]
     save(quiet=False, new_petitions_last_run=new_petitions,
          available=len(erreichbar))
-    core.write_list_html(PLATFORM)
+    dashboard.write_list_html(PLATFORM)
     log("Fertig (WeMove Europe).")
 
 
@@ -1084,7 +1085,7 @@ def run_sprache(args, lang: str = "en") -> None:
     core.felder_melden(BEKANNTE_FELDER)
     prog(message="Speichere & baue HTML …")
     save(quiet=False, new_petitions_last_run=neu, available=len(entdeckt))
-    core.write_list_html(PLATFORM_JE_SPRACHE[lang])
+    dashboard.write_list_html(PLATFORM_JE_SPRACHE[lang])
     log(f"Fertig (WeMove {lang}, {erfolge} Detailabruf(e) erfolgreich).")
 
 

@@ -43,6 +43,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import monitor
+import dashboard
 import petitions_core as core
 
 OUT_DIR = Path("webapp/data")
@@ -930,7 +931,7 @@ def main() -> None:
     # ohne Server und ein 2-Sekunden-Polling, das dauerhaft ins Leere lief.
     # ``schnappschuss=True`` lässt genau diese Teile weg; die Zahlen stehen
     # ohnehin in denselben Stores, aus denen dieses Skript gerade gelesen hat.
-    core.write_dashboard(monitor.PLATFORMS, ziel=OUT_DIR.parent / "dashboard.html",
+    dashboard.write_dashboard(monitor.PLATFORMS, ziel=OUT_DIR.parent / "dashboard.html",
                          schnappschuss=True)
     print("dashboard.html → webapp/ (Nur-Lesen-Schnappschuss via Pages-URL)")
 

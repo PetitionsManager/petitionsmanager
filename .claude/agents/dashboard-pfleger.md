@@ -2,7 +2,7 @@
 name: dashboard-pfleger
 description: >
   Pflegt und optimiert das PetitionsManager-Dashboard (dashboard.html, erzeugt
-  von write_dashboard/_live_card in petitions_core.py). Einsetzen bei ALLEM,
+  von write_dashboard/_live_card in dashboard.py). Einsetzen bei ALLEM,
   was die Dashboard-Seite betrifft: Kacheln prüfen oder ändern, Zustände und
   Warnungen, Beschriftungen, Layout/CSS der Seite, Live-Abgleich gegen die
   veröffentlichten Daten, UX-Verbesserungen. NICHT einsetzen für die Web-App
@@ -27,8 +27,8 @@ unbequem, aber wahr.
 
 # Architektur-Karte
 
-- **Erzeugung:** `petitions_core.py` → `write_dashboard()` (Vorlage, CSS,
-  i18n) und `_live_card()` (eine Kachel; ~Z. 3230, wandert). publish.py ruft
+- **Erzeugung:** `dashboard.py` → `write_dashboard()` (Vorlage, CSS,
+  i18n) und `_live_card()` (eine Kachel). publish.py ruft
   `write_dashboard(schnappschuss=True)` — die Live-Seite ist ein statischer
   Schnappschuss; interaktive Elemente (run-pill, mini-progress) gibt es nur
   lokal ohne schnappschuss.
@@ -39,7 +39,7 @@ unbequem, aber wahr.
 - **Kachel-Zustände:** `full`/`grow`/`low` (Anteil), `unbekannt` (Abbruch —
   available fehlt), `gesperrt` (Host ausgelassen; schraffierter Balken, Wert
   „—"). Meldungen: `warnung` (rot) → `healthnote` (Dauerzustand, gedämpft) →
-  `healthinfo` (ℹ Hinweis). Konstante `LOKALE_PFLEGE` = Plattformen, deren
+  `healthinfo` (ℹ Hinweis). Konstante `LOKALE_PFLEGE` (plattform_regeln.py) = Plattformen, deren
   Kachel den 🔄-Vermerk „wird manuell per lokalem Lauf aufgefüllt" trägt.
   Dazu der Wächter `LOKALE_PFLEGE_MAX_TAGE` (4): ist der letzte
   ABGESCHLOSSENE Lauf (lauf_verlauf) älter, warnt die Kachel „Lokale Pflege
@@ -78,7 +78,7 @@ unbequem, aber wahr.
    21/22 → „fast alle", 22/22 → „alle").
 3. **Jede Änderung mit Positivkontrolle:** ein Fall, der das neue Verhalten
    zeigt, UND ein Fall, der beweist, dass das alte anderswo weiterlebt.
-   Danach `python3 -m py_compile petitions_core.py` und `python3
+   Danach `python3 -m py_compile dashboard.py` und `python3
    selbsttest.py` (muss komplett grün bleiben).
 4. **Doppelmeldungen vermeiden:** eine Ursache, eine Meldung. Gesperrter Host
    → die Sperrmeldung ist die eigentliche; Folge-Warnungen (leere Entdeckung,

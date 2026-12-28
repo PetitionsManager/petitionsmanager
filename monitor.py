@@ -29,6 +29,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import i18n_helfer as i18n
+import dashboard
+import monitor_server
 import petitions_core as core
 import plattform_regeln as regeln
 from petitions_core import Platform
@@ -112,9 +114,9 @@ PLATFORMS: list[Platform] = [
 def write_all_html() -> None:
     for p in PLATFORMS:
         if p.is_live:
-            core.write_list_html(p)
-    core.write_dashboard(PLATFORMS)
-    core.write_placeholder_pages(PLATFORMS)
+            dashboard.write_list_html(p)
+    dashboard.write_dashboard(PLATFORMS)
+    dashboard.write_placeholder_pages(PLATFORMS)
 
 
 # ----------------------------------------------------------------------------
@@ -1095,7 +1097,7 @@ def main() -> None:
             run_checks(args)
             return
         if args.serve:
-            core.serve(PLATFORMS, args)
+            monitor_server.serve(PLATFORMS, args)
             return
         if args.html_only:
             write_all_html()
@@ -1211,8 +1213,8 @@ def main() -> None:
             # ließ die Status-Ansicht still weg. Auf GitHub Pages war sie
             # dadurch nach jedem Lauf mit ausgeschöpfter Frist verschwunden
             # (am 2026-08-04 als HTTP 404 nachgemessen).
-            core.write_dashboard(PLATFORMS)
-            core.write_placeholder_pages(PLATFORMS)
+            dashboard.write_dashboard(PLATFORMS)
+            dashboard.write_placeholder_pages(PLATFORMS)
             # Ebenfalls auch bei Abbruch: der Melder liest nur die _meta und
             # kostet nichts — und ein abgeschnittener Lauf ist genau der
             # Moment, in dem eingefrorene Plattformen auffallen müssen.

@@ -43,6 +43,7 @@ from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
+import dashboard
 import petitions_core as core
 from petitions_core import (Platform, log, now_iso, prog, sanitize_fragment,
                             ALLOWED_DESC_TAGS, _esc)
@@ -998,7 +999,7 @@ def run(args) -> None:
     save(quiet=False, new_petitions_last_run=new_petitions,
          new_categories_last_run=new_categories,
          available=len(set(hints) - gesperrt))   # ohne doppelt gelistete Alt-Slugs
-    core.write_list_html(PLATFORM)
+    dashboard.write_list_html(PLATFORM)
     log("Fertig (WeAct).")
 
 

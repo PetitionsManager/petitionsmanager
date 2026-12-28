@@ -456,7 +456,10 @@ deshalb seit dem 8.8.2026 auf 2 statt 3.
 ```
 PetitionsManager/
 ├── monitor.py             Zentraler Einstiegspunkt; bindet alle Scraper zusammen
-├── petitions_core.py      Gemeinsames Kernmodul: Fetcher, Datenhaltung, HTML-Erzeugung
+├── petitions_core.py      Gemeinsames Kernmodul: Fetcher, Datenhaltung, Prüfungen
+├── plattform_regeln.py    Alle Sonderregeln, die am Namen einer Plattform hängen
+├── dashboard.py           Dashboard, Listen- und Platzhalterseiten (HTML)
+├── monitor_server.py      Lokaler Server für `monitor.py --serve`
 ├── publish.py             Erzeugt webapp/data/*.json aus den lokalen JSON-Stores
 ├── hole_live_daten.py     Holt den veröffentlichten Datenstand von GitHub Pages
 │                          nach webapp/data. Der APK-Bau ruft ihn auf; nach

@@ -64,6 +64,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 import i18n_helfer as i18n
+import dashboard
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog, sanitize_fragment
 
@@ -842,7 +843,7 @@ def run(args) -> None:
     prog(message="Speichere & baue HTML …")
     save(quiet=False, new_petitions_last_run=new_petitions,
          available=available)
-    core.write_list_html(PLATFORM)
+    dashboard.write_list_html(PLATFORM)
     log("Fertig (Eko).")
 
 
@@ -1085,7 +1086,7 @@ def run_en(args) -> None:
     core.felder_melden(BEKANNTE_FELDER)
     prog(message="Speichere & baue HTML …")
     save(quiet=False, new_petitions_last_run=neu, available=len(gelistet))
-    core.write_list_html(PLATFORM_EN)
+    dashboard.write_list_html(PLATFORM_EN)
     log("Fertig (Ekō English).")
 
 
