@@ -209,7 +209,7 @@ FAELLE = [
     ("changeorg", "deutsch", ["changeorg_petition.html"],
      {"_status": "online", "title": TITEL, "signatures": 1789, "goal": 2500,
       "start_date": "2026-07-01", "started_by": PERSON, "country": "DE",
-      "lang": "de", "category": "Sport",
+      "lang": "de", "category": "Sport", "closed": False,
       # Der lange Text hinter "ask", nicht der gekürzte SEO-Block davor.
       "description_full": Enthaelt("lang genug ist.</p>",
                                    "<p>Musterstadt")},
@@ -220,7 +220,13 @@ FAELLE = [
       # Nur freie Schlagwörter: lieber kein Thema als eines von Tausenden.
       ('"slug":"sport-11"},{"id":"1000002","name":"Frauenrechte",'
        '"slug":"frauenrechte"}', '"slug":"sport-de-de"}', "category"),
+      ('"redacted":false', '"hidden":false', "closed"),
       ('"originalLocale":', '"sourceLocale":', "_status")]),
+    ("changeorg", "beendet", [
+        (ORDNER / "changeorg_petition.html").read_text(encoding="utf-8")
+        .replace('"status":"PUBLISHED","redacted"',
+                 '"status":"VICTORY","redacted"')],
+     {"_status": "online", "title": TITEL, "closed": True}, []),
 
     ("eko", "Vorlage Champaign", ["eko_petition.html"],
      {"_status": "online", "title": TITEL, "signatures": 128858,

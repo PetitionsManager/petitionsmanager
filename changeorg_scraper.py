@@ -117,6 +117,13 @@ DESC_RE     = re.compile(r'"description":"((?:[^"\\]|\\.)*)"')
 # Petitionsobjekt trägt erst seinen Titel, dann seinen Text. An sechs Live-
 # Petitionen gegengeprüft, Zuwachs zwischen dem 4- und dem 46-Fachen.
 CREATED_RE  = re.compile(r'"createdAt":"(\d{4}-\d{2}-\d{2})')
+# Zustand der Petition. „redacted“ und „victoryDate“ dahinter gehören zum
+# Petitionsobjekt; "status" allein steht auch an anderen Stellen der Seite.
+# Am 28.12.2026 an 44 Seiten gemessen: genau ein Treffer je Seite. Auf Seiten mit
+# VICTORY und CLOSED fehlt der Knopf zum Unterschreiben.
+STATUS_RE   = re.compile(r'"status":"([A-Z_]+)","redacted":(?:true|false),'
+                         r'"victoryDate"')
+BEENDET     = {"PUBLISHED": False, "VICTORY": True, "CLOSED": True}
 STARTER_RE  = re.compile(r'"displayName":"((?:[^"\\]|\\.)*)"')
 COUNTRY_RE  = re.compile(r'"country":\{"countryCode":"([A-Z]{2})"')
 # Die SPRACHE der Petition (nicht ihr Land) — Grundlage des englischen Eintrags.
@@ -353,6 +360,9 @@ def parse_detail(html: str, url: str, sprache: str = "de") -> dict | None:
     m = CREATED_RE.search(html)
     if m:
         rec["start_date"] = m.group(1)
+    m = STATUS_RE.search(html)
+    if m and m.group(1) in BEENDET:       # Unbekanntes lässt den Vermerk stehen
+        rec["closed"] = BEENDET[m.group(1)]
     m = STARTER_RE.search(html)
     if m:
         rec["started_by"] = _junescape(m.group(1))[:200]
@@ -494,6 +504,17 @@ def _scrape_petition(fetcher: core.Fetcher, slug: str, sprache: str = "de",
     if rec is not None:
         return "online", rec
     return ("skip" if falsche_sprache(resp.text, sprache) else "unklar"), None
+
+
+def eintragen(store: dict, slug: str, rec: dict | None, status: str,
+              ts: str) -> None:
+    """core.upsert ohne überflüssiges „closed: false“: das ist die Vorgabe und
+    stünde sonst in 40.000 Sätzen. Geschrieben wird es nur, wenn der Bestand
+    die Petition bisher als beendet führt."""
+    rec = dict(rec or {})
+    if rec.get("closed") is False and not (store.get(slug) or {}).get("closed"):
+        del rec["closed"]
+    core.upsert(store, slug, rec, {}, status, ts, f"{BASE_URL}/p/{slug}")
 
 
 # ----------------------------------------------------------------------------
@@ -907,7 +928,7 @@ def run(args) -> None:
             continue
         if status == "online":
             belegt += 1
-        core.upsert(store, slug, rec or {}, {}, status, ts, f"{BASE_URL}/p/{slug}")
+        eintragen(store, slug, rec, status, ts)
         save()
 
     # Deutsche Archivsätze, nach den frischen Kandidaten und im Zeitanteil.
@@ -967,8 +988,7 @@ def run(args) -> None:
                         kennungen.setdefault(_petition_kennung(rec),
                                              []).append(slug)
                     fehlversuche.pop(slug, None)
-                    core.upsert(store, slug, rec, {}, status, ts,
-                                f"{BASE_URL}/p/{slug}")
+                    eintragen(store, slug, rec, status, ts)
                     # first_seen heißt „erstmals gesehen“, und das war im Sweep.
                     # Sonst stünden an zehn Läufen je 150 alte Petitionen als
                     # „neu“ da, und die Aufholschleife (ci_changeorg_done.py)
@@ -1063,8 +1083,7 @@ def run(args) -> None:
                 # einmal als solcher angenommen. Erkennt die Prüfung ihn
                 # weiterhin, funktioniert sie.
                 belegt += 1
-            core.upsert(store, slug, rec or {}, {}, status, ts,
-                        f"{BASE_URL}/p/{slug}")
+            eintragen(store, slug, rec, status, ts)
             save()
             if status == "offline":
                 log(f"  OFFLINE: {slug[:60]}")
@@ -1202,32 +1221,36 @@ EN_STAFFEL = ((30, 60 * 24), (7, 30 * 24))
 # ⚠️ Zwischen Slug und Zahl darf kein weiteres "slug" stehen, sonst wanderte die
 # Zahl des Nachbarn herüber.
 ORT_ZAHL_RE = re.compile(
-    r'"slug":"([^"]+)","status":"[A-Z_]+"(?:(?!"slug":").){0,1500}?'
+    r'"slug":"([^"]+)","status":"([A-Z_]+)"(?:(?!"slug":").){0,1500}?'
     r'"signatureState":\{"signatureCount":\{"displayed":(\d+)', re.S)
 
 
-def orts_zaehlstaende(html: str) -> dict[str, int]:
-    """{slug: Unterschriften} einer Ortsseite; Widersprüchliches fällt weg."""
-    werte: dict[str, set[int]] = {}
-    for m in ORT_ZAHL_RE.finditer(html):
-        werte.setdefault(m.group(1), set()).add(int(m.group(2)))
-    return {s: w.pop() for s, w in werte.items() if len(w) == 1}
+def orts_zaehlstaende(html: str) -> dict[str, dict]:
+    """{slug: {signatures, closed}} einer Ortsseite; Widersprüchliches fällt weg.
+
+    Ohne „closed“ steht ein Satz da, dessen Zustand wir nicht kennen."""
+    werte: dict[str, set] = {}
+    for slug, status, zahl in ORT_ZAHL_RE.findall(html):
+        werte.setdefault(slug, set()).add((int(zahl), BEENDET.get(status)))
+    return {s: {"signatures": z} | ({} if zu is None else {"closed": zu})
+            for s, w in werte.items() if len(w) == 1 for z, zu in w}
 
 
-def ortszahl_uebernehmen(store: dict, slug: str, zahl, ts: str) -> bool:
-    """Schreibt den Zählstand einer Ortsseite in einen BEKANNTEN Satz.
+def ortszahl_uebernehmen(store: dict, slug: str, fund: dict, ts: str) -> bool:
+    """Schreibt Zählstand und Zustand einer Ortsseite in einen BEKANNTEN Satz.
 
-    Er gilt damit als geprüft und spart seinen Detailabruf. Wo die Zahl allein
-    nicht reicht, bleibt der Satz für die Detailseite liegen: ohne Titel, bei
-    erreichtem Ziel (das Ziel wächst dann mit, und das steht nur dort) und bei
-    einem Sturz unter die Hälfte."""
-    rec = store.get(slug)
-    if zahl is None or not rec or not rec.get("title"):
+    Er gilt damit als geprüft und spart seinen Detailabruf. Wo das allein nicht
+    reicht, bleibt der Satz für die Detailseite liegen: ohne Titel, bei
+    unbekanntem Zustand, bei erreichtem Ziel (das Ziel wächst mit, solange die
+    Petition läuft, und das steht nur dort) und bei einem Sturz unter die
+    Hälfte."""
+    rec, zahl = store.get(slug), fund.get("signatures")
+    if zahl is None or "closed" not in fund or not rec or not rec.get("title"):
         return False
-    if zahl >= (rec.get("goal") or 0) or zahl * 2 < (rec.get("signatures") or 0):
+    if (zahl >= (rec.get("goal") or 0) and not fund["closed"]
+            or zahl * 2 < (rec.get("signatures") or 0)):
         return False
-    core.upsert(store, slug, {"signatures": zahl}, {}, "online", ts,
-                f"{BASE_URL}/p/{slug}")
+    eintragen(store, slug, fund, "online", ts)
     return True
 
 
@@ -1297,9 +1320,9 @@ def discover_en_slugs(fetcher: core.Fetcher,
         if resp is not None and resp.ok:
             for m in PETITION_SLUG_RE.finditer(resp.text):
                 found.setdefault(m.group(1), {})
-            for slug, zahl in orts_zaehlstaende(resp.text).items():
+            for slug, fund in orts_zaehlstaende(resp.text).items():
                 if slug in found:
-                    found[slug] = {"signatures": zahl}
+                    found[slug] = fund
         prog(current=i, total=len(fenster),
              message=f"{len(found)} Slugs bisher")
     log(f"{geladen} Ortsseite(n) ab Platz {offset} von {len(orte)}: "
@@ -1582,8 +1605,7 @@ def run_en(args) -> None:
         entdeckt, neuer_offset = discover_en_slugs(fetcher, offset)
         uebernommen = 0
         for slug, fund in entdeckt.items():
-            if ortszahl_uebernehmen(store, slug, fund.get("signatures"),
-                                    now_iso()):
+            if ortszahl_uebernehmen(store, slug, fund, now_iso()):
                 uebernommen += 1
         ungesichert += uebernommen
         if uebernommen:
@@ -1641,8 +1663,7 @@ def run_en(args) -> None:
             # ⚠️ Nur „online" belegt etwas; ein 404 sagt nichts über die Sprache.
             if status == "online":
                 belegt += 1
-            core.upsert(store, slug, rec or {}, {}, status, ts,
-                        f"{BASE_URL}/p/{slug}")
+            eintragen(store, slug, rec, status, ts)
             vermerke()
         else:
             # Das Fenster rückt nur weiter, wenn der Zeitanteil reichte.
@@ -1690,8 +1711,7 @@ def run_en(args) -> None:
                 if status == "online":
                     belegt += 1
                 # Der Lauf dauert Stunden: Uhrzeit des Abrufs, nicht des Beginns.
-                core.upsert(store, slug, rec or {}, {}, status, now_iso(),
-                            f"{BASE_URL}/p/{slug}")
+                eintragen(store, slug, rec, status, now_iso())
                 vermerke()
             log(f"  {geprueft} nachgeprüft.")
             # ⚠️ Mit der Massen-Lösch-Bremse des deutschen Zweigs: seit dieser

@@ -4480,11 +4480,13 @@ pruefe("Textsprache: deutsch · englisch · türkisch · deutscher Titel · "
        [True, False, False, True, True, True, False])
 
 
-def _c_seite(slug, text=_C_DE, sprache="de-DE", zahl=50, ziel=100):
+def _c_seite(slug, text=_C_DE, sprache="de-DE", zahl=50, ziel=100,
+             status="PUBLISHED"):
     return (LOCALE % sprache + LAND % "DE"
             + f'"signatureCount":{{"displayed":{zahl}}}'
             + f'"signatureGoal":{{"displayed":{ziel}}}'
-            + f'"ask":"Petition {slug}","description":"{text}"')
+            + f'"ask":"Petition {slug}","description":"{text}",'
+        + f'"status":"{status}","redacted":false,"victoryDate":null')
 
 
 class _CFetcher:
@@ -4619,25 +4621,54 @@ pruefe("Archiv: Register übersteht den Abbruch; Zeitanteil gilt auch für Neue"
        _c_buehne(_c_registerabbruch), ({"fremd": "text:fremd de/DE"}, 2))
 
 
-def _c_ort(*knoten):
-    return "".join(f'<a href="/p/{s}">"ask":"T","slug":"{s}","status":"PUBLISHED",'
+def _c_ort(*knoten, status="PUBLISHED"):
+    return "".join(f'<a href="/p/{s}">"ask":"T","slug":"{s}","status":"{status}",'
                    + (f'"signatureState":{{"signatureCount":{{"displayed":{z}}}}}'
                       if z is not None else "") for s, z in knoten)
 
 
 pruefe("Ortsseite: Zahl gehört zum eigenen Slug, Widerspruch fällt weg",
        changeorg.orts_zaehlstaende(
-           _c_ort(("ohne", None), ("a", 7), ("b", 8), ("b", 9), ("a", 7))),
-       {"a": 7})
+           _c_ort(("ohne", None), ("a", 7), ("b", 8), ("b", 9), ("a", 7))
+           + _c_ort(("c", 5), status="VICTORY") + _c_ort(("d", 6), status="NEU")
+           + _c_ort(("e", 4)) + _c_ort(("e", 4), status="CLOSED")),
+       {"a": {"signatures": 7, "closed": False},
+        "c": {"signatures": 5, "closed": True}, "d": {"signatures": 6}})
 _c_st = {"a": {"title": "A", "signatures": 50, "goal": 100, "last_checked": "x"},
          "b": {"title": "B", "signatures": 90, "goal": 100},
-         "c": {"title": "C", "signatures": 900, "goal": 1000}, "d": {}}
-pruefe("Ortsseite: übernommen nur bekannt, unter dem Ziel, ohne Sturz",
-       [changeorg.ortszahl_uebernehmen(_c_st, s, z, "2026-12-26T00:00:00+00:00")
-        for s, z in (("a", 60), ("b", 100), ("c", 12), ("d", 5), ("neu", 5),
-                     ("a", None))]
-       + [_c_st["a"]["signatures"], _c_st["b"]["signatures"]],
-       [True, False, False, False, False, False, 60, 90])
+         "c": {"title": "C", "signatures": 900, "goal": 1000}, "d": {},
+         "z": {"title": "Z", "signatures": 90, "goal": 100}}
+pruefe("Ortsseite: übernommen nur bekannt, unter dem Ziel, ohne Sturz; "
+       "beendet auch über dem Ziel",
+       [changeorg.ortszahl_uebernehmen(
+            _c_st, s, {"signatures": z, **zu}, "2026-12-26T00:00:00+00:00")
+        for s, z, zu in (
+            ("a", 60, {"closed": False}), ("b", 100, {"closed": False}),
+            ("c", 12, {"closed": True}), ("d", 5, {"closed": False}),
+            ("neu", 5, {"closed": False}), ("a", None, {"closed": False}),
+            ("a", 61, {}), ("z", 120, {"closed": True}))]
+       + [_c_st["a"]["signatures"], _c_st["b"]["signatures"],
+          "closed" in _c_st["a"], _c_st["z"]["closed"]],
+       [True, False, False, False, False, False, False, True,
+        60, 90, False, True])
+
+
+def _c_zustand():
+    """Je Zustand der Seite: was steht nach dem Eintragen im Satz?"""
+    aus = []
+    for vorher in (None, True):
+        for zustand in ("PUBLISHED", "VICTORY", "CLOSED", "NEU"):
+            st = {"s": {"slug": "s"} | ({"closed": vorher} if vorher else {})}
+            rec = changeorg.parse_detail(
+                _c_seite("s", status=zustand), "https://x/p/s", "de")
+            changeorg.eintragen(st, "s", rec, "online", "2026-12-28T00:00:00")
+            aus.append(st["s"].get("closed"))
+    return aus
+
+
+pruefe("Change.org: beendet erkannt, wieder geöffnet auch, „false“ nur dann; "
+       "unbekannter Zustand ändert nichts",
+       _c_zustand(), [None, True, True, None, False, True, True, True])
 
 
 def _c_en(erschoepft_ab=None, grenze=10 ** 9, bekannte=60, umbau=False):
