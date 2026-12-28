@@ -346,7 +346,8 @@ window.PM_TEXTS = {
       noText: "Für diese Petition liegt kein ausführlicher Text vor.",
       textError: "Der Text konnte nicht geladen werden. Prüfe deine Verbindung.",
       similarNone: "Keine ähnlichen Petitionen gefunden.",
-      similarSearching: "Suche über alle Plattformen …",
+      similarSearching: "Wird geladen …",
+      similarError: "Nicht geladen, keine Verbindung.",
       similarSame: "gleich",
       /* ⚠️ NICHT dasselbe wie "gleich": "gleich" leitet sich aus einem
          Ähnlichkeitswert ab und kann irren, dieser Hinweis stammt aus einer
@@ -1114,7 +1115,8 @@ window.PM_TEXTS = {
       noText: "There is no full text for this petition.",
       textError: "The text could not be loaded. Check your connection.",
       similarNone: "No similar petitions found.",
-      similarSearching: "Searching all platforms…",
+      similarSearching: "Loading …",
+      similarError: "Not loaded, no connection.",
       similarSame: "same",
       similarTranslation: "Same petition in {sprache}",
       similarMore: "Show more ({n})",

@@ -37,6 +37,7 @@ import hashlib
 import json
 import math
 import re
+import zlib
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -88,7 +89,7 @@ SLIM_FIELDS = ("title", "url", "signatures", "goal", "category", "status",
 # Einträge kosten nichts an Qualität — die Nestlé-Probe fällt mit vier genauso
 # aus wie mit sechs — und drücken die Daten auf 6,9 MB.
 SIM_MIN_SCORE = 0.24      # darunter ist es kein sinnvoller Treffer mehr
-SIM_MAX_PER_PETITION = 12
+SIM_MAX_PER_PETITION = 8   # die App zeigt fünf, der Rest steht hinter „Mehr"
 SIM_TAG_MAX_MEMBERS = 900  # Allerwelts-Schlagwörter beim Vergleichen auslassen
 # Hat eine Petition NICHTS über der Schwelle, bekommt sie trotzdem ihren besten
 # Treffer — lieber ein schwacher Vorschlag als ein leerer Abschnitt.
@@ -533,6 +534,42 @@ def _uebersetzungen_verknuepfen(items: list[dict]) -> int:
 
 
 # ----------------------------------------------------------------------------
+# Verwandtschaft in Häppchen auslagern
+# ----------------------------------------------------------------------------
+SIM_CHUNK = 150          # Petitionen je Paket <key>.s<N>.json, höchstens
+
+
+def write_similar(key: str, items: list[dict]) -> int:
+    """Verwandtschaft aus der Liste nehmen und als <key>.s<N>.json schreiben.
+
+    Sie machte 68 % der Listen aus, gebraucht wird sie erst in einer offenen
+    Karte. Der Satz behält die Paketnummer als "sc" und in "related" nur die
+    Übersetzungen: an denen erkennt die App, dass eine Kampagne in einer
+    anderen Sprache schon unterschrieben ist.
+
+    Die Nummer folgt aus der Adresse, und die Zahl der Pakete wächst nur in
+    Verdopplungen. So findet auch eine ältere Liste auf dem Gerät ihr Paket.
+    Gibt die Zahl der geschriebenen Pakete zurück."""
+    mit = [r for r in items if r.get("related")]
+    anzahl = 1
+    while anzahl * SIM_CHUNK < len(mit):
+        anzahl *= 2
+    pakete: dict[int, dict[str, list]] = defaultdict(dict)
+    for r in mit:
+        n = zlib.crc32(r["url"].encode("utf-8")) % anzahl
+        alle = r.pop("related")
+        pakete[n][r["url"]] = alle
+        r["sc"] = n
+        if fassungen := [e for e in alle if e.get("rel") == "translation"]:
+            r["related"] = fassungen
+    for n, inhalt in pakete.items():
+        (OUT_DIR / f"{key}.s{n}.json").write_text(
+            json.dumps(inhalt, ensure_ascii=False, sort_keys=True),
+            encoding="utf-8")
+    return len(pakete)
+
+
+# ----------------------------------------------------------------------------
 # Volltexte in Häppchen auslagern
 # ----------------------------------------------------------------------------
 def load_text_index() -> dict[str, dict[str, int]]:
@@ -812,8 +849,9 @@ def main() -> None:
     # dann gelöscht, aber nicht neu geschrieben zurück (webapp/data ohne Texte).
     # So bleiben Reste geschrumpfter Plattformen weg, ein Ladefehler kostet aber
     # keine Textpakete mehr.
-    for old in OUT_DIR.glob("*.t[0-9]*.json"):
+    for old in OUT_DIR.glob("*.[ts][0-9]*.json"):
         old.unlink()
+    sim_pakete = 0
     for key, items in by_platform.items():
         kennungen = write_texts(key, items, texts_by_platform[key], text_index)
         chunks_total += len(kennungen)
@@ -833,6 +871,7 @@ def main() -> None:
             chunks_total += len(kenn_lg)
             if key in eintrag_je_key:
                 eintrag_je_key[key].setdefault("tvl", {})[lg] = kenn_lg
+        sim_pakete += write_similar(key, items)
         (OUT_DIR / f"{key}.json").write_text(
             json.dumps(items, ensure_ascii=False), encoding="utf-8")
     INDEX_FILE.write_text(
@@ -898,13 +937,14 @@ def main() -> None:
     live = [p for p in manifest["platforms"] if p["live"]]
     total = sum(p["count"] for p in live)
     list_mb = sum(f.stat().st_size for f in OUT_DIR.glob("*.json")
-                  if ".t" not in f.stem) / 1048576
+                  if not re.search(r"\.[ts]\d+$", f.stem)) / 1048576
     text_mb = sum(f.stat().st_size
                   for f in OUT_DIR.glob("*.t[0-9]*.json")) / 1048576
     print(f"publish: {len(live)} Live-Plattformen, {total} Petitionen → {OUT_DIR}/")
     print(f"  Listen: {list_mb:.1f} MB · Volltexte: {text_mb:.1f} MB "
           f"in {chunks_total} Paketen")
-    print(f"  Verwandtschaft vorberechnet für {related_n} Petitionen")
+    print(f"  Verwandtschaft vorberechnet für {related_n} Petitionen "
+          f"in {sim_pakete} Paketen")
 
     # Landachse: was gefunden wurde, und was nicht zugeordnet werden konnte.
     # ⚠️ Die zweite Zeile ist die wichtigere. Eine Zuordnungstabelle, die

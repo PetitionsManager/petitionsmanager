@@ -47,6 +47,12 @@ jobs:
       - name: Abhängigkeiten für den Selbsttest
         run: pip install -r requirements.txt
 
+      # Ausgeliefert wird die App ohne Kommentare. Hier fällt auf, wenn eine
+      # Stelle dabei nicht mehr verstanden wird; der Schritt prüft auch die
+      # Syntax des Ergebnisses.
+      - name: App ohne Kommentare bauen und prüfen
+        run: python3 schlank.py webapp --ziel "$RUNNER_TEMP/schlank"
+
       # Prüft die Wächter mit Kunstdaten: die Massen-Lösch-Bremse und die
       # Startdatum-Prüfung. Beide sollen im Betrieb möglichst nie auslösen —
       # genau deshalb sagt ein grüner Nachtlauf nichts über sie aus.

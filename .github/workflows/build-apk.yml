@@ -33,6 +33,7 @@ on:
       - 'android/**'
       - 'webapp/**'
       - 'hole_live_daten.py'
+      - 'schlank.py'
       - '.github/workflows/build-apk.yml'
 
 # Grundrecht fuer ALLE Jobs: nur lesen. Schreiben darf allein der Job
@@ -70,6 +71,9 @@ jobs:
       - name: Veröffentlichten Datenstand holen und prüfen
         id: daten
         run: python3 hole_live_daten.py
+
+      - name: App ohne Kommentare bauen
+        run: python3 schlank.py webapp
 
       - name: JDK 17 einrichten
         uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961  # v5

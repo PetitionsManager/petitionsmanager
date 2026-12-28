@@ -413,6 +413,18 @@ jobs:
               for chunk in {r["tc"] for r in recs if isinstance(r.get("tc"), int)}:
                   if not (data / f"{key}.t{chunk}.json").exists():
                       fehler.append(f"{key}: Volltext-Paket t{chunk} fehlt")
+              # Dasselbe für die Verwandtschaft ("sc", publish.write_similar).
+              for n in {r["sc"] for r in recs if isinstance(r.get("sc"), int)}:
+                  paket = data / f"{key}.s{n}.json"
+                  if not paket.exists():
+                      fehler.append(f"{key}: Paket s{n} fehlt")
+                      continue
+                  drin = json.loads(paket.read_text(encoding="utf-8"))
+                  weg = [r["url"] for r in recs
+                         if r.get("sc") == n and r["url"] not in drin]
+                  if weg:
+                      fehler.append(f"{key}: {len(weg)} Petition(en) fehlen "
+                                    f"in s{n}: {weg[0]}")
               ohne_url = sum(1 for r in recs if not r.get("url"))
               if ohne_url:
                   fehler.append(f"{key}: {ohne_url} Datensätze ohne URL")
@@ -465,7 +477,7 @@ jobs:
                           break
               sprachig = sum(1 for r in recs if r.get("i18n"))
               print(f"{key}: {len(recs)} Petitionen, "
-                    f"{sum(1 for r in recs if r.get('related'))} mit Verwandtschaft"
+                    f"{sum(1 for r in recs if isinstance(r.get('sc'), int))} mit Verwandtschaft"
                     f"{f', {sprachig} mit Sprachfassung' if sprachig else ''}"
                     f"{f', {len(doppelt)} doppelte URLs' if doppelt else ''}")
 
@@ -535,6 +547,11 @@ jobs:
 
       - name: Pages konfigurieren
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6
+
+      # Kommentare raus, unmittelbar vor dem Hochladen (JS und CSS gepackt
+      # 274 → 115 kB). Geht etwas schief, bleibt die Datei, wie sie ist.
+      - name: App ohne Kommentare ausliefern
+        run: python3 schlank.py webapp
 
       - name: webapp/ als Pages-Artefakt hochladen
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5

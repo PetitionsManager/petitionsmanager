@@ -5618,6 +5618,62 @@ pruefe("Bestand: Listendatum hängt nicht an der Zeitzone des Rechners",
        _z_ist, [("2026-06-30", "2026-06-30T00:00:00+02:00")] * 3)
 
 
+# ---- Verwandtschaft in eigenen Paketen (publish.write_similar) --------------
+with tempfile.TemporaryDirectory() as _s_o:
+    _s_alt, _publish.OUT_DIR = _publish.OUT_DIR, Path(_s_o)
+    try:
+        _s_uebersetzt = {"url": "x", "rel": "translation", "score": 1.0}
+        _s_saetze = [{"url": f"u{i}", "related": [{"url": "y", "score": .5}]}
+                     for i in range(400)] + [{"url": "allein"}]
+        _s_saetze[0]["related"].insert(0, _s_uebersetzt)
+        _s_n = _publish.write_similar("k", _s_saetze)
+        _s_drin = {f.name: json.loads(f.read_text())
+                   for f in Path(_s_o).iterdir()}
+    finally:
+        _publish.OUT_DIR = _s_alt
+pruefe("Verwandtschaft: 400 Petitionen in vier Paketen, jede in ihrem",
+       [_s_n, len(_s_drin),
+        all(r["url"] in _s_drin[f"k.s{r['sc']}.json"] for r in _s_saetze[:400])],
+       [4, 4, True])
+pruefe("Verwandtschaft: in der Liste bleibt nur die Übersetzung",
+       [_s_saetze[0]["related"], sum("related" in r for r in _s_saetze),
+        "sc" in _s_saetze[400]], [[_s_uebersetzt], 1, False])
+pruefe("Verwandtschaft: das Paket hat beides",
+       len(_s_drin[f"k.s{_s_saetze[0]['sc']}.json"]["u0"]), 2)
+
+
+# ---- App ohne Kommentare ausliefern (schlank.py) ----------------------------
+import schlank as _schlank                                       # noqa: E402
+
+for _k_js, _k_ein, _k_aus in (
+        (True, 'u = "http://x//y"; // weg\nv', 'u = "http://x//y";\nv\n'),
+        (True, "a = /[/*]\"/g.test(s); b = c / d / e;",
+         "a = /[/*]\"/g.test(s); b = c / d / e;\n"),
+        (True, "return /\\/\\*/.x /* weg */;", "return /\\/\\*/.x  ;\n"),
+        (True, "x = 1 /* zwei\nZeilen */\ny", "x = 1\ny\n"),
+        (False, 'a{content:"/* */"}\n/* weg */\nb{}',
+         'a{content:"/* */"}\nb{}\n')):
+    pruefe(f"schlank: {_k_ein[:34]!r}", _schlank.schlank(_k_ein, _k_js), _k_aus)
+
+
+def _k_bricht(text):
+    try:
+        _schlank.schlank(text, True)
+    except ValueError:
+        return True
+    return False
+
+
+pruefe("schlank: Unklares bricht ab, statt geraten zu werden",
+       [_k_bricht("a = `x ${y}`"), _k_bricht("/* offen"), _k_bricht("a = 'x\n'")],
+       [True] * 3)
+for _k_d in sorted((Path(__file__).parent / "webapp").glob("*.js")):
+    _k_neu = _schlank.schlank(_k_d.read_text(encoding="utf-8"), True)
+    pruefe(f"schlank: {_k_d.name} ist danach kommentarfrei und stabil",
+           [any(a == "kommentar" for a, _ in _schlank.stuecke(_k_neu, True)),
+            _schlank.schlank(_k_neu, True) == _k_neu], [False, True])
+
+
 print()
 if fehler:
     print(f"::error::selbsttest.py: {len(fehler)} Fall/Fälle fehlgeschlagen "

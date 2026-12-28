@@ -17,8 +17,9 @@
   var DEFAULT_BASE = AUTO;
   /* Wartezeit für die Erreichbarkeitsprüfung. Bewusst knapp: sie sitzt vor dem
      ersten Bild, und wer im Funkloch startet, soll nicht warten müssen —
-     die mitgelieferten Daten liegen ja bereit. */
-  var LIVE_PROBE_MS = 6000;
+     die mitgelieferten Daten liegen ja bereit. Auf der Website übernimmt das
+     der Service Worker (sw.js, GEDULD_MS). */
+  var LIVE_PROBE_MS = 4000;
   // Wie viele Karten eine Liste höchstens auf einmal rendert. Der Bundestag
   // bringt allein 7.845 beendete Petitionen mit; ungedeckelt wächst die Seite
   // auf über 180.000 DOM-Knoten und braucht schon am PC ~2 s zum Aufbau.
@@ -1217,12 +1218,19 @@
   }
 
   // ---- Daten laden -----------------------------------------------------------
-  function fetchJSON(url, cacheMode) {
-    return fetch(url, { cache: cacheMode || "no-store" }).then(function (r) {
+  /* `geduld`: so viele Millisekunden auf den ANFANG der Antwort warten. Eine
+     große Liste, die einmal fließt, darf danach dauern, so lange sie will. */
+  function fetchJSON(url, cacheMode, geduld) {
+    var antwort = fetch(url, { cache: cacheMode || "no-store" });
+    return (geduld ? withTimeout(antwort, geduld) : antwort).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
     });
   }
   function isRemote(base) { return /^https?:/i.test(base); }
+  /* Auf der Website zeigen „mitgeliefert" und „live" auf denselben Ordner. */
+  function aufDerWebsite() {
+    return new URL(BUNDLED_BASE, location.href).href === LIVE_BASE;
+  }
   /* Eigene Dateien mit "no-store", sonst hält der HTTP-Cache alte Stände fest
      (das hat am 28.7.26 dreimal eine veraltete app.js vorgetäuscht). Für die
      Live-Quelle dagegen ausdrücklich der normale Cache: die Listen sind
@@ -1231,7 +1239,8 @@
      Daten wechseln ohnehin nur einmal täglich. */
   function fetchFrom(base, path) {
     return fetchJSON(base + "/" + path,
-                     isRemote(base) ? "default" : "no-store");
+                     isRemote(base) ? "default" : "no-store",
+                     isRemote(base) && !aufDerWebsite() ? LIVE_PROBE_MS : 0);
   }
   /* Holt eine Datendatei und fällt auf die mitgelieferten Daten zurück, wenn
      die Live-Quelle unterwegs wegbricht — Verbindung verloren, Pages-Ausfall.
@@ -1266,8 +1275,10 @@
     pruneTextLibrary();   // erst jetzt möglich: braucht die Kennungen
     return m;
   }
-  function loadManifest() {
-    return fetchData("manifest.json").then(uebernehmeManifest);
+  // `m` reicht resolveBase() durch, wenn es das Manifest schon geholt hat.
+  function loadManifest(m) {
+    return (m ? Promise.resolve(m) : fetchData("manifest.json"))
+      .then(uebernehmeManifest);
   }
   /* Läuft der Abruf schon (Slider, Suche, Unterschriften-Runde), hängt sich der
      zweite an – sonst käme Change.org mit über 40 MB doppelt über das Netz. */
@@ -1360,7 +1371,9 @@
      laufen können — die APK bringt einen Stand vom Bauzeitpunkt mit, der
      CI-Lauf veröffentlicht täglich neu, kann aber auch mal ausfallen (am
      29.7.26 lief er ins Job-Limit und veröffentlichte nichts). Scheitert die
-     Prüfung, bleibt es beim App-Paket; die App startet also auch im Flugmodus. */
+     Prüfung, bleibt es beim App-Paket; die App startet also auch im Flugmodus.
+     Liefert das Manifest der gewählten Quelle, damit es niemand noch einmal
+     holt, oder nichts, wenn keines da ist. */
   function resolveBase() {
     if (state.baseSetting !== AUTO) {
       state.base = state.baseSetting;
@@ -1368,6 +1381,14 @@
       return Promise.resolve();
     }
     state.base = BUNDLED_BASE;      // Rückfall, bis die Prüfung etwas Besseres weiß
+    if (aufDerWebsite())
+      return fetchFrom(LIVE_BASE, "manifest.json").then(function (m) {
+        state.base = LIVE_BASE;
+        state.baseAuto = "live"; state.baseWhy = "settings.whyLive";
+        return m;
+      }, function () {
+        state.baseAuto = "bundled"; state.baseWhy = "settings.whyNoConnection";
+      });
     var eigen = fetchFrom(BUNDLED_BASE, "manifest.json")
                   .catch(function () { return null; });
     var live = withTimeout(fetchFrom(LIVE_BASE, "manifest.json"), LIVE_PROBE_MS)
@@ -1378,16 +1399,17 @@
         state.baseAuto = "bundled";
         state.baseWhy = mEigen ? "settings.whyLiveUnreachable"
                                : "settings.whyNoConnection";
-        return;
+        return mEigen;
       }
       if (mEigen && manifestStamp(mEigen) > manifestStamp(mLive)) {
         state.baseAuto = "bundled";
         state.baseWhy = "settings.whyBundledNewer";
-        return;
+        return mEigen;
       }
       state.base = LIVE_BASE;
       state.baseAuto = "live";
       state.baseWhy = "settings.whyLive";
+      return mLive;
     });
   }
 
@@ -1412,8 +1434,11 @@
      MUSS mit weg, sonst behält die App die Volltexte der alten Quelle — das
      war in der Prompt-Variante vorher ein stiller Fehler. Bewusst nicht boot():
      das hängt bei jedem Aufruf erneut Scroll- und matchMedia-Horcher an. */
+  function datenVergessen() {
+    state.dataCache = {}; textChunks = {}; simPakete = {};
+  }
   function reloadData() {
-    state.dataCache = {}; state.manifest = null; textChunks = {};
+    datenVergessen(); state.manifest = null;
     content.innerHTML = '<div class="empty">' +
       esc(T("msg.loading", "Lade Daten …")) + "</div>";
     return resolveBase().then(loadManifest).then(function () { render(); })
@@ -1456,14 +1481,14 @@
       state.baseWhy = vorher.why;
       return false;
     };
-    return resolveBase().then(function () {
-      return fetchData("manifest.json");
+    return resolveBase().then(function (m) {
+      return m || fetchData("manifest.json");
     }).then(function (m) {
       // Auch ohne Änderung merken, sonst fragt jeder Tabwechsel erneut.
       manifestGeholt = Date.now();
       if (!(manifestStamp(m) > altStamp)) return zurueck();
       uebernehmeManifest(m);
-      state.dataCache = {}; textChunks = {};
+      datenVergessen();
       return true;
     })["catch"](zurueck);
   }
@@ -2999,15 +3024,11 @@
     pet.addEventListener("pointercancel", finish);
   }
 
-  // Lädt (und cacht) die Daten ALLER aktivierten Plattformen; für die Suche
-  // nach gleichen/ähnlichen Petitionen im Kachel-Footer. Beim ersten Aufruf
-  // werden die JSONs geholt, danach kommt alles aus dem Cache.
   // Vorberechnete Verwandtschaft (publish.py) in die Form bringen, die
   // renderSimilar erwartet – ganz ohne Nachladen fremder Plattformdaten.
-  function relatedFromData(r) {
-    if (!Array.isArray(r.related) || !r.related.length) return null;
+  function relatedFromData(liste) {
     var out = [];
-    r.related.forEach(function (rel) {
+    (Array.isArray(liste) ? liste : []).forEach(function (rel) {
       if (!rel || !rel.url || isArchived(rel.url)) return;
       var plat = state.manifest.platforms.find(function (x) {
         return x.key === rel.platform; });
@@ -3017,7 +3038,7 @@
                  score: sc, same: sc >= 0.8,
                  uebersetzung: rel.rel === "translation", relLang: rel.lang });
     });
-    return out.length ? out : null;
+    return out;
   }
 
   // Volltext-Pakete: <key>.t<N>.json, einmal geladen und dann gemerkt.
@@ -3049,12 +3070,11 @@
   }
   function loadTextChunk(key, n, lang) {
     var id = key + "." + (lang || "") + "." + n;
-    if (!textChunks[id]) {
+    return einmal(textChunks, id, function () {
       var rev = chunkRev(key, n, lang);
-      textChunks[id] = fetchData(chunkFile(key, n, lang) +
+      return fetchData(chunkFile(key, n, lang) +
         (rev ? "?v=" + encodeURIComponent(rev) : ""));
-    }
-    return textChunks[id];
+    });
   }
 
   /* Veraltete Fassungen aus der Bibliothek werfen. Ohne das lägen nach einer
@@ -3099,185 +3119,39 @@
     }).catch(function () { /* Bibliothek aufzuräumen ist nie dringend */ });
   }
 
-  function ensureAllData() {
-    var plats = livePlatforms().filter(function (p) { return isEnabled(p.key); });
-    return Promise.all(plats.map(function (p) {
-      return loadPlatformData(p.key)
-        .then(function (arr) { return { p: p, arr: arr }; })
-        .catch(function () { return { p: p, arr: [] }; });
-    }));
-  }
-
-  // --- Ähnlichkeits-Score (0..1) ---------------------------------------------
-  // Lokale Heuristik aus Schlagwörtern + Titel + Kurzbeschreibung/Kategorie.
-  // Bewusst als eigene Funktion gekapselt: Perspektivisch kann der Scraper die
-  // Verwandtschaft per Claude (z. B. Embeddings/semantische Analyse der
-  // Beschreibungstexte) VORAB berechnen und als r.related=[{url,score}] in den
-  // Daten hinterlegen – findSimilar bevorzugt solche Werte dann automatisch.
-  var SIM_STOP = (function () {
-    var s = {};
-    ("und oder für mit von den der die das ein eine einen eines dem des im in " +
-     "auf aus zum zur ist sind wird werden nicht auch mehr gegen ohne über " +
-     "bei bis dass wir sie ihr uns unsere unser euch euer alle allen soll " +
-     "sollen muss müssen kann können the and for with from this that are our " +
-     "you your not petition petitionen deutschland").split(" ")
-      .forEach(function (w) { s[w] = 1; });
-    return s;
-  })();
-  /* Akzente einebnen — „Nestlé" und „Nestle" müssen dasselbe Wort sein, beide
-     Schreibweisen stehen im Bestand. ä/ö/ü/ß bleiben stehen: im Deutschen
-     tragen sie Bedeutung. Gleiche Tabelle wie publish.py → _SIM_DIA. */
-  var SIM_DIA = { "á":"a","à":"a","â":"a","ã":"a","å":"a",
-                  "é":"e","è":"e","ê":"e","ë":"e",
-                  "í":"i","ì":"i","î":"i","ï":"i",
-                  "ó":"o","ò":"o","ô":"o","õ":"o",
-                  "ú":"u","ù":"u","û":"u",
-                  "ý":"y","ÿ":"y","ñ":"n","ç":"c","č":"c" };
-  function simFold(w) {
-    return w.replace(/[áàâãåéèêëíìîïóòôõúùûýÿñçč]/g, function (c) {
-      return SIM_DIA[c] || c;
-    });
-  }
-  function simTokens(str) {
-    var out = {};
-    (str || "").toLowerCase().split(/[^a-zäöüßà-ÿ]+/).forEach(function (w) {
-      if (w.length >= 4 && !SIM_STOP[w]) out[simFold(w)] = 1;
-    });
-    return out;
-  }
-  function simTagSet(r) {
-    var out = {};
-    (r.tags || []).forEach(function (t) {
-      if (t) out[simFold(String(t).toLowerCase())] = 1;
-    });
-    return out;
-  }
-  function jaccard(a, b) {
-    var inter = 0, seen = {}, k;
-    for (k in a) { seen[k] = 1; if (b[k]) inter++; }
-    for (k in b) seen[k] = 1;
-    var uni = 0; for (k in seen) uni++;
-    return uni ? inter / uni : 0;
-  }
-  /* Zuschlag für ein seltenes gemeinsames SCHLAGWORT. Die vier klassischen
-     Anteile bleiben, wie sie waren; neu ist allein dieser Zuschlag. Warum das
-     Schlagwort und nicht jedes seltene Wort: siehe publish.py, dort steht die
-     Messung, an der die allgemeine Seltenheits-Gewichtung gescheitert ist
-     (98 % aller Wörter kommen in höchstens 25 Petitionen vor). */
-  var SIM_W_NAME = 0.36, SIM_NAME_EXP = 3;
-  /* Wie viele Verwandte der Abschnitt höchstens zeigt. Muss zu
-     publish.SIM_MAX_PER_PETITION passen: publish.py legt so viele Einträge in
-     die Daten, hier stand vorher fest 6 — die Einträge 7 und 8 wären mit
-     ausgeliefert, aber nie sichtbar gewesen. */
-  var SIM_SHOW_MAX = 8;
-  function similarityScore(a, b, w) {
-    var sameTitle = (a.title && (a.title || "").trim().toLowerCase() ===
-      (b.title || "").trim().toLowerCase()) ? 1 : 0;
-    if (sameTitle) return 1;                    // exakt gleiche Petition
-    var at = simTagSet(a), bt = simTagSet(b);
-    var tagJac = jaccard(at, bt);
-    var titleJac = jaccard(simTokens(a.title), simTokens(b.title));
-    var contentJac = jaccard(
-      simTokens((a.title || "") + " " + (a.summary || "")),
-      simTokens((b.title || "") + " " + (b.summary || "")));
-    var sameCat = (a.category && b.category &&
-      a.category.toLowerCase() === b.category.toLowerCase()) ? 1 : 0;
-    var klassisch = tagJac * 0.45 + titleJac * 0.30 +
-                    contentJac * 0.15 + sameCat * 0.10;
-    if (!w || !w.max) return klassisch;
-    // Das seltenste Schlagwort, das beide tragen. Maximum, nicht
-    // Durchschnitt: ein starker Beleg („nestle") darf nicht von schwachen
-    // („kinder") verwässert werden.
-    var best = 0, k;
-    for (k in at) if (bt[k] && w.gew[k] > best) best = w.gew[k];
-    if (!best) return klassisch;
-    return klassisch + Math.pow(Math.min(1, best / w.max), SIM_NAME_EXP) *
-                       SIM_W_NAME;
-  }
-  /* Häufigkeit der Schlagwörter über die gerade geladene Liste. Einmal je
-     Aufruf gerechnet — die Notlösung greift ohnehin nur, wenn die vorab
-     gerechnete Verwandtschaft aus publish.py fehlt. */
-  function simWeights(all) {
-    var df = {}, n = 0, k;
-    all.forEach(function (grp) {
-      grp.arr.forEach(function (c) {
-        n++;
-        var t = simTagSet(c);
-        for (k in t) df[k] = (df[k] || 0) + 1;
+  /* „Gleiche / Ähnliche" einer Petition: <key>.s<N>.json, geschrieben von
+     publish.write_similar. Die APK bringt diese Pakete nicht mit, deshalb der
+     Rückgriff auf die Live-Quelle. */
+  var simPakete = {};         // Dateiname -> Promise auf {url: [Verwandte]}
+  function loadSimilar(key, n) {
+    var datei = key + ".s" + n + ".json";
+    return einmal(simPakete, datei, function () {
+      return fetchFrom(state.base, datei).catch(function (err) {
+        if (state.base === LIVE_BASE) throw err;
+        return fetchFrom(LIVE_BASE, datei);
       });
     });
-    if (!n) return { gew: {}, max: 0 };
-    var gewichte = {};
-    for (k in df) gewichte[k] = Math.log(n / df[k]);
-    return { gew: gewichte, max: n > 2 ? Math.log(n / 2) : 0 };
   }
-
-  // Findet gleiche/ähnliche Petitionen und sortiert nach (unsichtbarem) Score.
-  function findSimilar(r, all, max) {
-    max = max || SIM_SHOW_MAX;
-
-    // Zukunfts-Hook: vorab berechnete Verwandtschaft (z. B. via Claude) nutzen.
-    if (Array.isArray(r.related) && r.related.length) {
-      var idx = {};
-      all.forEach(function (grp) {
-        grp.arr.forEach(function (c) { idx[c.url] = grp; });
+  /* Abruf merken, einen gescheiterten aber wieder vergessen: sonst bliebe die
+     Karte bis zum Neustart leer, auch wenn das Netz längst zurück ist. */
+  function einmal(speicher, id, holen) {
+    if (!speicher[id]) {
+      var abruf = speicher[id] = holen();
+      abruf["catch"](function () {
+        if (speicher[id] === abruf) delete speicher[id];
       });
-      var pre = [];
-      r.related.forEach(function (rel) {
-        var grp = idx[rel && rel.url];
-        if (!grp) return;
-        var c = grp.arr.find(function (x) { return x.url === rel.url; });
-        if (!c || isArchived(c.url)) return;
-        var sc = typeof rel.score === "number" ? rel.score : 0;
-        pre.push({ c: c, plat: grp.p, score: sc, same: sc >= 0.8,
-                   uebersetzung: rel.rel === "translation",
-                   relLang: rel.lang });
-      });
-      if (pre.length) {
-        pre.sort(function (a, b) { return b.score - a.score; });
-        return pre.slice(0, max);
-      }
     }
-
-    /* Kandidaten: teilen mindestens ein Schlagwort ODER ein Titelwort, sind
-       online und nicht archiviert. Das Titelwort ist seit 3.8.26 dabei — ohne
-       es kämen zwei Petitionen zur selben Marke nie in Berührung, wenn ihre
-       Schlagwortlisten sich nicht überschneiden. Genau daran scheiterten die
-       sieben Nestlé-Petitionen. */
-    var mine = simTagSet(r), mineTitle = simTokens(r.title), k;
-    var haveKey = false;
-    for (k in mine) { haveKey = true; break; }
-    if (!haveKey) for (k in mineTitle) { haveKey = true; break; }
-    if (!haveKey) return [];
-    var w = simWeights(all);
-    var cands = [];
-    all.forEach(function (grp) {
-      grp.arr.forEach(function (c) {
-        if (c.url === r.url || isArchived(c.url) || isClosed(c) ||
-            (c.status || "online") === "offline") return;
-        var ct = simTagSet(c), ctitle = simTokens(c.title), t, shares = false;
-        for (t in ct) if (mine[t] || mineTitle[t]) { shares = true; break; }
-        if (!shares) for (t in ctitle)
-          if (mine[t] || mineTitle[t]) { shares = true; break; }
-        if (!shares) return;
-        var score = similarityScore(r, c, w);
-        cands.push({ c: c, plat: grp.p, score: score, same: score >= 0.8 });
-      });
-    });
-    cands.sort(function (a, b) {
-      return (b.score - a.score) ||
-             ((b.c.signatures || 0) - (a.c.signatures || 0));
-    });
-    return cands.slice(0, max);
+    return speicher[id];
   }
 
-  function renderSimilar(box, sim) {
+  function renderSimilar(box, sim, leer) {
     var lbl = '<div class="pet__similar-lbl"><i class="fa-solid fa-link"></i> ' +
       esc(T("petition.similarTitle", "Gleiche / Ähnliche Petitionen")) +
       "</div>";
     if (!sim.length) {
       box.innerHTML = lbl + '<div class="count-note" style="margin:0">' +
-        esc(T("petition.similarNone", "Keine ähnlichen Petitionen gefunden.")) +
+        esc(leer ||
+            T("petition.similarNone", "Keine ähnlichen Petitionen gefunden.")) +
         "</div>";
       return;
     }
@@ -3675,32 +3549,18 @@
       });
     }
 
-    // Gleiche/ähnliche Petitionen. Sind sie vorberechnet (publish.py), stehen
-    // sie sofort da – sonst der alte Weg über alle Plattformdaten.
+    // Gleiche/ähnliche Petitionen. "sc" nennt das Paket; ohne steht alles, was
+    // es gibt, schon im Satz (Datenstände vor dem 28.12.2026).
     var simBox = hasTags ? body.querySelector(".pet__similar") : null;
-    if (simBox) {
-      var pre = relatedFromData(r);
-      if (pre) { renderSimilar(simBox, pre); return; }
-      // Ab Datenformat 2 hat publish.py die Verwandtschaft vollständig
-      // berechnet. Kein "related" heißt dann: es gibt keine – und NICHT,
-      // dass die App alle Plattformen durchsuchen soll.
-      if ((state.manifest.format || 1) >= 2) {
-        renderSimilar(simBox, []);
-        return;
-      }
-      simBox.innerHTML = '<div class="pet__similar-lbl"><i class="fa-solid ' +
-        'fa-link"></i> ' +
-        esc(T("petition.similarTitle", "Gleiche / Ähnliche Petitionen")) +
-        "</div>" +
-        '<div class="count-note" style="margin:0">' +
-        esc(T("petition.similarSearching", "Suche über alle Plattformen …")) +
-        "</div>";
-      ensureAllData().then(function (all) {
-        renderSimilar(simBox, findSimilar(r, all, SIM_SHOW_MAX));
+    if (simBox && platKey && typeof r.sc === "number") {
+      renderSimilar(simBox, [], T("petition.similarSearching", "Wird geladen …"));
+      loadSimilar(platKey, r.sc).then(function (map) {
+        renderSimilar(simBox, relatedFromData(map[r.url] || r.related));
       }).catch(function () {
-        simBox.innerHTML = "";
+        renderSimilar(simBox, relatedFromData(r.related),
+          T("petition.similarError", "Nicht geladen, keine Verbindung."));
       });
-    }
+    } else if (simBox) renderSimilar(simBox, relatedFromData(r.related));
   }
 
   // Aufklappbarer Info-Bereich über der Petitionsliste: wer steckt hinter
@@ -5406,7 +5266,7 @@
       }
       // Auch die Quelle neu bestimmen: wer vorher im Funkloch startete, sitzt
       // sonst bis zum nächsten App-Start auf den mitgelieferten Daten fest.
-      state.dataCache = {}; textChunks = {};
+      datenVergessen();
       stand(T("settings.refreshChecking", "Verbindung prüfen …"), .05);
       resolveBase().then(loadManifest).then(function () {
         var plats = livePlatforms().filter(function (p) {
@@ -6227,7 +6087,7 @@
       try {
         var stats = applyBackup(JSON.parse(reader.result));
         if (stats.baseChanged) {           // Datenquelle geändert → neu auflösen
-          state.dataCache = {}; state.manifest = null; textChunks = {};
+          datenVergessen(); state.manifest = null;
           resolveBase().then(loadManifest)
             .then(function () { onDone(true, stats); })
             .catch(function () { onDone(true, stats); });

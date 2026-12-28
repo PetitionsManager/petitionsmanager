@@ -3811,7 +3811,18 @@ def _veroeffentlichte_daten(platform: Platform) -> dict[str, dict]:
     except (ValueError, OSError):
         log(f"{datei} nicht lesbar – Verwandtschaft bleibt auf der Liste leer.")
         return {}
-    return {str(e.get("url")): e for e in daten if isinstance(e, dict) and e.get("url")}
+    saetze = {str(e.get("url")): e for e in daten
+              if isinstance(e, dict) and e.get("url")}
+    # Die Verwandtschaft liegt in eigenen Paketen (publish.write_similar).
+    for paket in datei.parent.glob(f"{platform.key}.s[0-9]*.json"):
+        try:
+            for url, verwandt in json.loads(
+                    paket.read_text(encoding="utf-8")).items():
+                if url in saetze:
+                    saetze[url]["related"] = verwandt
+        except (ValueError, OSError, AttributeError):
+            log(f"{paket} nicht lesbar – Verwandtschaft fehlt teilweise.")
+    return saetze
 
 
 def _kategorie_zelle(kategorie: str | None) -> str:
