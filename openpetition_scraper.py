@@ -115,6 +115,7 @@ WIDERSPRUCH_MAX = 300
 LISTENZAHL_STUNDEN = 20
 
 STARTER_RE = re.compile(r"Vielen Dank für Ihre Unterstützung,\s*(.+?)\s*$")
+TITELSPRACHE_RE = re.compile(r'<h1\b[^>]*\blang="([a-z]{2})\b', re.I)
 RECIPIENT_RE = re.compile(r"Petition richtet sich an:\s*(.+)", re.S)
 
 # Meta-Namen, die wir GESEHEN und ENTSCHIEDEN haben. Was hier fehlt, meldet
@@ -325,12 +326,17 @@ def parse_detail(html: str, url: str, lang: str = "de") -> dict:
         DETAILADRESSE_RE)
 
     # Adressat aus der "richtet sich an:"-Zeile.
-    node = soup.find(string=re.compile(r"Petition richtet sich an:"))
-    if node:
-        host = node.find_parent(["p", "div", "span"])
-        m = RECIPIENT_RE.search(host.get_text(" ", strip=True)) if host else None
-        if m:
-            rec["recipient"] = m.group(1).strip()[:300] or None
+    # Seit August 2026 steht der Name in der addressee-box NEBEN dem <div> mit
+    # der Beschriftung, in der Zeile über dem Text weiter im selben <p>.
+    # Deshalb vom Treffer aus höchstens zwei Ebenen nach oben gehen.
+    for node in soup.find_all(string=re.compile(r"Petition richtet sich an:")):
+        for host in node.find_parents(["p", "div", "span"], limit=2):
+            m = RECIPIENT_RE.search(host.get_text(" ", strip=True))
+            if m:
+                rec["recipient"] = m.group(1).strip()[:300]
+                break
+        if rec.get("recipient"):
+            break
 
     # Petitionstext + Begründung: .petition-description und .petition-reason
     # (mit <h4>Begründung</h4> dazwischen); Adressat-Zeile entfernen.
@@ -487,13 +493,17 @@ def _kampagne(slug: str, verlinkt: dict[str, str]) -> str:
 def _fremdsprachen_holen(fetcher: core.Fetcher, rec: dict, slug: str,
                          html: str) -> None:
     """Übersetzungen laut Seitenblock nachladen und an `rec` hängen."""
-    # Fremdsprachen sind abschaltbar (siehe i18n_helfer) — der
-    # Tageslauf verzichtet darauf, ein eigener Lauf holt sie nach.
-    if not i18n.aktiv():
-        return
-    i18n.setze_hauptsprache(rec, "de")
+    # Sprache und Kennung stehen auf der schon geholten Seite; sie kosten
+    # keinen Abruf und gehören deshalb in jeden Lauf. Die Sprache nennt das
+    # <h1> je Petition (am 27.12.2026 gemessen: „bg" bei einer bulgarischen).
+    m = TITELSPRACHE_RE.search(html)
+    i18n.setze_hauptsprache(rec, m.group(1).lower() if m else "de")
     verlinkt = _uebersetzungen_finden(html)
     rec["campaign_id"] = _kampagne(slug, verlinkt)
+    # Das Nachladen der Übersetzungen ist abschaltbar (siehe i18n_helfer) —
+    # der Tageslauf verzichtet darauf, ein eigener Lauf holt sie nach.
+    if not i18n.aktiv():
+        return
     for lang in ("en",):
         fremd_slug = verlinkt.get(lang)
         if not fremd_slug:

@@ -139,7 +139,12 @@ COUNTRY_RE  = re.compile(r'"country":\{"countryCode":"([A-Z]{2})"')
 # sie trifft nur zusätzlich (de-DE, en-US, zh-Hans trafen vorher wie nachher).
 ORIGINAL_LOCALE_RE = re.compile(
     r'"originalLocale":\{"localeCode":"([A-Za-z0-9\-]+)"')
-TAG_RE      = re.compile(r'"slug":"([a-z0-9\-]+)","name":"((?:[^"\\]|\\.)*)"')
+TAGS_RE     = re.compile(r'"tags":(\[(?:\{[^{}]*\},?)*\])')
+# Freie Schlagwörter tragen die Sprachfassung am Ende („yoga-de-de"), die
+# festen Themen von Change.org nicht („politik", „sport-11"). Am 27.12.2026 an
+# sechs Petitionen gemessen; als Kategorie taugen nur die festen, von den
+# freien gibt es Tausende.
+FREIES_TAG_RE = re.compile(r"-[a-z]{2}-[a-z]{2}$", re.I)
 
 FETCH_HEADERS = {
     "User-Agent": ("Mozilla/5.0 (X11; Linux x86_64; rv:128.0) "
@@ -378,10 +383,14 @@ def parse_detail(html: str, url: str, sprache: str = "de") -> dict | None:
                              "html.parser").get_text(" ", strip=True)
         rec["summary"] = (text[:200] + "…") if len(text) > 200 else text or None
 
-    tags = TAG_RE.findall(html)
-    themed = [(_junescape(n)) for s, n in tags
-              if not re.match(r"^[a-z\-]+-\d+$", s)]
-    rec["category"] = themed[0] if themed else None
+    m = TAGS_RE.search(html)
+    try:
+        tags = json.loads(m.group(1)) if m else []
+    except ValueError:
+        tags = []
+    rec["category"] = next(
+        (t["name"] for t in tags if t.get("name") and t.get("slug")
+         and not FREIES_TAG_RE.search(t["slug"])), None)
 
     # Das Land MITSCHREIBEN, obwohl es heute bei jedem angenommenen Satz „DE"
     # lautet — der deutsche Zweig lässt ja nur DE durch. Es kostet nichts (die

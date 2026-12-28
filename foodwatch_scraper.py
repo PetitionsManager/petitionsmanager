@@ -408,6 +408,15 @@ BEKANNTE_FELDER = {
 AKTION_BEENDET_RE = re.compile(
     r"Aktion\s+wurde\s+am\s+(\d{1,2})\.(\d{1,2})\.(\d{4})\s+mit\s+insgesamt\s+"
     r"([\d.\s  ]+?)\s*Unterschriften\s+beendet", re.I)
+# Zweiter Wortlaut, gemessen am 27.12.2026: „Die Aktion ist seit dem
+# 27. November 2026 beendet, … 69.095 Menschen haben unseren Appell …
+# unterschrieben." Datum und Zahl stehen in verschiedenen Sätzen.
+MONATE = ("januar", "februar", "märz", "april", "mai", "juni", "juli",
+          "august", "september", "oktober", "november", "dezember")
+AKTION_BEENDET_SEIT_RE = re.compile(
+    r"Aktion\s+ist\s+seit\s+dem\s+(\d{1,2})\.\s*(" + "|".join(MONATE) +
+    r")\s+(\d{4})\s+beendet\b.{0,400}?(\d[\d.]*)\s+Menschen\s+haben\s+"
+    r"unseren\s+Appell\b[^.]{0,200}?unterschrieben", re.I | re.S)
 
 
 def parse_detail(html: str, url: str, muster: re.Pattern = None) -> dict:
@@ -445,9 +454,13 @@ def parse_detail(html: str, url: str, muster: re.Pattern = None) -> dict:
         # Fließtext (s. die Begründung bei AKTION_BEENDET_RE oben). Der Zähler
         # darf dabei NICHT geraten werden: greift das Muster nicht, bleibt
         # `signatures` None und der Satz wird wie bisher als "skip" behandelt.
-        treffer = AKTION_BEENDET_RE.search(soup.get_text(" ", strip=True))
+        text = soup.get_text(" ", strip=True)
+        treffer = (AKTION_BEENDET_RE.search(text)
+                   or AKTION_BEENDET_SEIT_RE.search(text))
         if treffer:
             tag, monat, jahr, zahl = treffer.groups()
+            if not monat.isdigit():
+                monat = MONATE.index(monat.lower()) + 1
             rec["signatures"] = int(re.sub(r"\D", "", zahl))
             rec["deadline"] = f"{jahr}-{int(monat):02d}-{int(tag):02d}"
             rec["closed"] = True

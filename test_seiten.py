@@ -197,16 +197,29 @@ FAELLE = [
       ("<strong>Status</strong>", "<strong>Stand</strong>", "closed"),
       ("read-more__text-box", "read-more__inhalt", "description_full")]),
 
+    ("bundestag", "laufend", ["bundestag_laufend.html"],
+     {"_status": "online", "signatures": 34, "goal": 30000, "closed": False,
+      "phase": "mitzeichnung", "deadline": "2026-12-28",
+      "description_full": Enthaelt("Text der Petition", "Begründung",
+                                   "Parkbänke")},
+     [("in der Mitzeichnung", "offen", "closed"),
+      ("<strong>Mitzeichnungsfrist</strong>", "<strong>Frist</strong>",
+       "deadline")]),
+
     ("changeorg", "deutsch", ["changeorg_petition.html"],
      {"_status": "online", "title": TITEL, "signatures": 1789, "goal": 2500,
       "start_date": "2026-07-01", "started_by": PERSON, "country": "DE",
-      "lang": "de",
+      "lang": "de", "category": "Sport",
       # Der lange Text hinter "ask", nicht der gekürzte SEO-Block davor.
       "description_full": Enthaelt("lang genug ist.</p>",
                                    "<p>Musterstadt")},
      [('"signatureCount":{"displayed"', '"signCount":{"displayed"',
        "signatures"),
       ('"ask":', '"headline":', "title"),
+      ('"tags":[', '"topics":[', "category"),
+      # Nur freie Schlagwörter: lieber kein Thema als eines von Tausenden.
+      ('"slug":"sport-11"},{"id":"1000002","name":"Frauenrechte",'
+       '"slug":"frauenrechte"}', '"slug":"sport-de-de"}', "category"),
       ('"originalLocale":', '"sourceLocale":', "_status")]),
 
     ("eko", "Vorlage Champaign", ["eko_petition.html"],
@@ -241,6 +254,16 @@ FAELLE = [
       "closed": True, "phase": "beendet", "deadline": "2026-10-28",
       "country": "DE"},
      [("mit insgesamt", "mit", "signatures")]),
+    ("foodwatch", "beendet, zweiter Wortlaut",
+     [(ORDNER / "foodwatch_beendet.html").read_text(encoding="utf-8").replace(
+         "Die Aktion wurde am 28.10.2026 mit insgesamt 26.557 Unterschriften "
+         "beendet.",
+         "Die Aktion ist seit dem 27. November 2026 beendet, und zwar aus "
+         "gutem Grund! 69.095 Menschen haben unseren Appell an die "
+         "Verantwortlichen unterschrieben.")],
+     {"_status": "online", "signatures": 69095, "closed": True,
+      "phase": "beendet", "deadline": "2026-11-27"},
+     [("seit dem 27. November 2026 beendet", "zu Ende", "closed")]),
 
     ("innnit", "Detailseite", ["innnit_petition.html"],
      {"_status": "online", "title": TITEL, "signatures": 5510, "goal": 10000,
@@ -255,11 +278,14 @@ FAELLE = [
     ("openpetition", "laufend", ["openpetition_petition.html"],
      {"_status": "online", "title": TITEL, "signatures": 2280, "goal": 2500,
       "start_date": "2025-09-01", "closed": False, "country": "DE",
-      "category": "Umwelt", "started_by": PERSON,
+      "category": "Umwelt", "started_by": PERSON, "recipient": ZIEL,
+      "lang": "de", "campaign_id": f"openpetition:{SLUG}",
       "description_full": Enthaelt("Parkbänke", "<h3>Begründung</h3>")},
      [("progress-box", "fortschritt-box", "signatures"),
       ("module-petition-status-bar", "module-petition-status", "start_date"),
-      ("petition-reason", "petition-grund", "description_full")]),
+      ("petition-reason", "petition-grund", "description_full"),
+      ("Petition richtet sich an:", "Empfänger:", "recipient"),
+      ('dir="ltr" lang="de">', 'dir="ltr" lang="bg">', "lang")]),
 
     ("threefifty", "englisch, /sign/",
      ["threefifty_petition.html", ACTIONKIT % (45002, 1000, "actions")],
@@ -289,9 +315,11 @@ FAELLE = [
      {"_status": "online", "title": TITEL, "signatures": 1718, "goal": 2000,
       "start_date": "2023-09-01", "lang": "de",
       "campaign_id": "wemove:2023-09-beispiel-parkbaenke-petition",
+      "summary": BeginntMit(TITEL),
       "description_full": Enthaelt("Appell", "Parkbänke",
                                    "Warum das wichtig ist", "Parkbänke")},
      [('"total":', '"summe":', "signatures"),
+      ("language-pickers", "sprachwahl", "summary"),
       ("article>", "section>", "description_full")]),
 ]
 
@@ -299,31 +327,11 @@ FAELLE = [
 # (Plattform, Text, Dateien, Ersetzung oder None, Feld, heutiger Wert,
 #  zulässige richtige Werte)
 LUECKEN = [
-    ("openpetition", "Adressat fehlt: der erste Treffer ist die neue "
-     "addressee-box, dort steht der Name neben dem <div>",
-     ["openpetition_petition.html"], None, "recipient", None, [ZIEL]),
-    ("openpetition", "Sprachvermerk fehlt im Tageslauf: "
-     "setze_hauptsprache steht hinter dem Schalter i18n.aktiv()",
-     ["openpetition_petition.html"], None, "lang", None, ["de"]),
-    ("changeorg", "Thema fehlt: die Seite nennt name vor slug, TAG_RE "
-     "erwartet slug vor name",
-     ["changeorg_petition.html"], None, "category", None,
-     ["Frauenrechte", "Sport"]),
+    # Bewusst offen: „name" ist oft ein Privatname. Erst übernehmen, wenn
+    # belegt ist, dass innn.it ihn auf der Seite auch zeigt.
     ("innnit", "Starter fehlt: diese Seite führt nur initiators[].name, kein "
      "displayName",
      ["innnit_petition.html"], None, "started_by", None, [PERSON]),
-    ("wemove", "Kurztext beginnt mit der Sprachauswahl der Seite",
-     ["wemove_petition.html", ACTIONKIT % (1718, 1, "users")], None, "summary",
-     BeginntMit("Deutsch English"),
-     [BeginntMit(TITEL), BeginntMit("Musterstadt"), BeginntMit("Appell")]),
-    ("foodwatch", "zweiter Wortlaut für beendete Aktionen wird nicht erkannt, "
-     "die Aktion gilt als „skip“",
-     ["foodwatch_beendet.html"],
-     ("Die Aktion wurde am 28.10.2026 mit insgesamt 26.557 Unterschriften "
-      "beendet.",
-      "Die Aktion ist seit dem 27. November 2026 beendet. 69.095 Menschen "
-      "haben unseren Appell unterschrieben."),
-     "signatures", None, [69095]),
 ]
 
 

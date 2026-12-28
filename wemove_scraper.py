@@ -32,7 +32,7 @@ import json
 import re
 from pathlib import Path
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Comment
 
 import i18n_helfer as i18n
 import lauf
@@ -375,6 +375,13 @@ def parse_detail(html: str, url: str, page: str, lang: str = "de") -> dict:
     parts = []
     art = soup.find("article")
     if art:
+        # Die Sprachauswahl der Seite steht mit im <article>; ohne diesen
+        # Schritt begann der Text mit „Deutsch English Français …".
+        for wahl in art.select(".language-pickers"):
+            wahl.decompose()
+        # Notizen der Seitenbauer („Remove this if you don't want popins …").
+        for notiz in art.find_all(string=lambda s: isinstance(s, Comment)):
+            notiz.extract()
         parts.append(sanitize_fragment(art, BASE_URL))
     why = soup.select_one(".why-is-important--text")
     if why:
