@@ -59,7 +59,7 @@ from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 
 import i18n_helfer as i18n
-import dashboard
+import lauf
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog, sanitize_fragment
 
@@ -970,36 +970,31 @@ def run(args) -> None:
     # Bekannte Einträge zuerst prüfen (Status/Unterschriften auffrischen).
     # rec["kind"] steuert Scraper + URL; Altbestand ohne kind = Petition.
     known_slugs = list(store.keys())
-    if known_slugs and not args.no_recheck and not args.limit:
-        log(f"Prüfe {len(known_slugs)} bekannte Einträge …")
-        prog(phase="check-known", current=0, total=len(known_slugs),
-             message="Prüfe bekannte Einträge …")
-        skip_slugs, geprueft = [], 0
-        for k, slug in enumerate(known_slugs, 1):
-            prog(current=k, total=len(known_slugs), message=slug)
-            if nicht_dran(store.get(slug), args):
-                continue
-            kind = store[slug].get("kind", "petition")
-            status, rec, url = _scrape_any(fetcher, slug, kind)
-            if status == "error":
-                continue
-            geprueft += 1
-            if status == "skip":
-                # Info-Seite, keine Aktions-Kampagne. Nicht sofort löschen: ein
-                # Seitenumbau ließe die Erkennung überall gleich fehlschlagen.
-                skip_slugs.append(slug)
-                continue
-            per_skip.pop(slug, None)     # wieder lesbar → Verdacht erledigt
-            core.upsert(store, slug, rec or {}, {}, status, ts, url)
-            save()
-            if status == "offline":
-                log(f"  OFFLINE: {slug}")
-        core.entferne_skip(store, skip_slugs, geprueft, "Avaaz",
-                           grund_de="keine Aktions-Kampagne",
-                           grund_en="not an action campaign", save=save,
-                           register=per_skip)
-    elif args.no_recheck:
+    if args.no_recheck:
         log("Prüfung bekannter Einträge übersprungen (--no-recheck).")
+    skip_slugs, geprueft = [], 0
+    for slug in lauf.faellige(store, known_slugs, args, "bekannte Einträge",
+                              "Prüfe bekannte Einträge …",
+                              lambda s: nicht_dran(store.get(s), args)):
+        kind = store[slug].get("kind", "petition")
+        status, rec, url = _scrape_any(fetcher, slug, kind)
+        if status == "error":
+            continue
+        geprueft += 1
+        if status == "skip":
+            # Info-Seite, keine Aktions-Kampagne. Nicht sofort löschen: ein
+            # Seitenumbau ließe die Erkennung überall gleich fehlschlagen.
+            skip_slugs.append(slug)
+            continue
+        per_skip.pop(slug, None)     # wieder lesbar → Verdacht erledigt
+        core.upsert(store, slug, rec or {}, {}, status, ts, url)
+        save()
+        if status == "offline":
+            log(f"  OFFLINE: {slug}")
+    core.entferne_skip(store, skip_slugs, geprueft, "Avaaz",
+                       grund_de="keine Aktions-Kampagne",
+                       grund_en="not an action campaign", save=save,
+                       register=per_skip)
 
     log("Sammle Petitionen & Kampagnen (Startseite, Übersicht, Feeds) …")
     discovered, campaigns = discover_slugs(fetcher)
@@ -1130,15 +1125,10 @@ def run(args) -> None:
     # der Befund im _meta und damit im Dashboard.
     core.felder_melden(BEKANNTE_FELDER)
 
-    new_petitions = [s for s, r in store.items() if r.get("first_seen") == ts]
-    if new_petitions:
-        log(f"NEU: {len(new_petitions)} neue Einträge in diesem Lauf: "
-            f"{', '.join(new_petitions[:10])}"
-            f"{' …' if len(new_petitions) > 10 else ''}")
-    else:
+    neu = lauf.neue_melden(store, ts, "Einträge", beispiele=True)
+    if not neu:
         log("Keine neuen Einträge seit dem letzten Lauf gefunden.")
 
-    prog(message="Speichere & baue HTML …")
     # ⚠️⚠️ Dieselbe Lücke wie am 8.11.2026 in run_sprache() geschlossen (dort
     # die ausführliche Begründung mit den Messwerten): ein Kandidat, den dieser
     # Lauf per „skip" aussortiert hat, steht über entdeckt_setzen() im NENNER,
@@ -1167,10 +1157,7 @@ def run(args) -> None:
     # kennen wir nachweislich mehr Petitionen, als im Bestand stehen.
     available = max(len(discovered) + len(campaigns),
                     len(store) + len(arch_todo))
-    save(quiet=False, new_petitions_last_run=new_petitions,
-         available=available)
-    dashboard.write_list_html(PLATFORM)
-    log("Fertig (Avaaz).")
+    lauf.abschluss(PLATFORM, save, neu, available, "Avaaz")
 
 
 def check(fetcher):
@@ -1248,50 +1235,45 @@ def run_sprache(args, sprache: str = "en") -> None:
         teil = "campaign" if kind == "campaign" else "community_petitions"
         return f"{BASE_URL}/{teil}/{_pfad(sprache)}/{slug}/"
 
-    known = list(store.keys())
-    if known and not args.no_recheck and not args.limit:
-        log(f"Prüfe {len(known)} bekannte Einträge ({sprache}) …")
-        prog(phase="check-known", current=0, total=len(known), message="…")
-        # `geprueft` zählt nur Sätze mit ECHTEM Ergebnis (online/offline/skip),
-        # nicht die bekannten insgesamt — an der Gesamtzahl gemessen würde der
-        # Anteil unten durch skip_recent verwässert (s. core.entferne_skip).
-        weg, geprueft = [], 0
-        for k, slug in enumerate(known, 1):
-            prog(current=k, total=len(known), message=slug)
-            if nicht_dran(store.get(slug), args):
-                continue
-            kind = (store.get(slug) or {}).get("kind") or "petition"
-            if kind == "campaign":
-                status, rec = scrape_campaign(fetcher, slug, sprache)
-            else:
-                status, rec = scrape_petition(fetcher, slug, sprache)
-            if status == "error":
-                continue
-            geprueft += 1
-            if status == "skip":
-                weg.append(slug)
-                continue
-            per_skip.pop(slug, None)     # wieder lesbar → Verdacht erledigt
-            core.upsert(store, slug, rec or {}, {}, status, ts,
-                        adresse(slug, kind))
-            save()
-        # ⚠️⚠️ Bis 9.11.2026 stand hier eine eigene Schleife `for slug in weg:
-        # store.pop(...)`. Sie löschte BEDINGUNGSLOS — und damit fehlte diesen
-        # 18 Zweigen die Massen-Lösch-Bremse, die run() seit je hat: bräche das
-        # Markup eines Sprachbaums (ungueltige_seite() greift dann überall oder
-        # die petition_id verschwindet), liefert JEDE Seite „skip", und ein
-        # einziger Lauf hätte den ganzen Zweig geleert — ohne eine Warnung.
-        # ➡️ Jetzt dieselbe Funktion wie in run(): sie löscht nur, solange der
-        # Anteil unauffällig bleibt, meldet sonst „Massen-Löschung verhindert"
-        # und lässt die Sätze stehen. Sie führt auch das Register — und zwar
-        # NUR bei wirklicher Löschung; greift die Bremse, ist nichts verloren
-        # und es gibt nichts zu vermerken.
-        # ⚠️ Der Zweigname gehört in die Meldung: 18 Zweige laufen durch diese
-        # Funktion, ein nacktes „Avaaz" sagte nicht, welcher gebrochen ist.
-        core.entferne_skip(store, weg, geprueft, f"Avaaz {sprache}",
-                           grund_de="keine Petition mehr an der Adresse",
-                           grund_en="no petition at this address", save=save,
-                           register=per_skip)
+    # `geprueft` zählt nur Sätze mit ECHTEM Ergebnis (online/offline/skip),
+    # nicht die bekannten insgesamt — an der Gesamtzahl gemessen würde der
+    # Anteil unten durch skip_recent verwässert (s. core.entferne_skip).
+    weg, geprueft = [], 0
+    for slug in lauf.faellige(store, list(store), args,
+                              f"bekannte Einträge ({sprache})", "…",
+                              lambda s: nicht_dran(store.get(s), args)):
+        kind = (store.get(slug) or {}).get("kind") or "petition"
+        if kind == "campaign":
+            status, rec = scrape_campaign(fetcher, slug, sprache)
+        else:
+            status, rec = scrape_petition(fetcher, slug, sprache)
+        if status == "error":
+            continue
+        geprueft += 1
+        if status == "skip":
+            weg.append(slug)
+            continue
+        per_skip.pop(slug, None)     # wieder lesbar → Verdacht erledigt
+        core.upsert(store, slug, rec or {}, {}, status, ts,
+                    adresse(slug, kind))
+        save()
+    # ⚠️⚠️ Bis 9.11.2026 stand hier eine eigene Schleife `for slug in weg:
+    # store.pop(...)`. Sie löschte BEDINGUNGSLOS — und damit fehlte diesen
+    # 18 Zweigen die Massen-Lösch-Bremse, die run() seit je hat: bräche das
+    # Markup eines Sprachbaums (ungueltige_seite() greift dann überall oder
+    # die petition_id verschwindet), liefert JEDE Seite „skip", und ein
+    # einziger Lauf hätte den ganzen Zweig geleert — ohne eine Warnung.
+    # ➡️ Jetzt dieselbe Funktion wie in run(): sie löscht nur, solange der
+    # Anteil unauffällig bleibt, meldet sonst „Massen-Löschung verhindert"
+    # und lässt die Sätze stehen. Sie führt auch das Register — und zwar
+    # NUR bei wirklicher Löschung; greift die Bremse, ist nichts verloren
+    # und es gibt nichts zu vermerken.
+    # ⚠️ Der Zweigname gehört in die Meldung: 18 Zweige laufen durch diese
+    # Funktion, ein nacktes „Avaaz" sagte nicht, welcher gebrochen ist.
+    core.entferne_skip(store, weg, geprueft, f"Avaaz {sprache}",
+                       grund_de="keine Petition mehr an der Adresse",
+                       grund_en="no petition at this address", save=save,
+                       register=per_skip)
 
     log(f"Sammle Petitionen und Kampagnen ({sprache}) …")
     petitionen, kampagnen = discover_slugs(fetcher, sprache)
@@ -1342,9 +1324,7 @@ def run_sprache(args, sprache: str = "en") -> None:
         core.upsert(store, slug, rec or {}, {}, status, ts, adresse(slug, kind))
         save()
 
-    neu = [s for s, r in store.items() if r.get("first_seen") == ts]
-    if neu:
-        log(f"NEU: {len(neu)} neue Einträge ({sprache}) in diesem Lauf.")
+    neu = lauf.neue_melden(store, ts, f"Einträge ({sprache})")
     # ⚠️⚠️ Gemessen am 4.10.2026 im ausgelieferten Manifest: 18 von 41
     # Plattformen hatten KEIN Feld `bilanz` — genau avaaz_en und die 17
     # Sprachzweige, also alle, die durch diese Funktion laufen. Ursache war
@@ -1393,15 +1373,13 @@ def run_sprache(args, sprache: str = "en") -> None:
     # der Quellseite" ausgewiesen. Betroffen waren avaaz_en und alle 17
     # Sprachzweige, weil run_en() hierher läuft.
     core.felder_melden(BEKANNTE_FELDER)
-    prog(message="Speichere & baue HTML …")
-    save(quiet=False, new_petitions_last_run=neu,
-         available=len(petitionen) + len(kampagnen))
     # ⚠️ Bis 5.9.2026 stand hier fest PLATFORM_EN — die Listen-HTMLs der 16
     # anderen Sprachzweige wurden dadurch nie geschrieben (Kachel-Link lief
     # ins Leere), stattdessen überschrieb jeder Zweig die englische Liste.
-    dashboard.write_list_html(PLATFORM_EN if sprache == "en"
-                         else PLATFORM_JE_SPRACHE[sprache])
-    log(f"Fertig (Avaaz {sprache}).")
+    lauf.abschluss(PLATFORM_EN if sprache == "en"
+                   else PLATFORM_JE_SPRACHE[sprache],
+                   save, neu, len(petitionen) + len(kampagnen),
+                   f"Avaaz {sprache}")
 
 
 def check_en(fetcher):

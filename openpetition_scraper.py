@@ -40,7 +40,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 import i18n_helfer as i18n
-import dashboard
+import lauf
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog, sanitize_fragment
 
@@ -644,41 +644,29 @@ def run(args) -> None:
             f"Unterschriftenstände aus der Liste übernommen.")
         save()
 
-    if known_slugs and not args.no_recheck and not args.limit:
-        log(f"Prüfe {len(known_slugs)} bekannte Petition(en) …")
-        prog(phase="check-known", current=0, total=len(known_slugs),
-             message="Prüfe bekannte Petitionen …")
-        frueher = _vorzuziehen(store, discovered, args)
-        for k, slug in enumerate(known_slugs, 1):
-            prog(current=k, total=len(known_slugs), message=slug)
-            alt = store.get(slug)
-            if core.skip_recent(alt, args) and (
-                    slug not in frueher or core.budget_erschoepft()):
-                continue
-            status, rec = scrape_petition(fetcher, slug)
-            if status == "error":
-                continue
-            _mit_bestand_abgleichen(alt, rec, discovered.get(slug), ts)
-            core.upsert(store, slug, rec or {}, {}, status, ts,
-                        f"{BASE_URL}/petition/online/{slug}")
-            save()
-            if status == "offline":
-                log(f"  OFFLINE: {slug}")
-    elif args.no_recheck:
+    if args.no_recheck:
         log("Prüfung bekannter Petitionen übersprungen (--no-recheck).")
+    frueher = _vorzuziehen(store, discovered, args)
+
+    def nicht_dran(slug: str) -> bool:
+        return core.skip_recent(store.get(slug), args) and (
+            slug not in frueher or core.budget_erschoepft())
+
+    for slug in lauf.faellige(store, known_slugs, args, "bekannte Petition(en)",
+                              "Prüfe bekannte Petitionen …", nicht_dran):
+        status, rec = scrape_petition(fetcher, slug)
+        if status == "error":
+            continue
+        _mit_bestand_abgleichen(store.get(slug), rec, discovered.get(slug), ts)
+        core.upsert(store, slug, rec or {}, {}, status, ts,
+                    f"{BASE_URL}/petition/online/{slug}")
+        save()
+        if status == "offline":
+            log(f"  OFFLINE: {slug}")
 
     known_set = set(known_slugs)
     new_slugs = [s for s in discovered if s not in known_set]
-    if args.limit:
-        new_slugs = new_slugs[:args.limit]
-    log(f"{len(new_slugs)} neue Petitionen zum Scrapen "
-        f"(Gesamt im Store: {len(store)}).")
-    prog(phase="scrape", current=0, total=len(new_slugs),
-         message="Beginne Scrape …")
-
-    for i, slug in enumerate(new_slugs, 1):
-        log(f"({i}/{len(new_slugs)}) {slug}")
-        prog(current=i, total=len(new_slugs), message=slug)
+    for slug in lauf.neue(store, new_slugs, args, "Petitionen"):
         status, rec = scrape_petition(fetcher, slug)
         if status == "error":
             log("  übersprungen (Fehler) – Datensatz bleibt unverändert.")
@@ -692,17 +680,10 @@ def run(args) -> None:
     # und damit im Dashboard.
     core.felder_melden(BEKANNTE_FELDER)
 
-    new_petitions = [s for s, r in store.items() if r.get("first_seen") == ts]
-    if new_petitions:
-        log(f"NEU: {len(new_petitions)} neue Petition(en) in diesem Lauf.")
-    else:
+    neu = lauf.neue_melden(store, ts, "Petition(en)")
+    if not neu:
         log("Keine neuen Petitionen seit dem letzten Lauf gefunden.")
-
-    prog(message="Speichere & baue HTML …")
-    save(quiet=False, new_petitions_last_run=new_petitions,
-         available=len(discovered))
-    dashboard.write_list_html(PLATFORM)
-    log("Fertig (OpenPetition).")
+    lauf.abschluss(PLATFORM, save, neu, len(discovered), "OpenPetition")
 
 
 def check(fetcher):

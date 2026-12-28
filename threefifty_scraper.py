@@ -86,7 +86,7 @@ import requests
 from bs4 import BeautifulSoup
 
 import i18n_helfer as i18n
-import dashboard
+import lauf
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog
 
@@ -740,22 +740,17 @@ def _lauf(args, data_file, plattform, lang_code: str, sprache: str,
 
     # (1) Bekannte, die nicht mehr im Feed sind → Offline-Prüfung.
     missing = [k for k in store if k not in discovered]
-    if missing and not args.no_recheck and not args.limit:
-        log(f"Prüfe {len(missing)} nicht mehr gelistete Aktion(en) …")
-        prog(phase="check-known", current=0, total=len(missing),
-             message="Prüfe abgelaufene Aktionen …")
-        for k, page_id in enumerate(missing, 1):
-            prog(current=k, total=len(missing), message=page_id)
-            if core.skip_recent(store.get(page_id), args):
-                continue
-            status, rec = recheck_missing(fetcher, page_id)
-            if status is None:
-                log(f"  unklar (leere Antwort): {page_id} – bleibt unverändert.")
-                continue
-            core.upsert(store, page_id, rec or {}, {}, status, ts, rec_url(page_id))
-            save()
-            if status == "offline":
-                log(f"  OFFLINE: {page_id}")
+    for page_id in lauf.faellige(store, missing, args,
+                                 "nicht mehr gelistete Aktion(en)",
+                                 "Prüfe abgelaufene Aktionen …"):
+        status, rec = recheck_missing(fetcher, page_id)
+        if status is None:
+            log(f"  unklar (leere Antwort): {page_id} – bleibt unverändert.")
+            continue
+        core.upsert(store, page_id, rec or {}, {}, status, ts, rec_url(page_id))
+        save()
+        if status == "offline":
+            log(f"  OFFLINE: {page_id}")
 
     # (2) Aktuelle Aktionen: Metadaten kommen frei aus dem einen Discovery-Call
     #     und werden immer aktualisiert; der teure Zähler (2 Requests) nur, wenn
@@ -801,15 +796,9 @@ def _lauf(args, data_file, plattform, lang_code: str, sprache: str,
     # der Befund im _meta und damit im Dashboard.
     core.felder_melden(BEKANNTE_FELDER)
 
-    new_petitions = [s for s, r in store.items() if r.get("first_seen") == ts]
-    if new_petitions:
-        log(f"NEU: {len(new_petitions)} neue Aktion(en) in diesem Lauf.")
-
-    prog(message="Speichere & baue HTML …")
-    save(quiet=False, new_petitions_last_run=new_petitions,
-         available=len(discovered))
-    dashboard.write_list_html(plattform)
-    log(f"Fertig (350.org {sprachname}).")
+    neu = lauf.neue_melden(store, ts, "Aktion(en)")
+    lauf.abschluss(plattform, save, neu, len(discovered),
+                   f"350.org {sprachname}")
 
 
 def run(args) -> None:

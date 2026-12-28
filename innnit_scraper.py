@@ -34,7 +34,7 @@ import json
 import re
 from pathlib import Path
 
-import dashboard
+import lauf
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog
 
@@ -300,66 +300,56 @@ def run(args) -> None:
 
     # Bekannte Einträge, die nicht mehr im API auftauchen → direkt prüfen.
     missing = [s for s in store if s not in seen]
-    if missing and not args.no_recheck and not args.limit:
-        log(f"Prüfe {len(missing)} nicht mehr gelistete Petition(en) …")
-        prog(phase="check-known", current=0, total=len(missing),
-             message="Prüfe fehlende Petitionen …")
-        for k, slug in enumerate(missing, 1):
-            prog(current=k, total=len(missing), message=slug)
-            if core.skip_recent(store.get(slug), args):
-                continue
-            status, rec = scrape_petition(fetcher, slug)
-            if status == "error":
-                continue
-            # Umbenennung erkennen (30.8.2026). innn.it vergibt beim Anlegen
-            # einen aus dem TITEL gekürzten Slug (gemessen: 30 Zeichen, 529
-            # von 1977 Sätzen liegen genau darauf) und stellt bei einer
-            # Umbenennung eine 301 auf den neuen. An der Quelle nachgemessen:
-            # /keine-rentenkurzungen-fur-pfle → 301 → /pflegende-angehoerige.
-            #
-            # Die Anfrage folgt der Weiterleitung still, und das Ergebnis
-            # landete bisher unter dem ANGEFRAGTEN Slug — dieselbe Petition
-            # also zweimal im Bestand. Sichtbar wurde es erst am Befund
-            # „Mehrere Sätze auf derselben Adresse" (3 Adressen am 30.8.),
-            # denn record_from_signable() trägt die KANONISCHE URL ein: beide
-            # Sätze zeigen am Ende auf dieselbe Adresse und teilen sich im
-            # Export einen Volltext-Eintrag — einer der Texte geht verloren.
-            #
-            # Der kanonische Slug steckt schon in rec["url"] (aus sig["name"]),
-            # es braucht also KEINEN zweiten Abruf. Gleiches Vorgehen wie in
-            # weact_scraper.store_result().
-            ziel = slug
-            if status == "online" and rec:
-                kanon = str(rec.get("url") or "").rsplit("/", 1)[-1]
-                if kanon and kanon != slug and slug_ok(kanon):
-                    ziel = kanon
-                    if core.merge_records(store, slug, ziel):
-                        log(f"  UMBENANNT: {slug} → {ziel} (Weiterleitung) – "
-                            f"Datensätze zusammengeführt.")
-            core.upsert(store, ziel, rec or {}, {}, status, ts,
-                        f"{BASE_URL}/{ziel}")
-            save()
-            if status == "offline":
-                log(f"  OFFLINE: {slug}")
+    for slug in lauf.faellige(store, missing, args,
+                              "nicht mehr gelistete Petition(en)",
+                              "Prüfe fehlende Petitionen …"):
+        status, rec = scrape_petition(fetcher, slug)
+        if status == "error":
+            continue
+        # Umbenennung erkennen (30.8.2026). innn.it vergibt beim Anlegen
+        # einen aus dem TITEL gekürzten Slug (gemessen: 30 Zeichen, 529
+        # von 1977 Sätzen liegen genau darauf) und stellt bei einer
+        # Umbenennung eine 301 auf den neuen. An der Quelle nachgemessen:
+        # /keine-rentenkurzungen-fur-pfle → 301 → /pflegende-angehoerige.
+        #
+        # Die Anfrage folgt der Weiterleitung still, und das Ergebnis
+        # landete bisher unter dem ANGEFRAGTEN Slug — dieselbe Petition
+        # also zweimal im Bestand. Sichtbar wurde es erst am Befund
+        # „Mehrere Sätze auf derselben Adresse" (3 Adressen am 30.8.),
+        # denn record_from_signable() trägt die KANONISCHE URL ein: beide
+        # Sätze zeigen am Ende auf dieselbe Adresse und teilen sich im
+        # Export einen Volltext-Eintrag — einer der Texte geht verloren.
+        #
+        # Der kanonische Slug steckt schon in rec["url"] (aus sig["name"]),
+        # es braucht also KEINEN zweiten Abruf. Gleiches Vorgehen wie in
+        # weact_scraper.store_result().
+        ziel = slug
+        if status == "online" and rec:
+            kanon = str(rec.get("url") or "").rsplit("/", 1)[-1]
+            if kanon and kanon != slug and slug_ok(kanon):
+                ziel = kanon
+                if core.merge_records(store, slug, ziel):
+                    log(f"  UMBENANNT: {slug} → {ziel} (Weiterleitung) – "
+                        f"Datensätze zusammengeführt.")
+        core.upsert(store, ziel, rec or {}, {}, status, ts,
+                    f"{BASE_URL}/{ziel}")
+        save()
+        if status == "offline":
+            log(f"  OFFLINE: {slug}")
 
     # Einmal je Lauf, VOR dem Abschluss-Save — sonst fehlte der Befund im _meta
     # und damit im Dashboard.
     core.felder_melden(BEKANNTE_FELDER)
 
-    new_petitions = [s for s, r in store.items() if r.get("first_seen") == ts]
-    if new_petitions:
-        log(f"NEU: {len(new_petitions)} neue Petition(en) in diesem Lauf.")
-
-    prog(message="Speichere & baue HTML …")
+    neu = lauf.neue_melden(store, ts, "Petition(en)")
     # ⚠️ `available` bleibt die Zahl der QUELLE (meta.totalCount) — sie sagt,
     # wie viele es dort gibt. Die Bilanz dagegen rechnet über das, was WIR
     # entdeckt haben; `seen` enthält nur Slugs, die slug_ok() bestanden haben
     # und damit überhaupt in unserem Schlüsselraum liegen.
     core.entdeckt_setzen(seen)
-    save(quiet=False, new_petitions_last_run=new_petitions,
-         available=(total_count if total_count is not None else len(seen)))
-    dashboard.write_list_html(PLATFORM)
-    log("Fertig (Innn.it).")
+    lauf.abschluss(PLATFORM, save, neu,
+                   total_count if total_count is not None else len(seen),
+                   "Innn.it")
 
 
 def check(fetcher):

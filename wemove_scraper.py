@@ -35,7 +35,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 import i18n_helfer as i18n
-import dashboard
+import lauf
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog, sanitize_fragment
 
@@ -902,20 +902,13 @@ def run(args) -> None:
     # der Befund im _meta und damit im Dashboard.
     core.felder_melden(BEKANNTE_FELDER)
 
-    new_petitions = [s for s, r in store.items() if r.get("first_seen") == ts]
-    if new_petitions:
-        log(f"NEU: {len(new_petitions)} neue Kampagne(n) in diesem Lauf.")
-
-    prog(message="Speichere & baue HTML …")
+    neu = lauf.neue_melden(store, ts, "Kampagne(n)")
     # „available" ist der Maßstab des Vollständigkeitsbalkens. Gezählt wird,
     # was überhaupt eine Petition werden kann — die bekannten Test- und
     # Entwurfsseiten gehören nicht dazu. Sonst stünde WeMove dauerhaft bei
     # 209 von 263 = 79 % und meldete Rückstand für einen korrekten Zustand.
     erreichbar = [p for p in discovered if p not in merk["unbrauchbare"]]
-    save(quiet=False, new_petitions_last_run=new_petitions,
-         available=len(erreichbar))
-    dashboard.write_list_html(PLATFORM)
-    log("Fertig (WeMove Europe).")
+    lauf.abschluss(PLATFORM, save, neu, len(erreichbar), "WeMove Europe")
 
 
 def check(fetcher):
@@ -1074,19 +1067,15 @@ def run_sprache(args, lang: str = "en") -> None:
                           ts, _kampagnen_staende(store, lang, fremd))
     zaehler_teilen(store, _kampagnen_staende(store, lang, fremd))
 
-    neu = [s for s, r in store.items() if r.get("first_seen") == ts]
-    if neu:
-        log(f"NEU: {len(neu)} neue Kampagne(n) ({lang}) in diesem Lauf.")
+    neu = lauf.neue_melden(store, ts, f"Kampagne(n) ({lang})")
     # Einmal je Lauf, VOR dem Abschluss-Save — sonst fehlte der Befund im
     # _meta und damit im Dashboard. ⚠️⚠️ Ohne diesen Aufruf blieb die
     # Feldernte in `_TLS.felder` stehen und erschien beim nächsten Zweig, der
     # meldet (monitor.py läuft in EINEM Thread, geleert wird erst beim
     # Melden) — gemessen am 6.10.2026, betraf alle sechs Sprachzweige.
     core.felder_melden(BEKANNTE_FELDER)
-    prog(message="Speichere & baue HTML …")
-    save(quiet=False, new_petitions_last_run=neu, available=len(entdeckt))
-    dashboard.write_list_html(PLATFORM_JE_SPRACHE[lang])
-    log(f"Fertig (WeMove {lang}, {erfolge} Detailabruf(e) erfolgreich).")
+    lauf.abschluss(PLATFORM_JE_SPRACHE[lang], save, neu, len(entdeckt),
+                   f"WeMove {lang}, {erfolge} Detailabruf(e) erfolgreich")
 
 
 def run_en(args) -> None:

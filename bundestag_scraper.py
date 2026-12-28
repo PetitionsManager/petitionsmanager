@@ -62,7 +62,7 @@ from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
-import dashboard
+import lauf
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog, sanitize_fragment
 
@@ -552,20 +552,13 @@ def run(args) -> None:
     # der Befund im _meta und damit im Dashboard.
     core.felder_melden(BEKANNTE_FELDER)
 
-    new_petitions = [s for s, r in store.items() if r.get("first_seen") == ts]
-    if new_petitions:
-        log(f"NEU: {len(new_petitions)} neue Petition(en) in diesem Lauf.")
+    neu = lauf.neue_melden(store, ts, "Petition(en)")
 
     # Vollständigkeitsgrad: Gesamtbestand der Quelle = laufende + beendete +
     # archivierte. Ohne frischen --backfill den zuletzt bekannten Wert halten.
     available = (len(discovered) + listed_closed if listed_closed
                  else prev_meta.get("available") or len(discovered))
-
-    prog(message="Speichere & baue HTML …")
-    save(quiet=False, new_petitions_last_run=new_petitions,
-         available=available)
-    dashboard.write_list_html(PLATFORM)
-    log("Fertig (Bundestag).")
+    lauf.abschluss(PLATFORM, save, neu, available, "Bundestag")
 
 
 def check(fetcher):

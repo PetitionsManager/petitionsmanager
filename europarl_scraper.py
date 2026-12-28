@@ -45,7 +45,7 @@ from urllib.parse import quote
 from bs4 import BeautifulSoup
 
 import i18n_helfer as i18nh
-import dashboard
+import lauf
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog
 
@@ -1053,24 +1053,17 @@ def run(args) -> None:
     def save(quiet=True, **extra):
         core.save_store(store, DATA_FILE, extra_meta=extra, quiet=quiet)
 
-    known = list(store.keys())
-    if known and not args.no_recheck and not args.limit:
-        log(f"Prüfe {len(known)} bekannte Petition(en) …")
-        prog(phase="check-known", current=0, total=len(known),
-             message="Prüfe bekannte Petitionen …")
-        for k, slug in enumerate(known, 1):
-            prog(current=k, total=len(known), message=slug)
-            if core.skip_recent(store.get(slug), args):
-                continue
-            status, rec = scrape_petition(fetcher, slug, store.get(slug))
-            if status == "error":
-                continue
-            _status_stempel_behalten(store.get(slug), rec)
-            core.upsert(store, slug, rec or {}, {}, status, ts,
-                        _detail_url(slug))
-            save()
-            if status == "offline":
-                log(f"  OFFLINE: {slug}")
+    for slug in lauf.faellige(store, list(store), args, "bekannte Petition(en)",
+                              "Prüfe bekannte Petitionen …"):
+        status, rec = scrape_petition(fetcher, slug, store.get(slug))
+        if status == "error":
+            continue
+        _status_stempel_behalten(store.get(slug), rec)
+        core.upsert(store, slug, rec or {}, {}, status, ts,
+                    _detail_url(slug))
+        save()
+        if status == "offline":
+            log(f"  OFFLINE: {slug}")
 
     log("Sammle Petitionen (Status AVAILABLE) …")
     discovered = discover_slugs(fetcher)
@@ -1108,15 +1101,9 @@ def run(args) -> None:
     # damit ins Dashboard wandert.
     core.felder_melden(BEKANNTE_FELDER)
 
-    new_petitions = [s for s, r in store.items() if r.get("first_seen") == ts]
-    if new_petitions:
-        log(f"NEU: {len(new_petitions)} neue Petition(en) in diesem Lauf.")
-
-    prog(message="Speichere & baue HTML …")
-    save(quiet=False, new_petitions_last_run=new_petitions,
-         available=len(discovered))
-    dashboard.write_list_html(PLATFORM)
-    log("Fertig (Europäisches Parlament).")
+    neu = lauf.neue_melden(store, ts, "Petition(en)")
+    lauf.abschluss(PLATFORM, save, neu, len(discovered),
+                   "Europäisches Parlament")
 
 
 def check(fetcher):

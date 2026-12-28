@@ -33,7 +33,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 import i18n_helfer as i18n
-import dashboard
+import lauf
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog, sanitize_fragment
 
@@ -644,37 +644,31 @@ def run(args) -> None:
                         quiet=quiet)
 
     known_slugs = list(store.keys())
-    if known_slugs and not args.no_recheck and not args.limit:
-        log(f"Prüfe {len(known_slugs)} bekannte Aktion(en) …")
-        prog(phase="check-known", current=0, total=len(known_slugs),
-             message="Prüfe bekannte Aktionen …")
-        skip_slugs, geprueft = [], 0
-        for k, slug in enumerate(known_slugs, 1):
-            prog(current=k, total=len(known_slugs), message=slug)
-            if core.skip_recent(store.get(slug), args):
-                continue
-            status, rec = scrape_petition(fetcher, slug)
-            if status == "error":
-                continue
-            geprueft += 1
-            if status == "skip":
-                # Nicht sofort löschen: ein geänderter Seitenaufbau ließe das
-                # Unterschriften-Formular überall „verschwinden". Sammeln.
-                skip_slugs.append(slug)
-                continue
-            # Wieder lesbar → der Verdacht ist erledigt, Register aufräumen.
-            # Ohne das blieb ein einmal verschwundener Satz für immer als
-            # „offen" gemeldet, obwohl er längst zurück im Bestand ist.
-            per_skip.pop(slug, None)
-            core.upsert(store, slug, rec or {}, {}, status, ts,
-                        _url_fuer(slug))
-            save()
-            if status == "offline":
-                log(f"  OFFLINE: {slug}")
-        core.entferne_skip(store, skip_slugs, geprueft, "foodwatch",
-                           grund_de="kein Unterschriften-Formular mehr",
-                           grund_en="no signature form anymore", save=save,
-                           register=per_skip)
+    skip_slugs, geprueft = [], 0
+    for slug in lauf.faellige(store, known_slugs, args, "bekannte Aktion(en)",
+                              "Prüfe bekannte Aktionen …"):
+        status, rec = scrape_petition(fetcher, slug)
+        if status == "error":
+            continue
+        geprueft += 1
+        if status == "skip":
+            # Nicht sofort löschen: ein geänderter Seitenaufbau ließe das
+            # Unterschriften-Formular überall „verschwinden". Sammeln.
+            skip_slugs.append(slug)
+            continue
+        # Wieder lesbar → der Verdacht ist erledigt, Register aufräumen.
+        # Ohne das blieb ein einmal verschwundener Satz für immer als
+        # „offen" gemeldet, obwohl er längst zurück im Bestand ist.
+        per_skip.pop(slug, None)
+        core.upsert(store, slug, rec or {}, {}, status, ts,
+                    _url_fuer(slug))
+        save()
+        if status == "offline":
+            log(f"  OFFLINE: {slug}")
+    core.entferne_skip(store, skip_slugs, geprueft, "foodwatch",
+                       grund_de="kein Unterschriften-Formular mehr",
+                       grund_en="no signature form anymore", save=save,
+                       register=per_skip)
 
     log("Sammle Aktionen von der Mitmachen-Übersicht …")
     discovered = discover_slugs(fetcher)
@@ -682,19 +676,11 @@ def run(args) -> None:
     core.entdeckt_setzen(discovered)
     known_set = set(known_slugs)
     new_slugs = [s for s in discovered if s not in known_set]
-    if args.limit:
-        new_slugs = new_slugs[:args.limit]
-    log(f"{len(new_slugs)} neue Aktionen zum Scrapen "
-        f"(Gesamt im Store: {len(store)}).")
-    prog(phase="scrape", current=0, total=len(new_slugs),
-         message="Beginne Scrape …")
 
     # Kandidaten, die DIESER Lauf als Inhaltsseite erkannt hat — siehe die
     # Begründung bei entdeckt_klassifizieren() weiter unten.
     inhaltsseiten: set[str] = set()
-    for i, slug in enumerate(new_slugs, 1):
-        log(f"({i}/{len(new_slugs)}) {slug}")
-        prog(current=i, total=len(new_slugs), message=slug)
+    for slug in lauf.neue(store, new_slugs, args, "Aktionen"):
         status, rec = scrape_petition(fetcher, slug)
         if status == "error":
             # ⚠️ „nicht erreicht" wird NICHT eingeordnet: der Kandidat bleibt
@@ -725,11 +711,7 @@ def run(args) -> None:
     # der Befund im _meta und damit im Dashboard.
     core.felder_melden(BEKANNTE_FELDER)
 
-    new_petitions = [s for s, r in store.items() if r.get("first_seen") == ts]
-    if new_petitions:
-        log(f"NEU: {len(new_petitions)} neue Aktion(en) in diesem Lauf.")
-
-    prog(message="Speichere & baue HTML …")
+    neu = lauf.neue_melden(store, ts, "Aktion(en)")
     # ⚠️⚠️ Am 8.11.2026 am ausgelieferten Manifest gemessen, BEVOR hier etwas
     # geändert wurde: foodwatch stand auf `gefunden 29 · im_bestand 27 ·
     # unbrauchbar 0 · offen 2` — die Entdeckung dieses Zweigs (ACTION_HREF_RE
@@ -744,10 +726,8 @@ def run(args) -> None:
     # entdeckt_klassifizieren() kehrt bei fehlendem Topf STILL zurück (dort
     # Z. 2029-2031) — davor aufgerufen wirkt es wie ein Erfolg, ohne zu wirken.
     core.entdeckt_klassifizieren(unbrauchbar=inhaltsseiten)
-    save(quiet=False, new_petitions_last_run=new_petitions,
-         available=len(discovered) - len(inhaltsseiten))
-    dashboard.write_list_html(PLATFORM)
-    log("Fertig (foodwatch).")
+    lauf.abschluss(PLATFORM, save, neu,
+                   len(discovered) - len(inhaltsseiten), "foodwatch")
 
 
 def check(fetcher):
@@ -853,9 +833,7 @@ def run_en(args) -> None:
                 gesehen += 1
                 save()
 
-    neu = [s for s, r in store.items() if r.get("first_seen") == ts]
-    if neu:
-        log(f"NEU: {len(neu)} neue englische Aktion(en) in diesem Lauf.")
+    neu = lauf.neue_melden(store, ts, "englische Aktion(en)")
 
     # Einmal je Lauf, VOR dem Abschluss-Save — sonst fehlte der Befund im
     # _meta und damit im Dashboard. ⚠️⚠️ Ohne diesen Aufruf blieb die
@@ -863,13 +841,11 @@ def run_en(args) -> None:
     # meldet (monitor.py läuft in EINEM Thread, geleert wird erst beim
     # Melden) — gemessen am 6.10.2026.
     core.felder_melden(BEKANNTE_FELDER)
-    prog(message="Speichere & baue HTML …")
     # Inhaltsseiten aus dem Nenner — siehe die Begründung in run_zweig().
     core.entdeckt_klassifizieren(unbrauchbar=keine_aktion_slugs)
-    save(quiet=False, new_petitions_last_run=neu,
-         available=len(seiten) - len(keine_aktion_slugs))
-    dashboard.write_list_html(PLATFORM_EN)
-    log(f"Fertig (foodwatch English, {gesehen} Aktion(en) bestätigt).")
+    lauf.abschluss(PLATFORM_EN, save, neu,
+                   len(seiten) - len(keine_aktion_slugs),
+                   f"foodwatch English, {gesehen} Aktion(en) bestätigt")
 
 
 def check_en(fetcher):
@@ -1034,16 +1010,13 @@ def run_zweig(args, lang: str) -> None:
         gesehen += 1
         save()
 
-    neu = [s for s, r in store.items() if r.get("first_seen") == ts]
-    if neu:
-        log(f"NEU: {len(neu)} neue Aktion(en) ({lang}) in diesem Lauf.")
+    neu = lauf.neue_melden(store, ts, f"Aktion(en) ({lang})")
     # Einmal je Lauf, VOR dem Abschluss-Save — sonst fehlte der Befund im
     # _meta und damit im Dashboard. ⚠️⚠️ Ohne diesen Aufruf blieb die
     # Feldernte in `_TLS.felder` stehen und erschien beim nächsten Zweig, der
     # meldet (monitor.py läuft in EINEM Thread, geleert wird erst beim
     # Melden) — gemessen am 6.10.2026, betraf die Zweige fr und nl.
     core.felder_melden(BEKANNTE_FELDER)
-    prog(message="Speichere & baue HTML …")
     if zweitpfad_slugs:
         # Nie still verwerfen: sonst sieht ein schrumpfender Bestand wie ein
         # Datenverlust aus, obwohl nur Dubletten zusammengefallen sind.
@@ -1055,10 +1028,9 @@ def run_zweig(args, lang: str) -> None:
     # nicht gibt, und ein erfundener Rueckstand lenkt von den echten ab.
     core.entdeckt_klassifizieren(unbrauchbar=keine_aktion_slugs,
                                  dublette=zweitpfad_slugs)
-    save(quiet=False, new_petitions_last_run=neu,
-         available=len(pfade) - len(keine_aktion_slugs) - len(zweitpfad_slugs))
-    dashboard.write_list_html(PLATFORM_JE_ZWEIG[lang])
-    log(f"Fertig (foodwatch {lang}, {gesehen} Aktion(en) bestätigt).")
+    lauf.abschluss(PLATFORM_JE_ZWEIG[lang], save, neu,
+                   len(pfade) - len(keine_aktion_slugs) - len(zweitpfad_slugs),
+                   f"foodwatch {lang}, {gesehen} Aktion(en) bestätigt")
 
 
 def _platform_zweig(lang: str) -> Platform:

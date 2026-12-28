@@ -64,7 +64,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 import i18n_helfer as i18n
-import dashboard
+import lauf
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog, sanitize_fragment
 
@@ -714,52 +714,39 @@ def run(args) -> None:
     # durch die endgültige Zählung (s. save_store: _TLS.lauf_meta, 24.8.2026).
     core.entdeckt_setzen(discovered)
 
-    known = list(store.keys())
-    if known and not args.no_recheck and not args.limit:
-        log(f"Prüfe {len(known)} bekannte Aktion(en) …")
-        prog(phase="check-known", current=0, total=len(known),
-             message="Prüfe bekannte Aktionen …")
-        skip_slugs, geprueft = [], 0
-        for k, slug in enumerate(known, 1):
-            prog(current=k, total=len(known), message=slug)
-            if core.skip_recent(store.get(slug), args):
-                continue
-            status, rec = scrape_petition(fetcher, slug)
-            if status == "error":
-                # Detailseite gesperrt – wenigstens die Karte nachziehen. Die
-                # Sprachprüfung entfällt hier: der Eintrag steht schon im
-                # Bestand, war also bei der Aufnahme deutsch. upsert überschreibt
-                # nur mit gefüllten Werten, der Unterschriftenstand bleibt.
-                card = discovered.get(slug) or {}
-                if card.get("title"):
-                    core.upsert(store, slug, record_from_card(slug, card), {},
-                                "online", ts, f"{BASE_URL}/a/{slug}")
-                    save()
-                continue
-            geprueft += 1
-            if status == "skip":
-                # Nicht sofort löschen: Ekō wechselt gerade sein Template – ein
-                # Umbau ließe die Sprach-/Aktionsprüfung überall fehlschlagen.
-                skip_slugs.append(slug)
-                continue
-            per_skip.pop(slug, None)     # wieder lesbar → Verdacht erledigt
-            core.upsert(store, slug, rec or {}, {}, status, ts,
-                        f"{BASE_URL}/a/{slug}")
-            save()
-            if status == "offline":
-                log(f"  OFFLINE: {slug}")
-        core.entferne_skip(store, skip_slugs, geprueft, "Ekō",
-                           grund_de="keine deutsche Unterschriften-Aktion",
-                           grund_en="not a German signature action", save=save,
-                           register=per_skip)
+    skip_slugs, geprueft = [], 0
+    for slug in lauf.faellige(store, list(store), args, "bekannte Aktion(en)",
+                              "Prüfe bekannte Aktionen …"):
+        status, rec = scrape_petition(fetcher, slug)
+        if status == "error":
+            # Detailseite gesperrt – wenigstens die Karte nachziehen. Die
+            # Sprachprüfung entfällt hier: der Eintrag steht schon im
+            # Bestand, war also bei der Aufnahme deutsch. upsert überschreibt
+            # nur mit gefüllten Werten, der Unterschriftenstand bleibt.
+            card = discovered.get(slug) or {}
+            if card.get("title"):
+                core.upsert(store, slug, record_from_card(slug, card), {},
+                            "online", ts, f"{BASE_URL}/a/{slug}")
+                save()
+            continue
+        geprueft += 1
+        if status == "skip":
+            # Nicht sofort löschen: Ekō wechselt gerade sein Template – ein
+            # Umbau ließe die Sprach-/Aktionsprüfung überall fehlschlagen.
+            skip_slugs.append(slug)
+            continue
+        per_skip.pop(slug, None)     # wieder lesbar → Verdacht erledigt
+        core.upsert(store, slug, rec or {}, {}, status, ts,
+                    f"{BASE_URL}/a/{slug}")
+        save()
+        if status == "offline":
+            log(f"  OFFLINE: {slug}")
+    core.entferne_skip(store, skip_slugs, geprueft, "Ekō",
+                       grund_de="keine deutsche Unterschriften-Aktion",
+                       grund_en="not a German signature action", save=save,
+                       register=per_skip)
 
     new_slugs = [s for s in discovered if s not in store]
-    if args.limit:
-        new_slugs = new_slugs[:args.limit]
-    log(f"{len(new_slugs)} neue Aktionen zum Scrapen "
-        f"(Gesamt im Store: {len(store)}).")
-    prog(phase="scrape", current=0, total=len(new_slugs),
-         message="Beginne Scrape …")
 
     from_cards = 0
     # Die deutsche Übersicht listet auch globale (englische) Kampagnen; deren
@@ -776,10 +763,8 @@ def run(args) -> None:
     # der Heuristik heißt „keine Daten", nicht „englisch" — danach zu
     # verwerfen hätte echte deutsche Petitionen still aussortiert.
     verworfen_slugs: set[str] = set()
-    for i, slug in enumerate(new_slugs, 1):
+    for slug in lauf.neue(store, new_slugs, args, "Aktionen"):
         card = discovered.get(slug) or {}
-        log(f"({i}/{len(new_slugs)}) {slug}")
-        prog(current=i, total=len(new_slugs), message=slug)
         status, rec = scrape_petition(fetcher, slug)
         if status == "error":
             # Typischer Fall seit dem Umzug auf action.eko.org: Bot-Schutz
@@ -839,12 +824,7 @@ def run(args) -> None:
     # dürfen die Quote nicht drücken.
     german = {s for s, d in discovered.items() if d.get("german")}
     available = len(german | set(store)) if german else len(discovered)
-
-    prog(message="Speichere & baue HTML …")
-    save(quiet=False, new_petitions_last_run=new_petitions,
-         available=available)
-    dashboard.write_list_html(PLATFORM)
-    log("Fertig (Eko).")
+    lauf.abschluss(PLATFORM, save, new_petitions, available, "Eko")
 
 
 def check(fetcher):
@@ -982,7 +962,7 @@ def run_en(args) -> None:
     log(f"{len(karten)} englische Kampagne(n) (Gesamt im Store: {len(store)}).")
 
     # Erst entdecken, dann nachprüfen — wie im deutschen Zweig (s. run(), der
-    # Durchgang dort unter `known`). ⚠️⚠️ Ohne ihn erreicht der Lauf
+    # Durchgang dort mit `lauf.faellige`). ⚠️⚠️ Ohne ihn erreicht der Lauf
     # AUSSCHLIESSLICH die gerade gelisteten Kampagnen: was die Liste einmal
     # verlassen hat, friert für immer in dem Zustand ein, in dem es zuletzt
     # gespeichert wurde. Am ausgelieferten Bestand gemessen (11.11.2026):
@@ -993,31 +973,25 @@ def run_en(args) -> None:
     # 57 solcher Sätze, genau weil er diesen Durchgang hat.
     # ⚠️ Zweite Folge derselben Lücke: ohne Nachprüfung erkennt der Zweig auch
     # kein Offline-Gehen — der Status blieb ungeprüft auf „online" stehen.
-    bekannt = list(store.keys())
-    if bekannt and not args.no_recheck and not args.limit:
-        log(f"Prüfe {len(bekannt)} bekannte englische Kampagne(n) …")
-        prog(phase="check-known", current=0, total=len(bekannt),
-             message="Prüfe bekannte Kampagnen …")
-        for k, slug in enumerate(bekannt, 1):
-            prog(current=k, total=len(bekannt), message=slug)
-            if core.skip_recent(store.get(slug), args):
-                continue
-            status, rec = scrape_petition(fetcher, slug, sprache="en")
-            # ⚠️⚠️ Zwei bewusste Abweichungen vom deutschen Zweig. (1) Bei
-            # `error` wird NICHT die Kampagnenkarte nachgezogen: der Satz steht
-            # schon im Bestand, und ein Notdatensatz darf einen vollständigen
-            # nicht überschreiben (dieselbe Begründung wie in der Hauptschleife
-            # unten). (2) Bei `skip` wird NICHT gelöscht — der englische Zweig
-            # hat keinen Löschpfad, `core.entferne_skip` steht nur in run().
-            # Ein Löschpfad hier wäre eine neue Entscheidung, nicht die
-            # Behebung dieser Lücke.
-            if status in ("error", "skip"):
-                continue
-            core.upsert(store, slug, rec or {}, {}, status, ts,
-                        f"{BASE_URL}/a/{slug}")
-            save()
-            if status == "offline":
-                log(f"  OFFLINE: {slug}")
+    for slug in lauf.faellige(store, list(store), args,
+                              "bekannte englische Kampagne(n)",
+                              "Prüfe bekannte Kampagnen …"):
+        status, rec = scrape_petition(fetcher, slug, sprache="en")
+        # ⚠️⚠️ Zwei bewusste Abweichungen vom deutschen Zweig. (1) Bei
+        # `error` wird NICHT die Kampagnenkarte nachgezogen: der Satz steht
+        # schon im Bestand, und ein Notdatensatz darf einen vollständigen
+        # nicht überschreiben (dieselbe Begründung wie in der Hauptschleife
+        # unten). (2) Bei `skip` wird NICHT gelöscht — der englische Zweig
+        # hat keinen Löschpfad, `core.entferne_skip` steht nur in run().
+        # Ein Löschpfad hier wäre eine neue Entscheidung, nicht die
+        # Behebung dieser Lücke.
+        if status in ("error", "skip"):
+            continue
+        core.upsert(store, slug, rec or {}, {}, status, ts,
+                    f"{BASE_URL}/a/{slug}")
+        save()
+        if status == "offline":
+            log(f"  OFFLINE: {slug}")
 
     prog(phase="scrape", current=0, total=len(karten), message="Beginne …")
 
@@ -1056,9 +1030,7 @@ def run_en(args) -> None:
                     f"{BASE_URL}/a/{slug}")
         save()
 
-    neu = [s for s, r in store.items() if r.get("first_seen") == ts]
-    if neu:
-        log(f"NEU: {len(neu)} neue englische Kampagne(n) in diesem Lauf.")
+    neu = lauf.neue_melden(store, ts, "englische Kampagne(n)")
     if aus_karte:
         log(f"  {aus_karte} Satz/Sätze nur aus der Kampagnenkarte "
             f"(Detailseite blockiert, ohne campaign_id).")
@@ -1084,10 +1056,7 @@ def run_en(args) -> None:
     # Champaign-Felder `csrf-param`/`liquid_layout`/`optimization_tags` von
     # hier nach threefifty_en, wo sie als dessen Befund erschienen.
     core.felder_melden(BEKANNTE_FELDER)
-    prog(message="Speichere & baue HTML …")
-    save(quiet=False, new_petitions_last_run=neu, available=len(gelistet))
-    dashboard.write_list_html(PLATFORM_EN)
-    log("Fertig (Ekō English).")
+    lauf.abschluss(PLATFORM_EN, save, neu, len(gelistet), "Ekō English")
 
 
 def check_en(fetcher):

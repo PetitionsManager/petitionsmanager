@@ -38,7 +38,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 import i18n_helfer as i18n
-import dashboard
+import lauf
 import petitions_core as core
 from petitions_core import Platform, log, now_iso, prog, sanitize_fragment
 
@@ -1090,15 +1090,8 @@ def run(args) -> None:
     # der Befund im _meta und damit im Dashboard.
     core.felder_melden(BEKANNTE_FELDER)
 
-    new_petitions = [s for s, r in store.items() if r.get("first_seen") == ts]
-    lauf_meta["new_petitions_last_run"] = new_petitions
-    if new_petitions:
-        log(f"NEU: {len(new_petitions)} neue Petition(en) in diesem Lauf.")
-
-    prog(message="Speichere & baue HTML …")
-    save(quiet=False)
-    dashboard.write_list_html(PLATFORM)
-    log("Fertig (Change.org).")
+    neu = lauf.neue_melden(store, ts, "Petition(en)")
+    lauf.abschluss(PLATFORM, save, neu, lauf_meta["available"], "Change.org")
 
 
 def check(fetcher):
@@ -1724,9 +1717,7 @@ def run_en(args) -> None:
     # Sprachprüfung noch funktioniert (sonst vergiftet ein Seitenumbau den
     # Vorrat dauerhaft).
     verworfen = register()
-    neue = [s for s, r in store.items() if r.get("first_seen") == ts]
-    if neue:
-        log(f"NEU: {len(neue)} neue englische Petition(en) in diesem Lauf.")
+    neue = lauf.neue_melden(store, ts, "englische Petition(en)")
     if fremdsprachig:
         log(f"  {fremdsprachig} übersprungen (nicht englisch verfasst).")
     # Einmal je Lauf, VOR dem Abschluss-Save — sonst fehlte der Befund im
@@ -1735,10 +1726,7 @@ def run_en(args) -> None:
     # meldet (monitor.py läuft in EINEM Thread, geleert wird erst beim
     # Melden) — gemessen am 6.10.2026.
     core.felder_melden(BEKANNTE_FELDER)
-    prog(message="Speichere & baue HTML …")
-    save(quiet=False, new_petitions_last_run=neue, available=len(entdeckt))
-    dashboard.write_list_html(PLATFORM_EN)
-    log("Fertig (Change.org English).")
+    lauf.abschluss(PLATFORM_EN, save, neue, len(entdeckt), "Change.org English")
 
 
 def check_en(fetcher):

@@ -43,7 +43,7 @@ from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
-import dashboard
+import lauf
 import petitions_core as core
 from petitions_core import (Platform, log, now_iso, prog, sanitize_fragment,
                             ALLOWED_DESC_TAGS, _esc)
@@ -877,20 +877,16 @@ def run(args) -> None:
         return status
 
     # Bekannte Petitionen werden VOR jeder Neuentdeckung geprüft.
-    known_slugs = list(store.keys())
-    if known_slugs and not args.no_recheck and not args.limit:
-        log(f"Prüfe {len(known_slugs)} bekannte Petition(en) …")
-        prog(phase="check-known", current=0, total=len(known_slugs),
-             message="Prüfe bekannte Petitionen …")
-        for k, slug in enumerate(known_slugs, 1):
-            prog(current=k, total=len(known_slugs), message=slug)
-            if slug not in store:      # zuvor in diesem Lauf zusammengeführt
-                continue
-            if core.skip_recent(store.get(slug), args):
-                continue
-            nachpruefen(slug, {})
-    elif args.no_recheck:
+    if args.no_recheck:
         log("Prüfung bekannter Petitionen übersprungen (--no-recheck).")
+
+    def nicht_dran(slug: str) -> bool:
+        return (slug not in store      # zuvor in diesem Lauf zusammengeführt
+                or core.skip_recent(store.get(slug), args))
+
+    for slug in lauf.faellige(store, list(store), args, "bekannte Petition(en)",
+                              "Prüfe bekannte Petitionen …", nicht_dran):
+        nachpruefen(slug, {})
 
     log("Sammle Petitions-Slugs aus Listen …")
     prog(phase="discover", current=0, total=0, message="Sammle Petitionen …")
@@ -960,15 +956,8 @@ def run(args) -> None:
             if slug in store:
                 fehler = (fehler + 1 if nachpruefen(slug, hints[slug])
                           == "error" else 0)
-    if args.limit:
-        new_slugs = new_slugs[:args.limit]
-    log(f"{len(new_slugs)} neue Petitionen zum Scrapen "
-        f"(Gesamt im Store: {len(store)}).")
-    prog(phase="scrape", current=0, total=len(new_slugs), message="Beginne Scrape …")
 
-    for i, slug in enumerate(new_slugs, 1):
-        log(f"({i}/{len(new_slugs)}) {slug}")
-        prog(current=i, total=len(new_slugs), message=slug)
+    for slug in lauf.neue(store, new_slugs, args, "Petitionen"):
         status, rec, key = scrape_petition(fetcher, slug)
         if status == "error":
             log("  übersprungen (Fehler) – Datensatz bleibt unverändert.")
@@ -987,20 +976,12 @@ def run(args) -> None:
     # der Befund im _meta und damit im Dashboard.
     core.felder_melden(BEKANNTE_FELDER)
 
-    new_petitions = [s for s, r in store.items() if r.get("first_seen") == ts]
-    if new_petitions:
-        log(f"NEU: {len(new_petitions)} neue Petition(en) in diesem Lauf: "
-            f"{', '.join(new_petitions[:10])}"
-            f"{' …' if len(new_petitions) > 10 else ''}")
-    else:
+    neu = lauf.neue_melden(store, ts, "Petition(en)", beispiele=True)
+    if not neu:
         log("Keine neuen Petitionen seit dem letzten Lauf gefunden.")
-
-    prog(message="Speichere & baue HTML …")
-    save(quiet=False, new_petitions_last_run=new_petitions,
-         new_categories_last_run=new_categories,
-         available=len(set(hints) - gesperrt))   # ohne doppelt gelistete Alt-Slugs
-    dashboard.write_list_html(PLATFORM)
-    log("Fertig (WeAct).")
+    lauf.abschluss(PLATFORM, save, neu,
+                   len(set(hints) - gesperrt),   # ohne doppelt gelistete Alt-Slugs
+                   "WeAct", new_categories_last_run=new_categories)
 
 
 def check(fetcher):
