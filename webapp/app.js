@@ -6865,13 +6865,14 @@
     if (wizardSel.langsManuell) return;   // Handauswahl in Schritt 1 gewinnt
     var da = wizardLanguages();
     var ui = state.prefs.lang || STANDARDSPRACHE;
-    /* Ein Gerät ohne Deutsch und Englisch: die App startet auf Englisch, die
-       Petitionen kommen in der Gerätesprache, soweit es welche gibt
+    /* Ein Gerät ohne Deutsch: die App ist englisch, die Petitionen kommen in
+       der ersten Gerätesprache, zu der es welche gibt – auch wenn Englisch
+       dahinter steht, denn das hängen viele Browser von selbst an
        (Nutzerentscheidung 28.12.2026). Nur bei der Ersteinrichtung und nur,
        bis jemand auf dem Begrüßungsbildschirm selbst eine Sprache antippt. */
     var geraet = geraeteSprachen();
     if (!state.prefs.wizardDone && !wizardSel.uiGewaehlt &&
-        !geraet.some(spracheUnterstuetzt))
+        geraet.indexOf("de") < 0)
       ui = geraet.filter(function (s) { return da.indexOf(s) >= 0; })[0] || ui;
     var wahl = da.indexOf(ui) >= 0 ? ui
              : (da.indexOf("de") >= 0 ? "de" : da[0]);
