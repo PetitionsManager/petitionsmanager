@@ -399,6 +399,35 @@
         gespeichert("prefs").lang]; }
       function waehle(n) { alle(".seg__b").find(function (b) {
         return b.textContent.indexOf(n) >= 0; }).click(); }
+      /* Abschnitt „Barrierefreiheit“ aufgeklappt bei 375 px: Aufbau, Mail-
+         Adresse eingesetzt, nichts breiter als sein Kasten. */
+      async function barriere(lang, name) {
+        await start({ prefs: { lang: lang } });
+        frame.style.width = "375px";
+        var e = await warte(name, function () {
+          return alle(".support--legal .support__item").find(function (n) {
+            return text(".support__head", n) === name; }); });
+        $(".support__head", e).click();
+        await warte("offen", function () { return $(".support__body", e).offsetHeight; });
+        var b = $(".support__body", e), a = $("a", b);
+        function breit() { return alle("*", b).concat(b).filter(function (n) {
+          return n.getBoundingClientRect().right > 375 ||
+                 n.scrollWidth > n.clientWidth + 1 && n.clientWidth; }).length; }
+        var ist = [alle("h3", b).map(function (n) { return n.textContent; }),
+          alle("ul", b).map(function (n) { return n.children.length; }),
+          alle("p, li, h3", b).filter(function (n) { return !n.textContent.trim(); }).length,
+          a.getAttribute("href"), a.textContent, breit()];
+        a.textContent = new Array(80).join("x");
+        return [ist, breit() > 0];
+      }
+      var post = "mail@petitionsmanager.app", b = await barriere("de", "Barrierefreiheit");
+      pruefe("Barrierefreiheit deutsch", b[0], [["Das geht",
+        "Das geht noch nicht oder ist offen"], [5, 3], 0, "mailto:" + post, post, 0]);
+      pruefe("Zu Breites fiele auf", b[1], true);
+      b = await barriere("en", "Accessibility");
+      pruefe("Barrierefreiheit englisch", b[0], [["What works",
+        "What does not work yet or is still open"], [5, 3], 0, "mailto:" + post, post, 0]);
+      pruefe("Zu Breites fiele auch dort auf", b[1], true);
       await start(); await reiter("einstellungen");
       var de = rahmen();
       pruefe("Deutsch", de, ["de", "Liste", "Einstellungen", "Einstellungen", "de"]);

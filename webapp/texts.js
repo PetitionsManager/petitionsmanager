@@ -58,6 +58,11 @@ window.PM_TEXTS = {
       rechteTitle: "Rechte an den Inhalten",
       rechteTeaser: "Wem die Petitionstexte und Bilder gehören und was mit den Plattformen abgestimmt ist.",
       kontaktBtn: "Kontakt aufnehmen",
+      /* Vom Nutzer freigegeben (28.12.2026). Der Satz zum Vorleseprogramm
+         aendert sich, sobald der Test auf dem Handy gemacht ist. */
+      barriereTitle: "Barrierefreiheit",
+      barriereTeaser: "Die App ist so gebaut, dass möglichst viele Menschen sie benutzen können.",
+      barriereHtml: "<div class=\"kodex\"><div class=\"kodex__grp\"><h3 class=\"kodex__h\">Das geht</h3><ul class=\"kodex__list\"><li>Petitionen lassen sich mit der Tastatur öffnen, markieren und archivieren. Wischen ist nicht nötig.</li><li>Die Schrift lässt sich auf 200 % vergrößern, ohne dass der Inhalt seitlich herausläuft.</li><li>Text und Hintergrund heben sich im hellen und im dunklen Design deutlich ab.</li><li>Knöpfe, Zustände und Ergebnisse sind für Vorleseprogramme beschriftet.</li><li>Wer im Gerät weniger Bewegung einstellt, sieht weniger Animationen.</li></ul></div><div class=\"kodex__grp\"><h3 class=\"kodex__h\">Das geht noch nicht oder ist offen</h3><ul class=\"kodex__list\"><li>Ein Test mit einem echten Vorleseprogramm steht noch aus.</li><li>Texte und Bilder der Petitionen kommen von den Plattformen. Vorschaubilder haben keine Beschreibung.</li><li>Unterschrieben wird auf den Seiten der Plattformen. Darauf hat die App keinen Einfluss.</li></ul></div></div><p>Etwas funktioniert nicht? Eine E-Mail an <a href=\"mailto:{mail}\">{mail}</a> genügt.</p>",
 
       /* ⚠️ AB HIER WIEDER RECHTSTEXT — seit 8.8.2026 abends ebenfalls
          uebersetzt (siehe oben). rechteLead und rechteNote umschliessen die
@@ -903,6 +908,9 @@ window.PM_TEXTS = {
       rechteTitle: "Rights to the content",
       rechteTeaser: "Who owns the petition texts and images, and what has been agreed with the platforms.",
       kontaktBtn: "Get in touch",
+      barriereTitle: "Accessibility",
+      barriereTeaser: "The app is built so that as many people as possible can use it.",
+      barriereHtml: "<div class=\"kodex\"><div class=\"kodex__grp\"><h3 class=\"kodex__h\">What works</h3><ul class=\"kodex__list\"><li>Petitions can be opened, marked and archived with the keyboard. Swiping is not required.</li><li>Text can be enlarged to 200% without content running off the side.</li><li>Text stands out clearly from the background in both light and dark design.</li><li>Buttons, states and results are labelled for screen readers.</li><li>With reduced motion set on the device, there are fewer animations.</li></ul></div><div class=\"kodex__grp\"><h3 class=\"kodex__h\">What does not work yet or is still open</h3><ul class=\"kodex__list\"><li>A test with a real screen reader has not been done yet.</li><li>Petition texts and images come from the platforms. Preview images have no description.</li><li>Signing takes place on the platforms' own sites. The app has no influence on them.</li></ul></div></div><p>Something does not work? An e-mail to <a href=\"mailto:{mail}\">{mail}</a> is enough.</p>",
 
       rechteLead: "<p class=\"legal__lead\">The petitions in this app come from third-party platforms. The copyright in their content – titles, appeal texts, images – lies with the respective authors or with the platform. PetitionsManager acquires no rights in it and grants none.</p><p class=\"legal__lead\">What is copied and what is not: title, summary, appeal text, signature count and date are fetched and stored in the app. The <strong>images are not copied</strong> but embedded from the platforms' servers – they stay there and are fetched from there when they are displayed.</p><p class=\"legal__lead\"><strong>The right of use is unresolved.</strong> The content is publicly accessible, and this app is non-commercial and its source code is open – but that does not amount to permission from the platforms. In the course of publication all operators are being asked; the table shows for each platform how far that has come.</p>",
       rechteNote: "<p class=\"legal__note\">If you speak for one of the platforms named here and you do not agree with the way your content is presented, write to us.</p>",

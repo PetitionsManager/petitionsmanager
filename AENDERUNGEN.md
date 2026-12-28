@@ -3,6 +3,11 @@
 Neueste Fassung zuerst. Die Nummer ist `CACHE` in
 `webapp/sw.js`; sie steigt mit jeder Änderung an der App.
 
+## v76
+
+- Unter „Rechtliches“ steht ein Abschnitt zur Barrierefreiheit: was geht, was
+  noch nicht und wohin man Probleme meldet.
+
 ## v75
 
 - Die erste Sprache des Geräts bestimmt, welche Petitionen vorgeschlagen werden,

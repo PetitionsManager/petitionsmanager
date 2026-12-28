@@ -545,7 +545,7 @@
                 { mail: SUPPORT_MAIL, github: GITHUB_URL });
   }
 
-  // Rechtlicher Bereich: Impressum und Rechte an den Inhalten.
+  // Rechtlicher Bereich: Impressum, Rechte an den Inhalten, Barrierefreiheit.
   function legalSection() {
     var sec = el('<section class="support support--legal">' +
       '<div class="support__title"><i class="fa-solid fa-scale-balanced">' +
@@ -562,7 +562,10 @@
      ["fa-copyright", T("legal.rechteTitle", "Rechte an den Inhalten"),
       T("legal.rechteTeaser",
         "Wem die Petitionstexte und Bilder gehören und was mit den " +
-        "Plattformen abgestimmt ist."), rechteHtml()]
+        "Plattformen abgestimmt ist."), rechteHtml()],
+     ["fa-universal-access", T("legal.barriereTitle", "Barrierefreiheit"),
+      T("legal.barriereTeaser", ""),
+      fill(T("legal.barriereHtml", ""), { mail: SUPPORT_MAIL })]
     ].forEach(function (it) {
       var item = el('<div class="support__item">' +
         '<button class="support__head" type="button" aria-expanded="false"><span>' +

@@ -561,6 +561,7 @@ section.langgroup:not(.bottomacc):not(.crossgroup)
 .support__item.open .support__body{display:block}
 .support__body p{margin:0 0 .75rem;font-size:.875rem;color:var(--muted);
   line-height:1.55}
+.support__body p a{color:var(--accent)}
 /* Rechtliches (app.js → legalSection). Eigener Wurzel-Modifikator, damit der
    Bereich sich vom Unterstuetzungs-Block abhebt: dort wirbt die App um Hilfe,
    hier steht eine Pflichtangabe. Deshalb KEINE Akzentflaeche, sondern der
@@ -609,7 +610,7 @@ section.langgroup:not(.bottomacc):not(.crossgroup)
   border-top:.0625rem solid var(--line)}
 .kodex__grp--stop{border-left:.1875rem solid var(--amp1);
   padding-left:.75rem;margin-left:-.0625rem}
-.kodex__h{display:flex;align-items:center;gap:.4375rem;margin-bottom:.4375rem;
+.kodex__h{display:flex;align-items:center;gap:.4375rem;margin:0 0 .4375rem;
   font-size:.8125rem;font-weight:750;color:var(--ink)}
 .kodex__h i{font-size:.75rem;color:var(--muted)}
 .kodex__grp--stop .kodex__h i{color:var(--amp1)}
