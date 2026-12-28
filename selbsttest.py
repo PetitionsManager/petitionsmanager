@@ -4418,6 +4418,18 @@ pruefe("eko: Spendenaufruf nur, wenn Schlagwort UND fehlendes Formular",
            _b_next("x", False).replace("*Petition", "*Fundraiser"),
            _b_next("x", True).replace("*Fundraiser", "*Umfrage"))],
        [True, False, False, False])
+
+
+def _b_kat(*tags):
+    seite = _b_next("x", False).replace(
+        '[{"name": "*Petition"}]', json.dumps([{"name": t} for t in tags]))
+    return _eko.parse_detail(seite, "https://x.example", "en")["category"]
+
+
+pruefe("eko: Kategorie ohne interne Kürzel",
+       [_b_kat("Vorname", "%Team", "*Petition", "#Thema"), _b_kat("@UK", "*Petition"),
+        _b_kat("Vorname", "%Team"), _b_kat()],
+       ["*Petition", "@UK", None, None])
 _b_echt, _b_meta = core.save_store, {}
 try:
     core.save_store = lambda s, d, extra_meta=None, **k: (

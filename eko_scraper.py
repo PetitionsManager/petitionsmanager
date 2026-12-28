@@ -566,7 +566,9 @@ def _parse_next_template(props: dict, html: str, url: str,
     rec["kind"] = "petition"
     tags = [t.get("name") for t in props.get("tags") or []
             if isinstance(t, dict) and t.get("name")]
-    rec["category"] = tags[0] if tags else None
+    # Ekō mischt eigene Kürzel darunter („%GermanTeam", Vornamen). Themen,
+    # Art und Region tragen ein Zeichen davor; ohne so eines bleibt es leer.
+    rec["category"] = next((t for t in tags if t[0] in "*#@"), None)
     return rec
 
 
