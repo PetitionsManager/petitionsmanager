@@ -19,6 +19,8 @@
       "signatures_history": "Zeitreihe [{checked_at,count}]",
       "milestones": "Meilenstein-Marken [{threshold,timestamp}]",
       "updates": "Neuigkeiten [{timestamp,text}]",
+      "signatures_von": "WeMove: Zahl stammt aus einer anderen Sprachfassung derselben Kampagne {zweig,seite,checked_at}",
+      "zaehler_geprueft": "WeMove: wann der Zähler DIESER Seite zuletzt selbst gelesen wurde",
       "goal": "aktuelles Unterschriften-Ziel (falls die Plattform eines zeigt)",
       "start_date": "Startdatum (plattformabhängig ermittelt)",
       "notice_url": "amtliches Begleitdokument je Sprache {sprache: adresse}; bei europarl die Mitteilung an die Mitglieder, aus der das Zulaessigkeitsdatum stammt. Bleibt im Store, geht NICHT in die App (der Link steckt in description_full)",
@@ -31,7 +33,7 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-27T10:46:43-06:00",
+    "generated_at": "2026-12-27T20:59:14-06:00",
     "petition_count": 13227,
     "verworfen": {
       "igualdad-salarial-dentro-y-fuera-del-congreso": "es/AR",
