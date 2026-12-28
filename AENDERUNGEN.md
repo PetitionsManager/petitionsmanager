@@ -3,6 +3,11 @@
 Neueste Fassung zuerst. Die Nummer ist `CACHE` in
 `webapp/sw.js`; sie steigt mit jeder Änderung an der App.
 
+## v71
+
+- Bei stark vergrößerter Schrift stehen Titel und Hinweise über die ganze
+  Breite statt in einer schmalen Spalte neben den Knöpfen.
+
 ## v70
 
 - Die Länderwahl gilt jetzt wirklich: Sie bleibt gespeichert, wirkt auf Listen,

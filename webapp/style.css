@@ -227,6 +227,14 @@ body.hat-offbar .content{padding-bottom:calc(var(--tabbar-h) + 5.5rem)}
   .hint-dismiss,.ptools__lbl,.signed-item__plat,.btn-secondary,.io__btn){
   flex-shrink:1;max-width:100%;white-space:normal}
 [data-gross] .content .plogo{max-width:100%}
+/* Titel und Hinweistext bekommen die ganze Zeile, die Knöpfe rutschen darunter;
+   daneben blieben dem Text auf 390 px nur 58 bis 86 px. */
+[data-gross] .content .pet .pet__head>.pet__main{flex:1 0 100%;padding-right:1rem}
+[data-gross] .content .pet .pet__head>.pet__toggle{margin-left:auto}
+[data-gross][data-layout="relief"] .content .plat{flex-wrap:wrap}
+[data-gross][data-layout="relief"] .content .plat__body{flex:1 0 100%}
+[data-gross][data-layout="relief"] .content .plat__chev{display:none}
+[data-gross] .content .favtip{display:block;padding:1rem}
 [data-gross] .tab{min-width:0;font-size:min(.6875rem,3.4vw)}
 
 /* ---- Inhaltsbereich ---- */
