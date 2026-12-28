@@ -475,12 +475,17 @@ window.PM_PLATFORMS_EN = {
   },
 
   /* Ebenfalls KEINE Plattform: Kategorien, die der Scraper selbst benennt
-     (avaaz_scraper.py, KIND_LABELS). Kategorien der Plattformen bleiben, wie
+     (avaaz_scraper.py, KIND_LABELS; threefifty_scraper.py). Kategorien der Plattformen bleiben, wie
      sie dort heissen. */
   _kategorien: {
     "Bürgerpetition":                  "Citizens' petition",
     "Avaaz-Kampagne (Unterschriften)": "Avaaz campaign (signatures)",
-    "Avaaz-Kampagne (Spenden)":        "Avaaz campaign (donations)"
+    "Avaaz-Kampagne (Spenden)":        "Avaaz campaign (donations)",
+    "Anmeldung":                       "Sign-up",
+    "Brief-Aktion":                    "Letter campaign",
+    "E-Mail-Aktion":                   "Email campaign",
+    "Aktion":                          "Campaign",
+    "Umfrage":                         "Survey"
   },
 
   /* ---- name / opennessNote (8.8.2026) -------------------------------------

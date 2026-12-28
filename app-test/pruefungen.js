@@ -456,6 +456,10 @@
         ort.concat([text(".crosshead b"), titel("#crosslist")]),
         ["Citizens' petition", ["Protect the reef"],
          "Citizens' petition", ["Protect the reef"]]);
+      await plattformtexte("en"); await oeffne("threefifty_en");
+      pruefe("350.org-Arten englisch", arten(),
+        ["Sign-up", "Letter campaign", "Campaign", "Survey", "Petition",
+         "Email campaign"]);
       await start(); await reiter("einstellungen");
       var de = rahmen();
       pruefe("Deutsch", de, ["de", "Liste", "Einstellungen", "Einstellungen", "de"]);

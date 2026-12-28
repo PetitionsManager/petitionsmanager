@@ -3,6 +3,11 @@
 Neueste Fassung zuerst. Die Nummer ist `CACHE` in
 `webapp/sw.js`; sie steigt mit jeder Änderung an der App.
 
+## v79
+
+- Auf Englisch ist auch bei 350.org die Art der Aktion übersetzt, zum Beispiel
+  „Sign-up“ und „Survey“.
+
 ## v78
 
 - Auf Englisch ist bei Avaaz auch die Art der Petition übersetzt, zum Beispiel
