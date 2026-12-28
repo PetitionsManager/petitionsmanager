@@ -37,7 +37,6 @@ from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 
 import bundestag_scraper as bundestag
-import changeorg_aufholen as aufholen
 import changeorg_scraper as changeorg
 import ci_stores_uebernehmen as ci_stores
 import eko_scraper as _eko
@@ -2644,29 +2643,6 @@ pruefe("übernahme: nur jüngere Sätze der anderen Seite kommen dazu",
 
 
 # ---------------------------------------------------------------------------
-# 21. Sweep-Versatz und Aufhol-Schwelle (5.10.2026)
-# ---------------------------------------------------------------------------
-# Der Aufhol-Durchgang lief 21,3 min für `offen = 1` und endete mit Exit 1.
-# ---------------------------------------------------------------------------
-pruefe("aufholen: nichts offen – übersprungen",
-       bool(aufholen.aufhol_verzicht(0, False)), True)
-pruefe("aufholen: 1 offen – übersprungen (der gemessene Fall vom 4.10.)",
-       bool(aufholen.aufhol_verzicht(1, False)), True)
-pruefe("aufholen: knapp unter der Schwelle – übersprungen",
-       bool(aufholen.aufhol_verzicht(aufholen.AUFHOL_SCHWELLE - 1, False)), True)
-# ⚠️⚠️ Drei Gegenproben: die Schwelle darf nicht alles abwürgen. Ohne sie wäre
-# „überspringt immer" grün — und der Aufhol-Weg wäre stillgelegt.
-pruefe("aufholen: GENAU auf der Schwelle wird aufgeholt",
-       aufholen.aufhol_verzicht(aufholen.AUFHOL_SCHWELLE, False), None)
-pruefe("aufholen: großer Rückstand wird aufgeholt",
-       aufholen.aufhol_verzicht(5000, False), None)
-pruefe("aufholen: `offen` UNBEKANNT ist kein Grund zu überspringen",
-       aufholen.aufhol_verzicht(None, False), None)
-pruefe("aufholen: --probe sticht die Schwelle",
-       aufholen.aufhol_verzicht(1, True), None)
-
-
-# ---------------------------------------------------------------------------
 # 22. Ein ECHTER sprachsweep()-Lauf (5.10.2026)
 # ---------------------------------------------------------------------------
 # ⚠️⚠️ Warum ein ganzer Lauf und nicht nur `sweep_urteil`: die beiden Fehler
@@ -4598,19 +4574,7 @@ pruefe("Archiv: first_seen bleibt der Tag des Sweeps, nichts zählt als neu",
        ["2026-11-01T00:00:00+00:00", []])
 
 
-def _c_aufholzahl(o):
-    pfad, echt = o / "s.json", aufholen.STORE
-    pfad.write_text(json.dumps({"_meta": {"archiv_offen": 1400,
-                                          "bilanz": {"offen": 1412}}}))
-    aufholen.STORE = pfad
-    try:
-        return aufholen.offen()
-    finally:
-        aufholen.STORE = echt
-
-
-pruefe("Archiv: Rest steht im _meta und löst kein lokales Aufholen aus",
-       [_c_meta["archiv_offen"], _c_buehne(_c_aufholzahl)], [1, 12])
+pruefe("Archiv: Rest steht im _meta", _c_meta["archiv_offen"], 1)
 
 
 def _c_archivabbruch(o):

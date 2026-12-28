@@ -1088,7 +1088,7 @@ def run(args) -> None:
     diagnose["register_nachher"] = len(lauf_meta["verworfen"])
     messpunkt("3-register")
 
-    # Für changeorg_aufholen.offen(): so viele der Offenen stammen aus dem Archiv.
+    # Zur Diagnose: so viele der Offenen stammen aus dem Archiv.
     lauf_meta["archiv_offen"] = sum(
         1 for s in archiv_offen
         if s not in store and s not in lauf_meta["verworfen"])
