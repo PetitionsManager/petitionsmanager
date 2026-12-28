@@ -472,9 +472,16 @@ PetitionsManager/
 ├── requirements.txt       Python-Abhängigkeiten (requests, beautifulsoup4)
 ├── texts_index.json       Volltext-Index, von publish.py gepflegt
 ├── ci_changeorg_done.py   Abbruchkriterium der Change.org-Aufholschleife im CI
+├── app_bauen.py           Setzt webapp/app.js aus app-quelle/ zusammen
+├── schlank.py             Nimmt vor dem Ausliefern die Kommentare aus JS und CSS
+├── selbsttest.py          Prüft Wächter und Regeln mit Kunstdaten
+├── test_seiten.py         Prüft das Auslesen an erfundenen Seiten (testseiten/)
+├── app_test.py            Bedient die App in Chrome (Prüfungen in app-test/)
+├── app-quelle/            Quelltext der App nach Themen; HIER ändern, danach
+│                          python3 app_bauen.py
 ├── webapp/
 │   ├── index.html         App-Einstieg
-│   ├── app.js             Komplette App-Logik (Vanilla JS, kein Framework)
+│   ├── app.js             App-Logik (Vanilla JS), aus app-quelle/ zusammengesetzt
 │   ├── texts.js           Bildschirmtexte, ein Textbaum je Sprache
 │   │                      (window.PM_TEXTS = { de: {…}, en: {…} })
 │   ├── platforms.js       Marken je Plattform: Farben, Logodatei, Seitenverhältnis
@@ -586,7 +593,8 @@ Eine weitere Sprache sind zwei Handgriffe — am Code selbst ist nichts zu
 
 1. In `webapp/texts.js` einen Block mit denselben Schlüsseln anlegen,
    z. B. `fr: { … }`
-2. In `webapp/app.js` die Liste `SPRACHEN` um einen Eintrag ergänzen:
+2. In `app-quelle/texte_logos.js` die Liste `SPRACHEN` um einen Eintrag
+   ergänzen (danach `python3 app_bauen.py`):
    `{ code: "fr", name: "Français", flagge: "🇫🇷" }`
 
 `SPRACHEN` ist bewusst die einzige Liste: die Auswahl in den Einstellungen, der
@@ -628,6 +636,7 @@ and publishes slim JSON data to GitHub Pages. The app loads those data files,
 works offline, and supports cross-platform search, tag filtering, swipe gestures,
 and personal bookmarks. The interface is available in German and English and
 defaults to the system language; adding another one means adding a block to
-`webapp/texts.js` and an entry to the `SPRACHEN` list in `webapp/app.js`.
+`webapp/texts.js` and an entry to the `SPRACHEN` list in
+`app-quelle/texte_logos.js` (then run `python3 app_bauen.py`).
 The APK is built in the cloud, fetches its data from GitHub Pages at build time,
 and is signed with a keystore supplied through repository secrets.

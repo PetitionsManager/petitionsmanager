@@ -47,6 +47,10 @@ jobs:
       - name: Abhängigkeiten für den Selbsttest
         run: pip install -r requirements.txt
 
+      # Wer webapp/app.js direkt ändert, verlöre das beim nächsten Bau.
+      - name: app.js passt zu app-quelle/
+        run: python3 app_bauen.py --pruefen
+
       # Ausgeliefert wird die App ohne Kommentare. Hier fällt auf, wenn eine
       # Stelle dabei nicht mehr verstanden wird; der Schritt prüft auch die
       # Syntax des Ergebnisses.
@@ -57,7 +61,16 @@ jobs:
       # Startdatum-Prüfung. Beide sollen im Betrieb möglichst nie auslösen —
       # genau deshalb sagt ein grüner Nachtlauf nichts über sie aus.
       - name: Selbsttest der Wächter
-        run: python3 selbsttest.py
+        # Der Selbsttest löst Warnungen absichtlich aus. Als Anmerkungen
+        # verdeckten sie den echten Fehler; gemeldet wird nur die Schlusszeile.
+        run: |
+          set -o pipefail      # sonst zählte nur der Erfolg von tee
+          marke="selbsttest-$RANDOM$RANDOM"
+          echo "::stop-commands::$marke"
+          python3 selbsttest.py 2>&1 | tee "$RUNNER_TEMP/selbsttest.log" && ok=1 || ok=0
+          echo "::$marke::"
+          tail -n 1 "$RUNNER_TEMP/selbsttest.log"
+          test "$ok" = 1
 
       # Liest je Plattform eine gekürzte Beispielseite aus testseiten/ aus, ganz
       # ohne Netz. Fällt auf, wenn ein Umbau eine Auslesefunktion beschädigt;
