@@ -683,10 +683,9 @@ def _bestand_und_meta(datei: Path | None) -> tuple[int | None, dict]:
     """(Zahl der Sätze, _meta) eines Bestandes – EINMAL gelesen und ohne jede
     Nebenwirkung.
 
-    ⚠️ Bewusst nicht core.load_store(): das benennt eine unlesbare Datei in
-    „.corrupt.json" um. Für einen Scrape-Lauf ist das richtig, für eine reine
-    Auswahlabfrage wäre es eine stille Änderung am Datenbestand. Hier gilt
-    unlesbar = unbekannt (None), und unbekannt fliegt weiter unten raus.
+    Bewusst nicht core.load_store(): das hält bei einer kaputten Datei an.
+    Hier gilt unlesbar = unbekannt (None), und unbekannt fliegt weiter unten
+    raus.
     """
     if not datei or not datei.exists():
         return None, {}

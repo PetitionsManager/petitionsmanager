@@ -1617,16 +1617,38 @@ FIELD_META = {
 }
 
 
+class BestandUnlesbar(ValueError):
+    """Die Bestandsdatei ist da, lässt sich aber nicht lesen."""
+
+
 def load_store(data_file: Path) -> dict:
-    if data_file.exists():
-        try:
-            data = json.loads(data_file.read_text(encoding="utf-8"))
-            data.pop("_meta", None)
-            return data
-        except (ValueError, OSError, TypeError, AttributeError) as exc:
-            log(f"WARNUNG: {data_file} unlesbar ({exc}). Backup wird angelegt.")
-            data_file.rename(data_file.with_suffix(".corrupt.json"))
-    return {}
+    """Bestand laden. Fehlt die Datei, ist er leer; ist sie KAPUTT, Abbruch.
+
+    ⚠️ Bis zum 28.12.2026 wurde eine kaputte Datei umbenannt und leer
+    weitergemacht. Der nächste Abschluss-Save schrieb dann einen Bestand aus
+    den wenigen Petitionen dieses Laufs, und erste Sichtungen, Messreihen und
+    Register waren weg. Jetzt hält monitor.py nur diese Plattform an, und die
+    Datei bleibt unangetastet liegen."""
+    if not data_file.exists():
+        return {}
+    try:
+        data = json.loads(data_file.read_text(encoding="utf-8"))
+        data.pop("_meta", None)
+        return data
+    except (ValueError, OSError, TypeError, AttributeError) as exc:
+        raise BestandUnlesbar(
+            f"{data_file.name} ist beschädigt ({exc}). Nichts überschrieben. "
+            f"Rückweg: älteren Stand einspielen, in der CI über den Schalter "
+            f"store_aus_repo.") from exc
+
+
+def store_zur_anzeige(data_file: Path) -> dict:
+    """Wie load_store, aber eine kaputte Datei zählt als leer (nur Lesewege)."""
+    try:
+        return load_store(data_file)
+    except BestandUnlesbar as exc:
+        log(f"WARNUNG: {exc}")
+        return {}
 
 
 def load_meta(data_file: Path) -> dict:
@@ -3709,9 +3731,9 @@ def absturz_vermerken(data_file: Path, name: str, exc: BaseException) -> None:
         print(f"::error title=Scraper abgestürzt::{einzeilig}")
     try:
         d = json.loads(data_file.read_text(encoding="utf-8"))
-    except (ValueError, OSError):
-        return                      # kein Bestand: nichts zu vermerken
-    meta = d.setdefault("_meta", {})
+        meta = d.setdefault("_meta", {})
+    except (ValueError, OSError, AttributeError):
+        return                      # kein (lesbarer) Bestand
     meta["befunde"] = [b for b in (meta.get("befunde") or [])
                        if b.get("thema") != "Scraper abgestürzt"] + [eintrag]
     meta["health_warning"] = f"{eintrag['thema']}: {text}"
@@ -4017,7 +4039,7 @@ def build_list_html(store: dict, platform: Platform) -> str:
 
 
 def write_list_html(platform: Platform) -> None:
-    store = load_store(platform.data_file)
+    store = store_zur_anzeige(platform.data_file)
     platform.html_file.write_text(build_list_html(store, platform), encoding="utf-8")
     log(f"{platform.html_file} geschrieben.")
 
@@ -4778,7 +4800,7 @@ LOKALE_PFLEGE_MAX_TAGE = 4
 
 def _live_card(platform: Platform, schnappschuss: bool = False,
                steckbriefe: dict | None = None) -> str:
-    store = load_store(platform.data_file)
+    store = store_zur_anzeige(platform.data_file)
     online = sum(1 for r in store.values() if r.get("status", "online") == "online")
     offline = len(store) - online
     laufend = sum(1 for r in store.values() if mitzeichenbar(r))
@@ -7407,7 +7429,7 @@ class MonitorHandler(BaseHTTPRequestHandler):
         if path in ("/", "/index.html", "/dashboard", "/dashboard.html"):
             self._send(200, build_dashboard(_SERVER_PLATFORMS), "text/html")
         elif platform is not None and platform.is_live:
-            store = load_store(platform.data_file)
+            store = store_zur_anzeige(platform.data_file)
             self._send(200, build_list_html(store, platform), "text/html")
         elif platform is not None:
             self._send(200, build_placeholder_page(platform), "text/html")

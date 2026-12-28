@@ -2612,8 +2612,13 @@
      Avaaz führen dieselbe je Sprache unter eigener Adresse, publish.py
      verknüpft sie als „translation". */
   function mzErledigt(u) { return isArchived(u) || isSigned(u); }
+  function fristVorbei(r) {
+    return !!r.deadline &&
+      !!(fristInfo(r, heuteInDeutschland()) || {}).vorbei;
+  }
   function mzSliderKandidat(r) {
-    return r.image_url && !isClosed(r) && !mzErledigt(r.url) &&
+    return r.image_url && !isClosed(r) && !fristVorbei(r) &&
+      !mzErledigt(r.url) &&
       !(r.related || []).some(function (rel) {
         return rel && rel.rel === "translation" && mzErledigt(rel.url);
       });
@@ -8167,7 +8172,8 @@
     /^\*Fundraiser$|\(Spenden\)$|^Anmeldung$|^Umfrage$| · Erfolg$/;
   function rundeKandidat(r) {
     return r.url && !isClosed(r) && (r.status || "online") !== "offline" &&
-      !KEINE_PETITION.test(r.category || "") && !mzErledigt(r.url) &&
+      !KEINE_PETITION.test(r.category || "") && !fristVorbei(r) &&
+      !mzErledigt(r.url) &&
       !(r.related || []).some(function (rel) {
         return rel && rel.rel === "translation" && mzErledigt(rel.url);
       });

@@ -58,6 +58,7 @@ from __future__ import annotations
 import datetime as _dt
 import re
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
@@ -133,8 +134,11 @@ FETCH_HEADERS = {
 
 def _ms_to_date(ms: str) -> str | None:
     try:
-        return (_dt.datetime.fromtimestamp(int(ms) / 1000)
-                .astimezone().date().isoformat())
+        # Deutsches Datum, egal wo der Rechner steht: in Costa Rica gelesen lag
+        # Mitternacht in Berlin noch am Vortag.
+        return (_dt.datetime.fromtimestamp(int(ms) / 1000,
+                                           ZoneInfo("Europe/Berlin"))
+                .date().isoformat())
     except (ValueError, OSError, OverflowError):
         return None
 
@@ -331,7 +335,7 @@ def frist_vorbei(rec: dict | None, heute: _dt.date | None = None) -> bool:
         ende = _dt.date.fromisoformat(str((rec or {}).get("deadline"))[:10])
     except ValueError:
         return False
-    return ende < (heute or _dt.date.today())
+    return ende < (heute or _dt.datetime.now(ZoneInfo("Europe/Berlin")).date())
 
 
 def _needs_text(rec: dict | None) -> bool:

@@ -225,6 +225,32 @@ TREND_FRISCH_TAGE = 21  # ältere Messungen sagen nichts über heute; der
 TREND_JE_PLATTFORM = 15  # Reserve: die App sortiert Unterschriebenes selbst aus
 
 
+# ----------------------------------------------------------------------------
+# Reihenfolge der Listen
+# ----------------------------------------------------------------------------
+_PLATZHALTER_TITEL = {"test", "tests", "testing", "petition", "none", "nichts",
+                      "untitled", "titel", "title"}
+ALT_TAGE = 3 * 365
+
+
+def rang(rec: dict, jetzt: datetime) -> tuple:
+    """Sortierschlüssel: Brauchbares, dann sehr Altes, dann Titel ohne Inhalt.
+
+    Innerhalb jeder Gruppe zählt die Unterschriftenzahl wie bisher. Sehr alt
+    heißt: seit über drei Jahren offen und ohne gemessenen Zuwachs. Es fällt
+    nichts weg, es steht nur weiter hinten. Am 28.12.2026 trafen die Titel
+    („N/A", „.", „test") 47 von 54.316 offenen Petitionen."""
+    wort = "".join(z for z in rec.get("title") or "" if z.isalpha()).lower()
+    if len(wort) < 4 or wort in _PLATZHALTER_TITEL:
+        stufe = 2
+    else:
+        start = _zeitpunkt(rec.get("start_date"))
+        stufe = int(bool(start and not rec.get("trend")
+                         and jetzt - start > timedelta(days=ALT_TAGE)))
+    zahl = rec.get("signatures")
+    return stufe, -(zahl if isinstance(zahl, int) else -1)
+
+
 def _zeitpunkt(wert) -> datetime | None:
     try:
         z = datetime.fromisoformat(str(wert))
@@ -283,7 +309,8 @@ def trend_paket(by_platform: dict[str, list[dict]]) -> dict:
         plattformen[key] = []
         for r in stark:
             satz = {f: r[f] for f in ("url", "title", "image_url", "signatures",
-                                      "trend", "lang", "campaign_id")
+                                      "trend", "lang", "campaign_id",
+                                      "deadline")
                     if r.get(f) is not None}
             titel = {lg: {"title": blk["title"]}
                      for lg, blk in (r.get("i18n") or {}).items()
@@ -678,21 +705,19 @@ def main() -> None:
             if verworfen:
                 print(f"  {p.key}: {verworfen} Datensatz/Datensätze ohne "
                       f"brauchbaren Titel nicht ausgeliefert")
-            # Nach Unterschriften absteigend; Volltext getrennt mitführen,
+            # Reihenfolge siehe rang(); Volltext getrennt mitführen,
             # damit Reihenfolge und Paketnummern zusammenpassen.
-            pairs = sorted(
-                ((slim(r), r.get("description_full"),
-                  {lg: (blk or {}).get("description_full")
-                   for lg, blk in (r.get("i18n") or {}).items()})
-                 for r in brauchbar),
-                key=lambda t: t[0].get("signatures") or -1, reverse=True)
+            pairs = []
+            for r in brauchbar:
+                satz = slim(r)
+                # slim() lässt die Messreihe weg, deshalb aus dem Rohsatz.
+                if je_tag := trend_je_tag(r, jetzt):
+                    satz["trend"] = je_tag
+                pairs.append((satz, r.get("description_full"),
+                              {lg: (blk or {}).get("description_full")
+                               for lg, blk in (r.get("i18n") or {}).items()}))
+            pairs.sort(key=lambda t: rang(t[0], jetzt))
             items = [a for a, _, _ in pairs]
-            # slim() lässt die Messreihe weg, deshalb hier aus dem Rohsatz.
-            roh = {r.get("url"): r for r in brauchbar}
-            for a in items:
-                je_tag = trend_je_tag(roh[a.get("url")], jetzt)
-                if je_tag:
-                    a["trend"] = je_tag
             by_platform[p.key] = items
             texts_by_platform[p.key] = [b for _, b, _ in pairs]
             i18n_texts_by_platform[p.key] = [c for _, _, c in pairs]

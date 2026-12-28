@@ -54,6 +54,7 @@ import datetime as _dt
 import json
 import re
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
@@ -289,8 +290,10 @@ def _goal_for(count: int) -> int:
 
 def _ms_to_iso(ms: str | int) -> str | None:
     try:
-        return (_dt.datetime.fromtimestamp(int(ms) / 1000)
-                .astimezone().replace(microsecond=0).isoformat())
+        # Deutsche Zeit statt der des Rechners (CI: UTC, lokal: Costa Rica).
+        return (_dt.datetime.fromtimestamp(int(ms) / 1000,
+                                           ZoneInfo("Europe/Berlin"))
+                .replace(microsecond=0).isoformat())
     except (ValueError, OSError, OverflowError):
         return None
 

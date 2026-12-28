@@ -25,12 +25,14 @@ import glob
 import inspect
 import io
 import json
+import os
 import sys
 import tempfile
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
+from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
@@ -3549,7 +3551,7 @@ def _bt_lauf(deadline: str | None, antwort: str = "online",
          bundestag.DATA_FILE, core.write_list_html, core.budget_erschoepft) = echt
 
 
-_BT_HEUTE = date.today()
+_BT_HEUTE = datetime.now(ZoneInfo("Europe/Berlin")).date()   # wie der Crawler
 _BT_GESTERN = (_BT_HEUTE - timedelta(days=1)).isoformat()
 _BT_OFFEN = (0, False, "mitzeichnung")
 pruefe("bundestag: Frist vorbei → trotz frischer Prüfung sofort beendet",
@@ -4831,9 +4833,26 @@ pruefe("Sammellauf: ein Bestand mit „[]“ hält ihn nicht an",
 with tempfile.TemporaryDirectory() as _c_o:
     _c_p = Path(_c_o) / "s_petitions.json"
     _c_p.write_text("[]")
-    pruefe("Bestand: „[]“ zählt als unlesbar, mit Sicherung",
-           [core.load_store(_c_p), len(list(Path(_c_o).glob("*.corrupt.json")))],
-           [{}, 1])
+    def _c_laden(pfad):
+        try:
+            return core.load_store(pfad)
+        except core.BestandUnlesbar:
+            return "angehalten"
+
+    pruefe("Bestand: „[]“ und halbe Datei halten die Plattform an",
+           [_c_laden(_c_p), (_c_p.write_text('{"a": {"ti'), _c_laden(_c_p))[1]],
+           ["angehalten"] * 2)
+    pruefe("Bestand: die kaputte Datei bleibt unangetastet liegen",
+           [_c_p.read_text(), [f.name for f in Path(_c_o).iterdir()]],
+           ['{"a": {"ti', ["s_petitions.json"]])
+    pruefe("Bestand: fehlende Datei ist leer, Anzeige übersteht die kaputte",
+           [core.load_store(Path(_c_o) / "neu.json"),
+            core.store_zur_anzeige(_c_p)], [{}, {}])
+    core.absturz_vermerken(_c_p, "Kunst", ValueError("x"))
+    _c_p.write_text("[]")
+    core.absturz_vermerken(_c_p, "Kunst", ValueError("x"))
+    pruefe("Bestand: der Absturz-Vermerk schreibt nicht in Kaputtes",
+           _c_p.read_text(), "[]")
 pruefe("Reihenfolge: Change.org läuft immer hinten (vorn nur ~7 min)",
        [[k for k in _c_folge({}, _c_k) if not k.startswith("wemove")][-2:]
         for _c_k in ("changeorg", "avaaz", "openpetition")],
@@ -5561,6 +5580,42 @@ pruefe("trend.json: nennt die Schwester-Adressen der Kampagne",
        _t_paket["kampagnen"], {"k": ["d1", "e1"]})
 pruefe("hld: trend.json kommt mit, wenn das Manifest sie nennt",
        hld.dateiliste({"platforms": [], "trend": 0}), ["trend.json"])
+
+
+# ---- Reihenfolge der Listen (publish.rang) ----------------------------------
+_r_saetze = [
+    {"title": "N/A", "signatures": 4774}, {"title": "test", "signatures": 0},
+    {"title": "Alt und still", "signatures": 900, "start_date": "2019-01-01"},
+    {"title": "Alt, wächst", "signatures": 5, "start_date": "2019-01-01",
+     "trend": 3},
+    {"title": "Ohne Zahl"},
+    {"title": "Neue Petition", "signatures": 80, "start_date": "2026-12-01"},
+    {"title": "请愿书请愿", "signatures": 70}]
+pruefe("Reihenfolge: Brauchbares, sehr Altes, Titel ohne Inhalt",
+       [r["title"] for r in sorted(_r_saetze,
+                                   key=lambda r: _publish.rang(r, _t_jetzt))],
+       ["Neue Petition", "请愿书请愿", "Alt, wächst", "Ohne Zahl",
+        "Alt und still", "N/A", "test"])
+
+
+# ---- Datum nach deutschem Kalender, egal wo der Rechner steht ---------------
+_z_alt = os.environ.get("TZ")
+try:
+    _z_ist = []
+    for _z in ("UTC", "America/Costa_Rica", "Asia/Tokyo"):
+        os.environ["TZ"] = _z
+        time.tzset()
+        # 1782770400000 = 30.06.2026 00:00 in Berlin
+        _z_ist.append((bundestag._ms_to_date("1782770400000"),
+                       _av._ms_to_iso(1782770400000)))
+finally:
+    if _z_alt is None:
+        os.environ.pop("TZ", None)
+    else:
+        os.environ["TZ"] = _z_alt
+    time.tzset()
+pruefe("Bestand: Listendatum hängt nicht an der Zeitzone des Rechners",
+       _z_ist, [("2026-06-30", "2026-06-30T00:00:00+02:00")] * 3)
 
 
 print()
