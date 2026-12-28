@@ -3,6 +3,11 @@
 Neueste Fassung zuerst. Die Nummer ist `CACHE` in
 `webapp/sw.js`; sie steigt mit jeder Änderung an der App.
 
+## v80
+
+- Ekō: lesbare Kategorien statt technischer Namen, zum Beispiel „Tierrechte“
+  statt „#Animal_Rights“.
+
 ## v79
 
 - Auf Englisch ist auch bei 350.org die Art der Aktion übersetzt, zum Beispiel

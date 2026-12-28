@@ -29,7 +29,7 @@ HIER = Path(__file__).resolve().parent
 TESTS = HIER / "app-test"
 # So viele Prüfungen müssen gelaufen sein. Wer eine ergänzt, zählt hier mit;
 # weniger heißt: eine Gruppe ist still ausgefallen.
-SOLL = 132
+SOLL = 135
 GRENZE_S = 120
 CSP = re.compile(r'<meta http-equiv="Content-Security-Policy"[^>]*>')
 ARTEN = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",

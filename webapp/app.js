@@ -597,12 +597,14 @@
     if (wert != null && wert !== "") return wert;
     return r[feld];
   }
-  /* Beschriftung einer Kategorie. Die wenigen, die wir selbst vergeben
-     ("Bürgerpetition"), stehen übersetzt in platforms.js (_kategorien).
+  /* Beschriftung einer Kategorie aus PM_KATEGORIEN (platforms.js). Fehlt ein
+     technischer Name von Ekō dort, wird "#Neues_Thema" zu "Neues Thema".
      Nur zum Anzeigen; gefiltert wird weiter über den Rohwert. */
   function katName(kat) {
-    var paket = PLATS_LANG[SPRACHE], woerter = paket && paket._kategorien;
-    return (woerter && woerter[kat]) || kat || "";
+    var woerter = (window.PM_KATEGORIEN || {})[SPRACHE] || {};
+    kat = kat || "";
+    return woerter[kat] ||
+      (/^[*#@]\w/.test(kat) ? kat.slice(1).replace(/_/g, " ") : kat);
   }
   function katText(r) { return katName(txt(r, "category")); }
 

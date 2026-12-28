@@ -430,9 +430,9 @@
       pruefe("Zu Breites fiele auch dort auf", b[1], true);
       /* Spracheinträge wie "avaaz_en" erben die Übersetzung ihrer Organisation. */
       async function plattformtexte(lang) {
-        await start({ seite: "/geraet.html?en#avaaz_en,threefifty_en",
+        await start({ seite: "/geraet.html?en#avaaz_en,threefifty_en,eko_en",
           prefs: { lang: lang },
-          speicher: { enabledPlatforms: '["avaaz_en","threefifty_en"]' } });
+          speicher: { enabledPlatforms: '["avaaz_en","threefifty_en","eko_en"]' } });
         return [text(".plat__tag", kachel("avaaz_en")),
           d.body.textContent.indexOf("mit globalem Netzwerk") >= 0];
       }
@@ -460,6 +460,19 @@
       pruefe("350.org-Arten englisch", arten(),
         ["Sign-up", "Letter campaign", "Campaign", "Survey", "Petition",
          "Email campaign"]);
+      $(".backbtn").click(); await oeffne("eko_en");
+      pruefe("Ekō-Kategorien englisch", arten(), ["Petition", "Fundraiser",
+        "Animal rights", "Human rights and civil liberties", "Workers' rights",
+        "Anti-racism", "Privatization and political meddling",
+        "Extractives and climate", "Global", "Germany", "New Topic", "Verkehr"]);
+      await plattformtexte("de"); await oeffne("eko_en");
+      pruefe("Ekō-Kategorien deutsch", arten(), ["Petition", "Spendenaufruf",
+        "Tierrechte", "Menschen- und Bürgerrechte", "Arbeitsrechte",
+        "Gegen Rassismus", "Privatisierung und politische Einflussnahme",
+        "Rohstoffabbau und Klima", "Weltweit", "Deutschland", "New Topic", "Verkehr"]);
+      alle(".pet__catbar")[2].click();
+      pruefe("Ekō filtert über den Rohwert", [text(".filterbar__cat b"), titel()],
+        ["Tierrechte", ["Ekō 3"]]);
       await start(); await reiter("einstellungen");
       var de = rahmen();
       pruefe("Deutsch", de, ["de", "Liste", "Einstellungen", "Einstellungen", "de"]);

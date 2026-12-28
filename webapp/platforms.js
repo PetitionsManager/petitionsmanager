@@ -474,20 +474,6 @@ window.PM_PLATFORMS_EN = {
     "Petitionsausschuss (Kontakt)": "Petitions Committee (contact)"
   },
 
-  /* Ebenfalls KEINE Plattform: Kategorien, die der Scraper selbst benennt
-     (avaaz_scraper.py, KIND_LABELS; threefifty_scraper.py). Kategorien der Plattformen bleiben, wie
-     sie dort heissen. */
-  _kategorien: {
-    "Bürgerpetition":                  "Citizens' petition",
-    "Avaaz-Kampagne (Unterschriften)": "Avaaz campaign (signatures)",
-    "Avaaz-Kampagne (Spenden)":        "Avaaz campaign (donations)",
-    "Anmeldung":                       "Sign-up",
-    "Brief-Aktion":                    "Letter campaign",
-    "E-Mail-Aktion":                   "Email campaign",
-    "Aktion":                          "Campaign",
-    "Umfrage":                         "Survey"
-  },
-
   /* ---- name / opennessNote (8.8.2026) -------------------------------------
      Diese beiden Felder stammen sonst aus dem MANIFEST, das der Scraper
      erzeugt — also serverseitig und einsprachig deutsch. In der englischen
@@ -790,3 +776,43 @@ window.PM_PLATFORMS_EN = {
     };
   });
 })(window.PM_PLATFORMS_EN);
+
+/* ---- Beschriftung von Kategorien ----------------------------------------
+   Zwei Sorten: Namen, die der Scraper selbst vergibt (avaaz_scraper.py,
+   threefifty_scraper.py), und die technischen Namen von Ekō. Alles andere
+   bleibt, wie es bei der Plattform heisst. Nur fuer die Anzeige (katName);
+   gefiltert wird ueber den Rohwert. */
+window.PM_KATEGORIEN = {
+  de: {
+    "*Petition":                             "Petition",
+    "*Fundraiser":                           "Spendenaufruf",
+    "#Animal_Rights":                        "Tierrechte",
+    "#Human_Rights_and_Civil_Liberties":     "Menschen- und Bürgerrechte",
+    "#Workers_Rights":                       "Arbeitsrechte",
+    "#Anti_Racism":                          "Gegen Rassismus",
+    "#Privatization_and_Political_Meddling": "Privatisierung und politische Einflussnahme",
+    "#Extractives_and_Climate":              "Rohstoffabbau und Klima",
+    "@Global":                               "Weltweit",
+    "@Germany":                              "Deutschland"
+  },
+  en: {
+    "Bürgerpetition":                  "Citizens' petition",
+    "Avaaz-Kampagne (Unterschriften)": "Avaaz campaign (signatures)",
+    "Avaaz-Kampagne (Spenden)":        "Avaaz campaign (donations)",
+    "Anmeldung":                       "Sign-up",
+    "Brief-Aktion":                    "Letter campaign",
+    "E-Mail-Aktion":                   "Email campaign",
+    "Aktion":                          "Campaign",
+    "Umfrage":                         "Survey",
+    "*Petition":                             "Petition",
+    "*Fundraiser":                           "Fundraiser",
+    "#Animal_Rights":                        "Animal rights",
+    "#Human_Rights_and_Civil_Liberties":     "Human rights and civil liberties",
+    "#Workers_Rights":                       "Workers' rights",
+    "#Anti_Racism":                          "Anti-racism",
+    "#Privatization_and_Political_Meddling": "Privatization and political meddling",
+    "#Extractives_and_Climate":              "Extractives and climate",
+    "@Global":                               "Global",
+    "@Germany":                              "Germany"
+  }
+};
