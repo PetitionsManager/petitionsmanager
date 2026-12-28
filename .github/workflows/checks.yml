@@ -65,6 +65,11 @@ jobs:
       - name: Auslesen gegen Beispielseiten prüfen
         run: python3 test_seiten.py
 
+      # Bedient die App in einem kopflosen Chrome mit erfundenen Daten: Suche,
+      # Filter, Fristen, Navigation, Markieren, Sicherung, fremde Texte.
+      - name: App-Tests
+        run: python3 app_test.py
+
       # Das Shell-Skript der lokalen Pflege war bis 13.10.2026 von KEINEM
       # Prüfschritt abgedeckt — und es ist die Kette, die europarl und die
       # wemove-Zweige auffüllt. Ein Syntaxfehler darin fällt sonst nur im

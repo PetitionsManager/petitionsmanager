@@ -52,11 +52,10 @@
  * Jede Fläche kommt aus einer Variablen (--bg, --surface, --ink, --brand …),
  * sonst bricht der Dunkelmodus. Wo ein Layout eine eigene Deckung braucht,
  * bekommt sie eine eigene Variable, die für hell und dunkel getrennt gesetzt
- * wird — und zwar an DREI Stellen, analog zu theme.css:
- *   1. :root[data-layout="…"]                       → hell
- *   2. :root[data-layout="…"][data-theme="dark"]     → erzwungen dunkel
- *   3. @media (prefers-color-scheme:dark) + [data-theme="auto"] → System
- * Stellen 2 und 3 MÜSSEN synchron bleiben.
+ * wird:
+ *   1. :root[data-layout="…"]               → hell
+ *   2. :root[data-layout="…"][data-dunkel]  → dunkel, ob per Schalter oder
+ *      System; das Attribut setzt app.js (applyTheme).
  *
  * .content hat links/rechts 1.125rem Innenabstand (style.css). Wo etwas
  * randlos über die volle Breite laufen soll, wird genau dieser Wert als
@@ -230,20 +229,13 @@
      1-px-Ring aus theme.css bekommt. */
   --shadow:var(--nu-out-s);
 }
-:root[data-layout="relief"][data-theme="dark"]{
+:root[data-layout="relief"][data-dunkel]{
   /* Im Dunkeln ist das Licht kein Weiß, sondern ein aufgehellter Grundton;
      Weiß wäre auf #191714 ein greller Streifen. Der Schatten geht dafür fast
      auf Schwarz. Vgl. „Dark Mode Calculator" in der Referenz. */
   --nu-hi:#26221a;
   --nu-lo:#0b0a08;
   --nu-edge:rgba(255,255,255,.09);
-}
-@media (prefers-color-scheme:dark){
-  :root[data-layout="relief"][data-theme="auto"]{
-    --nu-hi:#26221a;
-    --nu-lo:#0b0a08;
-    --nu-edge:rgba(255,255,255,.09);
-  }
 }
 
 
@@ -328,10 +320,6 @@
 [data-layout="relief"] .welcome__t{font-size:2rem;letter-spacing:-.025em;
   line-height:1.1}
 [data-layout="relief"] .welcome__s{font-size:.9375rem;line-height:1.65}
-/* Der Menü-/Symbolknopf in der Kopfleiste: ruhige Fläche, beim Tippen Mulde.
-   Kein Dauer-Relief, sonst schwebt in der flachen Kopfleiste ein Buckel. */
-[data-layout="relief"] .iconbtn:active{background:transparent;
-  box-shadow:var(--nu-in-s)}
 
 
 /* ---------------------------------------------------------------------------
@@ -659,16 +647,6 @@
 [data-layout="relief"] .swipe-hint,
 [data-layout="relief"] .favtip{box-shadow:var(--nu-in);border-radius:var(--radius)}
 [data-layout="relief"] .favtip>i{color:var(--on-hot-soft)}
-/* Das Aufleuchten der angesprungenen Karte behält den Akzentring, endet aber
-   auf dem Relief der Karte statt auf „kein Schatten" – sonst fiele die Karte
-   am Ende der Blende flach. */
-[data-layout="relief"] .jump-hit{animation:reliefHit 1.8s ease-out}
-@keyframes reliefHit{
-  0%,55%{box-shadow:0 0 0 .1875rem var(--accent),var(--nu-out)}
-  100%{box-shadow:var(--nu-rim),var(--nu-out)}}
-@media (prefers-reduced-motion:reduce){
-  [data-layout="relief"] .jump-hit{animation:none;
-    box-shadow:0 0 0 .1875rem var(--accent),var(--nu-out)}}
 /* Ähnliche Petitionen im Fuß der Karte: Karte in der Karte, deshalb die
    kleinste Stufe. Der Trennstrich darüber fällt weg. */
 [data-layout="relief"] .pet__similar{border-top:0;padding-top:1.25rem}
@@ -1037,19 +1015,6 @@
 
 
 /* ---------------------------------------------------------------------------
-   SCHUBLADE UND NACH-OBEN-KNOPF
-   --------------------------------------------------------------------------- */
-/* Auch hier der :root-Vorsatz, aus demselben Grund wie bei .to-top:
-   theme.css setzt `:root[data-theme="dark"] .drawer{box-shadow:…}`. */
-:root[data-layout="relief"] .drawer{background:var(--bg);
-  box-shadow:-.5rem 0 1.5rem var(--nu-lo)}
-[data-layout="relief"] .drawer__item:active{background:transparent;
-  box-shadow:var(--nu-in-s)}
-[data-layout="relief"] .drawer__foot{border-top:0;
-  box-shadow:inset 0 .0625rem 0 var(--nu-edge)}
-
-
-/* ---------------------------------------------------------------------------
    BARRIEREFREIHEIT
    Licht und Schatten sind hier die ganze Gestaltung — und genau das ist der
    Punkt, an dem beide Kritiken ansetzen. Drei Sicherungen:
@@ -1189,13 +1154,13 @@
      die Basistoken selbst umgehängt; --accent zeigt per var() auf die
      Palette, Farb- und Dunkelwechsel laufen damit automatisch mit.
      Achtung Kaskade: layouts.css lädt NACH theme.css — ohne die
-     Wiederholung in den zwei Dunkelzweigen unten schlüge dieses helle
+     Wiederholung im Dunkelzweig unten schlüge dieses helle
      --bg auch den Dunkelmodus. */
   --bg:#fbfaf8;                     /* Vorlagen: fast weiß, warm */
   --accent:var(--mz-accent-deep);
   --accent-soft:var(--mz-soft);
 }
-:root[data-layout="magazin"][data-theme="dark"]{
+:root[data-layout="magazin"][data-dunkel]{
   --mz-accent:#4bbfa4;              /* Grün aus theme.css, dunkle Schrift */
   --mz-accent-deep:#4bbfa4;
   --mz-on-accent:#191714;
@@ -1207,20 +1172,6 @@
   --accent:var(--mz-accent);        /* dunkel braucht die HELLE Stufe:
                                        4,7:1 als Text auf dem Anthrazit */
   --accent-soft:var(--mz-soft);
-}
-@media (prefers-color-scheme:dark){
-  :root[data-layout="magazin"][data-theme="auto"]{
-    --mz-accent:#4bbfa4;
-    --mz-accent-deep:#4bbfa4;
-    --mz-on-accent:#191714;
-    --mz-soft:rgba(75,191,164,.16);
-    --mz-ink-on-soft:#7fd3bf;
-    --mz-card:var(--surface);
-    --mz-shadow:none;
-    --bg:#191714;
-    --accent:var(--mz-accent);
-    --accent-soft:var(--mz-soft);
-  }
 }
 
 /* ---- Akzent-Paletten aus den ECHTEN Markenfarben (7.8.26,
@@ -1286,56 +1237,30 @@
   --mz-accent:#f7a600;--mz-accent-deep:#f7a600;
   --mz-on-accent:#1e1c18;--mz-soft:#fef8eb;
   --mz-ink-on-soft:#8f6000}
-:root[data-layout="magazin"][data-accent="koralle"][data-theme="dark"]{
+:root[data-layout="magazin"][data-accent="koralle"][data-dunkel]{
   --mz-soft:rgba(225,91,82,.16);--mz-ink-on-soft:#f2a49e}
-:root[data-layout="magazin"][data-accent="bundestag"][data-theme="dark"]{
+:root[data-layout="magazin"][data-accent="bundestag"][data-dunkel]{
   --mz-soft:rgba(25,25,25,.20);--mz-ink-on-soft:#808080}
-:root[data-layout="magazin"][data-accent="wemove"][data-theme="dark"]{
+:root[data-layout="magazin"][data-accent="wemove"][data-dunkel]{
   --mz-soft:rgba(33,25,79,.20);--mz-ink-on-soft:#85809e}
-:root[data-layout="magazin"][data-accent="europarl"][data-theme="dark"]{
+:root[data-layout="magazin"][data-accent="europarl"][data-dunkel]{
   --mz-soft:rgba(0,51,153,.20);--mz-ink-on-soft:#4d7acc}
-:root[data-layout="magazin"][data-accent="eko"][data-theme="dark"]{
+:root[data-layout="magazin"][data-accent="eko"][data-dunkel]{
   --mz-soft:rgba(100,0,255,.20);--mz-ink-on-soft:#aa73ff}
-:root[data-layout="magazin"][data-accent="avaaz"][data-theme="dark"]{
+:root[data-layout="magazin"][data-accent="avaaz"][data-dunkel]{
   --mz-soft:rgba(228,10,104,.20);--mz-ink-on-soft:#f078ac}
-:root[data-layout="magazin"][data-accent="weact"][data-theme="dark"]{
+:root[data-layout="magazin"][data-accent="weact"][data-dunkel]{
   --mz-soft:rgba(233,0,95,.20);--mz-ink-on-soft:#f373a7}
-:root[data-layout="magazin"][data-accent="threefifty"][data-theme="dark"]{
+:root[data-layout="magazin"][data-accent="threefifty"][data-dunkel]{
   --mz-soft:rgba(15,129,232,.20);--mz-ink-on-soft:#5ab0ff}
-:root[data-layout="magazin"][data-accent="changeorg"][data-theme="dark"]{
+:root[data-layout="magazin"][data-accent="changeorg"][data-dunkel]{
   --mz-soft:rgba(243,78,73,.20);--mz-ink-on-soft:#f89e9b}
-:root[data-layout="magazin"][data-accent="innnit"][data-theme="dark"]{
+:root[data-layout="magazin"][data-accent="innnit"][data-dunkel]{
   --mz-soft:rgba(247,102,30,.20);--mz-ink-on-soft:#fdac84}
-:root[data-layout="magazin"][data-accent="openpetition"][data-theme="dark"]{
+:root[data-layout="magazin"][data-accent="openpetition"][data-dunkel]{
   --mz-soft:rgba(41,176,204,.20);--mz-ink-on-soft:#89d4e3}
-:root[data-layout="magazin"][data-accent="foodwatch"][data-theme="dark"]{
+:root[data-layout="magazin"][data-accent="foodwatch"][data-dunkel]{
   --mz-soft:rgba(247,166,0,.20);--mz-ink-on-soft:#fbce73}
-@media (prefers-color-scheme:dark){
-  :root[data-layout="magazin"][data-accent="koralle"][data-theme="auto"]{
-    --mz-soft:rgba(225,91,82,.16);--mz-ink-on-soft:#f2a49e}
-  :root[data-layout="magazin"][data-accent="bundestag"][data-theme="auto"]{
-    --mz-soft:rgba(25,25,25,.20);--mz-ink-on-soft:#808080}
-  :root[data-layout="magazin"][data-accent="wemove"][data-theme="auto"]{
-    --mz-soft:rgba(33,25,79,.20);--mz-ink-on-soft:#85809e}
-  :root[data-layout="magazin"][data-accent="europarl"][data-theme="auto"]{
-    --mz-soft:rgba(0,51,153,.20);--mz-ink-on-soft:#4d7acc}
-  :root[data-layout="magazin"][data-accent="eko"][data-theme="auto"]{
-    --mz-soft:rgba(100,0,255,.20);--mz-ink-on-soft:#aa73ff}
-  :root[data-layout="magazin"][data-accent="avaaz"][data-theme="auto"]{
-    --mz-soft:rgba(228,10,104,.20);--mz-ink-on-soft:#f078ac}
-  :root[data-layout="magazin"][data-accent="weact"][data-theme="auto"]{
-    --mz-soft:rgba(233,0,95,.20);--mz-ink-on-soft:#f373a7}
-  :root[data-layout="magazin"][data-accent="threefifty"][data-theme="auto"]{
-    --mz-soft:rgba(15,129,232,.20);--mz-ink-on-soft:#5ab0ff}
-  :root[data-layout="magazin"][data-accent="changeorg"][data-theme="auto"]{
-    --mz-soft:rgba(243,78,73,.20);--mz-ink-on-soft:#f89e9b}
-  :root[data-layout="magazin"][data-accent="innnit"][data-theme="auto"]{
-    --mz-soft:rgba(247,102,30,.20);--mz-ink-on-soft:#fdac84}
-  :root[data-layout="magazin"][data-accent="openpetition"][data-theme="auto"]{
-    --mz-soft:rgba(41,176,204,.20);--mz-ink-on-soft:#89d4e3}
-  :root[data-layout="magazin"][data-accent="foodwatch"][data-theme="auto"]{
-    --mz-soft:rgba(247,166,0,.20);--mz-ink-on-soft:#fbce73}
-}
 
 /* Schriftfarbe auf gefüllten Akzentflächen frei wählbar (7.8.26):
    „Automatisch" lässt die Palette entscheiden (Regeln oben), sonst
@@ -1937,16 +1862,10 @@
 }
 [data-layout="magazin"] .wplat,
 [data-layout="magazin"] .wplat.on{border-radius:var(--radius)}
-html[data-theme="dark"][data-layout="magazin"] .opt,
-html[data-theme="dark"][data-layout="magazin"] .signed .signed-item,
-html[data-theme="dark"][data-layout="magazin"] .wplat.on{
+html[data-dunkel][data-layout="magazin"] .opt,
+html[data-dunkel][data-layout="magazin"] .signed .signed-item,
+html[data-dunkel][data-layout="magazin"] .wplat.on{
   border:.0625rem solid var(--line);box-shadow:none}
-@media (prefers-color-scheme:dark){
-  html[data-theme="auto"][data-layout="magazin"] .opt,
-  html[data-theme="auto"][data-layout="magazin"] .signed .signed-item,
-  html[data-theme="auto"][data-layout="magazin"] .wplat.on{
-    border:.0625rem solid var(--line);box-shadow:none}
-}
 [data-layout="magazin"] .danger{border-radius:var(--radius)}
 /* Favoriten-Tipp: HELLE Tönung statt Vollton (7.8.26, Nutzerbefund
    „heller machen, damit es besser lesbar ist"). Ein ganzer Absatz in
@@ -2054,39 +1973,21 @@ html[data-theme="dark"][data-layout="magazin"] .wplat.on{
    border-radius und kostet NULL Layout. Die Optik des dunklen Magazins
    bleibt damit unverändert — sie war nie das Problem.
    ⚠️ `border:0` muss ausdrücklich mit: die Basis in style.css setzt an .srow
-   und .seg eine Linie, ohne das Zurücksetzen bliebe sie stehen.
-   ⚠️ Wer hier etwas ergänzt, muss BEIDE Zweige anfassen (fest „dark" und
-   „auto" im @media-Block) — sie müssen synchron bleiben. */
-html[data-theme="dark"][data-layout="magazin"] .acc-body--plats .plat,
-html[data-theme="dark"][data-layout="magazin"] .pet,
-html[data-theme="dark"][data-layout="magazin"] .seg,
-html[data-theme="dark"][data-layout="magazin"] .srow,
-html[data-theme="dark"][data-layout="magazin"] .io,
-html[data-theme="dark"][data-layout="magazin"] .signed-list,
-html[data-theme="dark"][data-layout="magazin"] .accordion:not(.langgroup),
-html[data-theme="dark"][data-layout="magazin"] .backbtn,
-html[data-theme="dark"][data-layout="magazin"] .profile-head,
-html[data-theme="dark"][data-layout="magazin"] .impact,
-html[data-theme="dark"][data-layout="magazin"] .mainsearch__in,
-html[data-theme="dark"][data-layout="magazin"] .search,
-html[data-theme="dark"][data-layout="magazin"] .tabbar{
+   und .seg eine Linie, ohne das Zurücksetzen bliebe sie stehen. */
+html[data-dunkel][data-layout="magazin"] .acc-body--plats .plat,
+html[data-dunkel][data-layout="magazin"] .pet,
+html[data-dunkel][data-layout="magazin"] .seg,
+html[data-dunkel][data-layout="magazin"] .srow,
+html[data-dunkel][data-layout="magazin"] .io,
+html[data-dunkel][data-layout="magazin"] .signed-list,
+html[data-dunkel][data-layout="magazin"] .accordion:not(.langgroup),
+html[data-dunkel][data-layout="magazin"] .backbtn,
+html[data-dunkel][data-layout="magazin"] .profile-head,
+html[data-dunkel][data-layout="magazin"] .impact,
+html[data-dunkel][data-layout="magazin"] .mainsearch__in,
+html[data-dunkel][data-layout="magazin"] .search,
+html[data-dunkel][data-layout="magazin"] .tabbar{
   border:0;box-shadow:inset 0 0 0 .0625rem var(--line)}
-@media (prefers-color-scheme:dark){
-  html[data-theme="auto"][data-layout="magazin"] .acc-body--plats .plat,
-  html[data-theme="auto"][data-layout="magazin"] .pet,
-  html[data-theme="auto"][data-layout="magazin"] .seg,
-  html[data-theme="auto"][data-layout="magazin"] .srow,
-  html[data-theme="auto"][data-layout="magazin"] .io,
-  html[data-theme="auto"][data-layout="magazin"] .signed-list,
-  html[data-theme="auto"][data-layout="magazin"] .accordion:not(.langgroup),
-  html[data-theme="auto"][data-layout="magazin"] .backbtn,
-  html[data-theme="auto"][data-layout="magazin"] .profile-head,
-  html[data-theme="auto"][data-layout="magazin"] .impact,
-  html[data-theme="auto"][data-layout="magazin"] .mainsearch__in,
-  html[data-theme="auto"][data-layout="magazin"] .search,
-  html[data-theme="auto"][data-layout="magazin"] .tabbar{
-    border:0;box-shadow:inset 0 0 0 .0625rem var(--line)}
-}
 
 /* ======================================================================
    TYPOGRAFIE IN BEIDEN LAYOUTS GLEICH — Nutzerauftrag 4.9.2026

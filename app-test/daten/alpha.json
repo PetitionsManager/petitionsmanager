@@ -1,0 +1,20 @@
+[
+  {"title": "Radweg am Fluss", "url": "https://alpha.example/p/radweg", "signatures": 120,
+   "category": "Verkehr", "status": "online", "start_date": "2026-05-01", "deadline": "@12@",
+   "summary": "Ein durchgehender Weg.", "tags": ["Rad"], "tc": 0, "sc": 0},
+  {"title": "Bahnhof ohne Stufen", "url": "https://alpha.example/p/bahnhof", "signatures": 900,
+   "category": "Verkehr", "status": "online", "start_date": "2026-07-01", "deadline": "@0@"},
+  {"title": "Stadtlinden erhalten", "url": "https://alpha.example/p/linden", "signatures": 50,
+   "category": "Umwelt", "status": "online", "start_date": "2026-06-01", "deadline": "@1@"},
+  {"title": "Freibad retten", "url": "https://alpha.example/p/freibad", "signatures": 3000,
+   "category": "Freizeit", "status": "online", "deadline": "@-3@"},
+  {"title": "Buslinie 7 behalten", "url": "https://alpha.example/p/bus",
+   "category": "Verkehr", "status": "online", "start_date": "2026-04-01"},
+  {"title": "Spielplatz im Norden", "url": "https://alpha.example/p/spielplatz", "signatures": 10,
+   "category": "Freizeit", "status": "online", "start_date": "2026-03-01", "deadline": "unklar"},
+  {"title": "Alte Mühle", "url": "https://alpha.example/p/muehle", "signatures": 77,
+   "category": "Umwelt", "status": "online", "start_date": "2025-01-01",
+   "closed": true, "deadline": "2026-01-10"},
+  {"title": "Verschwundene Seite", "url": "https://alpha.example/p/weg", "signatures": 5,
+   "category": "Umwelt", "status": "offline"}
+]

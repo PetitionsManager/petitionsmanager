@@ -1,0 +1,24 @@
+{
+  "generated_at": "@0@T06:00:00+00:00",
+  "format": 2,
+  "platforms": [
+    {"key": "alpha", "name": "Alpha", "source_url": "https://alpha.example", "openness": 4,
+     "openness_note": "Erfunden.", "language": "de", "country": "DE", "country_scope": "fest",
+     "live": true, "count": 8, "online": 7, "signable": 6, "new": 0,
+     "generated_at": "@0@T06:00:00+00:00", "languages": ["de"], "countries": ["DE"],
+     "tv": {"0": "aaaa1111"}},
+    {"key": "beta", "name": "Beta", "source_url": "https://beta.example", "openness": 2,
+     "openness_note": "Erfunden.", "language": "en", "country": "AT", "country_scope": "fest",
+     "live": true, "count": 2, "online": 2, "signable": 2, "new": 1,
+     "generated_at": "@0@T06:00:00+00:00", "languages": ["en"], "countries": ["AT"]},
+    {"key": "delta", "name": "Delta <img src=x onerror=top.BOESE.push('name')>",
+     "source_url": "javascript:top.BOESE.push('quelle')", "openness": 1,
+     "openness_note": "<script>top.BOESE.push('note')</script>", "language": "de",
+     "country_scope": "keine", "live": true, "count": 2, "online": 2, "signable": 2, "new": 0,
+     "generated_at": "@0@T06:00:00+00:00", "languages": ["de"], "countries": []},
+    {"key": "gamma", "name": "Gamma", "source_url": "https://gamma.example", "openness": 3,
+     "openness_note": "Erfunden.", "language": "de", "country_scope": "keine",
+     "live": true, "count": 650, "online": 650, "signable": 650, "new": 0,
+     "generated_at": "@0@T06:00:00+00:00", "languages": ["de"], "countries": []}
+  ]
+}

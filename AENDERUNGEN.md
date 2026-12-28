@@ -3,6 +3,14 @@
 Neueste Fassung zuerst. Die Nummer ist `CACHE` in
 `webapp/sw.js`; sie steigt mit jeder Änderung an der App.
 
+## v69
+
+- Eine eingespielte Sicherung bestimmt nicht mehr, woher die App ihre Daten
+  holt.
+- Fremde Texte werden in der App ein zweites Mal gefiltert (Positivliste).
+- Regeln für das dunkle Design stehen nur noch einmal da, ungenutzter Code und
+  30 ungenutzte Texte je Sprache sind weg. Am Aussehen ändert sich nichts.
+
 ## v68
 
 - Petitionen lassen sich mit der Tastatur auf- und zuklappen; in der offenen

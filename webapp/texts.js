@@ -82,11 +82,7 @@ window.PM_TEXTS = {
     },
 
     app: {
-      name: "PetitionsManager",
-      claim: "Alle Petitionen. Eine App.",
-      welcomeTitle: "Deine Petitionen auf einen Blick",
-      welcomeText: "Hier siehst du die aktuellen Petitionen von allen Plattformen, die du aktiviert hast. Nutze die Suche, um ein bestimmtes Thema zu finden.",
-      tagline: "Petitionen von 11 Plattformen an einem Ort — kostenlos, werbefrei, lokal auf deinem Gerät."
+      name: "PetitionsManager"
     },
 
     wizard: {
@@ -148,17 +144,6 @@ window.PM_TEXTS = {
         title: "Wie soll die App aussehen?",
         text: "Wähle, was dir besser gefällt – beides lässt sich später jederzeit umstellen."
       },
-      /* ⚠️ Seit 4.9.2026 KEIN eigener Schritt mehr, sondern ein Ausklapper in
-         Schritt 2 (Länder). `title` steht am Klappkopf. `text` ist damit
-         verwaist — die Einleitung „alle sind vorausgewählt" stand über einer
-         offenen Liste und ergibt über einem zugeklappten Bereich keinen Sinn.
-         Der Schlüssel bleibt, damit die englische Fassung ihn nicht verliert;
-         checks.yml vergleicht die Schlüsselmengen. */
-      platforms: {
-        title: "Welche Plattformen möchtest du beobachten?",
-        text: "Wähle aus, welche Plattformen dir in der Liste angezeigt werden. Deaktivierte Plattformen kannst du jederzeit wieder einblenden.",
-        hint: "Du kannst die Auswahl jederzeit in den Einstellungen ändern."
-      },
       /* Schritt 4: Benachrichtigungen und Bilder. */
       extras: {
         title: "Zwei Kleinigkeiten noch",
@@ -199,13 +184,9 @@ window.PM_TEXTS = {
     },
 
     liste: {
-      intro: "Wähle eine Plattform, um ihre Petitionen zu sehen.",
       searchPlaceholder: "Alle Petitionen durchsuchen …",
       searchHint: "Sucht gleichzeitig über alle aktivierten Plattformen.",
       heroTitle: "Im Trend",
-      emptyAll: "Keine Plattform aktiviert. Wähle in den Einstellungen aus, welche du sehen möchtest.",
-      emptyFiltered: "Keine Petitionen gefunden. Ändere den Suchbegriff oder überprüfe deine Filter.",
-      loading: "Lade Petitionen …",
       /* „Petitionen" steht in der Kachel in einem EIGENEN Span unter der
          Zahl (Magazin setzt die Zahl gross) — deshalb nur die Einheit. */
       petitionsUnit: "Petitionen",
@@ -301,16 +282,11 @@ window.PM_TEXTS = {
       title: "Favoriten",
       howTitle: "Favoriten anlegen",
       how: "Tippe auf den Stern neben einer Plattform, um sie zu einem Favoriten zu machen. Favoriten erscheinen immer ganz oben in der Liste.",
-      empty: "Noch keine Favoriten. Tippe auf den Stern neben einer Plattform, um sie hier abzulegen.",
       hintDismiss: "Verstanden, nicht mehr anzeigen"
     },
 
     petition: {
-      favHint: "Tippe auf das Lesezeichen-Symbol in der Petition, um sie zu merken.",
       swipeHintTitle: "Petitionen wischen",
-      heroListTitle: "Alle Petitionen",
-      swipeHint: "Wische nach rechts, um eine Petition als unterschrieben zu markieren. Nochmal wischen setzt das zurück. Wische nach links, um sie zu archivieren.",
-      signedBadge: "Unterschrieben",
       similarTitle: "Gleiche / Ähnliche Petitionen",
       openExtern: "Petition öffnen",
       swipeSign: "Unterschrieben",
@@ -419,8 +395,6 @@ window.PM_TEXTS = {
          („Im Trend"), weil der nach Unterschriften je Tag sortiert. */
       heroTitle: "Neuste",
       aboutBtn: "Über diese Plattform",
-      aboutIntro: "Hier findest du Informationen zu Träger, Sitz und Finanzierung dieser Plattform.",
-      linksTitle: "Links",
       operatorLabel: "Träger",
       seatLabel: "Sitz",
       foundedLabel: "Gegründet",
@@ -457,7 +431,6 @@ window.PM_TEXTS = {
       langLabel: "Sprache",
       langHint: "Beim ersten Start folgt die App der Sprache deines Geräts.",
       themeLabel: "Farbdesign",
-      darkMode: "Dunkles Design",
       darkModeHint: "Wähle helles oder dunkles Design. „Auto“ folgt der Einstellung deines Geräts.",
       themeLight: "Hell",
       themeDark: "Dunkel",
@@ -479,14 +452,12 @@ window.PM_TEXTS = {
       accentInkAuto: "Auto",
       accentInkLight: "Hell",
       accentInkDark: "Dunkel",
-      autoDark: "Systemeinstellung folgen",
       descImagesLabel: "Bilder in Beschreibungen laden",
       descImagesOn: "Fotos und Logos werden beim Öffnen einer Petition aus dem Internet nachgeladen. Das setzt eine Internetverbindung voraus und verbraucht Datenvolumen – einzelne Bilder sind mehrere Megabyte groß. Unterwegs am besten nur im WLAN einschalten.",
       descImagesOff: "Nur Text. Es werden keine Bilddateien aus dem Internet abgerufen, es entsteht also kein Datenverbrauch für Bilder.",
       refresh: "Daten aktualisieren",
       refreshHint: "Lädt die aktuellen Petitionsdaten neu von der Quelle.",
       source: "Datenquelle",
-      sourceHint: "Gibt an, von wo die Petition-Daten geladen werden.",
       about: "Über die App",
       /* Datenquelle. Der ganze Block ruht derzeit (ZEIGE.datenquelle in
          app.js), die Texte stehen aber schon hier — sonst faellt beim
@@ -535,7 +506,6 @@ window.PM_TEXTS = {
       quietLabel: "Auch melden, wenn es nichts Neues gibt",
       quietHintOn: "Du erhältst täglich eine Meldung — auch wenn sich nichts geändert hat.",
       quietHintOff: "Du erhältst nur dann eine Meldung, wenn es neue Petitionen gibt.",
-      permissionAsk: "Dein Gerät fragt gleich nach der Erlaubnis für Benachrichtigungen.",
       permissionDenied: "Benachrichtigungen sind in deinen Systemeinstellungen gesperrt. Bitte erlaube sie dort für diese App.",
       testBtn: "Testbenachrichtigung",
       sampleTitle: "PetitionsManager — Tagesübersicht",
@@ -583,15 +553,9 @@ window.PM_TEXTS = {
 
     profile: {
       intro: "Du kannst einen Namen und ein Bild hinterlegen — zum Beispiel damit du deine exportierten Daten leichter wiederfindest.",
-      nameLabel: "Dein Name",
       namePlaceholder: "Wie soll die App dich nennen?",
       photoLabel: "Profilbild",
-      photoHint: "Das Bild wird nur lokal gespeichert und erscheint in der App.",
       photoRemove: "Bild entfernen",
-      exportTitle: "Daten exportieren",
-      exportHint: "Dein Name erscheint in der Exportdatei, damit du sie später zuordnen kannst.",
-      importTitle: "Daten importieren",
-      importHint: "Importiere eine zuvor exportierte Datei, um deine Einstellungen und Markierungen wiederherzustellen.",
       privacy: "Alle deine Eingaben bleiben ausschließlich auf diesem Gerät — es gibt kein Konto und keinen Server.",
       title: "Profil",
       signedSuffix: "unterzeichnet",
@@ -642,7 +606,6 @@ window.PM_TEXTS = {
     },
 
     about: {
-      title: "Über die App",
       text: "PetitionsManager bündelt Petitionen von 11 unabhängigen Plattformen an einem Ort. Du kannst filtern, suchen, Petitionen als unterzeichnet markieren und archivieren. Die App ist kostenlos, enthält keine Werbung und speichert alle deine Daten ausschließlich lokal auf deinem Gerät — es gibt kein Konto und keinen Server.",
       dataNote: "Die Petitionsdaten werden einmal täglich automatisch von den jeweiligen Plattformen abgeglichen. In der installierten App stehen die Listen der aktivierten Plattformen danach auch offline zur Verfügung.",
       disclaimer: "Der PetitionsManager ist ein unabhängiges Werkzeug und gehört zu keiner der gelisteten Plattformen. Petitionen werden ausschließlich auf der jeweiligen Plattform selbst unterzeichnet — die App übermittelt keine Unterschriften und handelt nicht in deinem Namen.",
@@ -827,7 +790,6 @@ window.PM_TEXTS = {
       tagLabel: "Schlagwort",
       crossSearch: "Plattformübergreifend suchen",
       resetFilter: "Filter zurücksetzen",
-      jumpMiss: "Nicht in der angezeigten Liste",
       catOne: "Petition in dieser Kategorie",
       catMany: "Petitionen in dieser Kategorie",
       tagOne: "Petition mit diesem Schlagwort",
@@ -930,11 +892,7 @@ window.PM_TEXTS = {
     },
 
     app: {
-      name: "PetitionsManager",
-      claim: "All petitions. One app.",
-      welcomeTitle: "Your petitions at a glance",
-      welcomeText: "Here you see the current petitions from every platform you have switched on. Use the search to find a particular topic.",
-      tagline: "Petitions from 11 platforms in one place — free, ad-free, stored locally on your device."
+      name: "PetitionsManager"
     },
 
     wizard: {
@@ -968,11 +926,6 @@ window.PM_TEXTS = {
         title: "How should the app look?",
         text: "Pick whichever you prefer – you can change both at any time later."
       },
-      platforms: {
-        title: "Which platforms would you like to follow?",
-        text: "Choose which platforms are shown to you in the list. Platforms you switch off can be brought back at any time.",
-        hint: "You can change your selection at any time in the settings."
-      },
       extras: {
         title: "Two last things",
         text: "Both are optional and can be changed at any time."
@@ -993,13 +946,9 @@ window.PM_TEXTS = {
     },
 
     liste: {
-      intro: "Choose a platform to see its petitions.",
       searchPlaceholder: "Search all petitions…",
       searchHint: "Searches all switched-on platforms at once.",
       heroTitle: "Trending",
-      emptyAll: "No platform switched on. In the settings, choose which ones you want to see.",
-      emptyFiltered: "No petitions found. Change your search term or check your filters.",
-      loading: "Loading petitions…",
       petitionsUnit: "petitions",
       offeneUnit: "open petitions",
       alsoIn: "Also available in {sprachen}",
@@ -1087,16 +1036,11 @@ window.PM_TEXTS = {
       title: "Favorites",
       howTitle: "Adding favorites",
       how: "Tap the star next to a platform to make it a favorite. Favorites always appear right at the top of the list.",
-      empty: "No favorites yet. Tap the star next to a platform to keep it here.",
       hintDismiss: "Got it, don't show again"
     },
 
     petition: {
-      favHint: "Tap the bookmark icon inside a petition to save it for later.",
       swipeHintTitle: "Swiping petitions",
-      heroListTitle: "All petitions",
-      swipeHint: "Swipe right to mark a petition as signed. Swiping again undoes it. Swipe left to archive it.",
-      signedBadge: "Signed",
       similarTitle: "Same / similar petitions",
       openExtern: "Open petition",
       swipeSign: "Signed",
@@ -1185,8 +1129,6 @@ window.PM_TEXTS = {
          one is sorted by signatures per day. */
       heroTitle: "Newest",
       aboutBtn: "About this platform",
-      aboutIntro: "Here you will find information on the operator, registered office and funding of this platform.",
-      linksTitle: "Links",
       operatorLabel: "Operator",
       seatLabel: "Based in",
       foundedLabel: "Founded",
@@ -1222,7 +1164,6 @@ window.PM_TEXTS = {
       langLabel: "Language",
       langHint: "On first launch the app follows your device language.",
       themeLabel: "Color scheme",
-      darkMode: "Dark theme",
       darkModeHint: "Choose a light or dark theme. “Auto” follows your device setting.",
       themeLight: "Light",
       themeDark: "Dark",
@@ -1244,14 +1185,12 @@ window.PM_TEXTS = {
       accentInkAuto: "Auto",
       accentInkLight: "Light",
       accentInkDark: "Dark",
-      autoDark: "Follow system setting",
       descImagesLabel: "Load images in descriptions",
       descImagesOn: "Photos and logos are fetched from the internet when you open a petition. This requires an internet connection and uses up data – single images can be several megabytes in size. When you are out and about, it is best to switch this on only on Wi-Fi.",
       descImagesOff: "Text only. No image files are fetched from the internet, so images use no data at all.",
       refresh: "Refresh data",
       refreshHint: "Reloads the current petition data from the source.",
       source: "Data source",
-      sourceHint: "Shows where the petition data is loaded from.",
       about: "About the app",
       srcAuto: "Automatic",
       srcBundled: "Bundled",
@@ -1293,7 +1232,6 @@ window.PM_TEXTS = {
       quietLabel: "Notify me even when there is nothing new",
       quietHintOn: "You get a notification every day — even if nothing has changed.",
       quietHintOff: "You only get a notification when there are new petitions.",
-      permissionAsk: "Your device is about to ask you for permission to send notifications.",
       permissionDenied: "Notifications are blocked in your system settings. Please allow them there for this app.",
       testBtn: "Test notification",
       sampleTitle: "PetitionsManager — daily overview",
@@ -1339,15 +1277,9 @@ window.PM_TEXTS = {
 
     profile: {
       intro: "You can add a name and a picture — so that you can find your exported data again more easily, for example.",
-      nameLabel: "Your name",
       namePlaceholder: "What should the app call you?",
       photoLabel: "Profile picture",
-      photoHint: "The picture is stored locally only and appears in the app.",
       photoRemove: "Remove picture",
-      exportTitle: "Export data",
-      exportHint: "Your name appears in the export file so you can tell later which one it is.",
-      importTitle: "Import data",
-      importHint: "Import a file you exported earlier to restore your settings and markings.",
       privacy: "Everything you enter stays on this device only — there is no account and no server.",
       title: "Profile",
       signedSuffix: "signed",
@@ -1394,7 +1326,6 @@ window.PM_TEXTS = {
     },
 
     about: {
-      title: "About the app",
       text: "PetitionsManager brings together petitions from 11 independent platforms in one place. You can filter, search, mark petitions as signed and archive them. The app is free, contains no advertising and stores all your data locally on your device only — there is no account and no server.",
       dataNote: "The petition data is synchronized automatically once a day with the respective platforms. In the installed app, the lists of the enabled platforms are then also available offline.",
       disclaimer: "PetitionsManager is an independent tool and does not belong to any of the platforms listed. Petitions are signed exclusively on the respective platform itself — the app does not transmit any signatures and does not act on your behalf.",
@@ -1539,7 +1470,6 @@ window.PM_TEXTS = {
       tagLabel: "Tag",
       crossSearch: "Search across platforms",
       resetFilter: "Reset filters",
-      jumpMiss: "Not in the list shown",
       catOne: "petition in this category",
       catMany: "petitions in this category",
       tagOne: "petition with this tag",

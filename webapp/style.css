@@ -193,10 +193,6 @@ body.hat-offbar .content{padding-bottom:calc(var(--tabbar-h) + 5.5rem)}
   background:var(--line);color:var(--muted);
   font-size:.75rem;text-align:center}
 
-.iconbtn{border:0;background:transparent;color:inherit;cursor:pointer;
-  width:2.75rem;height:2.75rem;border-radius:50%;display:flex;align-items:center;
-  justify-content:center}
-.iconbtn:active{background:var(--line)}
 
 /* ---- „Fehler melden" in der Kopfleiste ----
    Zurückhaltend gesetzt: gedämpfte Schrift, keine Fläche. Der Knopf steht auf
@@ -1019,28 +1015,6 @@ section.langgroup:not(.bottomacc):not(.crossgroup)
   text-underline-offset:.125rem;padding:.375rem .25rem;margin:-.25rem}
 .ptools__noteoff:active{color:var(--ink)}
 
-/* Sprungmarke (app.js → jumpBtn). Sitzt im Fliesstext, deshalb inline und in
-   Akzentfarbe wie ein Link – ein gefuellter Knopf wuerde den Hinweis
-   erschlagen, den er nur ergaenzt. */
-.jump{display:inline-flex;align-items:center;gap:.3125rem;margin-left:.375rem;
-  background:none;border:0;padding:.125rem .0625rem;font:inherit;
-  font-size:.75rem;font-weight:700;color:var(--accent);cursor:pointer;
-  text-decoration:underline;text-underline-offset:.125rem}
-.jump i{font-size:.625rem;text-decoration:none}
-.jump:active{opacity:.6}
-/* Ziel nicht gefunden: sagt es und nimmt die Link-Optik zurueck, damit es
-   nicht wie ein weiterer Sprung aussieht. */
-.jump--miss{color:var(--muted);text-decoration:none;cursor:default}
-
-/* Kurzes Aufleuchten der angesprungenen Karte. Nur der Rahmen wird gefaerbt,
-   nicht die Flaeche: eine getoente Flaeche wuerde die Schrift darauf
-   mitverstimmen und im Dunkel-Design absaufen. */
-.jump-hit{animation:jumpHit 1.8s ease-out}
-@keyframes jumpHit{
-  0%,55%{box-shadow:0 0 0 .1875rem var(--accent)}
-  100%{box-shadow:0 0 0 .1875rem rgba(0,0,0,0)}}
-@media (prefers-reduced-motion:reduce){
-  .jump-hit{animation:none;box-shadow:0 0 0 .1875rem var(--accent)}}
 .chiprow{display:flex;flex-wrap:wrap;gap:.4375rem}
 .chiprow .chip{display:inline-flex;align-items:center;gap:.375rem;
   border:.0625rem solid var(--line);background:var(--bg);color:var(--ink);
@@ -1300,26 +1274,6 @@ section.langgroup:not(.bottomacc):not(.crossgroup)
 .tab.active{color:var(--ink)}
 .tab.active i{background:var(--hot-soft);color:var(--ink)}
 .tab:active i{transform:scale(.92)}
-.iconbtn i{font-size:1.25rem}
-
-/* ---- Drawer ---- */
-.drawer-scrim{position:fixed;inset:0;background:rgba(20,18,12,.45);z-index:40;
-  opacity:0;visibility:hidden;transition:.2s}
-.drawer-scrim.show{opacity:1;visibility:visible}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(78vw,20rem);z-index:50;
-  background:var(--surface);box-shadow:-.375rem 0 1.5rem rgba(20,18,12,.2);
-  transform:translateX(100%);transition:transform .22s;display:flex;
-  flex-direction:column;padding-top:env(safe-area-inset-top)}
-.drawer.show{transform:translateX(0)}
-.drawer__head{font-weight:800;font-size:1.125rem;padding:1.25rem 1.25rem .625rem}
-.drawer__item{display:flex;align-items:center;gap:.75rem;border:0;
-  background:transparent;padding:.9375rem 1.25rem;font-size:.9375rem;
-  color:var(--ink);cursor:pointer;text-align:left;width:100%}
-.drawer__item:active{background:var(--accent-soft)}
-.drawer__item i{color:var(--accent);width:1.375rem;text-align:center;
-  font-size:1rem}
-.drawer__foot{margin-top:auto;padding:1rem 1.25rem;color:var(--muted);
-  font-size:.75rem;border-top:.0625rem solid var(--line)}
 
 /* ---- Nach-oben-Button (rechts unten, über der Tabbar) ---- */
 .to-top{position:fixed;right:1rem;z-index:25;width:2.875rem;height:2.875rem;

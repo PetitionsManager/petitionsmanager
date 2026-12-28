@@ -324,13 +324,6 @@
      an einer Kante, wo ein einzelner neuer Satz sie kippen könnte. */
   var LAND_MINDEST = 50;
 
-  // Das EINE Land eines Eintrags, sofern er auf eines festgelegt ist.
-  function platMainCountry(p) {
-    if (platLandneutral(p)) return LAND_INTL;
-    var da = platCountries(p);
-    return da.length === 1 ? da[0] : ((p && p.country) || null);
-  }
-
   /* Das Landzeichen an der Plattformkachel — DREI Fälle, drei Glyphen. Ohne
      das war in Schritt 4 nicht zu sehen, warum ein Eintrag drin oder draußen
      ist; die Kachel nannte nur Logo, Name und Zahl.
@@ -985,6 +978,10 @@
     document.documentElement.setAttribute("data-theme", t);
     var dark = t === "dark" || (t === "auto" && window.matchMedia &&
       window.matchMedia("(prefers-color-scheme: dark)").matches);
+    /* Das Ergebnis für layouts.css: eine Regel statt zweier wortgleicher
+       (eine für den Schalter, eine für das System). */
+    if (dark) document.documentElement.setAttribute("data-dunkel", "");
+    else document.documentElement.removeAttribute("data-dunkel");
     // Statusleiste des Geräts an den Seitengrund angleichen (siehe style.css
     // bzw. theme.css: --bg). Sonst bleibt oben ein andersfarbiger Streifen.
     // index.html liefert zwei Tags mit media-Abfrage für den ersten Aufbau;
@@ -1642,9 +1639,7 @@
        Kicker, Überschrift und Fließtext. Die Seite beginnt jetzt unmittelbar
        mit der Suche: wer die App öffnet, will suchen, nicht begrüßt werden.
        Der Kicker wird dafür hier geleert; .pagekick:empty blendet sich in
-       style.css selbst aus, sonst bliebe eine leere Zeile stehen.
-       Die Texte app.welcomeTitle/app.welcomeText bleiben in texts.js: der
-       Einrichtungsassistent benutzt sie weiter. */
+       style.css selbst aus, sonst bliebe eine leere Zeile stehen. */
     titleEl.textContent = "";
 
     content.appendChild(rundeStartknopf());
@@ -2509,51 +2504,6 @@
        (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)) +
       "px";
     elm.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  /* ⚠️ DERZEIT UNBENUTZT (Stand 7.8.2026). Die einzige Einsatzstelle war die
-     Lücken-Meldung im Bedienfeld; sie hat den Sprung gegen einen Filter
-     getauscht, weil er dort PRINZIPBEDINGT nicht greifen konnte — gesucht wird
-     in der gezeichneten Liste, und die ist auf LIST_MAX (300) gedeckelt,
-     während die gesuchten Sätze ans Ende sortiert werden. Bei openPetition
-     (1.908) oder Change.org (2.019) lagen sie damit immer dahinter.
-     Bewusst STEHENGELASSEN statt gelöscht: die Mechanik ist für andere Ziele
-     brauchbar, die sicher in den ersten 300 liegen. Wer sie wiederverwendet,
-     prüft zuerst genau das. Dazugehörige CSS-Regeln: .jump, .jump--miss,
-     .jump-hit in style.css sowie der Relief-Zweig in layouts.css.
-
-     Sprungmarke: kleiner Knopf, der zu einer Stelle in der Liste rollt und sie
-     kurz hervorhebt. `ziel` ist eine FUNKTION, kein Element – die Liste wird
-     bei jedem Filter neu gezeichnet, ein beim Bauen gemerktes Element wäre
-     danach nicht mehr im Dokument.
-     Findet sich nichts, sagt der Knopf das, statt stumm nichts zu tun – ein
-     Klick ohne Wirkung wäre als Fehler nicht erkennbar. */
-  function jumpBtn(label, ziel) {
-    var b = el('<button class="jump" type="button">' +
-      '<i class="fa-solid fa-arrow-turn-down"></i>' +
-      '<span class="jump__l">' + esc(label) + "</span></button>");
-    var lbl = b.querySelector(".jump__l");
-    b.addEventListener("click", function (e) {
-      e.preventDefault(); e.stopPropagation();
-      var treffer = ziel();
-      if (!treffer) {
-        b.classList.add("jump--miss");
-        lbl.textContent = T("tools.jumpMiss", "Nicht in der angezeigten Liste");
-        setTimeout(function () {
-          b.classList.remove("jump--miss"); lbl.textContent = label;
-        }, 2400);
-        return;
-      }
-      /* Steht der Knopf in einem Ausklapper, diesen erst schließen: er nimmt
-         sonst den halben Bildschirm ein und das Ziel landet trotz „center"
-         am Rand. Synchron, also VOR dem Rollen wirksam. */
-      var auf = b.closest("details[open]");
-      if (auf) auf.open = false;
-      treffer.scrollIntoView({ behavior: "smooth", block: "center" });
-      treffer.classList.add("jump-hit");
-      setTimeout(function () { treffer.classList.remove("jump-hit"); }, 1800);
-    });
-    return b;
   }
 
   /* ---- Vorschlagsliste beim Tippen (Autocomplete) ---------------------------
@@ -3499,11 +3449,45 @@
     });
   }
 
+  /* Zweites Netz für die Volltexte, das einzige fremde HTML der App (alles
+     andere geht durch esc). Das erste ist sanitize_fragment beim Abruf.
+     Durch kommt nur, was hier steht; unbekannte Elemente geben ihren Text frei,
+     TEXT_WEG verschwindet samt Inhalt. Das Dokument aus DOMParser ist „inert":
+     es lädt nichts und führt nichts aus. */
+  var TEXT_TAGS = /^(p|br|strong|b|em|i|u|ul|ol|li|h[1-6]|blockquote|figure|figcaption|a|img)$/;
+  var TEXT_WEG = /^(script|style|template|noscript|iframe|object|embed|svg|math)$/;
+  var TEXT_ATTR = { a: /^(href|target|rel)$/, img: /^(src|alt|loading)$/ };
+  function sauberHtml(html) {
+    if (!window.DOMParser) return esc(html.replace(/<[^>]*>/g, " "));
+    var body = new DOMParser().parseFromString(
+      "<!DOCTYPE html><body>" + html, "text/html").body;
+    Array.prototype.forEach.call(body.querySelectorAll("*"), function (n) {
+      var tag = n.localName, p = n.parentNode, ziel;
+      if (TEXT_WEG.test(tag)) { p.removeChild(n); return; }
+      if (!TEXT_TAGS.test(tag)) {
+        while (n.firstChild) p.insertBefore(n.firstChild, n);
+        p.removeChild(n);
+        return;
+      }
+      Array.prototype.slice.call(n.attributes).forEach(function (at) {
+        if (!TEXT_ATTR[tag] || !TEXT_ATTR[tag].test(at.name))
+          n.removeAttribute(at.name);
+      });
+      ziel = (n.getAttribute(tag === "img" ? "src" : "href") || "")
+        .replace(/[\t\n\r]/g, "").trim();
+      if (tag === "img" && !/^https?:/i.test(ziel)) p.removeChild(n);
+      if (tag === "a" && !/^(https?:|mailto:|tel:)/i.test(ziel))
+        n.removeAttribute("href");
+    });
+    return body.innerHTML;
+  }
+
   /* Beschreibung fürs Einsetzen vorbereiten: bei ausgeschalteter Option ohne
      Bilder. Eine einzige Stelle, durch die JEDER Beschreibungstext läuft —
      sowohl der schon im Datensatz stehende als auch der nachgeladene. */
   function descHtml(html) {
     if (!html) return html;
+    html = sauberHtml(html);
     if (state.prefs && state.prefs.descImages === false)
       return stripImages(html);
     // Ohne Internet gar nicht erst versuchen: die Bilder liegen ausnahmslos
@@ -3813,7 +3797,7 @@
       var ul = el('<div class="pabout__links"></div>');
       links.forEach(function (l) {
         if (!l || !l.url) return;
-        ul.appendChild(el('<a class="pabout__link" href="' + esc(l.url) +
+        ul.appendChild(el('<a class="pabout__link" href="' + esc(sichereUrl(l.url)) +
           '" target="_blank" rel="noopener">' + esc(l.label || l.url) +
           ' <i class="fa-solid fa-arrow-up-right-from-square"></i></a>'));
       });
@@ -4615,8 +4599,7 @@
         }
         /* Nichts gefunden heißt: die Petition steht nicht mehr in den Daten
            dieser Plattform — etwa weil ihr Slug gewechselt hat. Das muss man
-           sehen; ein Klick ohne jede Wirkung ist als Fehler nicht erkennbar
-           (gleiche Überlegung wie bei jumpBtn). */
+           sehen; ein Klick ohne jede Wirkung ist als Fehler nicht erkennbar. */
         if (!gefunden)
           listWrap.insertBefore(el('<div class="count-note">' +
             esc(T("petition.notInData",
@@ -6269,8 +6252,9 @@
     if (!data || typeof data !== "object")
       throw new Error(T("io.invalidBackup",
                         "Keine gültige PetitionsManager-Sicherung."));
-    var oldBase = state.baseSetting;
     BACKUP_KEYS.forEach(function (k) {
+      // Eine fremde Datei darf nicht bestimmen, woher die App ihre Daten holt.
+      if (k === "dataBase") return;
       if (Object.prototype.hasOwnProperty.call(data, k)) {
         if (data[k] === null || data[k] === "") LS.removeItem(k);
         else merken(k, String(data[k]));
@@ -6281,7 +6265,6 @@
     state.favorites = loadFavorites();
     state.signed = loadSigned();
     state.archived = loadSet("archivedPetitions");
-    state.baseSetting = LS.getItem("dataBase") || DEFAULT_BASE;
     state.prefs = loadPrefs();
     applyTheme();
     applyLayout();
@@ -6290,8 +6273,7 @@
     return {
       favoriten: state.favorites.size,
       unterschrieben: state.signed.size,
-      archiviert: state.archived.size,
-      baseChanged: state.baseSetting !== oldBase
+      archiviert: state.archived.size
     };
   }
 
@@ -6299,13 +6281,7 @@
     var reader = new FileReader();
     reader.onload = function () {
       try {
-        var stats = applyBackup(JSON.parse(reader.result));
-        if (stats.baseChanged) {           // Datenquelle geändert → neu auflösen
-          datenVergessen(); state.manifest = null;
-          resolveBase().then(loadManifest)
-            .then(function () { onDone(true, stats); })
-            .catch(function () { onDone(true, stats); });
-        } else onDone(true, stats);
+        onDone(true, applyBackup(JSON.parse(reader.result)));
       } catch (e) { onDone(false, e.message); }
     };
     reader.onerror = function () {
@@ -6980,8 +6956,6 @@
         return langRank(a) - langRank(b) || a.localeCompare(b); };
       var codesAn  = Object.keys(gruppen).filter(function (c) {
         return wizardSel.langs.has(c); }).sort(nachRang);
-      var codesAus = Object.keys(gruppen).filter(function (c) {
-        return !wizardSel.langs.has(c); }).sort(nachRang);
 
       /* Die Auswahl an die Sprachwahl angleichen — symmetrisch, und in beide
          Richtungen mit Vorrang für die Handauswahl (wizardSel.manuell).
@@ -8851,16 +8825,6 @@
     titleEl.classList.toggle("is-dup",
       !!h1 && norm(h1.textContent) === norm(titleEl.textContent));
   }
-
-  // ---- Menü ------------------------------------------------------------------
-  // Das Hamburger-Menü ist abgeschafft: „Daten aktualisieren", „Datenquelle"
-  // und „Über die App" stehen jetzt in den Einstellungen. Das Markup ist aus
-  // index.html entfernt; dieser Rest räumt nur noch auf, falls eine ältere
-  // Version im Browser-Cache liegt.
-  ["drawer", "drawer-scrim", "hamburger"].forEach(function (id) {
-    var node = document.getElementById(id);
-    if (node) node.remove();
-  });
 
   /* Zurück zur Plattform-Übersicht: verlässt Plattform-Detail und
      plattformübergreifende Suche und räumt deren Filter weg.
