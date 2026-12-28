@@ -526,6 +526,10 @@ def eintragen(store: dict, slug: str, rec: dict | None, status: str,
 # die normale Entdeckung also nie erreichen. Das Archiv liegt im git und damit
 # im CI-Checkout; neue Funde des Sweeps nehmen denselben Weg von selbst.
 ARCHIV_JE_LAUF = 150        # ≈ 6 min; 1.427 sind damit in ~10 Läufen durch
+# Englische erst ab dieser Größe: im Archiv fehlten am 28.12.2026 rund 80.000,
+# 630 davon ab 10.000 Unterschriften, 6.290 ab 1.000. Größere, die der Sweep
+# künftig ablegt, kommen von selbst dazu.
+EN_ARCHIV_AB = 10_000
 SPEICHERN_ALLE = 25         # ein Speichern kostet 0,7–1,6 s
 
 # ⚠️ "originalLocale" ist die Sprache der OBERFLÄCHE, in der jemand die Petition
@@ -543,7 +547,14 @@ seit gegen ihr ihre mich mir uns muss müssen soll sollen kann können""".split(
 DEUTSCH_NUR_HIER = DEUTSCHE_WOERTER - frozenset(
     "die den dem ist ein mit im um als hat bis von zu sie ich mir noch "
     "ihr wenn aus der das bei nach kann".split())
-DEUTSCH_ANTEIL_MIN = 0.06
+# Englisch zählt nur im Volltext, nicht im Titel: „Stop“, „Save“ und Eigennamen
+# stehen auch über fremden Texten. Wörter, die es in anderen Sprachen ebenso gibt
+# (in, a, on, no), fehlen. Gemessen am 28.12.2026 an 114 Archivpetitionen mit
+# originalLocale „en“: 17 rein fremde (malaiisch, japanisch, kroatisch …) liegen
+# bei höchstens 5,1 %, zweisprachige ab 6,2 %, der Median bei 25 %.
+ENGLISCHE_WOERTER = frozenset("""the and of to is for that this we our are with be
+from by it have has not will they their you your was were which who these""".split())
+DEUTSCH_ANTEIL_MIN = 0.06              # gilt auch für Englisch
 DEUTSCH_MINDESTWOERTER = 20
 _WORT_RE = re.compile(r"[^\W\d_]+")
 _TAG_ODER_URL_RE = re.compile(r"<[^>]+>|https?://\S+")
@@ -554,19 +565,31 @@ def text_ist_deutsch(rec: dict) -> bool:
     titel = _WORT_RE.findall(str(rec.get("title") or "").lower())
     if DEUTSCH_NUR_HIER.intersection(titel):
         return True
+    return _text_hat_sprache(rec, DEUTSCHE_WOERTER)
+
+
+def text_ist_englisch(rec: dict) -> bool:
+    """Wie text_ist_deutsch; ohne Volltext gibt es kein Urteil (True)."""
+    return (not rec.get("description_full")
+            or _text_hat_sprache(rec, ENGLISCHE_WOERTER))
+
+
+def _text_hat_sprache(rec: dict, funktionswoerter: frozenset) -> bool:
+    titel = _WORT_RE.findall(str(rec.get("title") or "").lower())
     text = _html.unescape(_TAG_ODER_URL_RE.sub(
         " ", str(rec.get("description_full") or "")))
     woerter = titel + _WORT_RE.findall(text.lower())
-    treffer = sum(w in DEUTSCHE_WOERTER for w in woerter)
+    treffer = sum(w in funktionswoerter for w in woerter)
     if len(woerter) < DEUTSCH_MINDESTWOERTER:
         # Zu kurz für einen Anteil: ein Treffer genügt.
         return treffer > 0
     return treffer / len(woerter) >= DEUTSCH_ANTEIL_MIN
 
 
-def archiv_kandidaten(store, verworfen, fehlversuche=None) -> dict[str, str]:
-    """{slug: first_seen} der deutschen Archivsätze, die weder im Bestand noch
-    im Register stehen.
+def archiv_kandidaten(store, verworfen, fehlversuche=None, sprache: str = "de",
+                      ab: int = 0) -> dict[str, str]:
+    """{slug: first_seen} der Archivsätze einer Sprache mit mindestens `ab`
+    Unterschriften, die weder im Bestand noch im Register stehen.
 
     Größte zuerst; wer schon scheiterte (Abruffehler, unlesbar), rückt nach
     hinten – sonst belegten dieselben Adressen in jedem Lauf den Anfang.
@@ -578,8 +601,9 @@ def archiv_kandidaten(store, verworfen, fehlversuche=None) -> dict[str, str]:
         try:
             monat = json.loads(pfad.read_text(encoding="utf-8"))
             for slug, r in monat.items():
-                if (isinstance(r, dict) and r.get("lang") == "de"
+                if (isinstance(r, dict) and r.get("lang") == sprache
                         and r.get("status") != "offline"
+                        and int(r.get("signatures") or 0) >= ab
                         and slug not in store and slug not in verworfen):
                     funde[slug] = (int(r.get("signatures") or 0),
                                    str(r.get("first_seen") or ""))
@@ -599,7 +623,17 @@ def _petition_kennung(rec: dict) -> tuple | None:
     return k if all(k) else None
 
 
-def _zweite_adresse(fetcher, rec: dict, bekannte: list[str]) -> str:
+def _kennungen(store: dict) -> dict[tuple, list[str]]:
+    """{Kennung: Slugs} des Bestands, zum Nachschlagen zweiter Adressen."""
+    aus: dict[tuple, list[str]] = {}
+    for slug, r in store.items():
+        if _petition_kennung(r):
+            aus.setdefault(_petition_kennung(r), []).append(slug)
+    return aus
+
+
+def _zweite_adresse(fetcher, rec: dict, bekannte: list[str],
+                    sprache: str = "de") -> str:
     """„ja“, „nein“ oder „unklar“: Ist `rec` eine der `bekannten` Petitionen?
 
     Titel, Tag und Person genügen nicht: 26.12.2026 zwei eigenständige
@@ -608,7 +642,7 @@ def _zweite_adresse(fetcher, rec: dict, bekannte: list[str]) -> str:
     offline, zählt die lebende Adresse als eigener Satz."""
     n, unklar = rec.get("signatures"), False
     for slug in bekannte:
-        status, alt = scrape_petition(fetcher, slug, merker={})
+        status, alt = scrape_petition(fetcher, slug, sprache, {})
         m = (alt or {}).get("signatures")
         if status == "online" and isinstance(m, int) and isinstance(n, int):
             if abs(m - n) <= max(3, n // 100):
@@ -936,10 +970,7 @@ def run(args) -> None:
         prog(phase="scrape", current=0, total=len(aus_archiv),
              message="Archivsätze …")
         ungesichert = 0
-        kennungen: dict = {}
-        for s, r in store.items():
-            if _petition_kennung(r):
-                kennungen.setdefault(_petition_kennung(r), []).append(s)
+        kennungen = _kennungen(store)
         try:
             for i, slug in enumerate(aus_archiv, 1):
                 if core.budget_erschoepft():
@@ -1366,7 +1397,8 @@ def discover_en_slugs(fetcher: core.Fetcher,
 # Hälfte" ist belastbar, eine genauere Zahl nicht.
 #
 # Der Sweep schreibt NUR ins Archiv, in keinen Bestand und kein Register.
-# Deutsche Funde holt run() von dort (archiv_kandidaten), englische bleiben dort.
+# Deutsche Funde holt run() von dort (archiv_kandidaten), englische ab
+# EN_ARCHIV_AB Unterschriften run_en(); alle übrigen bleiben dort.
 SWEEP_JE_LAUF = 1500        # Kandidaten je Aufruf; 1.500 × 1,5 s ≈ 58 min gemessen
 # ⚠️⚠️ Hier stand `SWEEP_OFFSET_FELD = "sweep_offset"` (4.–5.10.2026). Der
 # Versatz ist abgeschafft: er trug den Fortschritt neben `bekannt` ein zweites
@@ -1644,10 +1676,18 @@ def run_en(args) -> None:
         # Die Bilanz sagt damit „von dem, was dieser Lauf gesehen hat, ist nichts
         # offen" — was für den englischen Zweig die richtige Aussage ist.
         core.entdeckt_setzen(entdeckt)
-        neu = offene_kandidaten(entdeckt, store, verworfen)[
-            :args.limit or EN_NEUE_JE_LAUF]
-        log(f"{len(neu)} neue englische Petition(en) zum Scrapen "
+        archiv_seit = archiv_kandidaten(store, verworfen, sprache="en",
+                                        ab=EN_ARCHIV_AB)
+        neu = [s for s in offene_kandidaten(entdeckt, store, verworfen)
+               if s not in archiv_seit][:EN_NEUE_JE_LAUF]
+        aus_archiv = list(archiv_seit)[:ARCHIV_JE_LAUF]
+        kennungen = _kennungen(store) if aus_archiv else {}
+        log(f"{len(neu)} neue englische Petition(en) und {len(aus_archiv)} von "
+            f"{len(archiv_seit)} aus dem Archiv zum Scrapen "
             f"(Gesamt im Store: {len(store)}).")
+        # Das Archiv zuerst: reicht die Zeit nicht, bleibt das Ortsfenster stehen
+        # und kommt wieder, und das Archiv ist nach wenigen Läufen leer.
+        neu = (aus_archiv + neu)[:args.limit or None]
         prog(phase="scrape", current=0, total=len(neu), message="Beginne …")
         for i, slug in enumerate(neu, 1):
             if core.budget_erschoepft():
@@ -1681,7 +1721,30 @@ def run_en(args) -> None:
             # ⚠️ Nur „online" belegt etwas; ein 404 sagt nichts über die Sprache.
             if status == "online":
                 belegt += 1
+            if slug in archiv_seit:
+                # Aus dem Archiv nur, was offen, englisch und noch nicht unter
+                # einer zweiten Adresse da ist. Der Rest geht ins Register und
+                # braucht dafür dieselbe Positivkontrolle wie ein Sprachurteil.
+                kennung = _petition_kennung(rec or {})
+                grund = ("offline" if status == "offline"
+                         else "beendet" if rec.get("closed")
+                         else f"text:fremd {merker.get('befund') or ''}".strip()
+                         if not text_ist_englisch(rec) else "")
+                if not grund:
+                    zweite = _zweite_adresse(
+                        fetcher, rec, kennungen.get(kennung, []), "en")
+                    if zweite == "unklar":
+                        continue
+                    grund = "dublette" if zweite == "ja" else ""
+                if grund:
+                    neu_verworfen[slug] = grund
+                    continue
+                if kennung:
+                    kennungen.setdefault(kennung, []).append(slug)
             eintragen(store, slug, rec, status, ts)
+            if archiv_seit.get(slug):
+                # Gesehen hat sie der Sweep, neu ist sie heute nicht.
+                store[slug]["first_seen"] = archiv_seit[slug]
             vermerke()
         else:
             # Das Fenster rückt nur weiter, wenn der Zeitanteil reichte.

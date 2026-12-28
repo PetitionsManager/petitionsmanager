@@ -5051,6 +5051,66 @@ pruefe("en: Dauer-Umbau löscht auch einen Bestand nicht, der ganz markiert ist"
        {a for a, _ in _c_en_laeufe(0, 100, 10, n=400, umbau=range(10))[0]}, {400})
 
 
+_c_en_text = lambda titel, text: changeorg.text_ist_englisch(
+    {"title": titel, "description_full": text})
+pruefe("Textsprache: englisch · deutsch · deutsch unter englischem Titel · "
+       "zweisprachig · ohne Volltext",
+       [_c_en_text("Park", _C_EN), _c_en_text("Park", _C_DE),
+        _c_en_text("Save the park", _C_DE), _c_en_text("Park", _C_EN + _C_DE),
+        _c_en_text("Free Major", None)], [True, False, False, True, True])
+
+
+def _c_en_archiv(o):
+    """Zwei run_en-Läufe über ein Archiv mit jedem Fall, der vorkommt."""
+    seit = "2026-11-01T00:00:00+00:00"
+    gross = {f"g{i:02}": 20_000 - i for i in range(10)}
+    sonst = {"beendet": 30_005, "fremd": 30_004, "kaputt": 30_003, "weg": 30_002,
+             "zweit": 30_001, "klein": 9_999, "de": 30_000, "drin": 30_000}
+    (o / "archiv/changeorg_2026-11.json").write_text(json.dumps(
+        {s: {"slug": s, "lang": "de" if s == "de" else "en", "signatures": n,
+             "first_seen": seit} for s, n in {**gross, **sonst}.items()}))
+    core.save_store({"drin": {"title": "T", "first_seen": seit},
+                     "erst": {"title": "Petition doppelt", "signatures": 50,
+                              "start_date": "2026-03-01", "started_by": "Erika",
+                              "first_seen": seit}},
+                    changeorg.EN_DATA_FILE, quiet=True)
+    core.save_store({}, changeorg.DATA_FILE, quiet=True)
+    doppelt = (_c_seite("doppelt", _C_EN, "en-US")
+               + '"createdAt":"2026-03-01","displayName":"Erika"')
+    orte = [f"https://www.change.org/r/o{i}--us" for i in range(300)]
+    _CFetcher.seiten = {
+        changeorg.LOCATION_SITEMAP: "".join(f"<loc>{x}</loc>" for x in orte),
+        # g00 steht auch auf der Ortsseite, zählt aber als Archivsatz.
+        orte[0]: _c_ort(("neu1", 3), ("g00", 20_000)),
+        **{s: _c_seite(s, _C_EN, "en-US") for s in [*gross, "neu1"]},
+        "beendet": _c_seite("beendet", _C_EN, "en-US", status="VICTORY"),
+        "fremd": _c_seite("fremd", _C_DE, "en-US"), "kaputt": 500,
+        "erst": doppelt, "zweit": doppelt}
+    laeufe = []
+    for _ in range(2):
+        _CFetcher.rufe = []
+        changeorg.run_en(_C_ARGS)
+        laeufe.append([r for r in _CFetcher.rufe if "/" not in r])
+    return (laeufe, core.load_store(changeorg.EN_DATA_FILE),
+            core.load_meta(changeorg.EN_DATA_FILE))
+
+
+_c_l, _c_st, _c_m = _c_buehne(_c_en_archiv)
+pruefe("en-Archiv: ab 10.000, größte zuerst, vor den Neuen; danach nur noch, "
+       "was sich nicht abrufen ließ",
+       _c_l, [["beendet", "fremd", "kaputt", "weg", "zweit", "erst"]
+              + [f"g{i:02}" for i in range(10)] + ["neu1"], ["kaputt"]])
+pruefe("en-Archiv: beendet, fremd, 404 und zweite Adresse nur im Register",
+       [sorted(_c_st), _c_m["verworfen"]],
+       [["drin", "erst"] + [f"g{i:02}" for i in range(10)] + ["neu1"],
+        {"beendet": "beendet", "fremd": "text:fremd en/DE", "weg": "offline",
+         "zweit": "dublette"}])
+pruefe("en-Archiv: nichts daraus zählt als neu, das Ortsfenster rückt weiter",
+       [[s for s, r in _c_st.items()
+         if r["first_seen"] != "2026-11-01T00:00:00+00:00"], _c_m["orte_offset"]],
+       [["neu1"], 200])
+
+
 def _c_en_einmal_alle(o):
     """Stillstand seit 90 Tagen: fällig nur, wer vor dem Stichtag geprüft ist."""
     ab, echt = changeorg.ZUSTAND_GELESEN_AB, core.budget_erschoepft
