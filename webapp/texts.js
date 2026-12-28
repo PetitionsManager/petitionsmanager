@@ -219,7 +219,10 @@ window.PM_TEXTS = {
       reasonClosed: "beendet",
       reasonArchived: "im Archiv",
       reasonOffline: "offline",
-      restNote: "Es werden die ersten {n} angezeigt – Suche eingrenzen für mehr."
+      gezeigt: "{n} von {total} angezeigt",
+      weitere: "Weitere anzeigen",
+      folie: "Bild {n} von {total}",
+      mehrPlattformen: "{n} weitere Plattformen auswählen"
     },
 
     /* Geführter Durchgang von der Startseite aus (app.js, Abschnitt
@@ -314,6 +317,12 @@ window.PM_TEXTS = {
       swipeUndo: "Zurücksetzen",
       swipeArchive: "Archivieren",
       swipeRestore: "Wiederherstellen",
+      markSigned: "Als unterschrieben markieren",
+      markUndo: "Markierung entfernen",
+      saidSigned: "Als unterschrieben markiert.",
+      saidUndo: "Markierung entfernt.",
+      saidArchived: "Archiviert.",
+      saidRestored: "Aus dem Archiv geholt.",
       signedInline: "unterschrieben",
       closed: "beendet",
       closedOn: "beendet {datum}",
@@ -366,7 +375,7 @@ window.PM_TEXTS = {
          samt Auszeichnung: die Warnung in der Mitte („wird NICHT automatisch
          unterschrieben") ist der Kern des Satzes und darf nicht in einem
          eigenen Schluessel landen, wo sie ohne den Rest steht. */
-      swipeHintHtml: "Wische eine Petition nach <b>rechts</b>, um sie als „unterschrieben\" zu markieren. <span class=\"hint-note\"><b>Wichtig:</b> Sie wird dadurch <u>nicht</u> automatisch unterschrieben – das musst du selbst auf der jeweiligen Plattform tun.</span> Nach <b>links</b> wischen archiviert die Petition.",
+      swipeHintHtml: "Wische eine Petition nach <b>rechts</b>, um sie als „unterschrieben\" zu markieren. <span class=\"hint-note\"><b>Wichtig:</b> Sie wird dadurch <u>nicht</u> automatisch unterschrieben – das musst du selbst auf der jeweiligen Plattform tun.</span> Nach <b>links</b> wischen archiviert die Petition. Beides geht auch mit den Knöpfen in der aufgeklappten Petition.",
       hintDismiss: "Verstanden, zukünftig nicht mehr anzeigen"
     },
 
@@ -506,6 +515,7 @@ window.PM_TEXTS = {
       refreshFailed: "Nicht erreichbar.",
       platformsTitle: "Plattformen",
       activeCount: "{n}/{total} aktiv",
+      moreLangs: "Weitere Sprachen",
       allOff: "Alle deaktivieren",
       allOn: "Alle aktivieren",
       /* Ohne die Sprache: seit 11.8.2026 stehen die Plattformen in den
@@ -772,6 +782,7 @@ window.PM_TEXTS = {
     msg: {
       loading: "Lade Daten …",
       loadingShort: "Lade …",
+      speicherVoll: "Nicht gespeichert: Der Speicher ist voll oder gesperrt. Änderungen gehen beim Schließen verloren.",
       loadError: "Daten konnten nicht geladen werden.<br>Prüfe die <b>Datenquelle</b> in den Einstellungen.",
       loadErrorShort: "Daten konnten nicht geladen werden.",
       noPlatforms: "Keine Plattform aktiviert.<br>Wähle in den <b>Einstellungen</b> aus, welche du sehen möchtest.",
@@ -997,7 +1008,10 @@ window.PM_TEXTS = {
       reasonClosed: "closed",
       reasonArchived: "in the archive",
       reasonOffline: "offline",
-      restNote: "The first {n} are shown — narrow your search to see more."
+      gezeigt: "Showing {n} of {total}",
+      weitere: "Show more",
+      folie: "Slide {n} of {total}",
+      mehrPlattformen: "Choose from {n} more platforms"
     },
 
     runde: {
@@ -1089,6 +1103,12 @@ window.PM_TEXTS = {
       swipeUndo: "Undo",
       swipeArchive: "Archive",
       swipeRestore: "Restore",
+      markSigned: "Mark as signed",
+      markUndo: "Remove mark",
+      saidSigned: "Marked as signed.",
+      saidUndo: "Mark removed.",
+      saidArchived: "Archived.",
+      saidRestored: "Restored from the archive.",
       signedInline: "signed",
       closed: "closed",
       closedOn: "closed {datum}",
@@ -1121,7 +1141,7 @@ window.PM_TEXTS = {
       similarTranslation: "Same petition in {sprache}",
       similarMore: "Show more ({n})",
       notInData: "This petition is no longer in this platform's data. Its address has probably changed.",
-      swipeHintHtml: "Swipe a petition to the <b>right</b> to mark it as “signed”. <span class=\"hint-note\"><b>Important:</b> that does <u>not</u> sign it automatically – you have to do that yourself on the platform in question.</span> Swiping to the <b>left</b> archives the petition.",
+      swipeHintHtml: "Swipe a petition to the <b>right</b> to mark it as “signed”. <span class=\"hint-note\"><b>Important:</b> that does <u>not</u> sign it automatically – you have to do that yourself on the platform in question.</span> Swiping to the <b>left</b> archives the petition. Buttons inside the opened petition do the same.",
       hintDismiss: "Got it, don't show this again"
     },
 
@@ -1257,6 +1277,7 @@ window.PM_TEXTS = {
       refreshFailed: "Not reachable.",
       platformsTitle: "Platforms",
       activeCount: "{n}/{total} active",
+      moreLangs: "More languages",
       allOff: "Switch all off",
       allOn: "Switch all on",
       platMeta: "{n} petitions",
@@ -1477,6 +1498,7 @@ window.PM_TEXTS = {
     msg: {
       loading: "Loading data…",
       loadingShort: "Loading…",
+      speicherVoll: "Not saved: storage is full or blocked. Changes will be lost when the app closes.",
       loadError: "The data could not be loaded.<br>Check the <b>data source</b> in the settings.",
       loadErrorShort: "The data could not be loaded.",
       noPlatforms: "No platform switched on.<br>In the <b>settings</b>, choose which ones you want to see.",

@@ -115,6 +115,14 @@ button,input,select,textarea{color:inherit}
   padding:0 .75rem 0 1.25rem;background:var(--bg);color:var(--ink);
   padding-top:env(safe-area-inset-top,0px)}
 
+/* Nur für Vorleseprogramme: im Baum vorhanden, auf dem Schirm unsichtbar. */
+.nur-vorlesen{position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* Mit Tab angesprungene Knöpfe landen nicht unter Kopf- oder Fußleiste. */
+html{scroll-padding:calc(var(--topbar-h) + .5rem) 0 calc(var(--tabbar-h) + 1rem)}
+/* Überschriften bekommen den Fokus nur vom Programm, nie über Tab. */
+h1[tabindex="-1"]:focus{outline:none!important}
+
 /* ---- Wortmarke ----
    Zeichen + Name + „Beta". Das SVG steht inline in index.html; seine Farben
    kommen ausschließlich von hier, damit der Dark Mode greift. */
@@ -128,7 +136,7 @@ button,input,select,textarea{color:inherit}
      nimmt sie optisch wieder zurueck, damit nichts verrutscht. */
   padding:.375rem .5rem;margin:0 0 0 -.5rem}
 .brand:active{opacity:.7}
-.brand__mark{width:2rem;height:2rem;flex:none;display:block}
+.brand__mark{width:min(2rem,10vw);height:min(2rem,10vw);flex:none;display:block}
 /* Das Logo bleibt immer grün, gleich welche Akzentfarbe gewählt ist (Nutzer-
    wunsch 26.12.2026). --marke steht hier und dunkel in theme.css. */
 .bm-badge{fill:var(--marke)}
@@ -136,7 +144,7 @@ button,input,select,textarea{color:inherit}
 .bm-line{fill:var(--on-accent);opacity:.55}
 .brand__txt{display:flex;flex-direction:column;align-items:flex-start;
   gap:.1875rem;min-width:0}
-.brand__name{font-size:1.0625rem;font-weight:800;letter-spacing:-.02em;
+.brand__name{font-size:min(1.0625rem,5.8vw);font-weight:800;letter-spacing:-.02em;
   line-height:1;white-space:nowrap}
 /* Zweisilbig gesetzt: „Manager" im Akzentgrün. Das gibt der Marke ohne
    eigene Schrift ein Gesicht — Wortmarken als SVG-Pfade schieden aus, sie
@@ -209,6 +217,21 @@ body.hat-offbar .content{padding-bottom:calc(var(--tabbar-h) + 5.5rem)}
    links ist einzeilig und darf nicht abgeschnitten werden; sie hat Vorrang,
    weil sie zugleich der Weg zurück zur Übersicht ist. */
 @media (max-width:22.5rem){.reportbtn__t{display:none}}
+/* ---- Stark vergrößerte Schrift ----
+   app.js → schriftMessen() setzt data-gross, sobald weniger als 17 rem in die
+   Breite passen. Eine Medienabfrage sieht das nicht, sie rechnet immer mit der
+   Grundgröße. Dann dürfen Zeilen umbrechen und lange Wörter getrennt werden,
+   statt seitlich aus dem Bild zu laufen. */
+[data-gross] .reportbtn__t{display:none}
+[data-gross] .content,[data-gross] .wiz{hyphens:auto}
+[data-gross] .content *,[data-gross] .wiz *{min-width:0;overflow-wrap:anywhere}
+[data-gross] .content :is(.ptools__sum,.signed-item,.seg,.phead,.ptools__notezeile,
+  .srow,.opt,.acc-head,.hint-dismiss,.pet__head){flex-wrap:wrap}
+[data-gross] .content :is(.chip,.gapbtn,.sig,.archlink,.backbtn,.pet__catbar,
+  .hint-dismiss,.ptools__lbl,.signed-item__plat,.btn-secondary,.io__btn){
+  flex-shrink:1;max-width:100%;white-space:normal}
+[data-gross] .content .plogo{max-width:100%}
+[data-gross] .tab{min-width:0;font-size:min(.6875rem,3.4vw)}
 
 /* ---- Inhaltsbereich ---- */
 /* Seitentitel, früher in der Kopfleiste. Maße wie .content, damit die Zeile
@@ -415,6 +438,7 @@ section.langgroup:not(.bottomacc):not(.crossgroup)
    (6,17:1) rund das Vierfache der WeAct-Marke (1,42:1) ein. */
 .phead .plogo{--logo-h:4.75rem}
 .subhead{display:flex;align-items:center;justify-content:space-between;gap:.375rem;
+  flex-wrap:wrap;
   margin:-.125rem 0 .75rem}
 .backbtn{border:0;background:transparent;color:var(--accent);font-weight:700;
   font-size:.875rem;cursor:pointer;display:flex;align-items:center;gap:.25rem;
@@ -672,7 +696,8 @@ section.langgroup:not(.bottomacc):not(.crossgroup)
 .pet__thumb--ph{display:inline-flex;align-items:center;justify-content:center}
 .pet__thumb--ph .plogo{--logo-h:1.75rem}
 .pet__main{flex:1;min-width:0}
-.pet__title{font-weight:700;font-size:.9375rem;line-height:1.35;
+.pet__title{margin:0;overflow-wrap:anywhere;font-weight:700;font-size:.9375rem;
+  line-height:1.35;
   letter-spacing:-.005em}
 .pet__row{display:flex;align-items:center;gap:.5rem;margin-top:.375rem;
   flex-wrap:wrap}
@@ -683,9 +708,13 @@ section.langgroup:not(.bottomacc):not(.crossgroup)
 .pet__ext{background:var(--accent);color:var(--on-accent);flex:none;
   width:2.25rem;height:2.25rem;display:flex;
   align-items:center;justify-content:center;font-size:1rem;text-decoration:none;
-  border-radius:.625rem}
+  border-radius:.625rem;position:relative}
+/* Tippfläche 48 px, sichtbar bleiben 36: daneben liegt der Aufklapper, ein
+   Fehltipp führt aus der App hinaus. */
+.pet__ext::after{content:"";position:absolute;inset:-.375rem}
 .pet__ext:active{opacity:.82}
-.pet__toggle{color:var(--muted);flex:none;font-size:.9375rem;
+.pet__toggle{border:0;padding:0;background:transparent;cursor:pointer;
+  color:var(--muted);flex:none;font-size:.9375rem;
   transition:transform .2s}
 /* Symbole mittig in den runden Knöpfen (Nutzerbefund 3.8.26). Der <i>-Kasten
    war schon exakt zentriert — gemessen: Versatz 0,00 px in beide Richtungen.
@@ -806,12 +835,29 @@ section.langgroup:not(.bottomacc):not(.crossgroup)
   text-decoration:none;
   font-size:.875rem;padding:.8125rem 1.375rem;border-radius:999px}
 .pet__extlink:active{opacity:.82}
+/* Markieren und Archivieren ohne Wischgeste (app.js → karteKnoepfe). */
+.pet__acts{display:flex;flex-wrap:wrap;margin:.75rem -.25rem -.25rem}
+.pet__act{flex:1 1 auto;margin:.25rem;min-height:3rem;padding:.625rem 1rem;
+  border:.0625rem solid var(--line);border-radius:999px;background:transparent;
+  color:var(--ink);font:inherit;font-size:.875rem;font-weight:650;cursor:pointer}
+.pet__act i{margin-right:.375rem;color:var(--accent)}
+.pet__act:active{background:var(--line)}
+/* „Weitere anzeigen" unter langen Listen. */
+.mehr{margin:.5rem 0 1.5rem;text-align:center}
+.mehr__t{margin:0 0 .25rem;color:var(--muted);font-size:.8125rem}
+.mehr .btn-secondary{min-height:3rem}
+.mehrplat{display:flex;align-items:center;justify-content:center;width:100%;
+  min-height:3rem;margin-top:1rem;padding:.625rem 1rem;border:0;
+  background:transparent;color:var(--muted);font:inherit;font-size:.875rem;
+  font-weight:650;cursor:pointer}
+.mehrplat i{margin-left:.5rem;font-size:.75rem}
 
 /* Kategorie-Balken an der Oberkante der Petitionskachel (klickbar → filtert). */
-.pet__catbar{display:flex;align-items:center;gap:.4375rem;width:100%;border:0;
+.pet__catbar{position:relative;display:flex;align-items:center;gap:.4375rem;width:100%;border:0;
   background:var(--accent-soft);color:var(--accent);font:inherit;font-weight:700;
   font-size:.75rem;letter-spacing:.01em;text-align:left;padding:.5625rem 1rem;
   cursor:pointer;border-bottom:.0625rem solid var(--line)}
+.pet__catbar::after{content:"";position:absolute;inset:-.5rem 0}
 .pet__catbar i{font-size:.6875rem;opacity:.9}
 .pet__catbar:active{background:var(--accent-soft);filter:brightness(.96)}
 
@@ -1595,6 +1641,15 @@ body.wizard-open{overflow:hidden}
 .langsec.open>.langsec__b{display:block}
 .langsec.open>.langsec__b.wiz__plats{display:flex}
 @media (prefers-reduced-motion:reduce){.langsec__c{transition:none}}
+/* Sprachen ohne aktive Plattform, zusammengefasst. */
+.langrest{margin-top:.25rem}
+.langrest>summary{display:flex;align-items:center;justify-content:space-between;
+  gap:.5rem;padding:1rem .25rem .75rem;font-weight:800;color:var(--muted);
+  cursor:pointer;list-style:none}
+.langrest>summary::-webkit-details-marker{display:none}
+.langrest .langrest__h .langsec__n{margin-left:.5625rem}
+.langrest[open]>summary .langsec__c{transform:rotate(180deg)}
+.langrest>.langsec{padding-left:.75rem}
 /* Ausgewählte Plattform: Markenkante + Markentönung wie in der Liste. */
 .wplat{display:flex;align-items:center;gap:.875rem;width:100%;text-align:left;
   border:.0625rem solid var(--line);background:var(--surface);
@@ -1901,7 +1956,7 @@ body.wizard-open{overflow:hidden}
 .signed-item__logo .plogo{height:var(--logo-h);
   width:calc(var(--logo-ar,4) * var(--logo-h));max-width:100%}
 .signed-item__body{flex:1;min-width:0}
-.signed .signed-item__t{display:block}
+.signed .signed-item__t{display:block;overflow-wrap:anywhere}
 /* Plattform · Unterschriften · Startdatum in einer Zeile. Flex statt „ · "
    zwischen den Angaben: die Trennzeichen müssten sonst je nach vorhandenen
    Feldern ein- und ausgeschaltet werden, und beim Umbruch stünde ein Punkt

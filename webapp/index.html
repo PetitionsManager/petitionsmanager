@@ -94,6 +94,10 @@
        Wortmarke. Bewusst AUSSERHALB von #content, weil app.js dessen Inhalt
        bei jedem Rendern komplett neu schreibt und das Element sonst jedes Mal
        verloren ginge. -->
+  <!-- Hauptüberschrift nur für Vorleseprogramme, Ziel des Fokus beim Wechsel der
+       Ansicht; #ansage meldet, was gerade geschehen ist (app.js). -->
+  <h1 class="nur-vorlesen" id="seitenname">Petitionen</h1>
+  <div class="nur-vorlesen" id="ansage" role="status"></div>
   <div class="pagekick" id="pagekick"></div>
 
   <!-- Inhaltsbereich (Tabs werden hier hineingerendert) -->

@@ -5,7 +5,22 @@
    resolveBase() beim Start. */
 
 (function () {
-  var LS = window.localStorage;
+  /* Gesperrter Speicher (strenge Browser-Einstellung) wirft schon beim Zugriff.
+     Dann läuft die App mit einem Ersatz, der bis zum Schließen hält. */
+  var LS, speicherGesperrt = false;
+  try { LS = window.localStorage; LS.getItem("prefs"); }
+  catch (e) {
+    speicherGesperrt = true;
+    LS = (function () {
+      var m = {};
+      return {
+        getItem: function (k) {
+          return Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null; },
+        setItem: function (k, v) { m[k] = String(v); },
+        removeItem: function (k) { delete m[k]; }
+      };
+    })();
+  }
   var BUNDLED_BASE = "./data";        // im App-Paket bzw. neben index.html
   /* Tagesaktueller Stand aus dem GitHub-Actions-Lauf. Muss absolut sein: in
      der APK läuft die Seite unter appassets.androidplatform.net, ein relativer
@@ -32,7 +47,7 @@
      fehlte in der Sicherung und überlebte sogar „alles löschen". */
   var HINT_KEYS = ["swipeHintDismissed", "favTipDismissed",
                    "toolNoteDismissed"];
-  var nf = new Intl.NumberFormat("de-DE");
+  var nf = new Intl.NumberFormat("de-DE");   // folgt der Sprache, applyLayout()
 
   /* ---- Vorerst ausgeblendete Teile (Nutzerwunsch 6.8.2026) -----------------
      „Kann erstmal ausgeblendet werden (NICHT gelöscht), brauchen wir aktuell
@@ -942,7 +957,27 @@
     }
     return p;
   }
-  function savePrefs() { LS.setItem(PREFS_KEY, JSON.stringify(state.prefs)); }
+  /* Jedes Speichern läuft hier durch. Ein voller oder gesperrter Speicher darf
+     weder die Handlung abbrechen noch still bleiben. */
+  function merken(k, v) {
+    try { LS.setItem(k, v); if (!speicherGesperrt) return true; } catch (e) {}
+    speicherWarnung();
+    return false;
+  }
+  var speicherGewarnt = false;
+  function speicherWarnung() {
+    if (speicherGewarnt) return;
+    speicherGewarnt = true;
+    var bar = el('<div class="offbar" role="alert">' +
+      '<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>' +
+      '<span class="offbar__t">' + esc(T("msg.speicherVoll")) + "</span>" +
+      '<button class="offbar__x" type="button" aria-label="' +
+      esc(T("shell.offlineClose", "Hinweis schließen")) + '">' +
+      '<i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>');
+    bar.querySelector("button").addEventListener("click", function () { bar.remove(); });
+    document.body.appendChild(bar);
+  }
+  function savePrefs() { merken(PREFS_KEY, JSON.stringify(state.prefs)); }
 
   // Darstellung anwenden: das CSS in theme.css hängt an <html data-theme="…">.
   function applyTheme() {
@@ -968,6 +1003,17 @@
   // Variablen. Seit dem 3.8.26 gibt es nur noch „relief" und „magazin";
   // „klassisch" (= gar keine Regel, es griff allein style.css) ist entfallen,
   // alte gespeicherte Werte schreibt loadPrefs() auf „relief" um.
+  /* Passen weniger als 17 rem in die Breite, ist die Schrift stark vergrößert
+     (ein kleines Telefon kommt auf 20). style.css, „Stark vergrößerte Schrift". */
+  function schriftMessen() {
+    var wurzel = document.documentElement;
+    var gross = window.innerWidth /
+      (parseFloat(getComputedStyle(wurzel).fontSize) || 16) < 17;
+    if (gross) wurzel.setAttribute("data-gross", "");
+    else wurzel.removeAttribute("data-gross");
+  }
+  window.addEventListener("resize", schriftMessen);
+  function englisch() { return !!state.prefs && state.prefs.lang === "en"; }
   function applyLayout() {
     /* Sprache zuerst: sie tauscht den Textbaum aus, den alle folgenden
        T()-Aufrufe lesen. applyLayout() läuft ohnehin nach jeder Änderung an
@@ -976,6 +1022,7 @@
        Funktionsname sagt „Layout", die Funktion setzt aber schon länger auch
        Akzent und Schriftfarbe; die Sprache reiht sich dort ein. */
     setzeSprache((state.prefs && state.prefs.lang) || STANDARDSPRACHE);
+    nf = new Intl.NumberFormat(englisch() ? "en-GB" : "de-DE");
     var l = (state.prefs && state.prefs.layout) || "relief";
     document.documentElement.setAttribute("data-layout", l);
     /* Akzentfarbe hängt am selben Schalter: layouts.css kennt die Paletten
@@ -986,6 +1033,7 @@
     document.documentElement.setAttribute("data-accent-ink",
       (state.prefs && state.prefs.accentInk) || "auto");
     setzeRahmenTexte();
+    schriftMessen();
   }
 
   /* ---- Texte des Bedienrahmens (8.8.2026) --------------------------------
@@ -1042,6 +1090,58 @@
   }
 
   // ---- Hilfen ----------------------------------------------------------------
+  /* Meldung nur für Vorleseprogramme: was gerade geschehen ist. */
+  function ansage(text) {
+    var a = document.getElementById("ansage");
+    if (!a) return;
+    a.textContent = "";
+    setTimeout(function () { a.textContent = text; }, 60);
+  }
+  /* Klappt `kasten` um und sagt den Zustand am Knopf an. */
+  function klappen(knopf, kasten, offen) {
+    kasten.classList.toggle("open", offen);
+    knopf.setAttribute("aria-expanded", offen ? "true" : "false");
+  }
+  /* Erst rechnen, wenn das Tippen kurz ruht: eine Suche über 8.000 Petitionen
+     bei jedem Buchstaben ließ das Eingabefeld stocken. */
+  var TIPP_PAUSE = 180;
+  function entprellt(fn) {
+    var t = null;
+    var f = function () { clearTimeout(t); t = setTimeout(fn, TIPP_PAUSE); };
+    f.halt = function () { clearTimeout(t); };
+    return f;
+  }
+  /* Karten in Portionen. `stand` merkt sich über das Neuzeichnen hinweg, wie
+     viele schon zu sehen waren, sonst spränge die Liste nach dem Wischen
+     einer späten Karte auf die erste Portion zurück. */
+  function inPortionen(box, items, portion, stand, id, karte) {
+    var n = 0, knopf = null;
+    function weiter(bis) {
+      var erste = null;
+      if (knopf) knopf.remove();
+      items.slice(n, bis).forEach(function (r) {
+        var k = karte(r);
+        erste = erste || k;
+        box.appendChild(k);
+      });
+      n = Math.min(bis, items.length);
+      stand[id] = n;
+      if (n >= items.length) return erste;
+      knopf = el('<div class="mehr"><p class="mehr__t">' +
+        esc(fill(T("liste.gezeigt"), { n: nf.format(n),
+          total: nf.format(items.length) })) + "</p>" +
+        '<button class="btn-secondary" type="button">' +
+        esc(T("liste.weitere")) + "</button></div>");
+      knopf.querySelector("button").addEventListener("click", function () {
+        var k = weiter(n + portion);
+        var ziel = k && k.querySelector(".pet__toggle");
+        if (ziel) ziel.focus({ preventScroll: true });
+      });
+      box.appendChild(knopf);
+      return erste;
+    }
+    weiter(Math.max(portion, stand[id] || 0));
+  }
   function el(html) { var t = document.createElement("template");
     t.innerHTML = html.trim(); return t.content.firstChild; }
   function esc(s) { return (s == null ? "" : String(s))
@@ -1065,7 +1165,7 @@
     return null;   // null = "alle Live-Plattformen" (Default)
   }
   function saveEnabled() {
-    LS.setItem("enabledPlatforms", JSON.stringify(Array.from(state.enabled)));
+    merken("enabledPlatforms", JSON.stringify(Array.from(state.enabled)));
   }
   function isEnabled(key) {
     if (state.enabled === null) return true;
@@ -1078,7 +1178,7 @@
     return new Set();
   }
   function saveFavorites() {
-    LS.setItem("favorites", JSON.stringify(Array.from(state.favorites)));
+    merken("favorites", JSON.stringify(Array.from(state.favorites)));
   }
   function isFav(key) { return state.favorites.has(key); }
 
@@ -1088,7 +1188,7 @@
     if (raw) { try { return new Set(JSON.parse(raw)); } catch (e) {} }
     return new Set();
   }
-  function saveSet(k, s) { LS.setItem(k, JSON.stringify(Array.from(s))); }
+  function saveSet(k, s) { merken(k, JSON.stringify(Array.from(s))); }
 
   // Unterschrieben: Map url -> {ts, title, platform, signatures, date}. Der
   // Zeitstempel (ts) hält fest, WANN als "unterschrieben" markiert wurde (für
@@ -1121,7 +1221,7 @@
                  signatures: (typeof v.signatures === "number") ? v.signatures : null,
                  date: v.date || null });
     });
-    LS.setItem("signedPetitions", JSON.stringify(arr));
+    merken("signedPetitions", JSON.stringify(arr));
   }
   /* foodwatch-Adressen trugen bis 26.12.2026 Werbeparameter (?cHash=…); seither
      führt der Bestand jede Petition nur noch unter der sauberen Adresse. Eine
@@ -1332,7 +1432,7 @@
               if (!res.ok) return;
               return res.blob().then(function () {
                 stand[p.key] = p.generated_at;
-                LS.setItem("offlineVorrat", JSON.stringify(stand));
+                merken("offlineVorrat", JSON.stringify(stand));
               });
             });
           })["catch"](function () {});
@@ -1635,8 +1735,8 @@
         }));
         if (!hero) { mzBox.remove(); return; }
         mzBox.classList.remove("mz-herobox--ph");
-        mzBox.appendChild(el('<div class="mz-sechead">' +
-          esc(T("liste.heroTitle", "Aktuelle Petitionen")) + "</div>"));
+        mzBox.appendChild(el('<h2 class="mz-sechead">' +
+          esc(T("liste.heroTitle", "Aktuelle Petitionen")) + "</h2>"));
         mzBox.appendChild(hero);
       })["catch"](function () { mzBox.remove(); });
     }
@@ -1674,6 +1774,7 @@
           grid.appendChild(normCard);
         });
       content.appendChild(grid);
+      mehrPlattformen(live.length);
       content.appendChild(supportSection());
       content.appendChild(legalSection());
       return;
@@ -1718,6 +1819,7 @@
       content.appendChild(groupAccordion(g.key, g.label, g.plats, groupEls));
     });
 
+    mehrPlattformen(live.length);
     // Farblich abgetrennter Unterstützungs-Bereich ganz unten.
     content.appendChild(supportSection());
     // Rechtliches darunter: Impressum muss auffindbar sein, nicht versteckt.
@@ -2012,13 +2114,13 @@
         "Plattformen abgestimmt ist."), rechteHtml()]
     ].forEach(function (it) {
       var item = el('<div class="support__item">' +
-        '<button class="support__head" type="button"><span>' +
+        '<button class="support__head" type="button" aria-expanded="false"><span>' +
         '<i class="fa-solid ' + it[0] + '"></i> ' + esc(it[1]) + "</span>" +
         '<i class="fa-solid fa-chevron-down"></i></button>' +
         '<div class="support__body"><p>' + esc(it[2]) + "</p>" +
         it[3] + "</div></div>");
       item.querySelector(".support__head").addEventListener("click", function () {
-        item.classList.toggle("open");
+        klappen(this, item, !item.classList.contains("open"));
       });
       acc.appendChild(item);
     });
@@ -2105,13 +2207,13 @@
 
     items.forEach(function (it) {
       var item = el('<div class="support__item">' +
-        '<button class="support__head" type="button"><span>' +
+        '<button class="support__head" type="button" aria-expanded="false"><span>' +
         '<i class="fa-solid ' + it[0] + '"></i> ' + esc(it[1]) + "</span>" +
         '<i class="fa-solid fa-chevron-down"></i></button>' +
         '<div class="support__body"><p>' + esc(it[2]) + "</p>" +
         (it[4].html || "") + "</div></div>");
       item.querySelector(".support__head").addEventListener("click", function () {
-        item.classList.toggle("open");
+        klappen(this, item, !item.classList.contains("open"));
       });
       var body = item.querySelector(".support__body");
       var btns = el('<div class="support__btns"></div>');
@@ -2170,6 +2272,20 @@
     else window.prompt(frage, location.href);
   }
 
+  /* Wer nur einen Teil der Plattformen eingeschaltet hat, soll sehen, dass es
+     mehr gibt. Führt in die Einstellungen. */
+  function mehrPlattformen(an) {
+    var n = livePlatforms().length - an;
+    if (n < 1) return;
+    var b = el('<button class="mehrplat" type="button">' +
+      esc(fill(T("liste.mehrPlattformen"), { n: n })) +
+      ' <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>');
+    b.addEventListener("click", function () {
+      state.tab = "einstellungen"; render();
+    });
+    content.appendChild(b);
+  }
+
   // Aufklappbares Gruppen-Akkordion (Favoriten oder Sprache) mit Karten.
   // Exklusiv: Öffnen einer Gruppe schließt die anderen (siehe groupEls).
   function groupAccordion(openKey, label, plats, groupEls) {
@@ -2180,15 +2296,16 @@
     var ic = openKey === "__fav"
       ? '<span class="grp-ic"><i class="fa-solid fa-star"></i></span>'
       : '<span class="grp-ic">' + langInfo(openKey).flag + "</span>";
-    var head = el('<button class="acc-head"><span class="acc-title">' + ic +
-      esc(label) + '<span class="acc-count">' + plats.length + '</span></span>' +
+    var head = el('<button class="acc-head" type="button" aria-expanded="' + open +
+      '"><span class="acc-title">' + ic +
+      esc(label) + '<span class="acc-count">' + nf.format(plats.length) + '</span></span>' +
       '<i class="fa-solid fa-chevron-down acc-chev"></i></button>');
     head.addEventListener("click", function () {
       var nowOpen = !acc.classList.contains("open");
       groupEls.forEach(function (g) {          // andere Gruppen schließen
-        if (g.el !== acc) g.el.classList.remove("open");
+        if (g.el !== acc) klappen(g.el.querySelector(".acc-head"), g.el, false);
       });
-      acc.classList.toggle("open", nowOpen);
+      klappen(head, acc, nowOpen);
       state.openGroup = nowOpen ? openKey : null;
     });
     // Zusatzklasse, damit layouts.css genau diese Liste als Kachelraster
@@ -2387,7 +2504,10 @@
      der Wert überlebt also nicht und muss nirgends zurückgenommen werden. */
   function scrollToTop(elm, luft) {
     elm.style.scrollMarginTop =
-      (stickyOben() + (luft == null ? 12 : luft)) + "px";
+      (stickyOben() + (luft == null ? 12 : luft) -
+       // Den Streifen, den style.css (scroll-padding) schon frei hält, abziehen.
+       (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)) +
+      "px";
     elm.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -2474,6 +2594,7 @@
     input.setAttribute("aria-controls", kennung);
 
     function zu() {
+      spaeter.halt();
       box.hidden = true; box.innerHTML = ""; eintraege = []; aktiv = -1;
       input.setAttribute("aria-expanded", "false");
       input.removeAttribute("aria-activedescendant");
@@ -2512,7 +2633,10 @@
       input.setAttribute("aria-expanded", "true");
     }
 
-    input.addEventListener("input", zeichnen);
+    var spaeter = entprellt(function () {
+      if (document.activeElement === input) zeichnen();
+    });
+    input.addEventListener("input", spaeter);
     input.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { zu(); return; }
       if (box.hidden) return;
@@ -2727,7 +2851,8 @@
       for (var i = 0; i < n; i++) (function (i2) {
         var d = el('<button class="mz-hero__dot' +
           (i2 === (aktiv || 0) ? " on" : "") + '" type="button" ' +
-          'aria-label="Folie ' + (i2 + 1) + '"></button>');
+          (i2 === (aktiv || 0) ? 'aria-current="true" ' : "") + 'aria-label="' +
+          esc(fill(T("liste.folie"), { n: i2 + 1, total: n })) + '"></button>');
         d.addEventListener("click", function () { zuFolie(i2); });
         dots.appendChild(d);
       })(i);
@@ -2801,7 +2926,13 @@
     sc.addEventListener("scroll", function () {
       var idx = Math.round(sc.scrollLeft / schritt());
       for (var i = 0; i < dots.children.length; i++)
-        dots.children[i].classList.toggle("on", i === idx);
+        if (i === idx) {
+          dots.children[i].classList.add("on");
+          dots.children[i].setAttribute("aria-current", "true");
+        } else {
+          dots.children[i].classList.remove("on");
+          dots.children[i].removeAttribute("aria-current");
+        }
     });
     hero.appendChild(sc);
     hero.appendChild(dots);
@@ -2900,16 +3031,20 @@
       ? '<button class="pet__catbar" type="button">' +
         '<i class="fa-solid fa-tag"></i> ' + esc(txt(r, "category")) +
         "</button>" : "";
+    var titel = txt(r, "title") || T("petition.noTitle", "(ohne Titel)");
     var head = el('<div class="pet__head">' + thumb +
       '<div class="pet__main">' +
-        '<div class="pet__title">' +
-          esc(txt(r, "title") || T("petition.noTitle", "(ohne Titel)")) +
-        "</div>" +
+        '<h3 class="pet__title">' + esc(titel) + "</h3>" +
         '<div class="pet__row">' + signedBadge + closedBadge + fristBadge +
           sig + datum +
         "</div>" +
       "</div>" +
-      '<span class="pet__toggle"><i class="fa-solid fa-chevron-down"></i></span>' +
+      /* Der Pfeil ist der Knopf für Tastatur und Vorleseprogramm, er trägt den
+         Titel als Namen. Getippt werden kann weiter auf die ganze Zeile: der
+         Klick steigt zu ihr auf. */
+      '<button class="pet__toggle" type="button" aria-expanded="false" ' +
+        'aria-label="' + esc(titel) + '">' +
+        '<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>' +
       ext +
     "</div>");
     // Scheitert das Fremdbild, tritt der Platzhalter an seine Stelle. Vorher
@@ -2941,7 +3076,8 @@
         function (t) { t.tabIndex = -1; });
     } else head.addEventListener("click", function (e) {
       if (e.target.closest(".pet__ext")) return;   // Extern-Link klappt nicht
-      var open = pet.classList.toggle("open");
+      var open = !pet.classList.contains("open");
+      klappen(head.querySelector(".pet__toggle"), pet, open);
       sizeThumb(pet);
       if (open && !body.dataset.built) {
         // platKey mitgeben: daraus wird das Volltext-Paket geladen.
@@ -2969,6 +3105,52 @@
 
   // Horizontale Wisch-Gesten (Pointer-Events; vertikales Scrollen bleibt frei
   // über touch-action:pan-y). Schwelle THRESHOLD löst die Aktion aus.
+  function markieren(r, platKey) {
+    toggleSigned(r.url, { title: r.title, platform: platKey,
+                          signatures: r.signatures, date: r.start_date });
+  }
+  function karteZu(url) {
+    return Array.prototype.find.call(content.querySelectorAll(".pet"),
+      function (p) { return p.dataset.url === url; });
+  }
+  /* Dasselbe wie die beiden Wischgesten, als Knöpfe in der offenen Karte: wer
+     mit Tastatur, Maus oder Vorleseprogramm arbeitet, kann nicht wischen. Das
+     Neuzeichnen klappt die Karte zu, deshalb danach wieder auf und der Fokus
+     zurück an seinen Platz. */
+  function karteKnoepfe(r, ctx, platKey) {
+    var gezeichnet = isSigned(r.url), archiviert = isArchived(r.url);
+    var box = el('<div class="pet__acts">' +
+      '<button class="pet__act" type="button" data-h="zeichnen">' +
+      '<i class="fa-solid ' + (gezeichnet ? "fa-rotate-left" : "fa-circle-check") +
+      '" aria-hidden="true"></i> ' + esc(T(gezeichnet ? "petition.markUndo"
+        : "petition.markSigned")) + "</button>" +
+      '<button class="pet__act" type="button" data-h="archiv">' +
+      '<i class="fa-solid ' + (archiviert ? "fa-rotate-left" : "fa-box-archive") +
+      '" aria-hidden="true"></i> ' + esc(T(archiviert ? "petition.swipeRestore"
+        : "petition.swipeArchive")) + "</button></div>");
+    box.querySelector('[data-h="zeichnen"]').addEventListener("click", function () {
+      markieren(r, platKey);
+      ctx.redraw();
+      ansage(T(gezeichnet ? "petition.saidUndo" : "petition.saidSigned"));
+      var pet = karteZu(r.url);
+      if (!pet) return;
+      if (!pet.classList.contains("open")) pet.querySelector(".pet__head").click();
+      var k = pet.querySelector('[data-h="zeichnen"]');
+      if (k) k.focus({ preventScroll: true });
+    });
+    box.querySelector('[data-h="archiv"]').addEventListener("click", function () {
+      var alle = Array.prototype.slice.call(content.querySelectorAll(".pet"));
+      var i = alle.findIndex(function (p) { return p.contains(box); });
+      var nachbar = alle[i + 1] || alle[i - 1];
+      setArchived(r.url, !archiviert);
+      ctx.redraw();
+      ansage(T(archiviert ? "petition.saidRestored" : "petition.saidArchived"));
+      var pet = nachbar && karteZu(nachbar.dataset.url);
+      if (pet) pet.querySelector(".pet__toggle").focus();
+    });
+    return box;
+  }
+
   function attachSwipe(wrap, pet, r, ctx, platKey) {
     var THRESHOLD = 80, startX = 0, startY = 0, dx = 0,
         dragging = false, decided = false, horiz = false;
@@ -3004,8 +3186,7 @@
       if (horiz && Math.abs(dx) >= THRESHOLD) {
         if (dx > 0) {
           // Rechts: unterschreiben – im Archiv genauso wie in der Liste.
-          toggleSigned(r.url, { title: r.title, platform: platKey,
-                                signatures: r.signatures, date: r.start_date });
+          markieren(r, platKey);
           reset(); ctx.redraw();
         } else {
           // Links: archivieren, im Archiv zurückholen. Beide Male verlässt
@@ -3510,6 +3691,10 @@
     var hasTags = Array.isArray(r.tags) && r.tags.length;
     if (hasTags) h += '<div class="pet__similar"></div>';
     body.innerHTML = h;
+    if (r.url && ctx && ctx.redraw && !ctx.runde) {
+      var nach = body.querySelector(".pet__extlink");
+      nach.parentNode.insertBefore(karteKnoepfe(r, ctx, platKey), nach.nextSibling);
+    }
     bilderBeobachten(body.querySelector(".pet__desc"));
 
     if (ctx && ctx.setTag)
@@ -3573,7 +3758,8 @@
     var brand = info.color;
     var box = el('<div class="pabout"' +
       (brand ? ' style="--brand:' + esc(brand) + '"' : "") + ">" +
-      '<button class="pabout__head" type="button">' +
+      '<button class="pabout__head" type="button" aria-expanded="' +
+        !!state.aboutPlatform + '">' +
       '<span class="pabout__lbl">' +
         esc(T("platform.aboutBtn", "Über diese Plattform")) + "</span>" +
       '<i class="fa-solid fa-chevron-down pabout__chev"></i></button>' +
@@ -3587,7 +3773,7 @@
        das Logo je zurückkehrt, ist es die Quelle für den Namen. */
     box.querySelector(".pabout__head").addEventListener("click", function () {
       state.aboutPlatform = !box.classList.contains("open");
-      box.classList.toggle("open", state.aboutPlatform);
+      klappen(this, box, state.aboutPlatform);
     });
 
     if (about.text) body.appendChild(el("<p>" + esc(about.text) + "</p>"));
@@ -3696,7 +3882,8 @@
        er wörtlich mit einer Überschrift im Inhalt übereinstimmt — .phead__name
        ist dort mit aufgenommen. */
     var phead = el('<div class="phead">' + platLogo(key, platformName(key)) +
-      '<h2 class="phead__name">' + esc(platformName(key)) + "</h2></div>");
+      '<div class="phead__name" aria-hidden="true">' + esc(platformName(key)) +
+      "</div></div>");
     /* Reihenfolge seit 3.8.26 (Nutzerwunsch): Zurück-Zeile mit Favoritenstern
        und Archiv-Knopf · Marke · „Über diese Plattform". Die Bausteine werden
        deshalb HIER gebaut, aber erst weiter unten eingehängt — die Zurück-Zeile
@@ -3794,8 +3981,8 @@
            oben mitBild.sort() ordnet nach start_date absteigend.
            Reihenfolge beachten: erst die Überschrift anhängen, dann den
            Slider, sonst steht sie darunter. */
-        mzDetailBox.appendChild(el('<div class="mz-sechead">' +
-          esc(T("platform.heroTitle", "Neuste")) + "</div>"));
+        mzDetailBox.appendChild(el('<h2 class="mz-sechead">' +
+          esc(T("platform.heroTitle", "Neuste")) + "</h2>"));
         mzDetailBox.appendChild(hero);
         if (stand) hero.querySelector(".mz-hero__scroll").scrollLeft = stand;
         /* Ohne Zwischentitel „Alle Petitionen" (Nutzerwunsch 7.8.26):
@@ -3828,7 +4015,7 @@
               "Verstanden, zukünftig nicht mehr anzeigen")) +
         "</button></div>");
       hint.querySelector(".hint-dismiss").addEventListener("click", function () {
-        LS.setItem("swipeHintDismissed", "1"); hint.remove();
+        merken("swipeHintDismissed", "1"); hint.remove();
       });
       content.appendChild(hint);
     }
@@ -3931,7 +4118,7 @@
     // übergreifende Suche + Zurück-Navigation überstehen.
     var filterBar = el('<div class="filterbar" style="display:none"></div>');
     content.appendChild(filterBar);
-    var note = el('<div class="count-note">' +
+    var note = el('<div class="count-note" role="status">' +
       esc(T("msg.loadingShort", "Lade …")) + "</div>");
     content.appendChild(note);
     var listWrap = el('<div id="petlist"></div>');
@@ -4151,7 +4338,7 @@
       });
       var aus = tbody.querySelector(".ptools__noteoff");
       if (aus) aus.addEventListener("click", function () {
-        LS.setItem("toolNoteDismissed", "1");
+        merken("toolNoteDismissed", "1");
         /* Einen aktiven Lücken-Filter mit auflösen: sonst bliebe die Liste
            gefiltert, und der Hinweis, der das erklärt, wäre gerade weg. */
         state.gapFilter = null;
@@ -4189,6 +4376,7 @@
         b.classList.toggle("on", (b.dataset.cat || null) === state.catFilter); });
     }
 
+    var gezeigt = {}, gezeigtFilter = null;   // siehe inPortionen()
     function draw(arr) {
       if (!toolsBuilt) { buildTools(arr); toolsBuilt = true; }
       markTools();
@@ -4327,12 +4515,14 @@
         var ti = active.findIndex(function (r) { return r.url === state.openPetitionUrl; });
         if (ti > 0) active.unshift(active.splice(ti, 1)[0]);
       }
-      var restNote = esc(fill(T("liste.restNote",
-        "Es werden die ersten {n} angezeigt – Suche eingrenzen für mehr."),
-        { n: LIST_MAX }));
-      active.slice(0, LIST_MAX).forEach(function (r) { listWrap.appendChild(petCard(r, ctx, key)); });
-      if (active.length > LIST_MAX)
-        listWrap.appendChild(el('<div class="count-note">' + restNote + "</div>"));
+      var filterJetzt = [state.sort, state.catFilter, state.tagFilter,
+                         state.gapFilter, term].join("|");
+      if (filterJetzt !== gezeigtFilter) { gezeigt = {}; gezeigtFilter = filterJetzt; }
+      function karte(r) { return petCard(r, ctx, key); }
+      // Eigener Kasten, damit „Weitere" vor den Abschnitten darunter bleibt.
+      var laufend = el('<div class="petlist"></div>');
+      listWrap.appendChild(laufend);
+      inPortionen(laufend, active, LIST_MAX, gezeigt, "laufend", karte);
 
       // Bottom-Akkordion (Beendet, Archiv, Offline) – jeweils klappbar.
       // Der Inhalt entsteht ERST beim Aufklappen und ist wie die Hauptliste
@@ -4359,9 +4549,10 @@
         var open = state[stateKey] || zielHier;
         var sec = el('<section class="accordion langgroup bottomacc' +
           (open ? " open" : "") + '" id="' + id + '"></section>');
-        var hd = el('<button class="acc-head"><span class="acc-title">' +
+        var hd = el('<button class="acc-head" type="button" aria-expanded="' +
+          open + '"><span class="acc-title">' +
           '<i class="fa-solid ' + icon + '"></i> ' + label +
-          '<span class="acc-count">' + items.length + "</span></span>" +
+          '<span class="acc-count">' + nf.format(items.length) + "</span></span>" +
           '<i class="fa-solid fa-chevron-down acc-chev"></i></button>');
         var bd = el('<div class="acc-body"></div>');
         var gefuellt = false;
@@ -4373,13 +4564,11 @@
               empty + "</div>"));
             return;
           }
-          items.slice(0, LIST_MAX).forEach(function (r) { bd.appendChild(petCard(r, ctx, key)); });
-          if (items.length > LIST_MAX)
-            bd.appendChild(el('<div class="count-note">' + restNote + "</div>"));
+          inPortionen(bd, items, LIST_MAX, gezeigt, id, karte);
         }
         hd.addEventListener("click", function () {
           var o = !sec.classList.contains("open");
-          sec.classList.toggle("open", o); state[stateKey] = o;
+          klappen(hd, sec, o); state[stateKey] = o;
           if (o) fuellen();
         });
         if (open) fuellen();
@@ -4414,6 +4603,7 @@
             var petEl = pets[pi];
             if (!petEl.classList.contains("open"))
               petEl.querySelector(".pet__head").click();
+            petEl.querySelector(".pet__toggle").focus({ preventScroll: true });
             (function (elm) {
               /* Oberkante statt Mitte – siehe scrollToTop(): die Karte ist
                  gerade eben aufgeklappt und damit um ein Vielfaches höher als
@@ -4436,9 +4626,12 @@
       }
     }
 
+    var filtern = entprellt(function () {
+      if (document.contains(searchBox) && state.dataCache[key])
+        draw(state.dataCache[key]);
+    });
     searchBox.addEventListener("input", function () {
-      state.search = searchBox.value;
-      if (state.dataCache[key]) draw(state.dataCache[key]);
+      state.search = searchBox.value; filtern();
     });
 
     loadPlatformData(key).then(draw).catch(function () {
@@ -4483,7 +4676,7 @@
 
     var crumb = el('<div class="crosshead"></div>');
     content.appendChild(crumb);
-    var note = el('<div class="count-note">' +
+    var note = el('<div class="count-note" role="status">' +
       esc(T("cross.searching", "Suche über alle Plattformen …")) + "</div>");
     content.appendChild(note);
     var listWrap = el('<div id="crosslist"></div>');
@@ -4491,8 +4684,10 @@
 
     var plats = livePlatforms().filter(function (p) { return isEnabled(p.key); });
 
+    var gezeigt = {}, gezeigtWort = null;
     function drawCross() {
       var v = String(state.cross.value).toLowerCase();
+      if (gezeigtWort !== v) { gezeigt = {}; gezeigtWort = v; }
       crumb.innerHTML = (state.cross.type === "cat"
         ? '<i class="fa-solid fa-tag"></i> ' +
           esc(T("cross.typeCat", "Kategorie"))
@@ -4535,18 +4730,19 @@
            Farbrollen des Logos lesen die Variable, und anders als bei .plat
            gibt es hier kein umgebendes Element, das sie schon setzt. */
         var pcol = (platInfo(p.key) || {}).color;
-        var hd = el('<button class="acc-head"' +
+        var hd = el('<button class="acc-head" type="button" aria-expanded="true"' +
           (pcol ? ' style="--brand:' + esc(pcol) + '"' : "") +
           '><span class="acc-title">' +
           esc(p.name) + '<span class="flag">' + info.flag + "</span>" +
-          '<span class="acc-count">' + hits.length + "</span></span>" +
+          '<span class="acc-count">' + nf.format(hits.length) + "</span></span>" +
           platLogo(p.key, p.name) +
           '<i class="fa-solid fa-chevron-down acc-chev"></i></button>');
         hd.addEventListener("click", function () {
-          sec.classList.toggle("open", !sec.classList.contains("open"));
+          klappen(hd, sec, !sec.classList.contains("open"));
         });
         var bd = el('<div class="acc-body"></div>');
-        hits.slice(0, 100).forEach(function (r) { bd.appendChild(petCard(r, ctx, p.key)); });
+        inPortionen(bd, hits, 100, gezeigt, p.key,
+          function (r) { return petCard(r, ctx, p.key); });
         sec.appendChild(hd); sec.appendChild(bd);
         listWrap.appendChild(sec);
       });
@@ -4579,7 +4775,7 @@
 
   // Abschnitts-Überschrift für die Einstellungs-Liste.
   function setSection(label) {
-    return el('<div class="sect">' + esc(label) + "</div>");
+    return el('<h2 class="sect">' + esc(label) + "</h2>");
   }
 
   /* Beschriftung mit Info-Symbol, Erklärtext erst auf Antippen (12.8.2026).
@@ -4955,7 +5151,7 @@
         esc(T("favorites.hintDismiss", "Verstanden, nicht mehr anzeigen")) +
         "</button></div></div>");
       favTip.querySelector(".hint-dismiss").addEventListener("click", function () {
-        LS.setItem("favTipDismissed", "1"); favTip.remove();
+        merken("favTipDismissed", "1"); favTip.remove();
       });
       // Nicht hier anhängen — siehe unten, der Hinweis gehört IN den Ausklapper.
     }
@@ -4964,7 +5160,8 @@
     // oben, VOR der Favoriten-Erklärung.
     var acc = el('<section class="accordion' +
       (state.prefs.settingsOpen !== false ? " open" : "") + '"></section>');
-    var head = el('<button class="acc-head"><span class="acc-title">' +
+    var head = el('<button class="acc-head" type="button" aria-expanded="' +
+      (state.prefs.settingsOpen !== false) + '"><span class="acc-title">' +
       esc(T("settings.platformsTitle", "Plattformen")) +
       '<span class="acc-count">' +
       esc(fill(T("settings.activeCount", "{n}/{total} aktiv"),
@@ -4973,7 +5170,7 @@
     head.addEventListener("click", function () {
       state.prefs.settingsOpen = !state.prefs.settingsOpen;
       savePrefs();          // merken, sonst ist er nach dem Neustart wieder auf
-      acc.classList.toggle("open", state.prefs.settingsOpen);
+      klappen(head, acc, state.prefs.settingsOpen);
     });
     acc.appendChild(head);
 
@@ -5027,9 +5224,22 @@
       .concat(Object.keys(sGruppen).filter(function (c) { return !hatAktive(c); })
                 .sort(sNachRang));
 
+    /* Sprachen ohne aktive Plattform stecken zusammen hinter EINER Zeile. Mit
+       dreizehn Sprachen waren es sonst zwölf Zeilen, die kaum jemand braucht. */
+    var aus = sCodes.filter(function (c) { return !hatAktive(c); });
+    var ausBox = null;
+    if (aus.length > 1 && aus.length < sCodes.length) {
+      ausBox = el('<details class="langrest"><summary class="langrest__h"><span>' +
+        esc(T("settings.moreLangs")) + '<span class="langsec__n">' + aus.length +
+        "</span></span>" + '<i class="fa-solid fa-chevron-down langsec__c" ' +
+        'aria-hidden="true"></i></summary></details>');
+    }
     sCodes.forEach(function (code) {
       var grp = langSection(code, sGruppen[code].length, hatAktive(code));
-      body.appendChild(grp.sec);
+      if (ausBox && !hatAktive(code)) {
+        body.appendChild(ausBox);       // die Stillen stehen in sCodes hinten
+        ausBox.appendChild(grp.sec);
+      } else body.appendChild(grp.sec);
       sGruppen[code].forEach(function (p) {
       var on = p.live && isEnabled(p.key);
       var finfo = langInfo(p.language || "de");
@@ -5332,7 +5542,7 @@
       state.baseSetting,
       function (v) {
         state.baseSetting = v;
-        LS.setItem("dataBase", v);
+        merken("dataBase", v);
         reloadData();     // zeichnet die Einstellungen samt Hinweis neu
       }));
     content.appendChild(el('<div class="srow__note">' + esc(
@@ -5365,7 +5575,7 @@
             state.base);
           if (v == null) return;
           state.baseSetting = v.trim() || DEFAULT_BASE;
-          LS.setItem("dataBase", state.baseSetting);
+          merken("dataBase", state.baseSetting);
           reloadData();
         } }));
     }   // Ende ZEIGE.datenquelle
@@ -5433,7 +5643,7 @@
   // Doppelt abgesicherter Bereich: erst aufklappen, dann bewusst bestätigen.
   function renderDangerZone() {
     var box = el('<div class="danger">' +
-      '<button class="danger__head" type="button">' +
+      '<button class="danger__head" type="button" aria-expanded="false">' +
       '<span class="srow__ic"><i class="fa-solid fa-triangle-exclamation"></i></span>' +
       '<span class="srow__body"><span class="srow__t">' +
       esc(T("reset.all", "Alle Daten zurücksetzen")) + "</span>" +
@@ -5444,7 +5654,7 @@
       '<div class="danger__body"></div></div>');
     var body = box.querySelector(".danger__body");
     box.querySelector(".danger__head").addEventListener("click", function () {
-      box.classList.toggle("open");
+      klappen(this, box, !box.classList.contains("open"));
     });
 
     body.appendChild(el('<div class="danger__warn"><b>' +
@@ -5951,9 +6161,12 @@
   // und die Funktion gäbe "" zurück — die Petition zeigte dann GAR KEIN Datum
   // an, was wie ein fehlender Wert aussieht statt wie ein ungenauer.
   // Geprüft werden muss die Länge mit: /^\d{4}/ allein träfe auch "20260720".
+  var MONATE_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep",
+                   "Oct", "Nov", "Dec"];
   function fmtDate(iso) {
     var s = String(iso || "");
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+    if (m && englisch()) return Number(m[3]) + " " + MONATE_EN[m[2] - 1] + " " + m[1];
     if (m) return m[3] + "." + m[2] + "." + m[1];
     return /^\d{4}$/.test(s) ? s : "";
   }
@@ -6006,8 +6219,9 @@
     var d = new Date(iso);
     if (isNaN(d.getTime())) return unbekannt;
     var p = function (n) { return (n < 10 ? "0" : "") + n; };
-    return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear() +
-      ", " + p(d.getHours()) + ":" + p(d.getMinutes()) + " Uhr";
+    return fmtDate(d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" +
+      p(d.getDate())) + ", " + p(d.getHours()) + ":" + p(d.getMinutes()) +
+      (englisch() ? "" : " Uhr");
   }
 
   function collectBackup() {
@@ -6059,7 +6273,7 @@
     BACKUP_KEYS.forEach(function (k) {
       if (Object.prototype.hasOwnProperty.call(data, k)) {
         if (data[k] === null || data[k] === "") LS.removeItem(k);
-        else LS.setItem(k, String(data[k]));
+        else merken(k, String(data[k]));
       }
     });
     // Zustand aus dem localStorage neu aufbauen.
@@ -6332,8 +6546,9 @@
       });
       return out;
     });
+    var signedSpaeter = entprellt(drawSigned);
     sSearch.addEventListener("input", function () {
-      state.signedQuery = sSearch.value; drawSigned();
+      state.signedQuery = sSearch.value; signedSpaeter();
     });
     drawSigned();
     content.appendChild(sec);
@@ -6650,11 +6865,22 @@
     if (save) {
       state.enabled = new Set(wizardSel.plats);
       saveEnabled();
+    } else if (!state.prefs.wizardDone && state.enabled === null) {
+      /* Beim ersten Start übersprungen: nicht alle Plattformen in dreizehn
+         Sprachen, sondern die Vorauswahl nach Sprache und Land. */
+      var vor = livePlatforms().filter(function (p) {
+        return wizardSel.langs.has(platMainLanguage(p)) &&
+               platPasstZuLand(p, wizardSel.lands);
+      }).map(function (p) { return p.key; });
+      if (wizardSel.manuell.size) vor = Array.from(wizardSel.plats);
+      if (vor.length) { state.enabled = new Set(vor); saveEnabled(); }
     }
     state.prefs.wizardDone = true;
     savePrefs();
     var ov = document.getElementById("wizard");
     if (ov) ov.remove();
+    var app = document.querySelector(".app");
+    if (app) app.removeAttribute("inert");
     document.body.classList.remove("wizard-open");
     /* Eigenen Eintrag abräumen, wenn er noch steht (Überspringen/Fertig).
        Sonst bräuchte die Zurücktaste danach einen Leerschritt, bevor sie die
@@ -6669,12 +6895,21 @@
     // goHome() zeichnet selbst und scrollt nach oben – kein zweites render().
     if (zielListe === false) render();
     else goHome();
+    fokusAnsicht();
   }
 
   function renderWizard() {
     var old = document.getElementById("wizard");
+    /* Jeder Tipp auf eine Auswahl zeichnet den Schritt neu. Der Fokus kehrt an
+       denselben Knopf zurück; bei einem neuen Schritt beginnt er am Titel. */
+    var BEDIENBAR = "button, input, select, a[href]";
+    var platz = old && Number(old.dataset.schritt) === state.wizardStep
+      ? Array.prototype.indexOf.call(old.querySelectorAll(BEDIENBAR),
+                                     document.activeElement) : -1;
     if (old) old.remove();
     document.body.classList.add("wizard-open");
+    var app = document.querySelector(".app");
+    if (app) app.setAttribute("inert", "");
 
     /* Gezählte Schritte OHNE die Begrüßung (die trägt keine Punkte):
        1 Sprachen · 2 Länder · 3 Farbdesign+Layout · 4 Plattformen ·
@@ -6687,7 +6922,8 @@
        unten (Sprachen bei 1, Länder bei 2, Plattformen bei 4). */
     var TOTAL = 5;
     var step = state.wizardStep;
-    var ov = el('<div class="wiz" id="wizard"><div class="wiz__inner">' +
+    var ov = el('<div class="wiz" id="wizard" role="dialog" aria-modal="true" ' +
+      'aria-labelledby="wiz-t" data-schritt="' + step + '"><div class="wiz__inner">' +
       '<div class="wiz__top"></div>' +
       '<div class="wiz__main"></div>' +
       '<div class="wiz__foot"></div></div></div>');
@@ -7415,6 +7651,10 @@
     foot.appendChild(next);
 
     document.body.appendChild(ov);
+    var t = ov.querySelector(".wiz__title");
+    if (t) { t.id = "wiz-t"; t.tabIndex = -1; }
+    var ziel = (platz >= 0 && ov.querySelectorAll(BEDIENBAR)[platz]) || t;
+    if (ziel) ziel.focus({ preventScroll: true });
   }
 
   /* ---- Ohne Internet --------------------------------------------------------
@@ -8561,10 +8801,43 @@
     else if (state.tab === "einstellungen") renderEinstellungen();
     else if (state.tab === "profil") renderProfil();
     syncPageTitle();
+    ansichtMelden();
     // Erst nachdem die Ansicht steht: sonst schriebe der frühe Ausstieg
     // oben („Lade Daten …") schon einen Eintrag, den es nie gab.
     navTrack();
     window.scrollTo(0, 0);
+  }
+
+  /* Name der Ansicht im Fenstertitel und als Hauptüberschrift. Beim Wechsel geht
+     der Fokus dorthin: der angetippte Knopf ist mit der alten Ansicht
+     verschwunden, Tastatur und Vorleseprogramm begännen sonst ganz vorn. */
+  var ansichtLetzte = null;
+  function ansichtName() {
+    if (state.tab === "einstellungen") return T("nav.settings", "Einstellungen");
+    if (state.tab === "profil") return T("profile.title", "Profil");
+    if (state.cross) return T("msg.search", "Suchen") + ": " + state.cross.value;
+    return state.platform ? platformName(state.platform)
+                          : T("nav.petitions", "Petitionen");
+  }
+  function ansichtMelden() {
+    var name = ansichtName();
+    document.title = (state.tab === "liste" && !state.platform && !state.cross
+      ? "" : name + " – ") + "PetitionsManager";
+    var h = document.getElementById("seitenname");
+    if (h) {
+      h.textContent = name;
+      h.hidden = !!content.querySelector(".welcome__t");
+    }
+    var jetzt = [state.tab, state.platform, !!state.cross].join("|");
+    if (ansichtLetzte !== null && ansichtLetzte !== jetzt) fokusAnsicht();
+    ansichtLetzte = jetzt;
+  }
+  function fokusAnsicht() {
+    var h = content.querySelector(".welcome__t") ||
+            document.getElementById("seitenname");
+    if (!h) return;
+    h.tabIndex = -1;
+    h.focus({ preventScroll: true });
   }
 
   // Seitentitel und Inhaltsüberschrift können denselben Text tragen – in den

@@ -1057,6 +1057,8 @@
 /* 1. Sichtbarer Fokus. Das FAQ der Referenz verlangt ihn ausdrücklich, und in
       einer Oberfläche ohne Kanten ist er die einzige Tastatur-Orientierung.
       :focus-visible statt :focus, damit beim Antippen kein Ring aufblitzt. */
+[data-layout="magazin"] :focus-visible{outline:.1875rem solid var(--mz-accent-deep);
+  outline-offset:.125rem}
 [data-layout="relief"] :focus-visible{outline:.1875rem solid var(--accent);
   outline-offset:.1875rem}
 
@@ -1673,9 +1675,9 @@
    Nutzerbefund) — er sitzt jetzt auf derselben Fluchtlinie wie Titel
    und Text (18 px) und hat oben wie unten Luft. */
 [data-layout="magazin"] .pet__catbar,
-[data-layout="magazin"] .pet__catbar:active{position:static;order:0;
+[data-layout="magazin"] .pet__catbar:active{position:relative;order:0;
   display:inline-block;width:auto;align-self:flex-start;
-  margin:1rem 0 .75rem 1.125rem;padding:.3125rem .75rem;border:0;
+  margin:1rem 0 .75rem 1.125rem;padding:.4375rem .875rem;border:0;
   border-radius:999px;background:var(--mz-soft);
   color:var(--mz-ink-on-soft);
   filter:none;box-shadow:none;-webkit-backdrop-filter:none;
@@ -1782,19 +1784,19 @@
   color:var(--ink);font-weight:750;font-size:.9375rem;line-height:1.35}
 [data-layout="magazin"] .mz-hero__m{display:block;margin-top:.25rem;
   color:var(--muted);font-size:.75rem}
-[data-layout="magazin"] .mz-hero__dots{display:flex;gap:.375rem;
-  justify-content:center;margin-top:.625rem}
-/* Die Punkte sind seit 7.8.26 <button> (anklickbar, Desktop-Weg) —
-   Knopf-Voreinstellungen zurücksetzen; das Ziel bleibt über padding
-   größer als der sichtbare Punkt. */
-[data-layout="magazin"] .mz-hero__dot{width:.375rem;height:.375rem;
-  border-radius:999px;background:var(--line);transition:width .15s ease;
-  border:0;padding:0;cursor:pointer;box-sizing:content-box;
-  border-block:.375rem solid transparent;background-clip:padding-box}
+[data-layout="magazin"] .mz-hero__dots{display:flex;
+  justify-content:center;margin-top:.25rem}
+/* Knöpfe mit 24×24 Tippfläche, sichtbar ist nur der Punkt in ihrer Mitte. */
+[data-layout="magazin"] .mz-hero__dot{width:1.5rem;height:1.5rem;padding:0;
+  border:0;background:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+[data-layout="magazin"] .mz-hero__dot::before{content:"";width:.375rem;
+  height:.375rem;border-radius:999px;background:var(--muted);opacity:.55;
+  transition:width .15s ease}
 [data-layout="magazin"] .mz-hero__scroll{cursor:grab}
 [data-layout="magazin"] .mz-hero__scroll:active{cursor:grabbing}
-[data-layout="magazin"] .mz-hero__dot.on{background:var(--mz-accent-deep);
-  width:1rem}
+[data-layout="magazin"] .mz-hero__dot.on::before{width:1rem;opacity:1;
+  background:var(--mz-accent-deep)}
 [data-layout="magazin"] .mz-sechead{font-size:1.125rem;font-weight:800;
   letter-spacing:-.015em;color:var(--ink);margin:0 .125rem 1rem}
 /* Chips einzeilig wischbar (Vorlage: Kategorienleiste der Startseite) */
@@ -2005,29 +2007,16 @@ html[data-theme="dark"][data-layout="magazin"] .wplat.on{
   background:var(--mz-card);
   box-shadow:0 .5rem 1.5rem rgba(60,35,30,.14);
   display:flex;align-items:center}
-[data-layout="magazin"] .tab{flex:1;flex-direction:row;gap:.4375rem;
-  align-items:center;justify-content:center;padding:.5rem 0}
-[data-layout="magazin"] .tab span{display:none}
+/* Alle drei Reiter gleich breit und alle beschriftet, Symbol über dem Wort.
+   Früher trug nur der aktive ein Wort und die Breite sprang beim Wechseln;
+   danach fehlten die Worte ganz, und drei Symbole allein muss man raten. */
+[data-layout="magazin"] .tab{flex:1 1 0;min-width:0;flex-direction:column;
+  gap:0;align-items:center;justify-content:center;height:3.25rem;
+  padding:.125rem .25rem;font-size:min(.6875rem,3.4vw);font-weight:650}
 [data-layout="magazin"] .tab i{background:none;color:var(--muted)}
-/* ⚠️ Alle drei Reiter gleich breit (flex:1), die Pille trägt NUR das Symbol.
-   Vorgeschichte: mit flex:1.6 war sie randvoll, mit flex:2 nahm sie 52 % der
-   Leiste — und weil nur der aktive Reiter beschriftet wird, sprang die Breite
-   beim Wechseln (bei „Liste" schmal, bei „Einstellungen" doppelt so breit).
-   Die Beschriftung ist damit ganz entfallen: sie war der einzige Grund für
-   beides, und welcher Reiter aktiv ist, sagt die Akzentfarbe deutlich genug.
-   Nebenbei hängt die Leiste jetzt an keiner Wortlänge mehr — „Einstellungen"
-   ist im Englischen kürzer, in anderen Sprachen könnte es länger sein. */
-[data-layout="magazin"] .tab.active{flex:1;background:var(--mz-accent-deep);
-  color:var(--mz-on-accent);border-radius:999px;padding:.5625rem .5rem}
+[data-layout="magazin"] .tab.active{background:var(--mz-accent-deep);
+  color:var(--mz-on-accent);border-radius:1rem}
 [data-layout="magazin"] .tab.active i{background:none;color:var(--mz-on-accent)}
-/* Die Beschriftung bleibt auch beim aktiven Reiter aus — siehe oben. Die
-   Regel steht weiterhin hier (statt gelöscht), damit die Farbe stimmt, falls
-   sie jemand mit display:inline zurückholen will. */
-/* ⚠️ font-size/-weight hier entfallen (4.9.2026): sie lagen auf einem
-   display:none-Element, konnten also nie springen. Weg müssen sie
-   trotzdem — holt jemand das Etikett wie oben beschrieben mit
-   display:inline zurück, stünde es sonst sofort wieder abweichend da. */
-[data-layout="magazin"] .tab.active span{display:none;color:var(--mz-on-accent)}
 
 /* ---- Abstandsraster (aus Magazin 2.0 übernommen; Fluss trägt der
    layoutneutrale „Grundrhythmus" in style.css) ---- */

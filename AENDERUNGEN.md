@@ -3,6 +3,21 @@
 Neueste Fassung zuerst. Die Nummer ist `CACHE` in
 `webapp/sw.js`; sie steigt mit jeder Änderung an der App.
 
+## v68
+
+- Petitionen lassen sich mit der Tastatur auf- und zuklappen; in der offenen
+  Karte stehen Knöpfe zum Markieren und Archivieren, Wischen geht weiter.
+- „Weitere anzeigen“ unter langen Listen statt eines festen Endes.
+- Beim Wechsel der Ansicht stimmen Fenstertitel, Hauptüberschrift und Fokus;
+  Vorleseprogramme hören Zustände und Ergebnisse, der Assistent ist ein Dialog.
+- Größere Tippflächen; Layout trägt 200 % Schriftgröße ohne Querlauf.
+- Magazin: alle drei Reiter unten sind beschriftet.
+- Suche rechnet erst, wenn das Tippen kurz ruht.
+- Übersprungene Einrichtung wählt Plattformen nach Sprache und Land.
+- Einstellungen: Sprachen ohne aktive Plattform sind zusammengefasst.
+- Hinweis, wenn der Gerätespeicher voll oder gesperrt ist.
+- Englisch: Zahlen und Daten in englischer Schreibweise.
+
 ## v67
 
 - „Gleiche / Ähnliche Petitionen“ liegt in eigenen Paketen, die Listen sind
