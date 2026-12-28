@@ -597,6 +597,14 @@
     if (wert != null && wert !== "") return wert;
     return r[feld];
   }
+  /* Beschriftung einer Kategorie. Die wenigen, die wir selbst vergeben
+     ("Bürgerpetition"), stehen übersetzt in platforms.js (_kategorien).
+     Nur zum Anzeigen; gefiltert wird weiter über den Rohwert. */
+  function katName(kat) {
+    var paket = PLATS_LANG[SPRACHE], woerter = paket && paket._kategorien;
+    return (woerter && woerter[kat]) || kat || "";
+  }
+  function katText(r) { return katName(txt(r, "category")); }
 
   /* Gibt es zu diesem Datensatz eine Fassung in der gewählten Sprache, und
      wenn nein: wissen wir überhaupt, dass es keine gibt?
@@ -3113,7 +3121,7 @@
        zurück. Die sind Eigennamen und sollen auch gar nicht übersetzt werden. */
     var catBar = r.category
       ? '<button class="pet__catbar" type="button">' +
-        '<i class="fa-solid fa-tag"></i> ' + esc(txt(r, "category")) +
+        '<i class="fa-solid fa-tag"></i> ' + esc(katText(r)) +
         "</button>" : "";
     var titel = txt(r, "title") || T("petition.noTitle", "(ohne Titel)");
     var head = el('<div class="pet__head">' + thumb +
@@ -4080,7 +4088,7 @@
         var hero = mzHero(mitBild.map(function (r) {
           return {
             image_url: r.image_url, title: r.title,
-            chip: r.category || platformName(key),
+            chip: katText(r) || platformName(key),
             meta: (typeof r.signatures === "number")
               ? fill(T("platform.signatures", "{n} Unterschriften"),
                      { n: nf.format(r.signatures) }) : "",
@@ -4411,7 +4419,7 @@
       arr.forEach(function (r) {
         if (!r.category) return;
         zaehler[r.category] = (zaehler[r.category] || 0) + 1;
-        if (!katLabel[r.category]) katLabel[r.category] = txt(r, "category");
+        if (!katLabel[r.category]) katLabel[r.category] = katText(r);
       });
       // Sortiert wird nach der ANGEZEIGTEN Beschriftung, sonst stünde die
       // Liste in der englischen Oberfläche in deutscher Reihenfolge.
@@ -4478,7 +4486,7 @@
                     wenig: T("tools.fewestShort", "Wenigste Unterschriften") };
       var aktiv = [];
       if (state.sort) aktiv.push(namen[state.sort]);
-      if (state.catFilter) aktiv.push(state.catFilter);
+      if (state.catFilter) aktiv.push(katName(state.catFilter));
       // Auch der Lücken-Filter muss am ZUGEKLAPPTEN Bedienfeld ablesbar sein —
       // sonst sitzt man vor einer stark verkürzten Liste ohne sichtbaren Grund.
       if (state.gapFilter) aktiv.push(state.gapFilter === "signatures"
@@ -4529,7 +4537,7 @@
         if (state.gapFilter === "signatures" &&
             typeof r.signatures === "number") return false;
         if (!term) return true;
-        return (sucheText(r) + " " + (r.category || "") + " " +
+        return (sucheText(r) + " " + (r.category || "") + " " + katText(r) + " " +
                 (r.started_by || "")).toLowerCase().indexOf(term) > -1;
       }));
       var notArch = rows.filter(function (r) { return !isArchived(r.url); });
@@ -4588,7 +4596,7 @@
         var flabel = state.catFilter
           ? '<i class="fa-solid fa-tag"></i> ' +
             esc(T("tools.catLabel", "Kategorie")) + ": <b>" +
-            esc(state.catFilter) + "</b>"
+            esc(katName(state.catFilter)) + "</b>"
           : '<i class="fa-solid fa-hashtag"></i> ' +
             esc(T("tools.tagLabel", "Schlagwort")) + ": <b>" +
             esc(state.tagFilter) + "</b>";
@@ -4778,7 +4786,7 @@
     if ((r.tags || []).some(function (t) { return t.toLowerCase() === v; })) return true;
     if ((r.category || "").toLowerCase() === v) return true;
     var hay = (sucheText(r) + " " +
-               (r.category || "") + " " + (r.started_by || "") + " " +
+               (r.category || "") + " " + katText(r) + " " + (r.started_by || "") + " " +
                (r.tags || []).join(" ")).toLowerCase();
     return hay.indexOf(v) > -1;
   }
@@ -4826,7 +4834,8 @@
           esc(T("cross.typeTag", "Schlagwort"))
         : '<i class="fa-solid fa-magnifying-glass"></i> ' +
           esc(T("cross.typeText", "Volltextsuche"))) +
-        ': <b>' + esc(state.cross.value) + "</b>";
+        ': <b>' + esc(state.cross.type === "cat" ? katName(state.cross.value)
+          : state.cross.value) + "</b>";
 
       var ctx = {
         redraw: function () {

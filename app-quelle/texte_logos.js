@@ -138,6 +138,14 @@
     if (wert != null && wert !== "") return wert;
     return r[feld];
   }
+  /* Beschriftung einer Kategorie. Die wenigen, die wir selbst vergeben
+     ("Bürgerpetition"), stehen übersetzt in platforms.js (_kategorien).
+     Nur zum Anzeigen; gefiltert wird weiter über den Rohwert. */
+  function katName(kat) {
+    var paket = PLATS_LANG[SPRACHE], woerter = paket && paket._kategorien;
+    return (woerter && woerter[kat]) || kat || "";
+  }
+  function katText(r) { return katName(txt(r, "category")); }
 
   /* Gibt es zu diesem Datensatz eine Fassung in der gewählten Sprache, und
      wenn nein: wissen wir überhaupt, dass es keine gibt?

@@ -22,7 +22,7 @@
    App-Hülle grundlegend ändert – sonst behalten installierte Geräte die
    alte Fassung. */
 /* Was sich je Fassung geändert hat, steht in AENDERUNGEN.md. */
-var CACHE = "pm-cache-v77";
+var CACHE = "pm-cache-v78";
 /* Versionsunabhängig – überlebt das Hochzählen von CACHE. Diese Zahl sollte ab
    jetzt NICHT mehr steigen: seit die Pakete eine Inhaltskennung tragen ("?v=",
    siehe oben) holt sich jedes geänderte Paket von selbst neu. Ein Sprung wäre

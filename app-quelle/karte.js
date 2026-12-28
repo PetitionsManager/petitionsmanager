@@ -88,7 +88,7 @@
        zurück. Die sind Eigennamen und sollen auch gar nicht übersetzt werden. */
     var catBar = r.category
       ? '<button class="pet__catbar" type="button">' +
-        '<i class="fa-solid fa-tag"></i> ' + esc(txt(r, "category")) +
+        '<i class="fa-solid fa-tag"></i> ' + esc(katText(r)) +
         "</button>" : "";
     var titel = txt(r, "title") || T("petition.noTitle", "(ohne Titel)");
     var head = el('<div class="pet__head">' + thumb +

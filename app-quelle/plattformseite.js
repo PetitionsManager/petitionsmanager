@@ -212,7 +212,7 @@
         var hero = mzHero(mitBild.map(function (r) {
           return {
             image_url: r.image_url, title: r.title,
-            chip: r.category || platformName(key),
+            chip: katText(r) || platformName(key),
             meta: (typeof r.signatures === "number")
               ? fill(T("platform.signatures", "{n} Unterschriften"),
                      { n: nf.format(r.signatures) }) : "",
@@ -543,7 +543,7 @@
       arr.forEach(function (r) {
         if (!r.category) return;
         zaehler[r.category] = (zaehler[r.category] || 0) + 1;
-        if (!katLabel[r.category]) katLabel[r.category] = txt(r, "category");
+        if (!katLabel[r.category]) katLabel[r.category] = katText(r);
       });
       // Sortiert wird nach der ANGEZEIGTEN Beschriftung, sonst stünde die
       // Liste in der englischen Oberfläche in deutscher Reihenfolge.
@@ -610,7 +610,7 @@
                     wenig: T("tools.fewestShort", "Wenigste Unterschriften") };
       var aktiv = [];
       if (state.sort) aktiv.push(namen[state.sort]);
-      if (state.catFilter) aktiv.push(state.catFilter);
+      if (state.catFilter) aktiv.push(katName(state.catFilter));
       // Auch der Lücken-Filter muss am ZUGEKLAPPTEN Bedienfeld ablesbar sein —
       // sonst sitzt man vor einer stark verkürzten Liste ohne sichtbaren Grund.
       if (state.gapFilter) aktiv.push(state.gapFilter === "signatures"
@@ -661,7 +661,7 @@
         if (state.gapFilter === "signatures" &&
             typeof r.signatures === "number") return false;
         if (!term) return true;
-        return (sucheText(r) + " " + (r.category || "") + " " +
+        return (sucheText(r) + " " + (r.category || "") + " " + katText(r) + " " +
                 (r.started_by || "")).toLowerCase().indexOf(term) > -1;
       }));
       var notArch = rows.filter(function (r) { return !isArchived(r.url); });
@@ -720,7 +720,7 @@
         var flabel = state.catFilter
           ? '<i class="fa-solid fa-tag"></i> ' +
             esc(T("tools.catLabel", "Kategorie")) + ": <b>" +
-            esc(state.catFilter) + "</b>"
+            esc(katName(state.catFilter)) + "</b>"
           : '<i class="fa-solid fa-hashtag"></i> ' +
             esc(T("tools.tagLabel", "Schlagwort")) + ": <b>" +
             esc(state.tagFilter) + "</b>";

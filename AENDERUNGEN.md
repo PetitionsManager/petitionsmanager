@@ -3,6 +3,11 @@
 Neueste Fassung zuerst. Die Nummer ist `CACHE` in
 `webapp/sw.js`; sie steigt mit jeder Änderung an der App.
 
+## v78
+
+- Auf Englisch ist bei Avaaz auch die Art der Petition übersetzt, zum Beispiel
+  „Citizens' petition“.
+
 ## v77
 
 - Auf Englisch sind Kurztext und Steckbrief jetzt auch bei Einträgen wie

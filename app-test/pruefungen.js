@@ -440,6 +440,22 @@
         ["Global citizens' movement", false]);
       pruefe("Plattform-Texte deutsch", await plattformtexte("de"),
         ["Globale Bürgerbewegung", true]);
+      function arten() { return alle(".pet__catbar").map(function (n) {
+        return n.textContent.trim(); }); }
+      await oeffne("avaaz_en");
+      pruefe("Avaaz-Arten deutsch", arten(), ["Bürgerpetition",
+        "Avaaz-Kampagne (Unterschriften)", "Avaaz-Kampagne (Spenden)"]);
+      await plattformtexte("en"); await oeffne("avaaz_en");
+      pruefe("Avaaz-Arten englisch", arten(), ["Citizens' petition",
+        "Avaaz campaign (signatures)", "Avaaz campaign (donations)"]);
+      $(".pet__catbar").click();
+      var ort = [text(".filterbar__cat b"), titel()];
+      $(".filterbar__cross").click();
+      await warte("Suche", function () { return $("#crosslist .pet"); });
+      pruefe("Filter über den Rohwert, Anzeige übersetzt",
+        ort.concat([text(".crosshead b"), titel("#crosslist")]),
+        ["Citizens' petition", ["Protect the reef"],
+         "Citizens' petition", ["Protect the reef"]]);
       await start(); await reiter("einstellungen");
       var de = rahmen();
       pruefe("Deutsch", de, ["de", "Liste", "Einstellungen", "Einstellungen", "de"]);

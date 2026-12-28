@@ -6,7 +6,7 @@
     if ((r.tags || []).some(function (t) { return t.toLowerCase() === v; })) return true;
     if ((r.category || "").toLowerCase() === v) return true;
     var hay = (sucheText(r) + " " +
-               (r.category || "") + " " + (r.started_by || "") + " " +
+               (r.category || "") + " " + katText(r) + " " + (r.started_by || "") + " " +
                (r.tags || []).join(" ")).toLowerCase();
     return hay.indexOf(v) > -1;
   }
@@ -54,7 +54,8 @@
           esc(T("cross.typeTag", "Schlagwort"))
         : '<i class="fa-solid fa-magnifying-glass"></i> ' +
           esc(T("cross.typeText", "Volltextsuche"))) +
-        ': <b>' + esc(state.cross.value) + "</b>";
+        ': <b>' + esc(state.cross.type === "cat" ? katName(state.cross.value)
+          : state.cross.value) + "</b>";
 
       var ctx = {
         redraw: function () {

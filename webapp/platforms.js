@@ -474,6 +474,15 @@ window.PM_PLATFORMS_EN = {
     "Petitionsausschuss (Kontakt)": "Petitions Committee (contact)"
   },
 
+  /* Ebenfalls KEINE Plattform: Kategorien, die der Scraper selbst benennt
+     (avaaz_scraper.py, KIND_LABELS). Kategorien der Plattformen bleiben, wie
+     sie dort heissen. */
+  _kategorien: {
+    "Bürgerpetition":                  "Citizens' petition",
+    "Avaaz-Kampagne (Unterschriften)": "Avaaz campaign (signatures)",
+    "Avaaz-Kampagne (Spenden)":        "Avaaz campaign (donations)"
+  },
+
   /* ---- name / opennessNote (8.8.2026) -------------------------------------
      Diese beiden Felder stammen sonst aus dem MANIFEST, das der Scraper
      erzeugt — also serverseitig und einsprachig deutsch. In der englischen
