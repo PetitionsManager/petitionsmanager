@@ -4201,7 +4201,10 @@ pruefe("weact Lauf: wieder geöffnet → nicht mehr beendet; zweiter Lauf stabil
        (False, ["p1", "p2", "p3"], _b_s["p3"]["start_date"]))
 _b_x = {s: _b_d[s] for s in ("p1", "p3")}      # p2 gelistet, Seite aber 404
 _b_o1, _ = _b_wa_lauf(_b_l, _b_x, _b_alt)
-_b_o3, _ = _b_wa_lauf(_b_l, _b_x, _b_o1)       # noch nicht wieder fällig
+# Nur die Liste, ohne Detailprüfung. Ohne no_recheck prüfte der Lauf p2 ein
+# zweites Mal, sobald zwischen beiden Läufen die Sekunde umsprang (`detail_checked
+# != ts`): am 28.12.2026 war der Prüflauf deshalb zufällig rot.
+_b_o3, _ = _b_wa_lauf(_b_l, _b_x, _b_o1, no_recheck=True)
 pruefe("weact Lauf: die Liste löscht den Verdacht nicht",
        _b_o3["p2"].get("offline_misses"), 1)
 _b_o2, _ = _b_wa_lauf(_b_l, _b_x, {**_b_o1, "p2": {**_b_o1["p2"],
