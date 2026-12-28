@@ -9,12 +9,13 @@ Datei; hier wird alles Gemeinsame ausdrücklich über `core.` geholt.
 from __future__ import annotations
 
 import datetime as _dt
+import hashlib
 import json
 import re
 from pathlib import Path
 
 import petitions_core as core
-from plattform_regeln import LOKALE_PFLEGE, LOKALE_PFLEGE_MAX_TAGE
+from plattform_regeln import LOKALE_PFLEGE, LOKALE_PFLEGE_MAX_TAGE, NUR_LOKAL
 
 # ----------------------------------------------------------------------------
 # HTML: Listen-Seite (sortier-/filterbare Tabelle) — für jede Live-Plattform
@@ -953,474 +954,828 @@ def _steckbrief_teile(key: str, steckbriefe: dict) -> tuple[str, str, str]:
     return farbe, tagline, zeile
 
 
-def _plattformname(platform: core.Platform) -> str:
-    """Die Überschrift der Kachel.
+# ==== Zahlen und Zeiten lesbar machen =======================================
 
-    Zehn der elf Namen sind Eigennamen und bleiben in jeder Sprache gleich
-    (WeAct, Avaaz, foodwatch …). Der Ausreißer ist „Europäisches Parlament" —
-    der gehört zum laufenden Auftrag „mehrsprachige Scraper" und wird dort in
-    der Plattformdefinition übersetzt, nicht hier. Sobald das Feld ``name_en``
-    auftaucht, nimmt die Kachel es von selbst; bis dahin steht in beiden
-    Sprachen derselbe Name."""
-    name = platform.name
-    return core._zs(name, getattr(platform, "name_en", "") or name, tag="h2")
+_MONATE_EN = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep",
+              "Oct", "Nov", "Dec")
 
 
-def _kachel_rahmen(platform: core.Platform, schnappschuss: bool,
-                   extra_klasse: str = "") -> tuple[str, str, str, str, str]:
-    """Hülle und Bedienteile einer Kachel — (auf, zu, Laufpille, Laufbalken,
-    Listenknopf).
+def _tsd(n: int) -> str:
+    """Zahl mit deutschem Tausenderpunkt."""
+    return f"{n:,}".replace(",", ".")
 
-    Der Unterschied zwischen Server-Ansicht und Pages-Schnappschuss steckt
-    ausschließlich hier. Anlass war ein am 8.8.2026 im Browser nachgeklickter
-    Fehler: der Schnappschuss verlinkte auf ``<key>_petitions.html``, diese
-    Listenseiten liegen aber gar nicht auf Pages — alle elf Kacheln führten auf
-    GitHubs 404-Seite, von der aus nur die Zurück-Taste zurückführt. Sie
-    mitzukopieren ist keine Lösung: die elf Dateien wiegen zusammen rund 45 MB
-    (bundestag allein 22) und lägen als Assets in JEDER APK, weil
-    ``build.gradle`` den ganzen ``webapp``-Ordner einbindet.
 
-    Ohne Server sind Laufpille und Fortschrittsbalken ebenfalls sinnlos: sie
-    werden nur von ``/status`` befüllt, das es dort nicht gibt."""
+def _zeit_worte(zeit: "_dt.datetime | None") -> tuple[str, str]:
+    """Ein Zeitpunkt in Worten, deutsch und englisch, immer in UTC."""
+    if zeit is None:
+        return "unbekannt", "unknown"
+    u = zeit.astimezone(_dt.timezone.utc)
+    return (f"{u:%d.%m.%Y, %H:%M} Uhr UTC",
+            f"{u.day} {_MONATE_EN[u.month - 1]} {u.year}, {u:%H:%M} UTC")
+
+
+def _zeit_html(wert) -> str:
+    """Ein gespeicherter Zeitstempel als <time>, mit dem Rohwert im Attribut.
+
+    Unlesbares bleibt „unbekannt": ein Rückfall auf jetzt machte aus jedem
+    kaputten Feld einen frischen Lauf."""
+    zeit = _schema_zeit(wert)
+    de, en = _zeit_worte(zeit)
+    if zeit is None:
+        return core._zs(de, en)
+    return core._zs(de, en, tag="time", attrs=f' datetime="{core._esc(wert)}"')
+
+
+# ==== Der Zustand eines Bestands ============================================
+# Ein Bestand ist eine Plattform in einer Sprache (heute 41). Alle Angaben
+# entstehen einmal in _bestandslage(); Zusammenfassung, Gruppenkopf und Kachel
+# lesen dieselben Werte und können sich deshalb nicht widersprechen.
+
+# Zwilling von monitor.EINGEFROREN_TAGE; der Import liefe im Kreis. Der
+# Selbsttest hält beide Zahlen gleich.
+EINGEFROREN_TAGE = 6
+
+# Schlimmster Zustand zuerst. "ok" steht nicht drin: es heißt „keine Warnung".
+_LAGEN = (
+    ("gesperrt", "Quelle gesperrt", "source blocked"),
+    ("abbruch", "Lauf abgebrochen", "run cut off"),
+    ("leer", "nichts gefunden", "nothing found"),
+    ("ohne", "keine Daten", "no data"),
+    ("warnung", "Warnung", "warning"),
+    ("pflege", "Pflege überfällig", "maintenance overdue"),
+    ("alt", "kein neuer Lauf", "no recent run"),
+)
+_LAGE_RANG = {art: i for i, (art, _de, _en) in enumerate(_LAGEN)}
+_LAGE_WORT = {art: (de, en) for art, de, en in _LAGEN}
+_LAGE_WORT["ok"] = ("in Ordnung", "all good")
+
+_SPRACHNAMEN = {"de": "Deutsch", "en": "English"}
+
+
+def _gruppen(platforms: list) -> list[tuple[str, list]]:
+    """Die Sprachzweige je Plattform zusammenfassen, Reihenfolge wie geliefert.
+    Gruppenschlüssel ist der Teil vor dem ersten „_" (avaaz_en → avaaz)."""
+    aus: dict[str, list] = {}
+    for p in platforms:
+        aus.setdefault(p.key.split("_")[0], []).append(p)
+    return list(aus.items())
+
+
+def _zweigname(platform: core.Platform) -> str:
+    """Der Name der Sprache innerhalb ihrer Gruppe, in dieser Sprache selbst:
+    „WeMove Europe (Français)" → „Français", der Grundeintrag → „Deutsch"."""
+    m = re.search(r"\(([^()]+)\)\s*$", platform.name)
+    return m.group(1) if m else _SPRACHNAMEN.get(platform.language,
+                                                 platform.name)
+
+
+def _warnung(key: str, art: str, thema: tuple, text: tuple,
+             kurz: tuple | None = None) -> dict:
+    """Eine Warnung samt Kennung, an der der Browser sie wiedererkennt.
+
+    Die Kennung hängt am THEMA, nicht am Text: im Text stehen Zahlen, die sich
+    mit jedem Lauf ändern, und jede Warnung wäre dann jedes Mal „neu"."""
+    return {"art": art, "thema": thema, "text": text, "kurz": kurz or thema,
+            "id": hashlib.sha1(f"{key}|{art}|{thema[0]}".encode()
+                               ).hexdigest()[:10]}
+
+
+def _bestandslage(platform: core.Platform, schnappschuss: bool = False) -> dict:
+    """Alles, was die Seite über einen Bestand sagt, einmal ausgerechnet."""
+    key = platform.key
+    store = core.store_zur_anzeige(platform.data_file)
+    meta = core.load_meta(platform.data_file)
+    jetzt = _dt.datetime.now(_dt.timezone.utc)
+    seit24 = jetzt - _dt.timedelta(hours=24)
+
+    # ---- Gezählt wird, was publish.py ausliefert ---------------------------
+    # Maßstab ist core.brauchbarer_titel, dieselbe Bedingung wie dort. Bis zum
+    # 27.12.2026 zählte die Kachel den Rohbestand: WeAct 2.189 hier, 2.187 in
+    # der App. Die Differenz steht jetzt als Hinweis in den Einzelheiten.
+    anzahl = erreichbar = offen = neu24 = 0
+    ohne_titel = platzhalter = 0
+    for r in store.values():
+        if not isinstance(r, dict):
+            continue
+        if not core.brauchbarer_titel(r):
+            if (r.get("title") or "").strip():
+                platzhalter += 1
+            else:
+                ohne_titel += 1
+            continue
+        anzahl += 1
+        erreichbar += r.get("status", "online") == "online"
+        offen += core.mitzeichenbar(r)
+        zuerst = _schema_zeit(r.get("first_seen"))
+        neu24 += zuerst is not None and seit24 < zuerst <= jetzt
+
+    befunde = [b for b in (meta.get("befunde") or []) if isinstance(b, dict)]
+    kz = meta.get("kennzahlen") or {}
+    letzter = _schema_letzter_lauf(meta)
+    generated = _schema_zeit(meta.get("generated_at"))
+    laeuft = (not schnappschuss
+              and bool((core.PROGRESS_MAP.get(key) or {}).get("running")))
+    # Gesperrt ist, was der Befund so nennt. `available == 0` taugt dafür nicht
+    # (eko hatte 39 bei gesperrtem Host), host_gesperrt() auch nicht: es liest
+    # die flüchtigen Meldungen des laufenden Prozesses.
+    gesperrt = any(b.get("stufe") == "warnung"
+                   and b.get("thema") == core.THEMA_HOST_AUSGELASSEN
+                   for b in befunde)
+    # Abgebrochen: `kennzahlen` schreibt nur der Abschluss eines Laufs.
+    # ⚠️ Die Bilanz taugt NICHT als Beleg, sie reist über Zwischenspeicherungen
+    # mit. Bis zum 27.12.2026 stand ein abgebrochener Lauf deshalb mit den
+    # Zahlen des vorigen auf „100 % · vollständig". Bestände von vor dem
+    # 8.8.2026 kennen kennzahlen nicht; dort zeigt es das fehlende `available`.
+    abbruch = bool(meta) and not kz and not laeuft and (
+        "kennzahlen_vorlauf" in meta or "available" not in meta)
+
+    bilanz = meta.get("bilanz") or {}
+    bilanz_gilt = bool(bilanz.get("gefunden")) and not bilanz.get("fehler")
+    # Findet ein Lauf nichts, bleibt die Bilanz des vorigen stehen. Erkennbar
+    # ist das am Stand: im selben Lauf ist er gleich der Zeit der Kennzahlen.
+    if bilanz_gilt and not meta.get("available") and "available" in meta \
+            and kz.get("zeit") and bilanz.get("stand") != kz["zeit"]:
+        bilanz_gilt = False
+    leer = (bool(meta) and not gesperrt and not abbruch and not bilanz_gilt
+            and "available" in meta and not meta["available"])
+    # Nichts gefunden und nichts gespeichert (Avaaz auf Malaiisch): dort gibt es
+    # zurzeit nichts. Als Warnung stünde das für immer oben.
+    ohne_angebot = leer and not store
+    leer = leer and not ohne_angebot
+
+    # ---- Warnungen: eine Ursache, eine Meldung -----------------------------
+    warnungen = []
+    for b in befunde:
+        if b.get("stufe") != "warnung":
+            continue
+        thema = (b.get("thema") or "", b.get("thema_en") or b.get("thema") or "")
+        text = (b.get("text") or "", b.get("text_en") or b.get("text") or "")
+        if thema[0] == core.THEMA_HOST_AUSGELASSEN:
+            warnungen.append(_warnung(key, "gesperrt", thema, text,
+                                      ("Quelle gesperrt, keine frischen Daten",
+                                       "source blocked, no fresh data")))
+        else:
+            # „Entdeckung" ist ein Wort aus dem Code; oben steht es in Klartext.
+            warnungen.append(_warnung(
+                key, "warnung", thema, text,
+                ("Suche auf der Quellseite liefert zu wenig oder nichts",
+                 "search on the source site returns too little or nothing")
+                if thema[0].startswith("Entdeckung") else None))
+    if not befunde and meta.get("health_warning"):
+        # Bestände von vor der Selbstmeldung tragen nur dieses Einzelfeld.
+        warnungen.append(_warnung(
+            key, "warnung", ("Meldung des letzten Laufs", "Report of the last run"),
+            (str(meta["health_warning"]),) * 2))
+    if not meta:
+        warnungen.append(_warnung(
+            key, "ohne", ("Keine Daten", "No data"),
+            ("Für diesen Bestand liegt noch kein lesbares Ergebnis vor.",
+             "There is no readable result for this data set yet.")))
+    elif abbruch and not gesperrt:
+        warnungen.append(_warnung(
+            key, "abbruch", ("Lauf abgebrochen", "Run cut off"),
+            ("Der letzte Lauf ist vor seinem Ende abgebrochen. Wie viele "
+             "Petitionen noch fehlen, ist unbekannt.",
+             "The last run stopped before it was finished. How many petitions "
+             "are still missing is unknown.")))
+    elif leer and not any(w["thema"][0].startswith("Entdeckung")
+                          for w in warnungen):
+        warnungen.append(_warnung(
+            key, "leer", ("Nichts gefunden", "Nothing found"),
+            ("Der letzte Lauf hat auf der Quellseite keine einzige Petition "
+             "gefunden. Die Zahlen stammen aus früheren Läufen.",
+             "The last run found not a single petition on the source site. The "
+             "numbers are from earlier runs.")))
+
+    # ---- Bleiben die Läufe aus? --------------------------------------------
+    alter = None if letzter is None else (jetzt - letzter).days
+    if key in LOKALE_PFLEGE:
+        # Ein Stempel ohne Zeitzone gilt hier als „nie verzeichnet": lieber
+        # einmal zu viel warnen als eine Lücke von Stunden übersehen.
+        try:
+            if _dt.datetime.fromisoformat(
+                    meta["lauf_verlauf"][-1]["zeit"]).tzinfo is None:
+                alter = None
+        except (KeyError, IndexError, TypeError, ValueError):
+            alter = None
+        if alter is None or alter > LOKALE_PFLEGE_MAX_TAGE:
+            wann = (("nie verzeichnet", "never recorded") if alter is None else
+                    (f"vor {alter} Tagen", f"{alter} days ago"))
+            grund = (("Diese Daten kommen allein vom Pflege-Rechner: Läuft "
+                      "dort der Timer, und geht sein Push durch?",
+                      "This data comes from the maintenance machine only: is "
+                      "its timer running, and does its push get through?")
+                     if key in NUR_LOKAL else
+                     ("Weder die Cloud noch der Pflege-Rechner hat seitdem "
+                      "einen Lauf beendet.",
+                      "Neither the cloud nor the maintenance machine has "
+                      "finished a run since."))
+            warnungen.append(_warnung(
+                key, "pflege", ("Lokale Pflege überfällig",
+                                "Local maintenance overdue"),
+                (f"Letzter abgeschlossener Lauf {wann[0]} (Schwelle "
+                 f"{LOKALE_PFLEGE_MAX_TAGE} Tage). {grund[0]}",
+                 f"Last completed run {wann[1]} (threshold "
+                 f"{LOKALE_PFLEGE_MAX_TAGE} days). {grund[1]}")))
+    elif meta:
+        # Ohne Laufbeleg gilt generated_at als OBERGRENZE: es frischt bei jedem
+        # Speichern auf, ist es selbst alt, war danach sicher kein Lauf mehr.
+        beleg = letzter or generated
+        tage = None if beleg is None else (jetzt - beleg).days
+        if tage is not None and tage >= EINGEFROREN_TAGE:
+            warnungen.append(_warnung(
+                key, "alt", ("Kein neuer Lauf", "No recent run"),
+                (f"Seit {tage} Tagen ist hier kein Lauf mehr zu Ende gekommen. "
+                 f"Die Zahlen sind so alt.",
+                 f"No run has finished here for {tage} days. The numbers are "
+                 f"that old.")))
+
+    arten = [w["art"] for w in warnungen] + (["leer"] if leer else [])
+    lage = min(arten, key=_LAGE_RANG.get) if arten else "ok"
+
+    # ---- Hinweise: nichts zu tun, deshalb zugeklappt -----------------------
+    dauer = []
+    if ohne_angebot:
+        dauer.append(("Die Quelle hat in dieser Sprache zurzeit keine Petitionen",
+                      "The source currently has no petitions in this language"))
+    fehlt = ohne_titel + platzhalter
+    if fehlt:
+        dauer.append((
+            f"{_tsd(fehlt)} weitere gespeichert, aber ohne brauchbaren Titel "
+            f"und deshalb nicht in der App",
+            f"{fehlt:,} more stored, but without a usable title and therefore "
+            f"not in the app"))
+    if kz.get("torsi"):
+        dauer.append((f"{kz['torsi']} abgeschnittene Adresse(n) entfernt",
+                      f"{kz['torsi']} truncated address(es) removed"))
+    pflege = None
+    if key in NUR_LOKAL:
+        pflege = ("🔄 Diese Daten kommen vom Pflege-Rechner. Die Quelle sperrt "
+                  "Abrufe aus der Cloud, deshalb versucht die Cloud es nicht "
+                  "mehr. Fällt der Pflege-Rechner länger als "
+                  f"{LOKALE_PFLEGE_MAX_TAGE} Tage aus, versucht sie es wieder.",
+                  "🔄 This data comes from the maintenance machine. The source "
+                  "blocks requests from the cloud, so the cloud no longer "
+                  "tries. If the maintenance machine is silent for more than "
+                  f"{LOKALE_PFLEGE_MAX_TAGE} days, the cloud tries again.")
+    elif key in LOKALE_PFLEGE:
+        pflege = ("🔄 Die Cloud holt diese Daten selbst. Der Pflege-Rechner "
+                  "läuft zusätzlich, weil die Verbindung aus der Cloud "
+                  "zeitweise ausfiel.",
+                  "🔄 The cloud fetches this data itself. The maintenance "
+                  "machine runs in addition, because the connection from the "
+                  "cloud failed at times.")
+
+    return {
+        "platform": platform, "key": key, "meta": meta,
+        "bestand": len(store), "anzahl": anzahl, "offen": offen,
+        "beendet": erreichbar - offen, "offline": anzahl - erreichbar,
+        "neu24": neu24, "neu": len(meta.get("new_petitions_last_run") or []),
+        "warnungen": warnungen, "lage": lage,
+        "hinweise": [b for b in befunde if b.get("stufe") == "hinweis"],
+        "dauer": dauer, "pflege": pflege, "letzter": letzter,
+        "schlange": _warteschlange(meta, len(store), bilanz, bilanz_gilt,
+                                   gesperrt, abbruch, leer, laeuft),
+    }
+
+
+def _warteschlange(meta: dict, bestand: int, bilanz: dict, bilanz_gilt: bool,
+                   gesperrt: bool, abbruch: bool, leer: bool,
+                   laeuft: bool) -> dict:
+    """Was noch zu holen ist: {n, kurz, lang}. n ist None, wenn es niemand weiß.
+
+    ⚠️ „Warteschlange leer" vergleicht mit dem, was der LAUF gefunden hat, nicht
+    mit dem Gesamtbestand der Quelle. Vorher stand hier „100 %", und das las
+    sich wie „alles erfasst"."""
+    def aus(n, kurz, lang):
+        return {"n": n, "kurz": kurz, "lang": lang}
+
+    unbekannt = ("Warteschlange unbekannt", "queue unknown")
+    if gesperrt:
+        return aus(None, unbekannt, (
+            f"Die Quelle war im letzten Lauf gesperrt. Die {_tsd(bestand)} "
+            f"gespeicherten Petitionen stammen aus früheren Läufen.",
+            f"The source was blocked during the last run. The {bestand:,} "
+            f"stored petitions are from earlier runs."))
+    if not meta:
+        return aus(None, unbekannt, ("Noch nichts gespeichert.",
+                                     "Nothing stored yet."))
+    # Beide Töpfe sind Warteschlange: `offen` hat der letzte Lauf gefunden und
+    # nicht geholt, `zurueckgestellt` ist aus früheren Läufen bekannt.
+    wartend = (bilanz.get("offen") or 0) + (bilanz.get("zurueckgestellt") or 0)
+    if abbruch or laeuft:
+        lang = (("Der Lauf ist noch nicht zu Ende.", "The run is not finished yet.")
+                if laeuft else
+                ("Der letzte Lauf wurde nicht fertig.",
+                 "The last run did not finish."))
+        if bilanz_gilt:
+            stand = _zeit_worte(_schema_zeit(bilanz.get("stand")))
+            lang = (f"{lang[0]} Nach dem letzten vollständigen Lauf "
+                    f"({stand[0]}) warteten {_tsd(wartend)}.",
+                    f"{lang[1]} After the last complete run ({stand[1]}) "
+                    f"{wartend:,} were waiting.")
+        return aus(None, unbekannt, lang)
+    if leer:
+        return aus(None, unbekannt, (
+            f"Der letzte Lauf hat nichts gefunden. Die {_tsd(bestand)} "
+            f"gespeicherten Petitionen stammen aus früheren Läufen.",
+            f"The last run found nothing. The {bestand:,} stored petitions are "
+            f"from earlier runs."))
+
+    def kurz(n):
+        return (("Warteschlange leer", "queue empty") if n == 0 else
+                (f"noch {_tsd(n)} in der Warteschlange", f"{n:,} still queued"))
+
+    if bilanz_gilt:
+        gefunden = bilanz["gefunden"]
+        teile = [(bilanz.get("im_bestand", 0), "gespeichert", "stored"),
+                 (bilanz.get("unbrauchbar", 0), "unbrauchbar", "unusable"),
+                 (bilanz.get("verworfen", 0), "verworfen", "rejected"),
+                 (bilanz.get("dublette", 0), "doppelt", "duplicate"),
+                 (bilanz.get("verschwunden", 0), "verschwunden", "gone"),
+                 (bilanz.get("zurueckgestellt", 0), "zurückgestellt", "postponed"),
+                 (bilanz.get("offen", 0), "noch nicht geholt", "not fetched yet")]
+        de = " · ".join(f"{_tsd(z)} {w}" for z, w, _e in teile if z)
+        en = " · ".join(f"{z:,} {e}" for z, _w, e in teile if z)
+        lang = [f"Gefunden im letzten Lauf: {_tsd(gefunden)}. Davon {de}.",
+                f"Found in the last run: {gefunden:,}. Of these {en}."]
+        rest = bilanz.get("bestand_ausserhalb", 0)
+        if rest:
+            # Beim Bundestag etwa die beendeten Petitionen: sie bleiben im
+            # Bestand, die Quelle listet sie aber nicht mehr.
+            lang[0] += (f" {_tsd(rest)} weitere sind aus früheren Läufen "
+                        f"gespeichert.")
+            lang[1] += f" {rest:,} more are stored from earlier runs."
+        return aus(wartend, kurz(wartend), tuple(lang))
+
+    # Rückfall für Bestände ohne (stimmige) Bilanz. Die Rechnung kennt nur das
+    # Register `verworfen`; ein Gleichstand belegt hier nichts, deshalb heißt
+    # er „nicht erhoben" und nicht „leer".
+    available = meta.get("available") or 0
+    erfasst = bestand + len(core.als_register(meta.get("verworfen")))
+    grund = ((" Die Bilanz des Laufs geht nicht auf.",
+              " The run's own count does not add up.")
+             if bilanz.get("fehler") else
+             (" Eine genaue Bilanz gibt es erst nach dem nächsten Lauf.",
+              " An exact count follows with the next run."))
+    if available > erfasst:
+        # „von ~" liest auch der Wochenbericht (wochenbericht.py), und zwar
+        # ohne Tausenderpunkt.
+        return aus(available - erfasst, kurz(available - erfasst), (
+            f"{erfasst} von ~{available} gefundenen sind bearbeitet." + grund[0],
+            f"{erfasst} of ~{available} found are processed." + grund[1]))
+    return aus(None, ("Warteschlange nicht erhoben", "queue not recorded"), (
+        f"Gefunden im letzten Lauf: {_tsd(available)}, gespeichert: "
+        f"{_tsd(bestand)}." + grund[0],
+        f"Found in the last run: {available:,}, stored: {bestand:,}." + grund[1]))
+
+
+# ==== Bausteine der Kacheln =================================================
+
+def _zahlen(spalten: list[tuple]) -> str:
+    """Die Zahlenreihe einer Kachel: [(Zahl, Wort de, Wort en), …]."""
+    return '<div class="card-stats">' + "".join(
+        '<div class="cs">'
+        + (core._zs(_tsd(n), f"{n:,}", tag="div", klasse="n")
+           if isinstance(n, int) else f'<div class="n">{n}</div>')
+        + core._zs(de, en, klasse="l", tag="div") + "</div>"
+        for n, de, en in spalten) + "</div>"
+
+
+def _zahlenspalten(lagen: list[dict]) -> list[tuple]:
+    return [(sum(z[feld] for z in lagen), de, en) for feld, de, en in (
+        ("anzahl", "Petitionen", "Petitions"), ("offen", "Offen", "Open"),
+        ("beendet", "Beendet", "Ended"), ("offline", "Offline", "Offline"))]
+
+
+def _lage_pille(lage: str) -> str:
+    de, en = _LAGE_WORT[lage]
+    return core._zs(de, en, klasse=f"pille {'gut' if lage == 'ok' else 'schlecht'}")
+
+
+def _neu_marke(ids: list[str]) -> str:
+    """„neu seit dem letzten Besuch", unsichtbar, bis der Browser es weiß."""
+    return core._zs("neu seit dem letzten Besuch", "new since the last visit",
+                    klasse="neu-marke",
+                    attrs=f' data-warn="{" ".join(ids)}" hidden')
+
+
+def _warn_html(lage: dict) -> str:
+    """Die Warnungen eines Bestands, immer offen sichtbar.
+
+    ⚠️ Die Hülle muss wörtlich <div class="healthwarn"> bleiben, mit Titel und
+    Text als ersten beiden Teilen: so liest sie wochenbericht.py."""
+    return "".join(
+        '<div class="healthwarn">'
+        + core._zs(f"⚠ {w['thema'][0]}", f"⚠ {w['thema'][1]}", tag="b")
+        + core._zs(*w["text"]) + _neu_marke([w["id"]]) + "</div>"
+        for w in lage["warnungen"])
+
+
+def _kurzzeile(lagen: list[dict], leere_nennen: bool = True) -> str:
+    """Neues und Warteschlange in einer Zeile. Null Neue stehen nicht da."""
+    teile = []
+    neu = sum(z["neu"] for z in lagen)
+    if neu:
+        teile.append(core._zs(f"{_tsd(neu)} neu im letzten Lauf",
+                              f"{neu:,} new in the last run", klasse="neuzahl"))
+    if len(lagen) == 1:
+        s = lagen[0]["schlange"]
+        if leere_nennen or s["n"] != 0:
+            teile.append(core._zs(*s["kurz"],
+                                  klasse="" if not s["n"] else "schlange"))
+        return " · ".join(teile)
+    wartend = sum(z["schlange"]["n"] or 0 for z in lagen)
+    unklar = sum(1 for z in lagen if z["schlange"]["n"] is None)
+    if wartend:
+        teile.append(core._zs(f"noch {_tsd(wartend)} in der Warteschlange",
+                              f"{wartend:,} still queued", klasse="schlange"))
+    elif not unklar:
+        teile.append(core._zs("Warteschlange leer", "queue empty"))
+    if unklar:
+        teile.append(core._zs(
+            f"Warteschlange bei {unklar} von {len(lagen)} Sprachen unbekannt",
+            f"queue unknown for {unklar} of {len(lagen)} languages"))
+    return " · ".join(teile)
+
+
+def _bedienteile(platform: core.Platform, schnappschuss: bool
+                 ) -> tuple[str, str, str]:
+    """(Laufpille, Laufbalken, Listenknopf) der Server-Ansicht.
+
+    Im Pages-Schnappschuss entfällt alles drei: die Listenseiten liegen nicht
+    auf Pages (am 8.8.2026 führten alle Kacheln ins 404), und den Lauf kennt
+    nur /status, das es dort nicht gibt."""
     if schnappschuss:
-        return (f'<div class="card{extra_klasse}" '
-                f'data-platform="{core._esc(platform.key)}">',
-                "</div>", "", "", "")
-    return (f'<a class="card{extra_klasse}" href="{platform.html_file.name}" '
-            f'data-platform="{core._esc(platform.key)}">',
-            "</a>",
-            core._zs("läuft …", "running …", klasse="run-pill"),
+        return "", "", ""
+    key = core._esc(platform.key)
+    return (core._zs("läuft …", "running …", klasse="run-pill"),
             '<div class="mini-progress">'
             '<div class="mini-progress__bar">'
             '<div class="mini-progress__fill"></div></div>'
             '<span class="mini-progress__text"></span></div>',
-            core._zs("Zur Liste →", "View list →", klasse="card-btn"))
+            core._zs("Zur Liste →", "View list →", tag="a", klasse="card-btn",
+                     attrs=f' id="l-{key}" href="{platform.html_file.name}"'
+                           f' aria-labelledby="t-{key} l-{key}"'))
 
 
-def _live_card(platform: core.Platform, schnappschuss: bool = False,
-               steckbriefe: dict | None = None) -> str:
-    store = core.store_zur_anzeige(platform.data_file)
-    online = sum(1 for r in store.values() if r.get("status", "online") == "online")
-    offline = len(store) - online
-    laufend = sum(1 for r in store.values() if core.mitzeichenbar(r))
-    meta = core.load_meta(platform.data_file)
-    new_count = len(meta.get("new_petitions_last_run", []))
-    cat_count = len(meta.get("categories", {}))
-    generated = meta.get("generated_at")
-    # Nur zeigen, wenn die Quelle Kategorien liefert: vorher stand auf 40 von
-    # 41 Kacheln „—".
-    kategorien = (f'<div class="cs"><div class="n">{cat_count}</div>'
-                  + core._zs("Kategorien", "Categories", klasse="l", tag="div")
-                  + "</div>") if cat_count else ""
+def _einzelheiten(lage: dict, mit_zahlen: bool, steckbriefzeile: str = "") -> str:
+    """Alles ohne Handlungsbedarf: Hinweise, Dauerzustände, Herkunft, Stand."""
+    p, meta = lage["platform"], lage["meta"]
+    teile = []
+    cat = len(meta.get("categories") or {})
+    if mit_zahlen:
+        teile.append(_zahlen(_zahlenspalten([lage])))
+    teile.append('<p class="klein">' + core._zs(*lage["schlange"]["lang"]) + "</p>")
 
-    # Verworfene Kandidaten (nur Change.org führt ein solches Register): sie
-    # sind GEPRÜFT und bewusst aussortiert (fremdsprachig), gehören also zum
-    # Abgearbeiteten. Ohne sie bliebe die Kachel dauerhaft im Rückstand, obwohl
-    # der Vorrat durch ist — das Register wächst auf ~13.500 (siehe unten, die
-    # Abgearbeitet-Rechnung, und [[pm_changeorg_kandidatenfenster]]).
-    verworfen_n = len(core.als_register(meta.get("verworfen")))
-    # Wurde der Host in DIESEM Lauf ausgelassen (robots.txt nicht lesbar)? Dann
-    # ist der Bestand eingefroren; "alle abgearbeitet" wäre eine Falschaussage,
-    # weil von hier gar nichts Frisches kam. host_gesperrt() liest zur Laufzeit
-    # die noch flüchtigen BEFUNDE — auf der veröffentlichten Kachel gibt es die
-    # nicht mehr, deshalb hier die im _meta gespeicherte Fassung.
-    host_ausgelassen = any(
-        b.get("stufe") == "warnung"
-        and b.get("thema") == core.THEMA_HOST_AUSGELASSEN
-        for b in (meta.get("befunde") or []))
+    # Die Unbrauchbaren zählen als erledigt. Damit das nachprüfbar bleibt,
+    # stehen sie hier; vollständig in data/unbrauchbar.json (publish.py).
+    register = core.als_register(meta.get("unbrauchbare"))
+    if register:
+        zeilen = "".join(f"<li>{core._esc(s)}</li>"
+                         for s in sorted(register)[:core.UNBRAUCHBAR_ZEIGEN])
+        mehr = len(register) - core.UNBRAUCHBAR_ZEIGEN
+        if mehr > 0:
+            zeilen += core._zs(
+                f"… und {mehr} weitere, vollständig in data/unbrauchbar.json",
+                f"… and {mehr} more, complete in data/unbrauchbar.json", tag="li")
+        teile.append(
+            '<details class="unbrauchbar"><summary>'
+            + core._zs(f"{len(register)} unbrauchbare Adressen ansehen",
+                       f"Show {len(register)} unusable addresses")
+            + "</summary>"
+            + core._zs("Geholt und geprüft, aber keine Petition: Test-, Entwurfs- "
+                       "oder Inhaltsseiten. Der Vermerk läuft ab, eine Seite "
+                       "kann also zurückkehren.",
+                       "Fetched and checked, but not a petition: test, draft or "
+                       "content pages. The note expires, so a page can return.",
+                       tag="p", klasse="unbrauchbar__hint")
+            + f'<ul class="unbrauchbar__liste">{zeilen}</ul></details>')
 
-    # Wie viele der bei der Entdeckung gefundenen Kandidaten (Feld "available")
-    # stecken schon im Store? Zeigt z. B. den großen Change.org-Rückstand.
-    # Ohne "available" (Altbestand vor diesem Feature) Rückfall auf 100 %.
-    #
-    # ⚠️ Das hieß bis zum 8.8.2026 „Vollständigkeit", und das war eine falsche
-    # Auskunft: verglichen wird mit dem, was DIESER LAUF gefunden hat, nicht
-    # mit dem Bestand der Quelle. Bei zehn von elf Plattformen setzt „available"
-    # der Lauf selbst — der Balken stand also zwangsläufig auf 100 %, egal wie
-    # viel die Quelle wirklich führt. Sichtbar wurde der Unsinn an WeAct:
-    # „1899 von ~1879 entdeckten · vollständig", also mehr als alles. Nur
-    # innn.it nennt eine echte Quell-Gesamtzahl (API-totalCount); zwei
-    # Gegenproben am 3.8.2026: innn.it 2.040 Quelle / 2.045 bei uns, Europarl
-    # 100 / 98. Wer echte Vollständigkeit wissen will, muss die Quellzahl je
-    # Plattform holen — bis dahin sagt der Balken, was er kann: abgearbeitet.
-    # ⚠️⚠️ 24.8.2026: der Rückfall „available or len(store)" war eine
-    # FALSCHAUSKUNFT, und zwar in den beiden Fällen, in denen die Kachel
-    # gebraucht wird:
-    #   · available FEHLT      → der Lauf ist vor seinem Abschluss-Save
-    #     abgebrochen (save_store baut das _meta bei jedem Schreiben neu auf).
-    #     Change.org zeigte so „2067 von ~2067 · alle gefundenen abgearbeitet",
-    #     obwohl es die Entdeckung nie erreicht hatte.
-    #   · available ist 0      → die Entdeckung hat nichts gefunden, weil der
-    #     Host ausgelassen wurde (robots.txt nicht lesbar) oder der Zweig tot
-    #     ist. openPetition zeigte so „2031 von ~2031", ohne dass von dort ein
-    #     einziger frischer Satz kam. 0 ist falsy und lief in denselben
-    #     Rückfall.
-    # Beides sah wie Vollständigkeit aus. Es ist aber „wir wissen es nicht" —
-    # und das muss dranstehen, sonst versteckt die Kachel genau den Ausfall,
-    # den sie melden soll. Zwei Wochen Stillstand sind so unbemerkt geblieben.
-    available = meta.get("available")
-    # Die Bilanz des letzten Laufs (19.9.2026). Fehlt sie, ist der Bestand vor
-    # der Umstellung entstanden oder der Lauf hat die Entdeckung nicht beendet
-    # — dann greifen unten die alten Rückfälle, und zwar SICHTBAR: ein stilles
-    # Zurückfallen auf eine Rechnung, die den Rückstand anders definiert, wäre
-    # genau der Fehler, der hier behoben wird.
-    bilanz = meta.get("bilanz") or None
-    if host_ausgelassen:
-        # Vorrang vor available/Bestand: von diesem Host kam in diesem Lauf
-        # nichts Frisches, egal was die Zahlen nahelegen. eko zeigte so „39 von
-        # ~39 · alle gefundenen abgearbeitet" (grün) neben der roten Sperr-
-        # Warnung. Balken als Schraffur ohne Füllung (wie „unbekannt") und in
-        # Warnfarbe — nicht als grüner Erfolg lesbar.
-        pct = 0
-        comp_cls = "gesperrt"
-        comp_wert, comp_wert_en = "—", "—"
-        comp_sub = (f"Host in diesem Lauf gesperrt · die {len(store)} Sätze "
-                    f"und ihre Zahlen stammen aus früheren Läufen")
-        comp_sub_en = (f"source blocked in this run · the {len(store)} records "
-                       f"and their numbers are from earlier runs")
-    elif bilanz and bilanz.get("gefunden") and not bilanz.get("fehler"):
-        # ---- Der Regelfall seit 19.9.2026: die Bilanz des Laufs ------------
-        # EINE Formulierung für alle 41 Kacheln. Vorher gab es drei, die sich
-        # gegenseitig widersprachen: „X von ~Y abgearbeitet", „alle X in diesem
-        # Lauf gefundenen sind im Bestand" und ein nacktes „—". changeorg stand
-        # damit auf 16 %, changeorg_en auf 100 % — dieselbe Plattform.
-        #
-        # Die Bilanz teilt jeden entdeckten Kandidaten in genau einen Topf
-        # (core._bilanz). „Erledigt" ist alles außer `offen`: ein Kandidat, den
-        # wir geprüft und als unbrauchbar abgelegt haben, ist bearbeitet — er
-        # darf nicht ewig als Rückstand erscheinen und den Vorlauf-Planer
-        # Abrufe kosten, die nie einen Satz bringen.
-        gefunden = bilanz["gefunden"]
-        offen = bilanz.get("offen", 0)
-        pct = min(100, round((gefunden - offen) / gefunden * 100))
-        comp_wert, comp_wert_en = f"{pct}%", f"{pct}%"
-        comp_cls, comp_lbl, comp_lbl_en = (
-            ("full", "vollständig", "complete") if offen == 0 else
-            ("full", "fast vollständig", "nearly complete") if pct >= 95 else
-            ("grow", "Rückstand", "backlog") if pct >= 50 else
-            ("low", "großer Rückstand", "large backlog"))
-        # Nur benennen, was es gibt — sonst steht auf 35 Kacheln dreimal „0".
-        teile, teile_en = [], []
-        for zahl, de, en in (
-                (bilanz.get("im_bestand", 0), "im Bestand", "on record"),
-                (bilanz.get("unbrauchbar", 0), "unbrauchbar", "unusable"),
-                (bilanz.get("verworfen", 0), "verworfen", "rejected"),
-                (bilanz.get("dublette", 0), "Dublette(n)", "duplicates"),
-                (bilanz.get("verschwunden", 0), "verschwunden", "gone"),
-                (bilanz.get("zurueckgestellt", 0), "in Warteschlange",
-                 "queued"),
-                (offen, "offen", "open")):
-            if zahl or de == "offen":     # „0 offen" ist die Kernaussage
-                teile.append(f"{zahl} {de}")
-                teile_en.append(f"{zahl} {en}")
-        rest = bilanz.get("bestand_ausserhalb", 0)
-        if rest:
-            # bundestag holt beendete Petitionen per --backfill, avaaz aus dem
-            # Archiv: die stehen im Bestand, ohne dass dieser Lauf sie listet.
-            # Früher erzeugte genau das „1906 von ~1871" und den Sonderzweig
-            # „der Bestand ist größer als der Lauf".
-            teile.append(f"{rest} weitere im Bestand, von diesem Lauf nicht "
-                         f"gelistet")
-            teile_en.append(f"{rest} more on record, not listed by this run")
-        comp_sub = (f"{' · '.join(teile)} von {gefunden} gefundenen "
-                    f"· {comp_lbl}")
-        comp_sub_en = (f"{' · '.join(teile_en)} of {gefunden} discovered "
-                       f"· {comp_lbl_en}")
-    elif not available:
-        pct = 0
-        comp_cls = "unbekannt"
-        comp_wert, comp_wert_en = "—", "—"
-        if "available" in meta:
-            # 0 gefunden: die Quelle wurde erreicht, hat aber nichts geliefert.
-            comp_sub = (f"{len(store)} im Bestand · die Entdeckung fand in "
-                        f"diesem Lauf NICHTS – Quelle ausgelassen oder Zweig "
-                        f"ausgefallen; die Zahlen stammen aus früheren Läufen")
-            comp_sub_en = (f"{len(store)} on record · discovery found NOTHING "
-                           f"in this run – source skipped or branch broken; "
-                           f"the numbers are from earlier runs")
-        else:
-            comp_sub = (f"{len(store)} im Bestand · der Lauf ist vor seinem "
-                        f"Abschluss abgebrochen, wie viele Kandidaten es gibt "
-                        f"ist unbekannt")
-            comp_sub_en = (f"{len(store)} on record · the run was cut off "
-                           f"before finishing, the number of candidates is "
-                           f"unknown")
-    elif available < len(store):
-        # ⚠️ „1906 von ~1871 gefundenen Kandidaten" ist arithmetisch unmöglich
-        # und las sich, als nenne die Zahl hinter dem ~ den Gesamtbestand der
-        # QUELLE. Sie nennt aber nur, was DIESER Lauf gesehen hat — und das ist
-        # bei mehreren Plattformen von Haus aus weniger als unser Bestand:
-        #   · bundestag: der Tageslauf entdeckt nur die laufende Mitzeichnungs-
-        #     frist (57), die 7.903 beendeten stammen aus --backfill.
-        #   · avaaz: nur die ~10 verlinkten, der Rest kam aus dem Archiv.
-        #   · weact/openpetition: offline gegangene Sätze fallen aus der Liste,
-        #     bleiben aber im Bestand stehen.
-        # Ein Anteil lässt sich daraus nicht bilden. Was man sagen kann, ist:
-        # es liegt nichts in der Warteschlange — deshalb bleibt es grün.
-        pct = 100
-        comp_cls = "full"
-        comp_wert = comp_wert_en = "100%"
-        comp_sub = (f"alle {available} in diesem Lauf gefundenen Kandidaten "
-                    f"sind im Bestand · der Bestand ({len(store)}) ist größer "
-                    f"als das, was dieser Lauf gesehen hat "
-                    f"· Bilanz noch nicht erhoben")
-        comp_sub_en = (f"all {available} candidates found in this run are on "
-                       f"record · the record ({len(store)}) is larger than "
-                       f"what this run saw · no ledger yet")
-    else:
-        # Abgearbeitet = übernommen + geprüft-und-verworfen. Ein verworfener
-        # Kandidat ist bearbeitet (geholt, sprachlich geprüft, aussortiert) und
-        # darf nicht als Rückstand zählen — sonst bliebe Change.org für immer
-        # rot, obwohl der Vorrat durch ist. Für alle anderen Plattformen ist
-        # verworfen_n == 0, die Rechnung bleibt unverändert.
-        erfasst = len(store) + verworfen_n
-        pct = min(100, round(erfasst / available * 100))
-        comp_wert, comp_wert_en = f"{pct}%", f"{pct}%"
-        # „alle" nur bei ECHTEM Gleichstand — bei 220 von 222 stand hier bis
-        # 5.9.2026 „alle gefundenen abgearbeitet", und die zwei fehlenden waren
-        # damit unsichtbar. Grün (full) bleibt ab 95 %, nur das Wort wird ehrlich.
-        comp_cls, comp_lbl, comp_lbl_en = (
-            ("full", "alle gefundenen abgearbeitet", "all found items processed")
-            if erfasst >= available else
-            ("full", "fast alle abgearbeitet", "nearly all processed")
-            if pct >= 95 else
-            ("grow", "Rückstand", "backlog") if pct >= 50 else
-            ("low", "großer Rückstand", "large backlog"))
-        if verworfen_n:
-            offen = max(0, available - erfasst)
-            comp_sub = (f"{len(store)} übernommen · {verworfen_n} geprüft und "
-                        f"verworfen · {offen} offen von ~{available} · {comp_lbl}")
-            comp_sub_en = (f"{len(store)} taken · {verworfen_n} checked and "
-                           f"rejected · {offen} open of ~{available} · {comp_lbl_en}")
-        else:
-            comp_sub = (f"{len(store)} von ~{available} gefundenen Kandidaten "
-                        f"· {comp_lbl}")
-            comp_sub_en = (f"{len(store)} of ~{available} discovered candidates "
-                           f"· {comp_lbl_en}")
-        # ⚠️ Diese Rechnung kennt nur `verworfen` und zählt jedes andere
-        # Register als Rückstand. Sie steht hier als Rückfall für Bestände ohne
-        # Bilanz — und sagt das auch, statt sich als Wahrheit auszugeben.
-        comp_sub += " · Bilanz noch nicht erhoben (Rückfall auf die alte "
-        comp_sub += "Rechnung, erst der nächste Lauf ist belastbar)"
-        comp_sub_en += (" · no ledger yet (fallback to the old formula, only "
-                        "the next run is dependable)")
+    # thema_en/text_en tragen Befunde erst seit dem 8.8.2026; ältere bleiben
+    # sichtbar deutsch statt leer.
+    for b in lage["hinweise"]:
+        thema, text = b.get("thema") or "", b.get("text") or ""
+        teile.append(
+            '<div class="healthinfo">'
+            + core._zs(f"ℹ {thema}", f"ℹ {b.get('thema_en') or thema}", tag="b")
+            + core._zs(text, b.get("text_en") or text) + "</div>")
+    if lage["dauer"]:
+        teile.append('<div class="healthnote">' + core._zs(
+            "Dauerzustand: " + " · ".join(d for d, _e in lage["dauer"]),
+            "Steady state: " + " · ".join(e for _d, e in lage["dauer"])) + "</div>")
+    if lage["pflege"]:
+        teile.append('<div class="healthnote">' + core._zs(*lage["pflege"])
+                     + "</div>")
 
-    # ---- Die unbrauchbaren getrennt ausweisen (19.9.2026) -----------------
-    # Sie zählen in der Bilanz als erledigt — damit ist die Zahl aber eine
-    # BEHAUPTUNG, solange niemand nachsehen kann, was dahintersteckt. Deshalb
-    # aufklappbar darunter, und maschinenlesbar in data/unbrauchbar.json
-    # (publish.py). Zugeklappt, weil es der Normalfall ist und die Kachel nicht
-    # beherrschen soll; die Zahl steht schon in der Zeile darüber.
-    unbrauchbar_reg = core.als_register(meta.get("unbrauchbare"))
-    if unbrauchbar_reg:
-        zeilen = "".join(
-            f"<li>{core._esc(s)}</li>" for s in sorted(unbrauchbar_reg)[:core.UNBRAUCHBAR_ZEIGEN])
-        mehr = len(unbrauchbar_reg) - core.UNBRAUCHBAR_ZEIGEN
-        rest_de = (f"<li>… und {mehr} weitere, vollständig in "
-                   f"data/unbrauchbar.json</li>" if mehr > 0 else "")
-        # ⚠️ Kopf und Hinweis VOR dem f-String zusammensetzen: gleiche
-        # Anführungszeichen INNERHALB eines f-Strings setzen Python 3.12
-        # voraus (PEP 701). Hier läuft 3.14, die CI bringt ihre eigene Fassung
-        # mit — nichts voraussetzen, was ein älterer Übersetzer nicht kennt.
-        kopf = core._zs(f"{len(unbrauchbar_reg)} unbrauchbare Kandidaten ansehen",
-                   f"show {len(unbrauchbar_reg)} unusable candidates")
-        hinweis = core._zs("Geholt, geprüft, keine Petition — Test-, Entwurfs- oder "
-                      "Inhaltsseiten. Der Merkzettel läuft ab, eine Seite kann "
-                      "also zurückkehren.",
-                      "Fetched, checked, not a petition — test, draft or "
-                      "content pages. The note expires, so a page can return.",
-                      klasse="unbrauchbar__hint")
-        unbrauchbar_html = (
-            f'<details class="unbrauchbar"><summary>{kopf}</summary>{hinweis}'
-            f'<ul class="unbrauchbar__liste">{zeilen}{rest_de}</ul></details>')
-    else:
-        unbrauchbar_html = ""
+    if p.openness_note:
+        teile.append('<p class="klein">' + core._zs(
+            f"Datenfreigabe: {p.openness_note}",
+            f"Data access: {p.openness_note_en or p.openness_note}") + "</p>")
+    if cat:
+        teile.append('<p class="klein">' + core._zs(
+            f"Kategorien: {cat}", f"Categories: {cat}") + "</p>")
+    teile.append(steckbriefzeile)
+    # Zwei Zeiten, weil sie Verschiedenes sagen: gespeichert wird auch
+    # zwischendurch und ohne einen frischen Satz, abgeschlossen nur am Ende.
+    verlauf = meta.get("lauf_verlauf") or [{}]
+    beleg = verlauf[-1].get("zeit") if isinstance(verlauf[-1], dict) else None
+    teile.append(
+        '<p class="klein">' + core._zs("Letzter abgeschlossener Lauf:",
+                                       "Last completed run:")
+        + " " + (_zeit_html(beleg) if lage["letzter"] else
+                 core._zs("nicht verzeichnet", "not recorded"))
+        + " · " + core._zs("zuletzt gespeichert:", "last saved:")
+        + " " + _zeit_html(meta.get("generated_at")) + "</p>")
 
-    # Einbruch des Online-Bestands = fast immer ein Quellenproblem, kein echtes
-    # Verschwinden der Petitionen (siehe save_store).
-    # Selbstmeldung des letzten Laufs. Warnungen zuerst und rot; darunter der
-    # stille Dauerzustand, damit man ihn beim Suchen findet, ohne dass er die
-    # frische Warnung überstrahlt (siehe Abschnitt „Selbstmeldung der Scraper").
-    # Warnungen rot, Hinweise leise — aber BEIDE sichtbar. Bis zum 8.8.2026
-    # zeigte die Kachel nur „warnung"; die Stufe „hinweis" war zwar in befund()
-    # dokumentiert, wurde aber nirgends gerendert und tauchte auch im CI nicht
-    # auf. Ein Meldeweg, der nichts meldet, ist schlimmer als keiner: er lädt
-    # dazu ein, etwas hineinzuschreiben, das nie jemand liest.
-    def _befund_html(b: dict, klasse: str, zeichen: str) -> str:
-        # thema_en/text_en tragen Befunde erst seit dem 8.8.2026. Ältere
-        # Bestände fallen auf Deutsch zurück — sichtbar unübersetzt statt leer,
-        # und nach einem Lauf ist es von selbst behoben.
-        thema = b.get("thema") or ""
-        text = b.get("text") or ""
-        thema_en = b.get("thema_en") or thema
-        text_en = b.get("text_en") or text
-        kopf = core._zs(f"{zeichen} {thema}", f"{zeichen} {thema_en}", tag="b")
-        return f'<div class="{klasse}">{kopf}{core._zs(text, text_en)}</div>'
+    n = len(lage["hinweise"]) + len(lage["dauer"])
+    kopf = (("Einzelheiten", "Details") if not n else
+            ("Einzelheiten und 1 Hinweis", "Details and 1 note") if n == 1 else
+            (f"Einzelheiten und {n} Hinweise", f"Details and {n} notes"))
+    return ('<details class="mehr"><summary>' + core._zs(*kopf) + "</summary>"
+            + '<div class="mehr__innen">' + "".join(teile) + "</div></details>")
 
-    befunde = meta.get("befunde")
-    if befunde:
-        warn_html = "".join(_befund_html(b, "healthwarn", "⚠")
-                            for b in befunde if b.get("stufe") == "warnung")
-        warn_html += "".join(_befund_html(b, "healthinfo", "ℹ")
-                             for b in befunde if b.get("stufe") == "hinweis")
-    else:
-        # Bestände von vor der Selbstmeldung tragen nur das alte Einzelfeld.
-        warning = meta.get("health_warning")
-        warn_html = (f'<div class="healthwarn">⚠ {core._esc(warning)}</div>'
-                     if warning else "")
 
-    kz = meta.get("kennzahlen") or {}
-    dauer = []
-    dauer_en = []
-    # Gemeldet wird die AUSWIRKUNG, nicht das Symptom: „13 ohne Titel" ließ
-    # niemanden ahnen, dass in Wahrheit 54 Sätze in der App fehlen. Die Arten
-    # stehen dahinter in Klammern, aber die erste Zahl ist die, die zählt.
-    # ⚠️ Direkt aus dem geladenen Store zählen, NICHT aus kennzahlen: die
-    # schreibt nur der Abschluss-Save (save_store quiet=False). Genau die von
-    # der CI-Frist dauerhaft abgeschnittenen Plattformen (Change.org) erreichen
-    # ihn nie — ihre „erreicht die App nicht"-Zahl fehlte deshalb ganz auf der
-    # Kachel, obwohl sie am größten war. Maßstab ist brauchbarer_titel(), genau
-    # wie in publish.py; die beiden Arten werden disjunkt gezählt.
-    ohne_titel_live = platzhalter_live = 0
-    for r in store.values():
-        if not isinstance(r, dict):
-            continue
-        titel = (r.get("title") or "").strip()
-        if not titel:
-            ohne_titel_live += 1
-        elif core.PLATZHALTER_TITEL.match(titel):
-            platzhalter_live += 1
-    fehlt = ohne_titel_live + platzhalter_live
-    if fehlt:
-        anteil = round(fehlt / max(1, len(store)) * 100)
-        arten = []
-        if ohne_titel_live:
-            arten.append(("ohne Titel", "without a title", ohne_titel_live))
-        if platzhalter_live:
-            arten.append(("Platzhaltertitel", "placeholder titles",
-                          platzhalter_live))
-        if len(arten) > 1:
-            auf = " (" + ", ".join(f"{n} {w}" for w, _e, n in arten) + ")"
-            auf_en = " (" + ", ".join(f"{n} {e}" for _w, e, n in arten) + ")"
-        elif arten:
-            auf, auf_en = f" ({arten[0][0]})", f" ({arten[0][1]})"
-        else:
-            auf = auf_en = ""
-        pz = f" – {anteil} %" if anteil >= 1 else ""
-        dauer.append(f"{fehlt} von {len(store)} erreichen die App nicht{pz}{auf}")
-        dauer_en.append(f"{fehlt} of {len(store)} never reach the app{pz}{auf_en}")
-    if kz.get("torsi"):
-        dauer.append(f"{kz['torsi']} abgeschnittene Adresse(n) entfernt")
-        dauer_en.append(f"{kz['torsi']} truncated address(es) removed")
-    if dauer:
-        warn_html += '<div class="healthnote">' + core._zs(
-            "Dauerzustand: " + " · ".join(dauer),
-            "Steady state: " + " · ".join(dauer_en)) + "</div>"
-
-    pflege_html = ""
-    if platform.key in LOKALE_PFLEGE:
-        pflege_html = '<div class="healthnote">' + core._zs(
-            "🔄 Die Quelle sperrt automatische Abrufe aus der CI – dieser "
-            "Bestand wird manuell per lokalem Lauf aufgefüllt.",
-            "🔄 The source blocks automated fetches from CI – this data set "
-            "is replenished manually via local runs.") + "</div>"
-        # Altert der Bestand, ist die Kette PC → Push → Übernahme gerissen.
-        letzter = None
-        try:
-            letzter = _dt.datetime.fromisoformat(
-                (meta.get("lauf_verlauf") or [])[-1]["zeit"])
-        except (KeyError, IndexError, TypeError, ValueError):
-            pass
-        if letzter is not None and letzter.tzinfo is None:
-            # Naiver Stempel: nicht mit aware-now verrechenbar — lieber als
-            # „unbekannt" warnen, als den ganzen Dashboard-Bau zu kippen.
-            letzter = None
-        alter_tage = (None if letzter is None else
-                      (_dt.datetime.now(_dt.timezone.utc) - letzter).days)
-        if alter_tage is None or alter_tage > LOKALE_PFLEGE_MAX_TAGE:
-            wann = (f"vor {alter_tage} Tagen" if alter_tage is not None
-                    else "nie verzeichnet")
-            wann_en = (f"{alter_tage} days ago" if alter_tage is not None
-                       else "never recorded")
-            pflege_html = ('<div class="healthwarn">'
-                           + core._zs("⚠ Lokale Pflege überfällig",
-                                 "⚠ Local maintenance overdue", tag="b")
-                           + core._zs(f"Letzter abgeschlossener Lauf {wann} "
-                                 f"(Schwelle {LOKALE_PFLEGE_MAX_TAGE} Tage). "
-                                 f"Läuft der Timer auf dem Pflege-Rechner, "
-                                 f"und geht sein Push durch?",
-                                 f"Last completed run {wann_en} (threshold "
-                                 f"{LOKALE_PFLEGE_MAX_TAGE} days). Is the "
-                                 f"maintenance machine's timer running and "
-                                 f"its push getting through?")
-                           + "</div>") + pflege_html
-
-    auf, zu, pille, balken, knopf = _kachel_rahmen(platform, schnappschuss)
-    stand = core._fmt_dt(generated) if generated else "—"
-    # generated_at frischt bei JEDEM Speichern auf — auch wenn der Host in
-    # diesem Lauf ausgelassen wurde und kein einziger frischer Satz kam. „Daten-
-    # stand heute" wäre dann eine Frische-Behauptung ohne Deckung. Deshalb bei
-    # Sperre keine Datumszahl, sondern die Sperre benennen.
-    if host_ausgelassen:
-        stand_de = "Host derzeit gesperrt – in diesem Lauf keine frischen Daten"
-        stand_en = "source currently blocked – no fresh data in this run"
-    else:
-        stand_de = f"Datenstand {stand}"
-        stand_en = f"data as of {stand}"
-    farbe, tagline, steckbrief = _steckbrief_teile(platform.key,
-                                                   steckbriefe or {})
-    punkt = _logo_chip(platform, schnappschuss, farbe) or (
+def _logo_oder_punkt(platform: core.Platform, schnappschuss: bool,
+                     farbe: str) -> str:
+    return _logo_chip(platform, schnappschuss, farbe) or (
         f'<span class="card-dot" style="background:{core._esc(farbe)}"></span>'
         if farbe else '<span class="card-dot weact"></span>')
 
+
+def _live_card(platform: core.Platform, schnappschuss: bool = False,
+               steckbriefe: dict | None = None, lage: dict | None = None) -> str:
+    """Die Kachel einer Plattform mit nur einem Bestand."""
+    lage = lage or _bestandslage(platform, schnappschuss)
+    pille, balken, knopf = _bedienteile(platform, schnappschuss)
+    farbe, tagline, steckbrief = _steckbrief_teile(platform.key,
+                                                   steckbriefe or {})
+    key = core._esc(platform.key)
     return f"""
-    {auf}
-      <div class="card-head">{punkt}{_plattformname(platform)}
-        {pille}</div>
-      {tagline}
-      {core._openness_badge(platform)}
-      <div class="card-stats">
-        <div class="cs"><div class="n">{len(store)}</div>{core._zs("Petitionen", "Petitions", klasse="l", tag="div")}</div>
-        <div class="cs"><div class="n">{laufend}</div>{core._zs("Laufend", "Active", klasse="l", tag="div")}</div>
-        <div class="cs"><div class="n">{online - laufend}</div>{core._zs("Beendet", "Ended", klasse="l", tag="div")}</div>
-        <div class="cs"><div class="n">{offline}</div>{core._zs("Offline", "Offline", klasse="l", tag="div")}</div>
-        {kategorien}
-      </div>
-      <div class="completeness {comp_cls}">
-        <div class="completeness__head">{core._zs("Abgearbeitet", "Processed")}
-          {core._zs(comp_wert, comp_wert_en, tag="b")}</div>
-        <div class="completeness__bar"><div class="completeness__fill" style="width:{pct}%"></div></div>
-        {core._zs(comp_sub, comp_sub_en, klasse="completeness__sub")}
-        {unbrauchbar_html}
-      </div>
-      {warn_html}
-      {pflege_html}
-      {steckbrief}
+    <section class="card{' auffaellig' if lage['warnungen'] else ''}" id="z-{key}" data-platform="{key}" aria-labelledby="t-{key}">
+      <div class="card-head">{_logo_oder_punkt(platform, schnappschuss, farbe)}<h3 id="t-{key}">{core._esc(platform.name)}</h3>
+        {pille}{_lage_pille(lage['lage'])}</div>
       {balken}
-      <p class="card-sub">{core._zs(
-          f"{new_count} neue Petition(en) im letzten Lauf · {stand_de}",
-          f"{new_count} new petition(s) in the last run · {stand_en}")}</p>
+      {tagline}
+      {_warn_html(lage)}
+      {_zahlen(_zahlenspalten([lage]))}
+      <p class="card-sub">{_kurzzeile([lage])}</p>
+      {core._openness_badge(platform)}
+      {_einzelheiten(lage, False, steckbrief)}
       {knopf}
-    {zu}"""
+    </section>"""
+
+
+def _zweig_zeile(lage: dict, schnappschuss: bool) -> str:
+    """Ein Sprachzweig als kompakte Zeile innerhalb seiner Gruppe."""
+    p = lage["platform"]
+    pille, balken, knopf = _bedienteile(p, schnappschuss)
+    key = core._esc(p.key)
+    teile = [core._zs(
+        f"{_tsd(lage['anzahl'])} Petition{'' if lage['anzahl'] == 1 else 'en'}, "
+        f"{_tsd(lage['offen'])} offen",
+        f"{lage['anzahl']:,} petition{'' if lage['anzahl'] == 1 else 's'}, "
+        f"{lage['offen']:,} open")]
+    # Eine leere Warteschlange ist der Normalfall und steht im Gruppenkopf.
+    if rest := _kurzzeile([lage], leere_nennen=False):
+        teile.append(rest)
+    return f"""
+        <div class="zweig{' auffaellig' if lage['warnungen'] else ''}" id="z-{key}" data-platform="{key}">
+          <div class="zweig__kopf"><h4 id="t-{key}">{core._esc(_zweigname(p))}</h4>
+            {pille}<p class="card-sub">{' · '.join(teile)}</p></div>
+          {balken}
+          {_warn_html(lage)}
+          {_einzelheiten(lage, True)}
+          {knopf}
+        </div>"""
+
+
+def _gruppen_card(gruppe: str, lagen: list[dict], schnappschuss: bool,
+                  steckbriefe: dict) -> str:
+    """Alle Sprachen einer Plattform in einer Kachel."""
+    kopf = next((z for z in lagen if z["key"] == gruppe), lagen[0])["platform"]
+    farbe, tagline, steckbrief = _steckbrief_teile(gruppe, steckbriefe)
+    auff = sum(1 for z in lagen if z["warnungen"])
+    n = len(lagen)
+    schlimmste = min((z["lage"] for z in lagen if z["warnungen"]),
+                     key=_LAGE_RANG.get, default="ok")
+    if auff:
+        satz = core._zs(
+            f"{auff} von {n} Sprachen {'braucht' if auff == 1 else 'brauchen'} "
+            f"Aufmerksamkeit",
+            f"{auff} of {n} languages need{'s' if auff == 1 else ''} attention",
+            tag="p", klasse="gruppe__lage")
+    else:
+        satz = ""
+    g = core._esc(gruppe)
+    laufpille = "" if schnappschuss else core._zs(
+        "läuft …", "running …", klasse="run-pill gruppe-pille")
+    return f"""
+    <section class="card gruppe{' auffaellig' if auff else ''}" id="g-{g}" data-gruppe="{g}" aria-labelledby="tg-{g}">
+      <div class="card-head">{_logo_oder_punkt(kopf, schnappschuss, farbe)}<h3 id="tg-{g}">{core._esc(kopf.name)}</h3>
+        {laufpille}{_lage_pille(schlimmste)}</div>
+      {tagline}
+      {satz}
+      {_zahlen(_zahlenspalten(lagen))}
+      <p class="card-sub">{_kurzzeile(lagen)}</p>
+      {core._openness_badge(kopf)}
+      <details class="zweige"{' open' if auff else ''}>
+        <summary>{core._zs(f"{n} Sprachen einzeln", f"{n} languages one by one")}</summary>
+        <div class="zweige__liste">{''.join(_zweig_zeile(z, schnappschuss) for z in lagen)}
+        </div>
+        {steckbrief}
+      </details>
+    </section>"""
 
 
 def _placeholder_card(platform: core.Platform, schnappschuss: bool = False) -> str:
-    auf, zu, _pille, _balken, knopf = _kachel_rahmen(platform, schnappschuss,
-                                                     extra_klasse=" placeholder")
+    _pille, _balken, knopf = _bedienteile(platform, schnappschuss)
+    key = core._esc(platform.key)
     return f"""
-    {auf}
-      <div class="card-head"><span class="card-dot other"></span>{_plattformname(platform)}</div>
+    <section class="card placeholder" id="z-{key}" data-platform="{key}" aria-labelledby="t-{key}">
+      <div class="card-head"><span class="card-dot other"></span><h3 id="t-{key}">{core._esc(platform.name)}</h3></div>
       {core._openness_badge(platform)}
-      <div class="card-stats">
-        <div class="cs"><div class="n">—</div>{core._zs("Petitionen", "Petitions", klasse="l", tag="div")}</div>
-        <div class="cs"><div class="n">—</div>{core._zs("Laufend", "Active", klasse="l", tag="div")}</div>
-        <div class="cs"><div class="n">—</div>{core._zs("Beendet", "Ended", klasse="l", tag="div")}</div>
-        <div class="cs"><div class="n">—</div>{core._zs("Offline", "Offline", klasse="l", tag="div")}</div>
-      </div>
-      <p class="card-sub">{core._zs("Noch keine Daten – Scraper in Vorbereitung.",
-                               "No data yet – scraper in preparation.")}</p>
+      <p class="card-sub">{core._zs("Noch keine Daten, der Scraper ist in Vorbereitung.",
+                               "No data yet, the scraper is in preparation.")}</p>
       {knopf}
-    {zu}"""
+    </section>"""
+
+
+def _kacheln(platforms: list, lagen: dict[str, dict], schnappschuss: bool,
+             steckbriefe: dict) -> str:
+    """Alle Gruppen. Was Aufmerksamkeit braucht, steht vorn; darunter zuerst
+    die mehrsprachigen, weil sie aufgeklappt die volle Breite einnehmen."""
+    fertig = []
+    for gruppe, mitglieder in _gruppen(platforms):
+        da = [lagen[p.key] for p in mitglieder if p.key in lagen]
+        auff = any(z["warnungen"] for z in da)
+        if len(mitglieder) > 1 and len(da) == len(mitglieder):
+            fertig.append((0 if auff else 2, _gruppen_card(
+                gruppe, da, schnappschuss, steckbriefe)))
+            continue
+        for p in mitglieder:
+            fertig.append((1 if auff else 2,
+                           _live_card(p, schnappschuss, steckbriefe, lagen[p.key])
+                           if p.key in lagen else
+                           _placeholder_card(p, schnappschuss)))
+    return "\n".join(html for _rang, html in sorted(fertig, key=lambda t: t[0]))
+
+
+# ==== Zusammenfassung =======================================================
+
+def _zusammenfassung(platforms: list, lagen: dict[str, dict],
+                     schnappschuss: bool) -> str:
+    """Der Kopf der Seite: wie viele Bestände in Ordnung sind und welche nicht."""
+    alle = list(lagen.values())
+    faelle = [z for z in alle if z["warnungen"]]
+    gut, schlecht = len(alle) - len(faelle), len(faelle)
+    if schlecht:
+        titel = (f"{gut} in Ordnung, {schlecht} "
+                 f"{'braucht' if schlecht == 1 else 'brauchen'} Aufmerksamkeit",
+                 f"{gut} fine, {schlecht} need{'s' if schlecht == 1 else ''} "
+                 f"attention")
+    else:
+        titel = (f"Alle {gut} in Ordnung", f"All {gut} fine")
+    n_gruppen = len(_gruppen(platforms))
+
+    werte = [(sum(z["anzahl"] for z in alle), "Petitionen in der App",
+              "petitions in the app"),
+             (sum(z["offen"] for z in alle), "davon offen", "of these open")]
+    neu = sum(z["neu24"] for z in alle)
+    if neu:
+        werte.append((neu, "neu in 24 Stunden", "new in 24 hours"))
+    zahlen = "".join(
+        "<div>" + core._zs(_tsd(n), f"{n:,}", tag="dd")
+        + core._zs(de, en, tag="dt") + "</div>" for n, de, en in werte)
+
+    laeufe = [z["letzter"] for z in alle if z["letzter"]]
+    if laeufe:
+        iso = max(laeufe).isoformat()
+        lauf = (core._zs("Letzter abgeschlossener Lauf:", "Last completed run:")
+                + " " + _zeit_html(iso)
+                + f' <span data-alter="{core._esc(iso)}"></span>')
+    else:
+        lauf = core._zs("Letzter abgeschlossener Lauf: nicht verzeichnet",
+                        "Last completed run: not recorded")
+
+    zeilen = []
+    for z in faelle:
+        p = z["platform"]
+        stamm = p.key.split("_")[0]
+        geschwister = [q for q in platforms if q.key.split("_")[0] == stamm]
+        name = p.name if len(geschwister) == 1 else (
+            f"{next((q for q in geschwister if q.key == stamm), p).name}"
+            f" · {_zweigname(p)}")
+        zeilen.append(
+            f'<li><a href="#z-{core._esc(p.key)}">{core._esc(name)}</a> '
+            + core._zs(" · ".join(w["kurz"][0] for w in z["warnungen"]),
+                       " · ".join(w["kurz"][1] for w in z["warnungen"]))
+            + " " + _neu_marke([w["id"] for w in z["warnungen"]]) + "</li>")
+    liste = (f'<ul class="ueb__faelle">{"".join(zeilen)}</ul>' if zeilen else "")
+
+    # Das Alter der Seite rechnet der Browser aus: bleibt der Lauf stehen,
+    # entsteht keine neue Seite, und die alte kann es nicht selbst wissen.
+    alt = (f'<p class="ueb__alt" id="ueb-alt" hidden '
+           f'data-stand="{core._esc(core.now_iso())}" '
+           f'data-grenze="{SAMMELLAUF_AUFFAELLIG_H}"></p>'
+           if schnappschuss else "")
+    return f"""<section class="ueb{' auffaellig' if schlecht else ''}" aria-labelledby="ueb-titel">
+    {core._zs(*titel, tag="h2", attrs=' id="ueb-titel"')}
+    {alt}
+    <p class="ueb__neu" id="ueb-neu" hidden></p>
+    {liste}
+    <dl class="ueb__zahlen">{zahlen}</dl>
+    <p class="klein">{lauf}</p>
+    <p class="klein">{core._zs(
+        f"Gezählt werden {len(alle)} Bestände auf {n_gruppen} Plattformen, "
+        f"je Sprache einer.",
+        f"Counted are {len(alle)} data sets on {n_gruppen} platforms, one per "
+        f"language.")}</p>
+  </section>"""
+
+
+# Alter in Worten, Merkliste der Warnungen, Sprungziele aufklappen. Läuft nach
+# dem Sprachumschalter und schreibt wie er data-de/data-en, damit ein späterer
+# Sprachwechsel nichts verliert.
+_UEBERSICHT_SKRIPT = """<script>
+(function(){
+  function setz(k, de, en){
+    if (!k) return;
+    k.setAttribute("data-de", de);
+    k.setAttribute("data-en", en);
+    k.textContent = PM_T(de, en);
+  }
+  function alter(iso){
+    var t = Date.parse(iso || "");
+    if (!t) return null;
+    // Eine nachgehende Uhr ergäbe Negatives; 0 ist dann die ehrliche Angabe.
+    var std = Math.max(0, (Date.now() - t) / 3600000), tage = Math.floor(std / 24);
+    var h = Math.floor(std);
+    return {std: std, w: tage >= 2 ? ["vor " + tage + " Tagen", tage + " days ago"]
+      : h >= 2 ? ["vor " + h + " Stunden", h + " hours ago"]
+      : h === 1 ? ["vor 1 Stunde", "1 hour ago"]
+      : ["vor weniger als 1 Stunde", "less than 1 hour ago"]};
+  }
+  document.querySelectorAll("[data-alter]").forEach(function(k){
+    var a = alter(k.getAttribute("data-alter"));
+    if (a) setz(k, "(" + a.w[0] + ")", "(" + a.w[1] + ")");
+  });
+  var alt = document.getElementById("ueb-alt");
+  var a = alt && alter(alt.getAttribute("data-stand"));
+  if (a && a.std > parseFloat(alt.getAttribute("data-grenze"))){
+    setz(alt, "⚠ Diese Seite wurde " + a.w[0] + " erstellt und müsste längst "
+              + "erneuert sein. Der Lauf steht vermutlich still.",
+              "⚠ This page was made " + a.w[1] + " and should have been renewed "
+              + "by now. The run has probably stopped.");
+    alt.hidden = false;
+  }
+
+  // Welche Warnungen sind neu? Verglichen wird mit dem letzten BESUCH, nicht
+  // mit dem letzten Laden: wer binnen 30 Minuten neu lädt, sieht die Marken
+  // weiter. Beim ersten Besuch und bei gesperrtem Speicher gilt nichts als neu.
+  var SPEICHER = "pmDashWarnungen", BESUCH = 30 * 60000;
+  var marken = [].slice.call(document.querySelectorAll("[data-warn]"));
+  function ids(k){ return (k.getAttribute("data-warn") || "").split(" "); }
+  var alle = [];
+  marken.forEach(function(k){
+    ids(k).forEach(function(i){ if (i && alle.indexOf(i) < 0) alle.push(i); });
+  });
+  var war = null, jetzt = Date.now();
+  try { war = JSON.parse(localStorage.getItem(SPEICHER) || "null"); } catch (e) {}
+  var basis = alle;
+  if (war && Array.isArray(war.gesehen)){
+    var seit = jetzt - war.zeit;
+    basis = (seit >= 0 && seit < BESUCH && Array.isArray(war.basis))
+            ? war.basis : war.gesehen;
+  }
+  function neu(i){ return i && basis.indexOf(i) < 0; }
+  marken.forEach(function(k){ if (ids(k).some(neu)) k.hidden = false; });
+  var n = alle.filter(neu).length;
+  if (n){
+    var z = document.getElementById("ueb-neu");
+    setz(z, n === 1 ? "1 Warnung ist neu seit dem letzten Besuch."
+                    : n + " Warnungen sind neu seit dem letzten Besuch.",
+            n === 1 ? "1 warning is new since the last visit."
+                    : n + " warnings are new since the last visit.");
+    z.hidden = false;
+  }
+  try {
+    localStorage.setItem(SPEICHER,
+      JSON.stringify({basis: basis, gesehen: alle, zeit: jetzt}));
+  } catch (e) {}
+
+  // Ein Sprungziel in einem zugeklappten Abschnitt wäre unsichtbar.
+  function oeffne(){
+    var ziel = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!ziel) return;
+    for (var k = ziel; k; k = k.parentElement)
+      if (k.tagName === "DETAILS") k.open = true;
+    ziel.scrollIntoView();
+  }
+  window.addEventListener("hashchange", oeffne);
+  if (location.hash) oeffne();
+})();
+</script>"""
 
 
 def _i18n_einsetzen(tmpl: str) -> str:
@@ -1599,7 +1954,7 @@ def _zuwachs_diagramm(platforms: list) -> str:
 
     return (
         '<details class="schema zuwachs">\n'
-        '  <summary>' + core._zs("Zuwachs je Tag", "Growth per day") + '</summary>\n'
+        '  <summary>' + core._zs("Zuwachs je Tag", "Growth per day", tag="h3") + '</summary>\n'
         '  <div class="schema-body">\n'
         '    <p class="schema-hint">'
         + core._zs(f"Neue Petitionen der letzten {_ZUWACHS_TAGE} Tage, getrennt "
@@ -1744,17 +2099,28 @@ def _schema_fakten(platforms: list) -> dict:
             f["ohne_verlauf"] += 1
             continue
         # ⚠️ Das Feld „herkunft" (ci/lokal) entsteht parallel in einer anderen
-        # Sitzung. Es ist hier NICHT vorausgesetzt: ohne das Feld trennen wir
-        # nach dem, was ohnehin feststeht — die LOKALE_PFLEGE-Zweige kann
-        # die Cloud gar nicht holen, alle anderen holt sie. Das ist gröber als
-        # eine echte Herkunft, aber es ist wahr. Sobald das Feld da ist, wird
-        # es zusätzlich ausgewertet und die Anzeige genauer.
+        # Sitzung. Es ist hier NICHT vorausgesetzt: ohne das Feld zählen die
+        # LOKALE_PFLEGE-Bestände als lokal und alle anderen als Cloud.
         verlauf = meta.get("lauf_verlauf") or []
         if isinstance(verlauf[-1], dict) and verlauf[-1].get("herkunft"):
             f["herkunft_bekannt"] = True
-        eimer = "lokal" if key in LOKALE_PFLEGE else "cloud"
-        if f[eimer] is None or letzter > f[eimer]:
-            f[eimer] = letzter
+        # ⚠️ openpetition holen BEIDE: der jüngste Eintrag kann aus der Cloud
+        # stammen und wäre dann kein Beleg für den Pflege-Rechner.
+        lokal = key in LOKALE_PFLEGE
+        aus_cloud = (core.verlauf_herkunft(verlauf[-1]) == core.HERKUNFT_CI
+                     or not lokal)
+        if aus_cloud and (f["cloud"] is None or letzter > f["cloud"]):
+            f["cloud"] = letzter
+        if lokal:
+            for eintrag in reversed(verlauf):
+                zeit = (_schema_zeit(eintrag.get("zeit"))
+                        if isinstance(eintrag, dict) and
+                        core.verlauf_herkunft(eintrag) != core.HERKUNFT_CI
+                        else None)
+                if zeit is not None:
+                    if f["lokal"] is None or zeit > f["lokal"]:
+                        f["lokal"] = zeit
+                    break
         if key.startswith("changeorg"):
             if f["changeorg"] is None or letzter > f["changeorg"]:
                 f["changeorg"] = letzter
@@ -1789,11 +2155,11 @@ def _schema_alter(letzter, jetzt) -> tuple:
     return ("vor unter 2 Stunden", "less than 2 hours ago")
 
 
-def _schema_datum(letzter) -> str:
-    """Der Beleg-Zeitpunkt als kurzes, sprachneutrales Datum (UTC)."""
+def _schema_datum(letzter, sprache: str = "de") -> str:
+    """Der Beleg-Zeitpunkt in Worten (UTC)."""
     if letzter is None:
         return "—"
-    return letzter.astimezone(_dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    return _zeit_worte(letzter)[sprache == "en"]
 
 
 def _schema_naechster_taeglich(jetzt, zeiten) -> "_dt.datetime":
@@ -1818,11 +2184,12 @@ def _schema_naechster_montag(jetzt, std, minute) -> "_dt.datetime":
 
 
 _SCHEMA_CSS = """
-    details.schema{margin-top:28px;background:var(--surface);
+    details.schema{margin-top:12px;background:var(--surface);
         border:1px solid var(--line);border-radius:14px;padding:0}
     details.schema>summary{cursor:pointer;padding:16px 20px;font-weight:700;
         list-style:none;display:flex;align-items:center;gap:10px}
     details.schema>summary::-webkit-details-marker{display:none}
+    details.schema>summary h3{margin:0;font-size:inherit}
     details.schema>summary::before{content:"▸";color:var(--indigo);
         font-size:13px;transition:transform .15s}
     details.schema[open]>summary::before{transform:rotate(90deg)}
@@ -1962,10 +2329,12 @@ _SCHEMA_STANDSKRIPT = """<script>
   else if (std >= 2)  { de = "vor " + Math.floor(std) + " Stunden";
                         en = Math.floor(std) + " hours ago"; }
   else                { de = "vor unter 2 Stunden";     en = "less than 2 hours ago"; }
-  var wann = new Date(t).toLocaleString();
+  var form = {dateStyle: "medium", timeStyle: "short"};
+  var wann = new Date(t).toLocaleString("de-DE", form) + " Uhr";
+  var wannEn = new Date(t).toLocaleString("en-GB", form);
   var stufe = std > aus ? "ausfall" : (std > auff ? "auffaellig" : "frisch");
   var vde = "Stand " + wann + " \\u00b7 " + de;
-  var ven = "As of " + wann + " \\u00b7 " + en;
+  var ven = "As of " + wannEn + " \\u00b7 " + en;
   if (stufe !== "frisch") {
     vde += " \\u2014 \\u00fcberf\\u00e4llig: es sollte zweimal am Tag eine "
          + "neue Seite geben. Der Lauf steht vermutlich still.";
@@ -1986,7 +2355,7 @@ _SCHEMA_STANDSKRIPT = """<script>
     zeile.className = "zust-z z-" + stufe;
     setz(document.getElementById("zust-seite-alter"),
          "Gebaut " + wann + " \\u00b7 " + de + ".",
-         "Built " + wann + " \\u00b7 " + en + ".");
+         "Built " + wannEn + " \\u00b7 " + en + ".");
   }
 })();
 </script>"""
@@ -2102,9 +2471,9 @@ _SCHEMA_LIVESKRIPT = """<script>
     for (var i = 0; i < knoten.length; i++) knoten[i].setAttribute("class", "s-z-" + stufe);
     setz(quelle,
          "Streifen im Bild: Live-Stand der Cloud-Kette, abgerufen " + wann
-         + ". Die Bahn „Auf deinem Rechner\\u201c bleibt gebacken.",
+         + ". Die Bahn „Auf dem PC\\u201c bleibt gebacken.",
          "Stripes in the diagram: live state of the cloud chain, fetched at "
-         + wann + ". The „on your computer\\u201c lane stays baked.");
+         + wann + ". The „on the PC\\u201c lane stays baked.");
   }
 
   // --- Ab hier die Fehlerfaelle, jeder mit eigener Anzeige ----------------
@@ -2237,11 +2606,10 @@ def _ablaufschema(platforms: list | None = None,
     st_cloud = _schema_stufe(f["cloud"], jetzt, SAMMELLAUF_AUFFAELLIG_H,
                              SAMMELLAUF_AUSFALL_H)
     alt_cloud = _schema_alter(f["cloud"], jetzt)
-    dat_cloud = _schema_datum(f["cloud"])
     n_scrape = _schema_naechster_taeglich(jetzt, [(3, 17), (15, 17)])
-    zc_de = (f"Letzter abgeschlossener Lauf: {dat_cloud} ({alt_cloud[0]})"
+    zc_de = (f"Letzter abgeschlossener Lauf: {_schema_datum(f['cloud'])} ({alt_cloud[0]})"
              if f["cloud"] else "Kein abgeschlossener Lauf belegt")
-    zc_en = (f"Last completed run: {dat_cloud} ({alt_cloud[1]})"
+    zc_en = (f"Last completed run: {_schema_datum(f['cloud'], 'en')} ({alt_cloud[1]})"
              if f["cloud"] else "No completed run on record")
 
     # --- Lokale Pflege ------------------------------------------------------
@@ -2251,10 +2619,9 @@ def _ablaufschema(platforms: list | None = None,
     st_lokal = _schema_stufe(f["lokal"], jetzt, LOKALE_PFLEGE_MAX_TAGE * 24 / 2,
                              LOKALE_PFLEGE_MAX_TAGE * 24)
     alt_lokal = _schema_alter(f["lokal"], jetzt)
-    dat_lokal = _schema_datum(f["lokal"])
-    zl_de = (f"Letzte lokale Pflege: {dat_lokal} ({alt_lokal[0]})"
+    zl_de = (f"Letzte lokale Pflege: {_schema_datum(f['lokal'])} ({alt_lokal[0]})"
              if f["lokal"] else "Keine lokale Pflege belegt")
-    zl_en = (f"Last local maintenance: {dat_lokal} ({alt_lokal[1]})"
+    zl_en = (f"Last local maintenance: {_schema_datum(f['lokal'], 'en')} ({alt_lokal[1]})"
              if f["lokal"] else "No local maintenance on record")
 
     # --- Change.org ---------------------------------------------------------
@@ -2263,7 +2630,7 @@ def _ablaufschema(platforms: list | None = None,
     zo_de = (f"Letzter Abschluss: {_schema_datum(f['changeorg'])} "
              f"({_schema_alter(f['changeorg'], jetzt)[0]})"
              if f["changeorg"] else "Kein Abschluss belegt")
-    zo_en = (f"Last completion: {_schema_datum(f['changeorg'])} "
+    zo_en = (f"Last completion: {_schema_datum(f['changeorg'], 'en')} "
              f"({_schema_alter(f['changeorg'], jetzt)[1]})"
              if f["changeorg"] else "No completion on record")
 
@@ -2282,8 +2649,8 @@ def _ablaufschema(platforms: list | None = None,
     for y, de, en in ((52, "WAS STARTET", "WHAT STARTS IT"),
                       (134, "IN DER CLOUD", "IN THE CLOUD"),
                       (148, "(GITHUB)", "(GITHUB)"),
-                      (318, "AUF DEINEM", "ON YOUR"),
-                      (332, "RECHNER", "COMPUTER"),
+                      (318, "AUF DEM PC", "ON THE PC"),
+                      (332, "(PFLEGE)", "(LOCAL)"),
                       (410, "GEMEINSAMER", "SHARED"),
                       (424, "KERN", "CORE"),
                       (502, "ERGEBNIS", "RESULT")):
@@ -2296,14 +2663,14 @@ def _ablaufschema(platforms: list | None = None,
         k(106, 46, 152, 46, "trig", "Cron 03:17 + 15:17", "Cron 03:17 + 15:17",
           "UTC, täglich", "UTC, daily", zustand="plan",
           z_de=f"{plan_de}. Nächster Start {_schema_datum(n_scrape)}",
-          z_en=f"{plan_en}. Next start {_schema_datum(n_scrape)}"),
+          z_en=f"{plan_en}. Next start {_schema_datum(n_scrape, 'en')}"),
         # ⚠️ Seit 17.9.2026 KEINE feste Uhrzeit mehr: der Timer startet 20 min
         # nach dem ENDE des letzten Laufs (OnUnitInactiveSec), solange der
         # Rechner an ist. Hier eine Uhrzeit zu nennen wäre Scheingenauigkeit —
         # und die frühere Angabe „20:15" war nach der Umstellung schlicht
         # falsch, also schädlicher als gar keine. Angegeben wird der ABSTAND.
         k(272, 46, 132, 46, "trig", "Timer, laufend", "Timer, continuous",
-          "dein Rechner", "your computer", zustand="plan",
+          "Pflege-Rechner", "maintenance PC", zustand="plan",
           z_de=plan_de + ". Kein fester Termin: 20 min nach dem Ende des "
                          "letzten Laufs, solange der Rechner an ist "
                          "(ein Lauf dauert rund 2 h)",
@@ -2323,7 +2690,7 @@ def _ablaufschema(platforms: list | None = None,
           z_de=(plan_de + ". Nächster Start "
                 + _schema_datum(_schema_naechster_montag(jetzt, 6, 17))),
           z_en=(plan_en + ". Next start "
-                + _schema_datum(_schema_naechster_montag(jetzt, 6, 17)))),
+                + _schema_datum(_schema_naechster_montag(jetzt, 6, 17), "en"))),
     ]
     # Bahn 2 — GitHub Actions. Nur „Sammellauf" und „Change.org" hinterlassen
     # einen datierten Beleg (den Abschluss-Eintrag in lauf_verlauf). Cache,
@@ -2345,7 +2712,8 @@ def _ablaufschema(platforms: list | None = None,
           "300 min", "300 min", marke="3", zustand="plan",
           z_de=ohne_de, z_en=ohne_en),
         k(474, 158, 118, 44, "run", "Sammellauf", "Main run",
-          "41 Zweige", "41 branches", zustand=st_cloud,
+          f"{f['live'] - len(NUR_LOKAL)} Bestände",
+          f"{f['live'] - len(NUR_LOKAL)} data sets", zustand=st_cloud,
           z_de=zc_de, z_en=zc_en, livegruppe="sammellauf"),
         k(606, 158, 118, 44, "run", "Change.org", "Change.org",
           "aufholen", "catch up", zustand=st_co, z_de=zo_de, z_en=zo_en,
@@ -2372,8 +2740,9 @@ def _ablaufschema(platforms: list | None = None,
     teile += [
         k(106, 318, 132, 44, "run", "git pull", "git pull",
           "6 Anläufe", "6 attempts", zustand=st_lokal, z_de=zl_de, z_en=zl_en),
-        k(272, 318, 188, 44, "run", "6 gesperrte Zweige", "6 blocked branches",
-          "europarl · 5× WeMove", "europarl · 5× WeMove", marke="2",
+        k(272, 318, 188, 44, "run", "Lokal gepflegt", "Maintained locally",
+          " · ".join(sorted(LOKALE_PFLEGE)), " · ".join(sorted(LOKALE_PFLEGE)),
+          marke="2",
           zustand=st_lokal, z_de=zl_de, z_en=zl_en),
         k(494, 318, 152, 44, "run", "Stände pushen", "Push the stores",
           "nur Daten", "data only", zustand=st_lokal, z_de=zl_de, z_en=zl_en),
@@ -2494,14 +2863,16 @@ def _ablaufschema(platforms: list | None = None,
          "The order of the 41 branches is not the order of the list. Each run "
          "starts at the branch that has waited longest — otherwise the ones at "
          "the back would never get their turn when the deadline hits."),
-        ("2", "Sechs Zweige laufen nur auf einem gewöhnlichen Anschluss",
-         "Six branches run only on an ordinary connection",
-         "Europäisches Parlament und fünf WeMove-Sprachen sperren Rechenzentren "
-         "aus; sie laufen deshalb nicht in der Cloud. Ekō sperrt dagegen jeden — "
-         "dort hilft auch der eigene Rechner nicht.",
-         "The European Parliament and five WeMove languages block data centres, "
-         "so they cannot run in the cloud. Ekō blocks everyone, though — running "
-         "on your own machine does not help there."),
+        ("2", "Zwei Bestände pflegt auch ein eigener Rechner",
+         "Two data sets are also maintained by a separate computer",
+         "Das Europäische Parlament sperrt Abrufe aus der Cloud, dieser Bestand "
+         "kommt allein vom Pflege-Rechner. OpenPetition holt die Cloud selbst; "
+         "der Pflege-Rechner läuft dort zusätzlich, weil die Verbindung aus der "
+         "Cloud zeitweise ausfiel.",
+         "The European Parliament blocks requests from the cloud, so that data "
+         "set comes from the maintenance computer only. OpenPetition is fetched "
+         "by the cloud itself; the maintenance computer runs there in addition, "
+         "because the connection from the cloud failed at times."),
         ("3", "Ein Lauf hat 300 Minuten",
          "A run has 300 minutes",
          "Was danach kommt, bleibt liegen und wird beim nächsten Mal zuerst "
@@ -2565,7 +2936,7 @@ def _ablaufschema(platforms: list | None = None,
         zc_de + "." + grund_cloud_de + " Nächster planmäßiger Start: "
         + _schema_datum(n_scrape) + ".",
         zc_en + "." + grund_cloud_en + " Next scheduled start: "
-        + _schema_datum(n_scrape) + ".",
+        + _schema_datum(n_scrape, "en") + ".",
         f"Quelle: _meta.lauf_verlauf der Bestände — ein Eintrag entsteht nur "
         f"beim Abschluss eines Laufs, nicht beim Zwischenspeichern. "
         f"{f['ohne_verlauf']} von {f['live']} Zweigen tragen hier gar keinen "
@@ -2587,8 +2958,8 @@ def _ablaufschema(platforms: list | None = None,
                           "not a fault of this page.")
     rows.append(zeile(
         st_lokal,
-        "Timer laufend · git pull · 6 gesperrte Zweige · Stände pushen",
-        "Continuous timer · git pull · 6 blocked branches · push the stores",
+        "Timer laufend · git pull · Lokal gepflegt · Stände pushen",
+        "Continuous timer · git pull · Maintained locally · push the stores",
         "Lokale Pflege", "Local maintenance",
         zl_de + "." + grund_lokal_de + " Ein nächster Termin lässt sich nicht "
         "angeben: der Timer startet 20 Minuten nach dem Ende des letzten Laufs "
@@ -2612,15 +2983,14 @@ def _ablaufschema(platforms: list | None = None,
     if f["gesperrt"]:
         g_liste = ", ".join(sorted(f["gesperrt"]))
         rows.append(zeile(
-            "auffaellig", "6 gesperrte Zweige", "6 blocked branches",
+            "auffaellig", "Gesperrte Quellen", "Blocked sources",
             "Warum etwas nicht läuft", "Why something is not running",
             f"{len(f['gesperrt'])} Zweige meldeten zuletzt einen ausgelassenen "
             f"Host: {g_liste}. Dort sperrt die Quelle den Abruf; der Bestand "
-            f"bleibt eingefroren, bis ein Lauf von einem gewöhnlichen "
-            f"Anschluss ihn auffüllt.",
+            f"bleibt eingefroren, bis wieder ein Lauf durchkommt.",
             f"{len(f['gesperrt'])} branches last reported a skipped host: "
             f"{g_liste}. The source blocks the request there; the store stays "
-            f"frozen until a run from an ordinary connection refills it.",
+            f"frozen until a run gets through again.",
             "Quelle: _meta.befunde, Thema „Host ausgelassen“. Nicht an "
             "available == 0 erkannt — das trägt nicht (eko hatte 39 bei "
             "gesperrtem Host).",
@@ -2647,21 +3017,21 @@ def _ablaufschema(platforms: list | None = None,
             "publish.py · Pages · app data · dashboard · web app",
             "Veröffentlichen", "Publishing",
             "Diese Seite ist das Ergebnis dieses Schritts — er lief also, als "
-            "sie entstand. Wie lange das her ist, rechnet dein Gerät aus: ",
+            "sie entstand. Wie lange das her ist, rechnet der Browser aus: ",
             "This page is the result of that step, so it ran when the page was "
-            "made. How long ago that was is worked out by your device: ",
-            "Quelle: Bauzeitpunkt dieser Seite gegen die Uhr deines Geräts. "
+            "made. How long ago that was is worked out by the browser: ",
+            "Quelle: Bauzeitpunkt dieser Seite gegen die Uhr des eigenen Geräts. "
             "Bewusst nicht gegen eine Angabe vom Server — käme die Kette zum "
             "Erliegen, entstünde gar keine neue Seite mehr, und jede "
             "Server-Angabe darauf bliebe für immer auf ihrem letzten guten "
             "Wert stehen.",
-            "Source: this page's build time against your device's clock. "
+            "Source: this page's build time against the device's own clock. "
             "Deliberately not against a server value — if the chain stopped, "
             "no new page would be produced at all, and every server value on "
             "it would stay frozen at its last good reading.",
             attrs=' id="zust-seite"',
-            extra=core._zs("(dein Gerät rechnet das gleich aus)",
-                      "(your device is working this out)",
+            extra=core._zs("(wird gleich ausgerechnet)",
+                      "(being worked out)",
                       tag="p", klasse="zust-s",
                       attrs=' id="zust-seite-alter"')))
     else:
@@ -2669,11 +3039,11 @@ def _ablaufschema(platforms: list | None = None,
             "plan", "publish.py · Pages · App-Daten · Web-App",
             "publish.py · Pages · app data · web app",
             "Veröffentlichen", "Publishing",
-            "Kein Beleg. Du siehst die Server-Fassung: sie entsteht bei jedem "
+            "Kein Beleg. Dies ist die Server-Fassung: sie entsteht bei jedem "
             "Abruf neu und sagt deshalb nichts darüber, wann zuletzt "
             "veröffentlicht wurde. Das steht nur auf der Seite, die auf Pages "
             "liegt.",
-            "No evidence. You are looking at the server version: it is rebuilt "
+            "No evidence. This is the server version: it is rebuilt "
             "on every request and therefore says nothing about when publishing "
             "last happened. Only the page served from Pages can say that.",
             "Quelle: keine. Ausdrücklich leer gelassen statt geraten.",
@@ -2715,12 +3085,12 @@ def _ablaufschema(platforms: list | None = None,
             "the baked state below stands.",
             "Quelle: öffentliche GitHub-REST-API, ohne Anmeldung. Grenze 60 "
             "Abrufe je Stunde und Adresse — deshalb ein Abruf je Aufruf und "
-            "ein Zwischenspeicher für die Sitzung. Den Timer auf deinem "
-            "Rechner erreicht diese Abfrage NICHT.",
+            "ein Zwischenspeicher für die Sitzung. Den Timer auf dem "
+            "Pflege-Rechner erreicht diese Abfrage NICHT.",
             "Source: public GitHub REST API, unauthenticated. Limit 60 "
             "requests per hour per address — hence one request per view and a "
-            "per-session cache. This query does NOT reach the timer on your "
-            "computer.",
+            "per-session cache. This query does NOT reach the timer on the "
+            "maintenance computer.",
             attrs=' id="zust-live"',
             extra=core._zs("Noch nicht abgefragt.", "Not queried yet.",
                       tag="p", klasse="zust-s",
@@ -2764,10 +3134,10 @@ def _ablaufschema(platforms: list | None = None,
     if schnappschuss:
         streifen_quelle = (
             '    <p class="schema-hint">'
-            + core._zs("Streifen im Bild: gebackener Stand vom " + stand_iso[:16]
+            + core._zs("Streifen im Bild: gebackener Stand vom " + _zeit_worte(_schema_zeit(stand_iso))[0]
                   + " — sie stammen aus den Beständen, nicht aus einer "
                     "Live-Abfrage.",
-                  "Stripes in the diagram: baked state from " + stand_iso[:16]
+                  "Stripes in the diagram: baked state from " + _zeit_worte(_schema_zeit(stand_iso))[1]
                   + " — they come from the stores, not from a live query.",
                   attrs=' id="streifen-quelle"')
             + '</p>\n')
@@ -2791,7 +3161,7 @@ def _ablaufschema(platforms: list | None = None,
     return (
         '<details class="schema">\n'
         '  <summary>' + core._zs("So läuft die Sammlung ab",
-                            "How the collection works") + stand + '</summary>\n'
+                            "How the collection works", tag="h3") + stand + '</summary>\n'
         '  <div class="schema-body">\n'
         '    <p class="schema-hint">'
         + core._zs("Fünf Bahnen von oben nach unten: was startet, was in der Cloud "
@@ -2827,7 +3197,7 @@ def build_dashboard(platforms: list[core.Platform], schnappschuss: bool = False)
 
     Vorgabe ist die Server-Ansicht (``monitor.py --serve``). Mit
     ``schnappschuss=True`` entsteht die Fassung für GitHub Pages: dort gibt es
-    keinen Server, also auch nichts zu bedienen — siehe ``_kachel_rahmen``.
+    keinen Server, also auch nichts zu bedienen — siehe ``_bedienteile``.
 
     ZWEISPRACHIG: jeder übersetzbare Knoten trägt data-de/data-en, der
     Umschalter oben rechts tauscht nur textContent. Siehe ``_zs``.
@@ -2850,20 +3220,26 @@ def build_dashboard(platforms: list[core.Platform], schnappschuss: bool = False)
     (getComputedStyle im Headless, beide Modi): 7,15/9,59 und 7,85/9,43 —
     Rechnung und Browser kommen auf dieselben Werte."""
     steckbriefe = _app_steckbriefe()
-    cards = "\n".join(
-        _live_card(p, schnappschuss, steckbriefe) if p.is_live
-        else _placeholder_card(p, schnappschuss) for p in platforms)
+    lagen = {p.key: _bestandslage(p, schnappschuss)
+             for p in platforms if p.is_live}
+    schlecht = sum(1 for z in lagen.values() if z["warnungen"])
     tmpl = _DASHBOARD_TEMPLATE
     tmpl = tmpl.replace("{{MODUS}}", ' data-modus="schnappschuss"'
                         if schnappschuss else "")
+    # Auch data-title-*: der Sprachumschalter schreibt den Titel daraus neu.
+    tmpl = tmpl.replace("{{TITELZAHL}}", f"({schlecht}) " if schlecht else "")
     tmpl = tmpl.replace("{{SUBNOTE}}", _SUB_SCHNAPPSCHUSS if schnappschuss
                         else _SUB_SERVER)
     tmpl = tmpl.replace("{{RUNALL}}", "" if schnappschuss else _RUNALL_ROW)
     tmpl = _i18n_einsetzen(tmpl)
     for platzhalter, inhalt in _I18N_BLOECKE.items():
         tmpl = tmpl.replace(platzhalter, inhalt)
-    tmpl = tmpl.replace("{{GENERATED}}", core._esc(core.now_iso()))
-    tmpl = tmpl.replace("{{CARDS}}", cards)
+    tmpl = tmpl.replace("{{GENERATED}}", _zeit_html(core.now_iso()))
+    tmpl = tmpl.replace("{{ZUSAMMENFASSUNG}}",
+                        _zusammenfassung(platforms, lagen, schnappschuss))
+    tmpl = tmpl.replace("{{CARDS}}", _kacheln(platforms, lagen, schnappschuss,
+                                              steckbriefe))
+    tmpl = tmpl.replace("{{UEBERSICHT_JS}}", _UEBERSICHT_SKRIPT)
     # Das Ablaufschema steht in BEIDEN Fassungen: es ist Information, kein
     # Bedienelement, und gerade der Schnappschuss auf Pages ist die Fassung,
     # die Außenstehende zu sehen bekommen.
@@ -2896,7 +3272,7 @@ def build_placeholder_page(platform: core.Platform) -> str:
     tmpl = _i18n_einsetzen(tmpl)
     tmpl = tmpl.replace("{{NAME}}", core._esc(platform.name))
     tmpl = tmpl.replace("{{SOURCE_URL}}", core._esc(platform.source_url))
-    tmpl = tmpl.replace("{{GENERATED}}", core._esc(core.now_iso()))
+    tmpl = tmpl.replace("{{GENERATED}}", _zeit_html(core.now_iso()))
     return tmpl
 
 
@@ -2916,13 +3292,11 @@ def write_placeholder_pages(platforms: list[core.Platform]) -> None:
 # löste das Versprechen mit elf 404-Seiten ein. Der Weg weiter führt dort in
 # die App, die im selben Ordner liegt (relativ, damit es lokal wie auf Pages
 # stimmt).
-_SUB_SERVER = core._zs("Wähle eine Plattform für die Detailliste.",
-                  "Pick a platform to see its detailed list.")
+_SUB_SERVER = core._zs("Die Detaillisten stehen hinter „Zur Liste“.",
+                       "The detailed lists are behind “View list”.")
 _SUB_SCHNAPPSCHUSS = (
-    core._zs("Nur-Lesen-Schnappschuss des letzten Laufs — die Detaillisten und die "
-        "Scraper-Steuerung gibt es nur im lokalen Monitor.",
-        "Read-only snapshot of the last run — detailed lists and scraper "
-        "controls exist only in the local monitor.")
+    core._zs("Momentaufnahme nach dem letzten Lauf, nur zum Lesen.",
+             "Snapshot taken after the last run, read only.")
     + ' ' + core._zs("Zur App →", "Open the app →", tag="a", klasse="sub-link",
                 attrs=' href="./"'))
 # Der Sprachwähler sitzt oben rechts, weil ihn dort jeder sucht. Als
@@ -3170,9 +3544,17 @@ _I18N_BLOECKE = {
                        "Petition Monitor — Dashboard", tag="p",
                        klasse="eyebrow"),
     "{{H1}}": core._zs("Übersicht", "Overview", tag="h1"),
-    "{{STANDLABEL}}": core._zs("Datenstand", "Data as of"),
-    "{{LEGENDTITLE}}": core._zs("Ampel — Datenfreigabe:", "Traffic light — data access:",
-                           tag="b"),
+    # „Erstellt", nicht „Datenstand": der Bau der Seite belegt keine frischen
+    # Daten. Wann die kamen, steht beim letzten abgeschlossenen Lauf.
+    "{{STANDLABEL}}": core._zs("Seite erstellt:", "Page made:"),
+    "{{H_PLATTFORMEN}}": core._zs("Plattformen", "Platforms", tag="h2"),
+    "{{H_MEHR}}": core._zs("Hintergrund", "Background", tag="h2"),
+    "{{H_LEGENDE}}": core._zs("Was die Angaben bedeuten", "What the labels mean",
+                              tag="h3"),
+    "{{LEGENDTITLE}}": core._zs("Punkte: Wie offen gibt die Plattform ihre Daten "
+                                "frei?",
+                                "Dots: how openly does the platform share its "
+                                "data?", tag="b"),
     "{{LG5}}": core._zs("sehr offen (volle Liste, alles im HTML)",
                    "very open (full list, everything in the HTML)"),
     "{{LG4}}": core._zs("offen (volle Liste, kleine Hürden)",
@@ -3184,15 +3566,20 @@ _I18N_BLOECKE = {
     "{{LG1}}": core._zs("verschlossen (keine öffentliche Liste/Blockade)",
                    "closed (no public list / blocked)"),
     "{{LEGENDNOTE}}": (
-        core._zs("„Abgearbeitet“", "“Processed”", tag="b") + " " +
-        core._zs("vergleicht den Bestand mit dem, was derselbe Lauf gefunden hat — "
-            "nicht mit dem Gesamtbestand der Quelle. Eine echte Quell-Gesamtzahl "
-            "nennt bislang nur innn.it. 100 % heißt also: nichts liegt in der "
-            "Warteschlange, nicht: wir haben alles.",
-            "compares what we hold against what the same run discovered — not "
-            "against everything the source carries. So far only innn.it reports "
-            "a real source total. So 100% means nothing is queued, not that we "
-            "have it all.")),
+        core._zs("„Warteschlange leer“", "“Queue empty”", tag="b") + " " +
+        core._zs("heißt: Alles, was der letzte Lauf auf der Quellseite gefunden "
+                 "hat, ist bearbeitet. Es heißt nicht, dass jede Petition der "
+                 "Plattform erfasst ist. Eine Gesamtzahl nennt bisher nur "
+                 "innn.it.",
+                 "means: everything the last run found on the source site has "
+                 "been processed. It does not mean that every petition of the "
+                 "platform is covered. So far only innn.it reports a total.")),
+    "{{LEGENDNOTE2}}": (
+        core._zs("„Offen“", "“Open”", tag="b") + " " +
+        core._zs("sind Petitionen, die noch unterschrieben werden können. "
+                 "„Offline“ sind solche, deren Seite nicht mehr erreichbar ist.",
+                 "are petitions that can still be signed. “Offline” are those "
+                 "whose page can no longer be reached.")),
 }
 
 _RUNALL_ROW = f"""<div class="runall-row">
@@ -3203,12 +3590,12 @@ _RUNALL_ROW = f"""<div class="runall-row">
 
 _DASHBOARD_TEMPLATE = """<!DOCTYPE html>
 <html lang="de"{{MODUS}}
-      data-title-de="Petitions-Monitor · Dashboard"
-      data-title-en="Petition Monitor · Dashboard">
+      data-title-de="{{TITELZAHL}}Petitions-Monitor · Dashboard"
+      data-title-en="{{TITELZAHL}}Petition Monitor · Dashboard">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Petitions-Monitor · Dashboard</title>
+<title>{{TITELZAHL}}Petitions-Monitor · Dashboard</title>
 <style>
 {{FARBEN}}
 {{SCHEMA_CSS}}
@@ -3222,119 +3609,117 @@ _DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   h1{margin:0;font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:-.01em}
   .sub{color:var(--muted);margin-top:4px}
   main{padding:clamp(16px,4vw,40px)}
-  /* Volle Breite (8.8.2026). Vorher deckelte max-width:1320px das Raster: auf
-     einem 2560er Schirm standen drei Kacheln und rechts daneben nichts. Der
-     Deckel ist weg, dafür wächst die Mindestbreite der Spalte von 280 auf
-     320px — sonst entstehen bei voller Breite sehr viele sehr schmale
-     Kacheln, in denen „26 Petitionen" umbricht (dieselbe Enge, die im
-     Magazin-Layout die 13.5rem-Zeilenhöhe nötig machte). Gemessen: 1280px
-     ergibt 3 Spalten, 1920px 5, 2560px 7. */
-  .grid{display:grid;gap:20px;
-        grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
-  .card{display:block;background:var(--surface);border:1px solid var(--line);
-        border-radius:14px;padding:20px;text-decoration:none;color:inherit;
-        transition:box-shadow .15s,transform .15s}
-  /* Nur die verlinkte Kachel darf sich beim Überfahren heben. Im
-     Schnappschuss ist die Kachel ein div ohne Ziel — dort wäre die Bewegung
-     ein Versprechen, das kein Klick einlöst. */
-  a.card:hover{box-shadow:0 6px 20px rgba(22,26,34,.1);transform:translateY(-2px)}
-  .sub-link{color:var(--indigo);font-weight:650}
-  .card-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .head-top{margin-bottom:8px}
+  .head-top .eyebrow{margin-right:auto}
+  main h2{margin:28px 0 12px;font-size:19px}
+  [hidden]{display:none!important}
+  .klein{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+
+  /* Zusammenfassung */
+  .ueb{background:var(--surface);border:1px solid var(--line);
+       border-left:6px solid var(--online);border-radius:14px;padding:18px 20px}
+  .ueb.auffaellig{border-left-color:var(--offline)}
+  .ueb h2{margin:0 0 10px;font-size:clamp(20px,3vw,26px);line-height:1.25}
+  .ueb__faelle{list-style:none;margin:0 0 14px;padding:0}
+  .ueb__faelle li{padding:4px 0;border-top:1px solid var(--line)}
+  .ueb__faelle a{display:inline-block;padding:3px 0;min-height:26px;
+      color:var(--indigo);font-weight:650}
+  .ueb__alt,.ueb__neu{margin:0 0 10px;padding:8px 10px;border-radius:8px;
+      background:var(--warn-bg);color:var(--warn-ink);
+      border:1px solid var(--warn-line);font-weight:650}
+  .ueb__zahlen{display:flex;flex-wrap:wrap;gap:10px 24px;margin:0 0 10px}
+  .ueb__zahlen div{display:flex;flex-direction:column}
+  .ueb__zahlen dd{margin:0;font-family:var(--mono);font-size:22px;font-weight:700;
+      font-variant-numeric:tabular-nums}
+  .ueb__zahlen dt{order:2;font-size:12px;color:var(--muted)}
+  .neu-marke{display:inline-block;padding:2px 8px;border-radius:999px;
+      background:var(--warn-ink);color:var(--surface);font-size:11px;font-weight:700}
+
+  /* Volle Breite, Spalten ab 320px. min(100%,…): sonst ist die Spalte auf
+     einem 320px-Schirm breiter als der Platz neben den Rändern. */
+  .grid{display:grid;gap:16px;align-items:start;
+        grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+  .card{background:var(--surface);border:1px solid var(--line);
+        border-radius:14px;padding:16px 18px;min-width:0}
+  .card.auffaellig{border-color:var(--offline)}
+  .sub-link{color:var(--indigo);font-weight:650;display:inline-block;
+      padding:3px 0;min-height:24px}
+  .card-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
+      margin-bottom:8px}
+  .card-head h3{margin:0;font-size:18px;min-width:0;overflow-wrap:anywhere}
   .card-dot{width:12px;height:12px;border-radius:50%;display:inline-block}
   .card-dot.weact{background:var(--indigo)}
   .card-dot.other{background:var(--muted)}
-  .card-head h2{margin:0;font-size:18px}
-  /* Kurzbeschreibung und Steckbrief — beides steht in der App unter „Über
-     diese Plattform" und fehlte auf der Kachel. Der Steckbrief sitzt unten
-     und abgesetzt: er ändert sich fast nie, die Zahlen darüber täglich. */
+  .pille{margin-left:auto;padding:3px 10px;border-radius:999px;font-size:12px;
+      font-weight:700}
+  .pille.gut{background:var(--online-bg);color:var(--online)}
+  .pille.schlecht{background:var(--warn-bg);color:var(--warn-ink);
+      border:1px solid var(--warn-line)}
   /* Feste helle Fläche unter dem Logo: die Bögen tragen teils currentColor,
-     das in einem <img> zu Schwarz wird — auf dunkler Kachel unsichtbar. */
-  /* Feste helle Fläche unter dem Logo: die Bögen tragen teils currentColor,
-     das in einem <img> zu Schwarz wird — auf dunkler Kachel unsichtbar.
-     ⚠️ Die Maße sind ABSICHTLICH ganzzahlig und am Bild wie am Rahmen fest
-     gesetzt. Mit `max-width:100%` ergab sich die Bildgröße aus dem Innenraum
-     und war bei einem Seitenverhältnis von 1,423 gebrochen; während der
-     Schwebe-Bewegung der Kachel (`translateY(-2px)`) landete der Bogen dann
-     jeden Frame auf anderen Gerätepunkten und wurde neu gerastert — das sah
-     aus, als wackle das Logo. `translateZ(0)` gibt ihm zusätzlich eine eigene
-     Ebene, sodass die Bewegung ihn nur verschiebt statt ihn neu zu zeichnen.
-     Größe von 38×26 auf 60×38 — vorher blieben dem Bogen netto 30×18. */
+     das in einem <img> zu Schwarz wird, auf dunkler Kachel also unsichtbar. */
   .plogo{display:inline-flex;align-items:center;justify-content:center;
       width:60px;height:38px;flex:none;background:#ffffff;border-radius:7px;
-      border:1px solid var(--line);padding:5px;
-      transform:translateZ(0);backface-visibility:hidden}
+      border:1px solid var(--line);padding:5px}
   .plogo img{width:48px;height:26px;object-fit:contain;display:block}
-  .tagline{margin:-8px 0 10px;font-size:12.5px;color:var(--muted)}
-  .steckbrief{margin:0 0 12px;padding-top:10px;border-top:1px solid var(--line);
-      font-size:11px;line-height:1.5;color:var(--muted)}
-  .card-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-  .cs .n{font-family:var(--mono);font-size:20px;font-weight:700}
-  .cs .l{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  .card-sub{color:var(--muted);font-size:12px;margin:0 0 14px;min-height:2.6em}
-  .completeness{margin:0 0 12px}
-  .completeness__head{display:flex;justify-content:space-between;align-items:baseline;
-    font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-  .completeness__head b{font-family:var(--mono);font-size:15px;color:var(--ink)}
-  .completeness__bar{height:7px;background:var(--bg);border-radius:999px;
-    overflow:hidden;margin:4px 0 4px}
-  .completeness__fill{height:100%;border-radius:999px;transition:width .3s}
-  .completeness__sub{font-size:11px;color:var(--muted)}
-  /* Die unbrauchbaren Kandidaten: zugeklappt der Normalfall, deshalb leise
-     gesetzt. <details> braucht kein JavaScript — die Seite ist ein
-     Schnappschuss und muss auch ohne Skripte vollständig lesbar sein. */
-  .unbrauchbar{margin-top:6px;font-size:11px;color:var(--muted)}
-  .unbrauchbar>summary{cursor:pointer;opacity:.85}
-  .unbrauchbar>summary:hover{opacity:1}
+  .tagline{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+  .steckbrief{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+  .card-stats{display:grid;grid-template-columns:repeat(4,auto);gap:8px;
+      justify-content:space-between;max-width:420px;margin-bottom:8px}
+  .cs .n{font-family:var(--mono);font-size:18px;font-weight:700;
+      font-variant-numeric:tabular-nums}
+  .cs .l{font-size:11.5px;color:var(--muted)}
+  .card-sub{color:var(--muted);font-size:12.5px;margin:0 0 8px}
+  .neuzahl{color:var(--online);font-weight:650}
+  .schlange{color:var(--amp3-ink);font-weight:650}
+  .gruppe__lage{margin:0 0 10px;font-weight:650;color:var(--warn-ink)}
+
+  /* Aufklappbares: jede Zeile mindestens 28px hoch, damit sie sich treffen
+     lässt. */
+  .card summary{cursor:pointer;padding:5px 0;min-height:28px;font-size:12.5px;
+      font-weight:650;color:var(--indigo)}
+  .card summary:focus-visible{outline:2px solid var(--indigo);outline-offset:2px;
+      border-radius:6px}
+  .mehr__innen{display:grid;gap:8px;padding:4px 0 8px;min-width:0;
+      overflow-wrap:anywhere}
+  .mehr__innen>*{min-width:0}
+  .zweige>.steckbrief{border-top:1px solid var(--line);padding:10px 0 4px}
+
+  /* Sprachzweige. Eine aufgeklappte Gruppe nimmt die ganze Breite, sonst
+     stünden 19 Zeilen in einer Spalte neben leerem Grund. */
+  .gruppe:has(>.zweige[open]){grid-column:1/-1}
+  .zweige__liste{display:grid;gap:0 24px;align-items:start;
+      grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+  .zweig{padding:10px 0 4px;border-top:1px solid var(--line);min-width:0}
+  .zweig__kopf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  .zweig h4{margin:0;font-size:14px}
+  .zweig .card-sub{margin:0}
+  .zweig .healthwarn{margin:6px 0}
+  .zweig .cs .n{font-size:15px}
+  .zweig .card-stats{margin:0}
+
+  .unbrauchbar{font-size:12px;color:var(--muted)}
   .unbrauchbar__hint{margin:4px 0 2px}
   .unbrauchbar__liste{margin:0;padding-left:16px;max-height:190px;
     overflow-y:auto;word-break:break-all}
-  .completeness.full  .completeness__fill{background:var(--online)}
-  .completeness.grow  .completeness__fill{background:var(--grow)}
-  .completeness.low   .completeness__fill{background:var(--offline)}
-  /* „unbekannt" = available fehlt (Lauf abgebrochen) oder ist 0 (Quelle
-     ausgelassen). Bewusst KEIN leerer Balken: 0 % läse sich wie eine Messung,
-     und genau diese Verwechslung hat den Ausfall vom 24.8.2026 zwei Wochen
-     lang versteckt. Die Schraffur sagt „hier wurde nichts gemessen", der
-     Wert steht als „—" in der Warnfarbe. */
-  .completeness.unbekannt .completeness__bar{
-      background:repeating-linear-gradient(135deg,
-        var(--line) 0 6px, var(--bg) 6px 12px)}
-  .completeness.unbekannt .completeness__head b{color:var(--warn-ink)}
-  /* „gesperrt" = der Host wurde in diesem Lauf ausgelassen (robots.txt nicht
-     lesbar). Wie „unbekannt" geschrafft und in Warnfarbe – ein blockierter
-     Bestand darf nicht als grüne „alle abgearbeitet"-Vollständigkeit erscheinen
-     (eko zeigte genau das). */
-  .completeness.gesperrt .completeness__bar{
-      background:repeating-linear-gradient(135deg,
-        var(--line) 0 6px, var(--bg) 6px 12px)}
-  .completeness.gesperrt .completeness__head b{color:var(--warn-ink)}
-  .healthwarn{margin:0 0 12px;padding:8px 10px;border-radius:8px;font-size:12px;
+  .healthwarn{margin:0 0 10px;padding:8px 10px;border-radius:8px;font-size:12.5px;
               line-height:1.4;background:var(--warn-bg);color:var(--warn-ink);
-              border:1px solid var(--warn-line)}
+              border:1px solid var(--warn-line);overflow-wrap:anywhere}
   .healthwarn b{display:block;font-weight:700}
-  .healthwarn + .healthwarn{margin-top:-6px}
-  /* Hinweis: etwas ist anders als erwartet, aber nichts ist kaputt — z. B.
-     ein aufgegebener Entdeckungszweig, der wieder liefert. Blau statt rot,
-     damit er die echten Warnungen nicht verwässert. */
-  .healthinfo{margin:0 0 12px;padding:8px 10px;border-radius:8px;font-size:12px;
+  .healthwarn .neu-marke{margin-top:4px}
+  /* Hinweis: anders als erwartet, aber nichts ist kaputt. Blau statt rot. */
+  .healthinfo{padding:8px 10px;border-radius:8px;font-size:12px;
               line-height:1.4;background:var(--info-bg);color:var(--info-ink);
               border:1px solid var(--info-line)}
   .healthinfo b{display:block;font-weight:700}
-  .healthinfo + .healthinfo{margin-top:-6px}
-  /* Dauerzustand statt frischer Ausfall: sichtbar, aber ohne Alarmfarbe —
-     sonst blinkt WeMoves bauartbedingter Titelmangel jeden Tag rot und man
-     sieht die echte Warnung daneben nicht mehr. */
-  .healthnote{margin:0 0 12px;padding:6px 10px;border-radius:8px;font-size:11.5px;
+  .healthnote{padding:6px 10px;border-radius:8px;font-size:12px;
               line-height:1.4;background:var(--bg);color:var(--muted);
               border:1px solid var(--line)}
-  .completeness.full  .completeness__head b{color:var(--online)}
-  .completeness.low   .completeness__head b{color:var(--offline)}
-  .card-btn{display:inline-block;font-weight:650;color:var(--indigo)}
-  .card.placeholder .cs .n{color:var(--muted)}
-  .run-pill{display:none;align-items:center;font-size:10px;font-weight:700;
-      color:var(--on-accent);background:var(--indigo);border-radius:999px;padding:3px 9px;
-      letter-spacing:.04em;text-transform:uppercase;margin-left:auto}
-  .mini-progress{display:none;align-items:center;gap:8px;margin:-2px 0 12px}
+  .card-btn{display:inline-block;padding:4px 0;min-height:26px;font-weight:650;
+      color:var(--indigo)}
+  .run-pill{display:none;align-items:center;font-size:11px;font-weight:700;
+      color:var(--on-accent);background:var(--indigo);border-radius:999px;
+      padding:3px 9px}
+  .mini-progress{display:none;align-items:center;gap:8px;margin:0 0 10px}
   .mini-progress__bar{flex:1;height:5px;background:var(--bg);border-radius:999px;
       overflow:hidden}
   .mini-progress__fill{height:100%;background:var(--indigo);width:0%;
@@ -3342,7 +3727,7 @@ _DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   .mini-progress__text{font-family:var(--mono);font-size:11px;color:var(--muted);
       white-space:nowrap}
   /* Ampel: Wie kooperativ gibt die Plattform ihre Petitionen frei? */
-  .amp{display:flex;align-items:center;gap:8px;margin:-6px 0 10px;cursor:help}
+  .amp{display:flex;align-items:center;gap:8px;margin:0 0 6px;cursor:help}
   .amp-dots{display:inline-flex;gap:3px}
   .amp-dots i{width:9px;height:9px;border-radius:50%;background:var(--line);
       display:inline-block}
@@ -3367,7 +3752,8 @@ _DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   .runall-status{font-family:var(--mono);font-size:12px;color:var(--muted)}
   @keyframes spin{to{transform:rotate(360deg)}}
   .legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;
-      margin-top:14px;font-size:11px;color:var(--muted)}
+      margin-top:14px;font-size:12px;color:var(--muted)}
+  .legend b{flex-basis:100%}
   .legend b{font-weight:700;letter-spacing:.03em}
   .legend .lg{display:inline-flex;align-items:center;gap:5px}
   .legend .lg i{width:9px;height:9px;border-radius:50%;display:inline-block}
@@ -3376,13 +3762,10 @@ _DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   .lg-5{background:var(--amp5)} .lg-4{background:var(--amp4)}
   .lg-3{background:var(--amp3)} .lg-2{background:var(--amp2)}
   .lg-1{background:var(--amp1)}
-  .legend-note{margin:10px 0 0;max-width:70ch;font-size:11px;line-height:1.5;
+  .legend-note{margin:0 0 8px;max-width:70ch;font-size:12.5px;line-height:1.5;
       color:var(--muted)}
   .legend-note b{color:var(--ink);font-weight:700}
 {{LANGCSS}}
-  /* Zahlen untereinander bündig — ohne tabellarische Ziffern tanzen die
-     Spalten „Petitionen/Online/Offline" von Kachel zu Kachel. */
-  .cs .n,.completeness__head b{font-variant-numeric:tabular-nums}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -3395,22 +3778,32 @@ _DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   {{H1}}
   <p class="sub">{{STANDLABEL}} {{GENERATED}} · {{SUBNOTE}}</p>
   {{RUNALL}}
-  <div class="legend">{{LEGENDTITLE}}
-    <span class="lg"><i class="lg-5"></i>{{LG5}}</span>
-    <span class="lg"><i class="lg-4"></i>{{LG4}}</span>
-    <span class="lg"><i class="lg-3"></i>{{LG3}}</span>
-    <span class="lg"><i class="lg-2"></i>{{LG2}}</span>
-    <span class="lg"><i class="lg-1"></i>{{LG1}}</span>
-  </div>
-  <p class="legend-note">{{LEGENDNOTE}}</p>
 </header>
 <main>
+  {{ZUSAMMENFASSUNG}}
+  {{H_PLATTFORMEN}}
   <div class="grid">
 {{CARDS}}
   </div>
+  {{H_MEHR}}
+  <details class="schema">
+    <summary>{{H_LEGENDE}}</summary>
+    <div class="schema-body">
+      <p class="legend-note">{{LEGENDNOTE}}</p>
+      <p class="legend-note">{{LEGENDNOTE2}}</p>
+      <div class="legend">{{LEGENDTITLE}}
+        <span class="lg"><i class="lg-5"></i>{{LG5}}</span>
+        <span class="lg"><i class="lg-4"></i>{{LG4}}</span>
+        <span class="lg"><i class="lg-3"></i>{{LG3}}</span>
+        <span class="lg"><i class="lg-2"></i>{{LG2}}</span>
+        <span class="lg"><i class="lg-1"></i>{{LG1}}</span>
+      </div>
+    </div>
+  </details>
 {{SCHEMA}}
 </main>
 {{I18N}}
+{{UEBERSICHT_JS}}
 <script>
 (function(){
   // Ohne Server gibt es nichts abzufragen. Der Schnappschuss auf GitHub Pages
@@ -3426,7 +3819,7 @@ _DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   function poll(){
     fetch("/status").then(function(r){ return r.json(); }).then(function(s){
       var map = s.platforms || {};
-      document.querySelectorAll(".card").forEach(function(card){
+      document.querySelectorAll("[data-platform]").forEach(function(card){
         var pill = card.querySelector(".run-pill");
         var wrap = card.querySelector(".mini-progress");
         if (!pill || !wrap) return;
@@ -3443,6 +3836,14 @@ _DASHBOARD_TEMPLATE = """<!DOCTYPE html>
             ? (e.current + "/" + e.total + " · " + pct + "%")
             : (e.message || PM_T("läuft …", "running …"));
         }
+      });
+      // Eine zugeklappte Gruppe verdeckt die Laufpille ihres Zweigs.
+      document.querySelectorAll("[data-gruppe]").forEach(function(g){
+        var an = [].some.call(g.querySelectorAll("[data-platform]"), function(k){
+          var e = map[k.dataset.platform];
+          return !!(e && e.running);
+        });
+        g.querySelector(".gruppe-pille").style.display = an ? "inline-flex" : "none";
       });
       if (allBtn){
         if (s.running){
