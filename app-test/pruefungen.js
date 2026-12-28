@@ -147,6 +147,36 @@
       }
     },
 
+    "Gerätesprache": async function () {
+      var deutsch = ["alpha", "delta", "epsilon", "gamma"];
+      // [Gerät, Sprache der App, vorgeschlagene Sprache, eingeschaltet]
+      for (var g of [["fr-FR,fr", "en", "French", ["beta"]],
+                     ["sw-KE", "en", "English", ["beta"]],   // dort keine Plattform
+                     ["fr-FR,en-US", "en", null, null],      // Englisch steht dabei
+                     ["fr-FR,de-DE", "de", "Deutsch", deutsch],
+                     ["", "de", "Deutsch", deutsch]]) {
+        var name = (g[0] || "ohne Angabe") + ": ";
+        await start({ seite: "/geraet.html?" + g[0], bis: "#wizard .wiz__next",
+                      prefs: { wizardDone: false, lang: undefined } });
+        pruefe(name + "App-Sprache", d.documentElement.lang, g[1]);
+        if (!g[2]) continue;
+        $(".wiz__next").click();
+        pruefe(name + "vorgeschlagen", text(".wiz__chips .chip.on .chip__l"), g[2]);
+        for (var i = 0; i < 9 && $("#wizard"); i++) $(".wiz__next").click();
+        await warte("Ende der Einrichtung", function () { return !$("#wizard"); });
+        pruefe(name + "eingeschaltet", gespeichert("enabledPlatforms"), g[3]);
+      }
+      // Wer auf dem Begrüßungsbildschirm selbst wählt, bekommt diese Sprache.
+      await start({ seite: "/geraet.html?fr-FR,fr", bis: "#wizard .wiz__next",
+                    prefs: { wizardDone: false, lang: undefined } });
+      $(".wiz__langbar .seg__b").click();
+      $(".wiz__next").click();
+      pruefe("Deutsch angetippt", text(".wiz__chips .chip.on .chip__l"), "Deutsch");
+      // Fertig eingerichtet: die gespeicherte Sprache bleibt.
+      await start({ seite: "/geraet.html?fr-FR,fr" });
+      pruefe("Eingerichtete App bleibt deutsch", d.documentElement.lang, "de");
+    },
+
     "Stand": async function () {
       for (var p of [["Alpha", /^Zuletzt aktualisiert heute$/],
                      ["Beta", /^Zuletzt aktualisiert gestern$/],

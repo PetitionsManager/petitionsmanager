@@ -29,7 +29,7 @@ HIER = Path(__file__).resolve().parent
 TESTS = HIER / "app-test"
 # So viele Prüfungen müssen gelaufen sein. Wer eine ergänzt, zählt hier mit;
 # weniger heißt: eine Gruppe ist still ausgefallen.
-SOLL = 105
+SOLL = 120
 GRENZE_S = 120
 CSP = re.compile(r'<meta http-equiv="Content-Security-Policy"[^>]*>')
 ARTEN = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",
@@ -94,6 +94,27 @@ class Anfrage(http.server.BaseHTTPRequestHandler):
                 if n != 1:
                     raise ValueError("CSP-Zeile in index.html nicht gefunden")
                 inhalt = seite.encode()
+            elif pfad == "geraet.html":    # geraet.html?fr-FR,fr = Gerätesprachen
+                # Mit fr im Gerät ist Beta eine französische Plattform.
+                seite = CSP.sub("", (webapp / "index.html").read_text("utf-8"))
+                inhalt = seite.replace('<script src="texts.js">', """<script>
+(function () {
+  var s = decodeURIComponent(location.search.slice(1)).split(",").filter(Boolean);
+  Object.defineProperty(navigator, "languages", { value: s });
+  Object.defineProperty(navigator, "language", { value: s[0] || "" });
+  var echt = window.fetch;
+  window.fetch = function (u) {
+    var p = echt.apply(window, arguments);
+    return String(u).indexOf("manifest.json") < 0 ? p : p.then(function (r) {
+      return r.json(); }).then(function (m) {
+        m.platforms.forEach(function (x) { if (x.key === "beta" && /fr/.test(s)) {
+          x.language = "fr"; x.country = "FR"; x.countries = ["FR"];
+          x.country_counts = { FR: 2 }; } });
+        return new Response(JSON.stringify(m)); });
+  };
+})();
+</script>
+<script src="texts.js">""", 1).encode()
             else:
                 wurzel = TESTS if pfad.startswith("app-test/") else webapp
                 ziel = (wurzel / pfad.removeprefix("app-test/")).resolve()

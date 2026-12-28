@@ -36,20 +36,23 @@
      Nutzers enthält; navigator.language ist nur der erste Eintrag davon und
      fehlt in alten WebViews gelegentlich ganz. Aus "de-AT" wird "de" — die
      Region interessiert hier nicht, nur die Sprache.
-     Findet sich nichts Unterstütztes, bleibt es bei Deutsch. Das ist der
-     ehrliche Rückfall: die App ist auf Deutsch vollständig. */
-  function systemSprache() {
+     Nennt das Gerät nur andere Sprachen, startet die App auf Englisch
+     (Nutzerentscheidung 28.12.2026, vorher Deutsch). Nennt es gar keine,
+     bleibt es bei Deutsch. */
+  function geraeteSprachen() {
     var kandidaten = [];
     try {
       if (navigator.languages && navigator.languages.length)
         kandidaten = kandidaten.concat(Array.prototype.slice.call(navigator.languages));
       if (navigator.language) kandidaten.push(navigator.language);
     } catch (e) { /* alte WebViews: dann eben die Standardsprache */ }
-    for (var i = 0; i < kandidaten.length; i++) {
-      var kurz = String(kandidaten[i] || "").toLowerCase().split("-")[0];
-      if (spracheUnterstuetzt(kurz)) return kurz;
-    }
-    return STANDARDSPRACHE;
+    return kandidaten.map(function (k) {
+      return String(k || "").toLowerCase().split(/[-_]/)[0];
+    }).filter(Boolean);
+  }
+  function systemSprache() {
+    var da = geraeteSprachen();
+    return da.filter(spracheUnterstuetzt)[0] || (da.length ? "en" : STANDARDSPRACHE);
   }
 
   var ALLE_TEXTE = window.PM_TEXTS || {};

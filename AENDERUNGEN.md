@@ -3,6 +3,11 @@
 Neueste Fassung zuerst. Die Nummer ist `CACHE` in
 `webapp/sw.js`; sie steigt mit jeder Änderung an der App.
 
+## v74
+
+- Auf Geräten ohne Deutsch und Englisch startet die App auf Englisch und
+  schlägt Petitionen in der Gerätesprache vor, soweit es welche gibt.
+
 ## v73
 
 - Kommt eine neue Plattform dazu, meldet das eine Infobox auf der Startseite.

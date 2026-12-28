@@ -77,6 +77,14 @@
     if (wizardSel.langsManuell) return;   // Handauswahl in Schritt 1 gewinnt
     var da = wizardLanguages();
     var ui = state.prefs.lang || STANDARDSPRACHE;
+    /* Ein Gerät ohne Deutsch und Englisch: die App startet auf Englisch, die
+       Petitionen kommen in der Gerätesprache, soweit es welche gibt
+       (Nutzerentscheidung 28.12.2026). Nur bei der Ersteinrichtung und nur,
+       bis jemand auf dem Begrüßungsbildschirm selbst eine Sprache antippt. */
+    var geraet = geraeteSprachen();
+    if (!state.prefs.wizardDone && !wizardSel.uiGewaehlt &&
+        !geraet.some(spracheUnterstuetzt))
+      ui = geraet.filter(function (s) { return da.indexOf(s) >= 0; })[0] || ui;
     var wahl = da.indexOf(ui) >= 0 ? ui
              : (da.indexOf("de") >= 0 ? "de" : da[0]);
     wizardSel.langs = new Set(wahl ? [wahl] : []);
@@ -191,6 +199,11 @@
     if (region && da.indexOf(region) >= 0 && landBestand(region) >= LAND_MINDEST)
       wahl.push(region);
     else if (da.indexOf("DE") >= 0) wahl.push("DE");
+    /* Ist die eigene Region das EINZIGE Land dieser Sprache, zählt sie auch mit
+       kleinem Bestand: sonst fehlte einem französischen Gerät foodwatch. */
+    else if (region && da.filter(function (c) {
+      return c !== LAND_INTL && c !== LAND_UNERHOBEN; }).join() === region)
+      wahl.push(region);
     if (da.indexOf(LAND_INTL) >= 0) wahl.push(LAND_INTL);
     /* Ebenfalls vorausgewählt, aus demselben Grund wie „Ohne Landangabe":
        sonst verlöre ein frisch eingerichteter Nutzer openPetition mit 2.140
@@ -207,6 +220,7 @@
     state.wizardStep = 0;
     wizardSel.langsManuell = false;
     wizardSel.landsManuell = false;
+    wizardSel.uiGewaehlt = false;
     wizardSprachvorwahl();
     wizardLandvorwahl();
     if (state.prefs.laender) {        // erneut geöffnet: die eigene Wahl zeigen
@@ -593,6 +607,7 @@
           esc(s.name) + "</button>");
         b.addEventListener("click", function () {
           state.prefs.lang = s.code; savePrefs(); applyLayout();
+          wizardSel.uiGewaehlt = true;
           /* Die Plattform-Vorauswahl folgt der Oberflächensprache mit —
              es sei denn, in Schritt 1 wurde schon von Hand gewählt. */
           wizardSprachvorwahl();
