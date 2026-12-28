@@ -2621,6 +2621,27 @@ pruefe("übernahme: schrumpft() ohne Gegenstück urteilt nicht",
 pruefe("übernahme: genau die lokal gepflegten Bestände sind übernahmefähig",
        ci_stores.uebernahme_menge(), {"europarl", "openpetition"})
 
+# Je Petition zählt der jüngere Stand (28.12.2026): openPetition pflegen CI und
+# Rechner, und mit der ganzen Datei gingen 252 „beendet"-Vermerke verloren.
+_ms = {"_meta": {"lauf_verlauf": [{"zeit": "2026-12-27T20:00:00-06:00"}]},
+       "alt": {"last_checked": "2026-12-17T14:00:00-06:00"},
+       "neu": {"last_checked": "2026-12-27T20:00:00-06:00"},
+       "gleich": {"last_checked": "2026-12-27T08:00:00-06:00"}}
+_ma = {"_meta": {"lauf_verlauf": [{"zeit": "2026-12-27T20:00:00+00:00"}]},
+       "alt": {"last_checked": "2026-12-27T20:00:00+00:00", "closed": True},
+       # als Text jünger, als Zeitpunkt älter
+       "neu": {"last_checked": "2026-12-27T23:00:00+00:00", "closed": True},
+       "gleich": {"last_checked": "2026-12-27T14:00:00+00:00", "closed": True},
+       "entfernt": {"last_checked": "2026-12-27T20:00:00+00:00"},
+       "dazu": {"last_checked": "2026-12-28T03:00:00+00:00"},
+       "ohne_zeit": {"closed": True}}
+pruefe("übernahme: nur jüngere Sätze der anderen Seite kommen dazu",
+       (ci_stores.mische(_ms, _ma), sorted(k for k in _ms if k != "_meta"),
+        [k for k in _ms if _ms[k].get("closed")],
+        _ms["_meta"]["lauf_verlauf"][0]["zeit"]),
+       (2, ["alt", "dazu", "gleich", "neu"], ["alt"],
+        "2026-12-27T20:00:00-06:00"))
+
 
 # ---------------------------------------------------------------------------
 # 21. Sweep-Versatz und Aufhol-Schwelle (5.10.2026)

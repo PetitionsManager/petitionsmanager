@@ -161,6 +161,35 @@ def entscheide(repo: dict | None, cache: dict | None) -> str:
     return "repo" if r > c else "cache"
 
 
+def _zeit(satz: dict | None) -> datetime | None:
+    try:
+        z = datetime.fromisoformat(str((satz or {}).get("last_checked")))
+        return z if z.tzinfo else None
+    except ValueError:
+        return None
+
+
+def mische(sieger: dict, anderer: dict) -> int:
+    """Je Petition den jüngeren Stand nehmen, ändert `sieger`. Gibt die Zahl
+    der übernommenen Sätze zurück.
+
+    Anlass (28.12.2026): openPetition pflegen CI UND Rechner. Weil die ganze
+    Datei gewann, warf die Übernahme 252 „beendet"-Vermerke der CI weg, und die
+    Petitionen galten wieder als offen.
+    Ein Satz, den nur die andere Seite kennt, kommt dazu, wenn er NACH dem
+    letzten Lauf des Siegers geprüft wurde – ein älterer ist dort entfernt."""
+    n, lauf = 0, letzter_lauf(sieger)
+    for k, satz in anderer.items():
+        if k.startswith("_") or not isinstance(satz, dict):
+            continue
+        z = _zeit(satz)
+        grenze = _zeit(sieger[k]) if k in sieger else lauf
+        if z and grenze and z > grenze:
+            sieger[k] = satz
+            n += 1
+    return n
+
+
 def main() -> int:
     try:
         namen = subprocess.run(
@@ -207,6 +236,8 @@ def main() -> int:
                           f"Cache-Fassung nicht lesbar ({e}) – Repo-Fassung "
                           f"wird genommen.")
         urteil = entscheide(repo, cache)
+        # Vor dem Mischen zählen, sonst meldet die Zeile unten das Ergebnis.
+        n_cache = satzzahl(cache) if cache is not None else 0
         if not gepflegt:
             # Übersprungen — aber nicht blind: wir rechnen die alte Regel
             # trotzdem durch (kostet 1,9 s über alle 21 Bestände, gemessen
@@ -236,16 +267,24 @@ def main() -> int:
                       f"Lauf, halb geschriebene Datei); der Cache-Stand "
                       f"bleibt. Ist der lokale Stand wirklich der richtige, "
                       f"muss er erst vollständig gepusht werden.")
+        sieger, anderer = (repo, cache) if urteil == "repo" else (cache, repo)
+        gemischt = mische(sieger, anderer) if repo and cache else 0
+        if urteil != "repo" and not gemischt:
             continue
         try:
-            pfad.write_text(zeig.stdout, encoding="utf-8")
+            pfad.write_text(json.dumps(sieger, ensure_ascii=False, indent=2)
+                            if gemischt else zeig.stdout, encoding="utf-8")
         except OSError as e:
             print(f"::warning title=Store-Übernahme::{name}: Schreiben "
                   f"scheiterte ({e}).")
             continue
+        if gemischt:
+            print(f"Store-Übernahme {name}: {gemischt} jüngere Sätze aus dem "
+                  f"{'Cache' if urteil == 'repo' else 'Repo'}-Stand behalten.")
+        if urteil != "repo":
+            continue
         uebernommen += 1
         r_zeit = letzter_lauf(repo)
-        n_cache = satzzahl(cache) if cache is not None else 0
         print(f"::notice title=Store-Übernahme::{name}: Repo-Stand "
               f"(letzter Lauf {r_zeit:%Y-%m-%d %H:%M}) ersetzt den "
               f"Cache-Stand – {n_cache} → {satzzahl(repo)} Sätze.")
