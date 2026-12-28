@@ -314,6 +314,23 @@
     },
 
     "Sprache": async function () {
+      /* Jeder fest geschriebene Textschlüssel braucht beide Sprachen, sonst
+         steht deutscher Rückfalltext in der englischen Oberfläche. */
+      var js = await (await fetch("/app.js")).text(), keys = {}, m;
+      var re = /\bT\(\s*"([\w.]+)"\s*[,)]/g;
+      while ((m = re.exec(js))) keys[m[1]] = 1;
+      await start();
+      function da(sprache, pfad) {
+        return typeof pfad.split(".").reduce(function (o, k) {
+          return o && o[k]; }, w.PM_TEXTS[sprache]) === "string";
+      }
+      keys = Object.keys(keys);
+      pruefe("Textschlüssel gefunden", keys.length > 400, true);
+      pruefe("Alle Texte auf Englisch da", keys.filter(function (k) {
+        return !da("en", k); }), ["legal.impressumHtml"]);   // mit Absicht
+      pruefe("Alle Texte auf Deutsch da", keys.filter(function (k) {
+        return !da("de", k); }), []);
+      pruefe("Unbekannter Schlüssel fällt auf", da("en", "gibt.es.nicht"), false);
       function rahmen() { return [d.documentElement.lang, text('.tab[data-tab="liste"] span'),
         text('.tab[data-tab="einstellungen"] span'), text(".welcome__t"),
         gespeichert("prefs").lang]; }
@@ -438,7 +455,10 @@
       await reiter("liste"); await oeffne("Alpha");
       box = await beschreibung("Radweg am Fluss");
       await warte("Ähnliche", function () { return $(".simrow[data-url]"); });
-      pruefe("Ähnliche Petitionen sauber", [alle(".simrow__t").length, gefahr()], [2, []]);
+      pruefe("Ähnliche Petitionen sauber", [alle(".simrow__t").length, gefahr()], [5, []]);
+      pruefe("Kaputte Prozentangabe in der Adresse stört nicht",
+        alle(".simrow__slug").map(function (n) { return n.textContent; }),
+        ["100%-mehr", "mühle"]);
       pruefe("Kein fremder Code gelaufen", window.BOESE, []);
 
       var quelle = Object.values(await (await fetch("/data/alpha.t0.json")).json())[0];

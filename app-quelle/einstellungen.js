@@ -673,7 +673,7 @@
           if (hier && !neuer(neu, hier)) {
             upRow.dataset.laeuft = "";
             stand(fill(T("settings.updateAktuell",
-                         "Du hast die neueste Fassung ({v})."), { v: hier }), 1);
+                         "Die neueste Fassung ({v}) ist installiert."), { v: hier }), 1);
             return;
           }
           var apk = null;
@@ -702,7 +702,7 @@
           }
           if (p >= 100) {
             stand(T("settings.updateBereit",
-                    "Geladen. Bestätige die Installation."), 1);
+                    "Geladen. Jetzt die Installation bestätigen."), 1);
             return;
           }
           stand(fill(T("settings.updateLaedtProzent", "Wird geladen … {p} %"),

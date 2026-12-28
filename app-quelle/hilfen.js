@@ -57,6 +57,12 @@
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 
+  /* decodeURIComponent wirft bei „%" ohne gültige Ziffern dahinter; eine
+     einzige solche Adresse ließ den ganzen Block leer. */
+  function entschluesselt(s) {
+    try { return decodeURIComponent(s); } catch (e) { return s; }
+  }
+
   /* Nur harmlose Schemata als Navigationsziel zulassen. Die Petitions-URL
      gehört beliebigen Dritten; esc() verhindert nur den Ausbruch aus dem
      Attribut, nicht ein href="javascript:…". Kontrollzeichen werden entfernt,

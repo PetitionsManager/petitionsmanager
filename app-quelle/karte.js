@@ -471,7 +471,7 @@
          24.8.2026 an einem echten Bündel abgelesen). Deshalb beides. */
       var unten;
       if (kind) {
-        var slug = decodeURIComponent(
+        var slug = entschluesselt(
           String(s.c.url || "").replace(/\/+$/, "").split("/").pop() || "");
         unten = '<span class="simrow__p">' +
           (s.c.signatures != null

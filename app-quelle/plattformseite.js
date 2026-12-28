@@ -55,7 +55,7 @@
        Fuer innn.it und WeMove Europe gibt es gar keinen Artikel. */
     var wikiAdresse = platWiki(key);
     if (wikiAdresse) {
-      var artikel = decodeURIComponent(wikiAdresse.split("/wiki/")[1] || "")
+      var artikel = entschluesselt(wikiAdresse.split("/wiki/")[1] || "")
         .replace(/_/g, " ");
       links.push({ label: "Wikipedia: " + artikel, url: wikiAdresse });
     }

@@ -3,6 +3,13 @@
 Neueste Fassung zuerst. Die Nummer ist `CACHE` in
 `webapp/sw.js`; sie steigt mit jeder Änderung an der App.
 
+## v72
+
+- Die Suche nach Updates ist jetzt auch auf Englisch beschriftet.
+- Farbknöpfe haben einen sichtbaren Rand; Schwarz verschwindet nicht mehr auf
+  dunklem Grund.
+- Eine verunglückte Adresse lässt „Ähnliche Petitionen“ nicht mehr leer.
+
 ## v71
 
 - Bei stark vergrößerter Schrift stehen Titel und Hinweise über die ganze

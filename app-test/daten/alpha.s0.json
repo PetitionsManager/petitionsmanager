@@ -3,4 +3,8 @@
    "url": "https://beta.example/p/ufer"},
   {"platform": "delta", "rel": "similar", "score": 0.5,
    "title": "<img src=x onerror=top.BOESE.push('aehnlich')>",
-   "url": "javascript:top.BOESE.push('aehnlich')"}]}
+   "url": "javascript:top.BOESE.push('aehnlich')"},
+  {"platform": "beta", "rel": "similar", "score": 0.4, "title": "Zwilling",
+   "url": "https://beta.example/p/100%-mehr"},
+  {"platform": "beta", "rel": "similar", "score": 0.4, "title": "Zwilling",
+   "url": "https://beta.example/p/m%C3%BChle"}]}

@@ -1178,6 +1178,12 @@
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 
+  /* decodeURIComponent wirft bei „%" ohne gültige Ziffern dahinter; eine
+     einzige solche Adresse ließ den ganzen Block leer. */
+  function entschluesselt(s) {
+    try { return decodeURIComponent(s); } catch (e) { return s; }
+  }
+
   /* Nur harmlose Schemata als Navigationsziel zulassen. Die Petitions-URL
      gehört beliebigen Dritten; esc() verhindert nur den Ausbruch aus dem
      Attribut, nicht ein href="javascript:…". Kontrollzeichen werden entfernt,
@@ -3405,7 +3411,7 @@
          24.8.2026 an einem echten Bündel abgelesen). Deshalb beides. */
       var unten;
       if (kind) {
-        var slug = decodeURIComponent(
+        var slug = entschluesselt(
           String(s.c.url || "").replace(/\/+$/, "").split("/").pop() || "");
         unten = '<span class="simrow__p">' +
           (s.c.signatures != null
@@ -3832,7 +3838,7 @@
        Fuer innn.it und WeMove Europe gibt es gar keinen Artikel. */
     var wikiAdresse = platWiki(key);
     if (wikiAdresse) {
-      var artikel = decodeURIComponent(wikiAdresse.split("/wiki/")[1] || "")
+      var artikel = entschluesselt(wikiAdresse.split("/wiki/")[1] || "")
         .replace(/_/g, " ");
       links.push({ label: "Wikipedia: " + artikel, url: wikiAdresse });
     }
@@ -5481,7 +5487,7 @@
           if (hier && !neuer(neu, hier)) {
             upRow.dataset.laeuft = "";
             stand(fill(T("settings.updateAktuell",
-                         "Du hast die neueste Fassung ({v})."), { v: hier }), 1);
+                         "Die neueste Fassung ({v}) ist installiert."), { v: hier }), 1);
             return;
           }
           var apk = null;
@@ -5510,7 +5516,7 @@
           }
           if (p >= 100) {
             stand(T("settings.updateBereit",
-                    "Geladen. Bestätige die Installation."), 1);
+                    "Geladen. Jetzt die Installation bestätigen."), 1);
             return;
           }
           stand(fill(T("settings.updateLaedtProzent", "Wird geladen … {p} %"),
