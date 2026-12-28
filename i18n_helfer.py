@@ -75,24 +75,6 @@ def setze_aktiv(wert: bool) -> None:
     FREMDSPRACHEN_AKTIV = bool(wert)
 
 
-def zustand_aus_antwort(resp, marker_da: bool = True) -> str:
-    """Aus einer HTTP-Antwort den Sprachzustand ableiten.
-
-    `marker_da` ist das Ergebnis der plattformeigenen Inhaltsprüfung (steht ein
-    Titel/Petitionstext auf der Seite?). Ein HTTP 200 ohne Inhalt ist
-    „ungeklärt" und NICHT „fehlt": Portale liefern bei Störungen, Bot-Schutz
-    und Wartung ebenfalls 200 mit einer Hülle. Genau diese Verwechslung hat in
-    diesem Projekt schon zweimal Bestand vernichtet (europarl-WAF, 350.org-202).
-    """
-    if resp is None:
-        return "ungeklärt"
-    if getattr(resp, "status_code", None) in (404, 410):
-        return "fehlt"
-    if not getattr(resp, "ok", False):
-        return "ungeklärt"
-    return "vorhanden" if marker_da else "ungeklärt"
-
-
 def setze_sprachfassung(rec: dict, lang: str, zustand: str,
                         fremd: dict | None = None,
                         felder: tuple = I18N_FELDER) -> dict:

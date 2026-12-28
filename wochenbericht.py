@@ -38,10 +38,6 @@ def hole(url: str) -> str:
         return r.read().decode("utf-8", "replace")
 
 
-def _text(fragment: str) -> str:
-    return html.unescape(re.sub(r"<[^>]+>", " ", fragment)).split("<")[0]
-
-
 def _bloecke(src: str):
     for b in re.split(r'(?=data-platform=")', src):
         m = re.match(r'data-platform="([^"]+)"', b)
