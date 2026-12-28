@@ -59,6 +59,12 @@ jobs:
       - name: Selbsttest der Wächter
         run: python3 selbsttest.py
 
+      # Liest je Plattform eine gekürzte Beispielseite aus testseiten/ aus, ganz
+      # ohne Netz. Fällt auf, wenn ein Umbau eine Auslesefunktion beschädigt;
+      # dass eine Quelle ihre Seite umbaut, meldet dagegen erst der Nachtlauf.
+      - name: Auslesen gegen Beispielseiten prüfen
+        run: python3 test_seiten.py
+
       # Das Shell-Skript der lokalen Pflege war bis 13.10.2026 von KEINEM
       # Prüfschritt abgedeckt — und es ist die Kette, die europarl und die
       # wemove-Zweige auffüllt. Ein Syntaxfehler darin fällt sonst nur im
