@@ -3036,11 +3036,24 @@ pruefe("eko-Quelldatum: beide Zweige melden es",
        [inspect.getsource(_eko.run).count("lauf_meta_setzen("),
         inspect.getsource(_eko.run_en).count("lauf_meta_setzen(")], [1, 1])
 
-_wm_jetzt = datetime.now(timezone.utc).isoformat()
-pruefe("wemove: Text mit Sprachauswahl ist sofort dran, sauberer nicht",
-       [_wm.nicht_dran({"last_checked": _wm_jetzt, "summary": s}, None) for s in
-        ("Deutsch English Français An die Kommission", "An die Kommission", None)],
-       [False, True, True])
+_wm_wahl = ('<p>\n<!-- popins -->\n English\n</p><ul>\n<li><a href="'
+            'https://action.wemove.eu/sign/x-petition-FR">Français</a></li>\n</ul>')
+_wm_text = "<p>To the Commission</p><h3>Why is this important?</h3><p>Because</p>"
+_wm_store = {k: {"description_full": v, "summary": "alt"} for k, v in {
+    "mit": _wm_wahl + _wm_text, "ohne": _wm_text,
+    "liste": "<p>Demands</p><ul><li>One</li></ul>",
+    "quellen": '<p>See</p><ul><li><a href="https://example.org/a">A</a></li></ul>',
+    "leer": None}.items()}
+_wm_vorher = {k: dict(v) for k, v in _wm_store.items()}
+pruefe("wemove: Sprachauswahl geht aus gespeicherten Texten heraus, nur dort",
+       [_wm.sprachauswahl_entfernen(_wm_store), _wm_store["mit"],
+        [k for k in _wm_store if _wm_store[k] != _wm_vorher[k]],
+        _wm.sprachauswahl_entfernen(_wm_store)],
+       [1, {"description_full": _wm_text, "summary": "To the Commission"},
+        ["mit"], 0])
+pruefe("wemove: beide Zweige bereinigen ihren Bestand",
+       [inspect.getsource(f).count("sprachauswahl_entfernen(store)")
+        for f in (_wm.run, _wm.run_sprache)], [1, 1])
 pruefe("Startdatum: wemove-Zweige gelten als monatsgenau",
        [core.startdatum_monatsgenau(k)
         for k in ("wemove", "wemove_en", "wemove_pl", "wemove_es")],

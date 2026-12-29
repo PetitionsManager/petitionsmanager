@@ -351,6 +351,11 @@ BEKANNTE_FELDER = {
 }
 
 
+def _kurztext(knoten) -> str | None:
+    text = " ".join(knoten.get_text(" ", strip=True).split())
+    return (text[:200] + "…") if len(text) > 200 else text or None
+
+
 def parse_detail(html: str, url: str, page: str, lang: str = "de") -> dict:
     soup = BeautifulSoup(html, "html.parser")
     # Feldraum dieser Quelle sind die Meta-Tags (siehe BEKANNTE_FELDER).
@@ -395,8 +400,7 @@ def parse_detail(html: str, url: str, page: str, lang: str = "de") -> dict:
         parts.append(sanitize_fragment(why, BASE_URL))
     rec["description_full"] = "\n".join(p for p in parts if p) or None
     if art:
-        text = art.get_text(" ", strip=True)
-        rec["summary"] = (text[:200] + "…") if len(text) > 200 else text or None
+        rec["summary"] = _kurztext(art)
 
     m = PAGE_DATE_RE.match(page)
     if m:
@@ -710,13 +714,34 @@ def _einpflegen(store: dict, page: str, rec: dict, status: str,
 # ----------------------------------------------------------------------------
 # Ablauf eines Laufs
 # ----------------------------------------------------------------------------
-def nicht_dran(rec: dict | None, args) -> bool:
-    """core.skip_recent, nur dass ein Satz sofort dran ist, dessen Text noch mit
-    der Sprachauswahl der Seite beginnt (bis 27.12.2026 mitgelesen). Sonst
-    stünde sie bis zu 14 Tage weiter in der App. Das Zeitbudget gilt weiter."""
-    if ((rec or {}).get("summary") or "").startswith("Deutsch English "):
-        return core.budget_erschoepft()
-    return core.skip_recent(rec, args)
+SPRACHAUSWAHL_RE = re.compile(r"\A<p>(.*?)</p>\s*<ul>(.*?)</ul>\s*", re.S)
+
+
+def sprachauswahl_entfernen(store: dict) -> int:
+    """Bis zum 27.12.2026 las parse() die Sprachauswahl der Seite als Anfang
+    des Textes mit („English Français Deutsch …“). Sie steckt im Bestand immer
+    als Absatz mit der eigenen Sprache plus Liste mit Links auf die anderen
+    Fassungen und lässt sich ohne Abruf herausnehmen. Liefert die Zahl der
+    bereinigten Sätze."""
+    n = 0
+    for rec in store.values():
+        voll = rec.get("description_full") or ""
+        m = SPRACHAUSWAHL_RE.match(voll)
+        if not m:
+            continue
+        links = BeautifulSoup(m[2], "html.parser").find_all("a")
+        eigene = BeautifulSoup(m[1], "html.parser").get_text(strip=True)
+        if (not links or len(eigene) > 25 or
+                not all(SIGN_HREF_RE.match(a.get("href") or "") for a in links)):
+            continue
+        rec["description_full"] = voll = voll[m.end():]
+        for titel in WARUM_UEBERSCHRIFT.values():     # Kurztext nur aus dem Aufruf
+            voll = voll.split(f"<h3>{titel}</h3>")[0]
+        rec["summary"] = _kurztext(BeautifulSoup(voll, "html.parser"))
+        n += 1
+    if n:
+        log(f"Sprachauswahl aus {n} gespeicherten Texten entfernt.")
+    return n
 
 
 def _warteschlange(store: dict, neu: list[str], bekannte: list[str],
@@ -775,7 +800,7 @@ def _abarbeiten(args, store: dict, neu: list[str], lang: str, fetcher,
     bekannt = bool(store) and not args.no_recheck and not args.limit
     # Nur Fällige: Übersprungene dazwischen rückten die Gescheiterten sonst
     # wieder zu fünf in Folge zusammen.
-    faellig = ([p for p in store if not nicht_dran(store[p], args)]
+    faellig = ([p for p in store if not core.skip_recent(store[p], args)]
                if bekannt else [])
     schlange = _warteschlange(store, neu, faellig, staende,
                               merk["gescheitert"])
@@ -793,7 +818,7 @@ def _abarbeiten(args, store: dict, neu: list[str], lang: str, fetcher,
                 f"Rest folgt beim nächsten Lauf.")
             break
         prog(current=k, total=len(schlange), message=page)
-        if page not in neue and nicht_dran(store.get(page), args):
+        if page not in neue and core.skip_recent(store.get(page), args):
             continue
         status, rec = scrape_petition(fetcher, page, sprache=lang)
         if status == "error":
@@ -864,6 +889,7 @@ def _neue_seiten(entdeckt: dict, store: dict, merk: dict, args,
 
 def run(args) -> None:
     store = core.load_store(DATA_FILE)
+    sprachauswahl_entfernen(store)
     fetcher = core.Fetcher(delay=args.delay, headers=FETCH_HEADERS)
     ts = now_iso()
 
@@ -1066,6 +1092,7 @@ def run_sprache(args, lang: str = "en") -> None:
     davon wären fünf Gelegenheiten gewesen, sie auseinanderlaufen zu lassen."""
     data_file, _ = _sprach_dateien(lang)
     store = core.load_store(data_file)
+    sprachauswahl_entfernen(store)
     fetcher = core.Fetcher(delay=args.delay, headers=_sprach_headers(lang))
     ts = now_iso()
 
