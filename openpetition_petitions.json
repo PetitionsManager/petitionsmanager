@@ -33,21 +33,14 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-29T22:03:40-06:00",
+    "generated_at": "2026-12-30T03:09:17-06:00",
     "petition_count": 3238,
-    "available": 1599,
-    "new_petitions_last_run": [
-      "verlaessliche-schulplaetze-fuer-muenster-suedost-kinder-nicht-ueber-die-stadt-verstreuen",
-      "ohne-begleitung-keine-teilhabe-freier-eintritt-fuer-die-begleitung-bei-merkzeichen-b",
-      "imagekampagne-sachsen-anhalt-deutschdenken-ist-das-noetig-und-finanzierbar",
-      "razzia-im-k-block-aufklaerung-verhaeltnismaessigkeit-und-keine-kollektivstrafe-fuer-fans",
-      "muengstener-bruecke-menschenleben-schuetzen-ein-umfassendes-praeventionskonzept-jetzt",
-      "rettet-das-hallenbad-lebring-schwimmen-lernen-rettet-leben-2"
-    ],
+    "available": 1600,
+    "new_petitions_last_run": [],
     "bilanz": {
-      "stand": "2026-12-29T22:03:39-06:00",
-      "gefunden": 1599,
-      "im_bestand": 1599,
+      "stand": "2026-12-30T03:09:16-06:00",
+      "gefunden": 1600,
+      "im_bestand": 1600,
       "unbrauchbar": 0,
       "verworfen": 0,
       "dublette": 0,
@@ -56,7 +49,7 @@
       "offen": 0,
       "offene_beispiele": [],
       "bestand_gesamt": 3238,
-      "bestand_ausserhalb": 1639
+      "bestand_ausserhalb": 1638
     },
     "lauf_verlauf": [
       {
@@ -143,10 +136,27 @@
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
         "neu": 6
+      },
+      {
+        "zeit": "2026-12-30T03:09:16-06:00",
+        "gesamt": 3238,
+        "online": 3238,
+        "offline": 0,
+        "ohne_titel": 0,
+        "platzhalter": 0,
+        "nicht_ausgeliefert": 0,
+        "torsi": 0,
+        "dubletten": 0,
+        "mit_start": 3223,
+        "juengstes_start": "2026-12-29",
+        "mit_code_im_text": 0,
+        "mit_ballast_in_kurzfassung": 0,
+        "herkunft": "lokal_cron",
+        "neu": 0
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-29T22:03:39-06:00",
+      "zeit": "2026-12-30T03:09:16-06:00",
       "gesamt": 3238,
       "online": 3238,
       "offline": 0,
@@ -5998,6 +6008,10 @@
       {
         "checked_at": "2026-12-29T01:54:17-06:00",
         "count": 19563
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 19571
       }
     ],
     "title": "Nicht am Menschen sparen – Bürokratie im Sozialbereich abbauen!",
@@ -6009,7 +6023,7 @@
     "started_by": "Bündnis für Bürokratieabbau mit über 90 sozialen Einrichtungen und Verbänden",
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
-    "signatures": 19563,
+    "signatures": 19571,
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
     "offline_since": null,
@@ -9490,6 +9504,10 @@
       {
         "checked_at": "2026-12-29T01:54:17-06:00",
         "count": 4944
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 4945
       }
     ],
     "title": "Das Chemnitzer Schauspielhaus soll erhalten werden",
@@ -9501,7 +9519,7 @@
     "started_by": "Viadukt e.V. und Stadtforum Chemnitz",
     "category": "Kultur",
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
-    "signatures": 4944,
+    "signatures": 4945,
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
     "offline_since": null,
@@ -10703,6 +10721,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 12573
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 12574
       }
     ],
     "title": "Keine halbe Demokratie: 50% Frauen im Bundestag! #ParitätJetzt!",
@@ -10714,7 +10736,7 @@
     "started_by": "Verein Parité in den Parlamenten e.V.",
     "category": "Bürgerrechte",
     "category_url": "https://www.openpetition.de/petitionen?category=58#petitionen",
-    "signatures": 12573,
+    "signatures": 12574,
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
     "offline_since": null,
@@ -27175,9 +27197,9 @@
     "category_url": "https://www.openpetition.de/petitionen?category=45#petitionen",
     "signatures": 1868,
     "status": "online",
-    "last_seen": "2026-12-29T01:54:17-06:00",
+    "last_seen": "2026-12-30T03:05:50-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-29T01:54:17-06:00",
+    "last_checked": "2026-12-30T03:05:50-06:00",
     "lang": "de",
     "campaign_id": "openpetition:tierleid-endlich-wirksam-bekaempfen-eu-regeln-fuer-hunde-und-katzen-jetzt-schneller-umsetzen",
     "i18n_state": {
@@ -27197,7 +27219,8 @@
     ],
     "country": "DE",
     "start_date": "2026-05-01",
-    "closed": true
+    "closed": false,
+    "deadline": "2027-06-01"
   },
   "frauen-raus-aus-der-altersarmut-sorgearbeit-ist-eine-bedeutende-wirtschaftsleistung": {
     "slug": "frauen-raus-aus-der-altersarmut-sorgearbeit-ist-eine-bedeutende-wirtschaftsleistung",
@@ -31289,6 +31312,10 @@
       {
         "checked_at": "2026-12-18T18:02:17-06:00",
         "count": 1283
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 1284
       }
     ],
     "title": "Mehr Frauenhausplätze in Düsseldorf jetzt!",
@@ -31300,12 +31327,12 @@
     "started_by": "Frauenverband Courage  e.V. Düsseldorf",
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
-    "signatures": 1283,
+    "signatures": 1284,
     "start_date": "2025-08-01",
     "status": "online",
-    "last_seen": "2026-12-25T12:05:47-06:00",
+    "last_seen": "2026-12-30T03:05:50-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-25T12:05:47-06:00",
+    "last_checked": "2026-12-30T03:05:50-06:00",
     "lang": "de",
     "campaign_id": "openpetition:mehr-frauenhausplaetze-in-duesseldorf-jetzt",
     "i18n_state": {
@@ -31324,7 +31351,8 @@
       "Anlaufstellen"
     ],
     "country": "DE",
-    "deadline": "2026-12-31"
+    "deadline": "2026-12-31",
+    "closed": false
   },
   "unterhaltsrecht-reformieren-existenz-schuetzen-kindeswohl-staerken": {
     "slug": "unterhaltsrecht-reformieren-existenz-schuetzen-kindeswohl-staerken",
@@ -44080,6 +44108,10 @@
       {
         "checked_at": "2026-12-28T09:40:49-06:00",
         "count": 525
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 526
       }
     ],
     "title": "Erhaltung eines Parks in Hamburg Schnelsen",
@@ -44091,7 +44123,7 @@
     "started_by": "Schnelsen lebenswert erhalten",
     "category": "Bauen",
     "category_url": "https://www.openpetition.de/petitionen?category=6#petitionen",
-    "signatures": 525,
+    "signatures": 526,
     "status": "online",
     "last_seen": "2026-12-28T09:40:49-06:00",
     "offline_since": null,
@@ -59174,6 +59206,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 2637
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 2651
       }
     ],
     "title": "Wiesbaden braucht keine neuen Gaskraftwerke",
@@ -59185,7 +59221,7 @@
     "started_by": "Scientists for Future Mainz/Wiesbaden",
     "category": "Energie",
     "category_url": "https://www.openpetition.de/petitionen?category=50#petitionen",
-    "signatures": 2637,
+    "signatures": 2651,
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
     "offline_since": null,
@@ -82396,9 +82432,9 @@
     "signatures": 83,
     "start_date": "2026-03-01",
     "status": "online",
-    "last_seen": "2026-12-29T01:54:17-06:00",
+    "last_seen": "2026-12-30T03:05:50-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-29T01:54:17-06:00",
+    "last_checked": "2026-12-30T03:05:50-06:00",
     "lang": "de",
     "campaign_id": "openpetition:retzbacher-altort-schuetzen-bauprojekt-bergstrasse-38-nach-gestaltungssatzung-pruefen",
     "i18n_state": {
@@ -104334,6 +104370,10 @@
       {
         "checked_at": "2026-12-29T01:54:17-06:00",
         "count": 21065
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 21068
       }
     ],
     "title": "Unser Boden. Unser Gemüse. Unsere Artenvielfalt. Unser Klima. DONAUFELD INS WIENER IMMERGRÜN!",
@@ -104345,7 +104385,7 @@
     "started_by": "Freies Donaufeld",
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/at/petitionen?category=46#petitionen",
-    "signatures": 21065,
+    "signatures": 21068,
     "goal": 24000,
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
@@ -123214,6 +123254,10 @@
       {
         "checked_at": "2026-12-29T01:54:17-06:00",
         "count": 5559
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 5560
       }
     ],
     "title": "Rettet den Veranstaltungsort an der Kölner Südbrücke",
@@ -123225,7 +123269,7 @@
     "started_by": "Maria Hofmann",
     "category": "Kultur",
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
-    "signatures": 5559,
+    "signatures": 5560,
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
     "offline_since": null,
@@ -144195,6 +144239,10 @@
       {
         "checked_at": "2026-12-29T01:54:17-06:00",
         "count": 1329
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 1334
       }
     ],
     "title": "Her mit dem Kendlerpark!",
@@ -144205,7 +144253,7 @@
     "started_by": "KPÖ Penzing",
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/at/petitionen?category=39#petitionen",
-    "signatures": 1329,
+    "signatures": 1334,
     "lang": "de",
     "campaign_id": "openpetition:her-mit-dem-kendlerpark",
     "i18n_state": {
@@ -145746,6 +145794,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 28
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 29
       }
     ],
     "title": "Reform der Wiener Kinder- und Jugendhilfe (MA 11) – Mehr Transparenz, Verantwortung und Kinderschutz",
@@ -145756,7 +145808,7 @@
     "started_by": "Harald Fischer",
     "category": "Familie",
     "category_url": "https://www.openpetition.de/at/petitionen?category=14#petitionen",
-    "signatures": 28,
+    "signatures": 29,
     "lang": "de",
     "campaign_id": "openpetition:reform-der-wiener-kinder-und-jugendhilfe-ma-11-mehr-transparenz-verantwortung-und-kinderschutz",
     "i18n_state": {
@@ -153789,6 +153841,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 592
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 593
       }
     ],
     "title": "Eine Dirk-Dechant-Straße für Viernheim",
@@ -153800,7 +153856,7 @@
     "category": "Kultur",
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
     "country": "DE",
-    "signatures": 592,
+    "signatures": 593,
     "start_date": "2026-08-01",
     "status": "online",
     "last_seen": "2026-12-27T19:06:48-06:00",
@@ -167543,7 +167599,7 @@
     "i18n_state": {
       "en": "fehlt"
     },
-    "deadline": "2027-02-04",
+    "deadline": "2027-08-04",
     "closed": false
   },
   "mehr-verkehrssicherheit-durch-zebrastreifen-fuer-falkensee-insbesondere-fuer-kinder": {
@@ -182697,6 +182753,10 @@
       {
         "checked_at": "2026-11-26T11:08:01-06:00",
         "count": 354
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 374
       }
     ],
     "title": "Würdige Klassenräume für unsere hörbehinderten und tauben Kinder und Schüler*innen!",
@@ -182708,11 +182768,11 @@
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "country": "DE",
-    "signatures": 354,
+    "signatures": 374,
     "goal": 500,
     "start_date": "2026-09-27",
     "status": "online",
-    "last_seen": "2026-12-29T01:54:17-06:00",
+    "last_seen": "2026-12-30T03:05:50-06:00",
     "offline_since": null,
     "tags": [
       "Kinder",
@@ -182726,14 +182786,15 @@
       "Bleiben",
       "Teppich"
     ],
-    "last_checked": "2026-12-29T01:54:17-06:00",
+    "last_checked": "2026-12-30T03:05:50-06:00",
     "lang": "de",
     "campaign_id": "openpetition:wuerdige-klassenraeume-fuer-unsere-hoerbehinderten-und-tauben-kinder-und-schuelerinnen",
     "i18n_state": {
       "en": "fehlt"
     },
     "recipient": "Landschaftsverband Rheinland (Verwaltung), Schulausschuss des LVR",
-    "closed": true
+    "closed": false,
+    "deadline": "2027-09-26"
   },
   "artenvielfalt-schuetzen-kommunale-gruenflaechen-naturnah-und-zukunftsfaehig-pflegen-2": {
     "slug": "artenvielfalt-schuetzen-kommunale-gruenflaechen-naturnah-und-zukunftsfaehig-pflegen-2",
@@ -192876,6 +192937,10 @@
       {
         "checked_at": "2026-12-29T01:54:17-06:00",
         "count": 4700
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 4701
       }
     ],
     "title": "Rettet die Geburtsstation am Klinikum Lichtenfels!",
@@ -192887,7 +192952,7 @@
     "category": "Familie",
     "category_url": "https://www.openpetition.de/petitionen?category=14#petitionen",
     "country": "DE",
-    "signatures": 4700,
+    "signatures": 4701,
     "start_date": "2026-10-08",
     "lang": "de",
     "campaign_id": "openpetition:rettet-die-geburtsstation-am-klinikum-lichtenfels",
@@ -196725,6 +196790,10 @@
       {
         "checked_at": "2026-12-06T10:14:58-06:00",
         "count": 278
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 279
       }
     ],
     "title": "„Nein zur Erhöhung der Hundesteuer um 33% 2027 in Hamburg – Stopp",
@@ -196736,7 +196805,7 @@
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "country": "DE",
-    "signatures": 278,
+    "signatures": 279,
     "start_date": "2026-10-11",
     "lang": "de",
     "campaign_id": "openpetition:nein-zur-erhoehung-der-hundesteuer-um-33-2027-in-hamburg-stopp",
@@ -196744,7 +196813,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-26T20:33:23-06:00",
+    "last_seen": "2026-12-30T03:05:50-06:00",
     "offline_since": null,
     "tags": [
       "Erhöhung",
@@ -196758,8 +196827,10 @@
       "Hamburgische",
       "Finanzielle"
     ],
-    "last_checked": "2026-12-26T20:33:23-06:00",
-    "deadline": "2027-04-10"
+    "last_checked": "2026-12-30T03:05:50-06:00",
+    "deadline": "2027-04-10",
+    "recipient": "Geschäftsstelle des Eingabenausschusses der Hamburgischen Bürgerschaft, Hamburger Senat",
+    "closed": false
   },
   "lasst-leano-an-seiner-vertrauten-foerderschule-bleiben-autistische-kinder-brauchen-stabilitaet-2": {
     "slug": "lasst-leano-an-seiner-vertrauten-foerderschule-bleiben-autistische-kinder-brauchen-stabilitaet-2",
@@ -199626,7 +199697,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-29T01:54:17-06:00",
+    "last_seen": "2026-12-30T03:05:50-06:00",
     "offline_since": null,
     "tags": [
       "Kindergarten",
@@ -199640,7 +199711,7 @@
       "Kita",
       "Langfristigen"
     ],
-    "last_checked": "2026-12-29T01:54:17-06:00",
+    "last_checked": "2026-12-30T03:05:50-06:00",
     "recipient": "Erzbistum Bamberg",
     "closed": false
   },
@@ -203324,6 +203395,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 657
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 658
       }
     ],
     "title": "Aufhebung Kostenbeteiligung der Anlieger bei Gehwegen in der Gemeinde Losheim",
@@ -203335,7 +203410,7 @@
     "category": "Bauen",
     "category_url": "https://www.openpetition.de/petitionen?category=6#petitionen",
     "country": "DE",
-    "signatures": 657,
+    "signatures": 658,
     "start_date": "2026-10-17",
     "lang": "de",
     "campaign_id": "openpetition:aufhebung-kostenbeteiligung-der-anlieger-bei-gehwegen-in-der-gemeinde-losheim",
@@ -219490,6 +219565,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 21
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 22
       }
     ],
     "title": "Rentenrechtliche Anerkennung der Pflegeleistung von Angehörigen, die vollzeitbeschäftigt bleiben",
@@ -219501,7 +219580,7 @@
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "country": "DE",
-    "signatures": 21,
+    "signatures": 22,
     "start_date": "2026-11-01",
     "lang": "de",
     "campaign_id": "openpetition:rentenrechtliche-anerkennung-der-pflegeleistung-von-angehoerigen-die-vollzeitbeschaeftigt-bleiben",
@@ -224903,6 +224982,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 1738
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 1739
       }
     ],
     "title": "Erhalt der Lahrer Geburtshilfe & Erhalt der Bestandsklinik Lahr",
@@ -224914,7 +224997,7 @@
     "category": "Gesundheit",
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
     "country": "DE",
-    "signatures": 1738,
+    "signatures": 1739,
     "start_date": "2026-11-13",
     "lang": "de",
     "campaign_id": "openpetition:erhalt-der-lahrer-geburtshilfe-erhalt-der-bestandsklinik-lahr",
@@ -226521,6 +226604,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 111
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 112
       }
     ],
     "title": "Pro Bargeld-Anahme am Kiosk \"Frybad\" im Thermalbad Heidelberg",
@@ -226532,7 +226619,7 @@
     "category": "Verbraucherschutz",
     "category_url": "https://www.openpetition.de/petitionen?category=59#petitionen",
     "country": "DE",
-    "signatures": 111,
+    "signatures": 112,
     "start_date": "2026-11-12",
     "lang": "de",
     "campaign_id": "openpetition:pro-bargeld-anahme-am-kiosk-frybad-im-thermalbad-heidelberg",
@@ -230946,6 +231033,10 @@
       {
         "checked_at": "2026-12-29T01:54:17-06:00",
         "count": 132
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 134
       }
     ],
     "title": "Beselich braucht wirksamen Lärmschutz an der B49!",
@@ -230957,7 +231048,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 132,
+    "signatures": 134,
     "start_date": "2026-11-18",
     "lang": "de",
     "campaign_id": "openpetition:beselich-braucht-wirksamen-laermschutz-an-der-b49",
@@ -235825,7 +235916,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-29T01:54:17-06:00",
+    "last_seen": "2026-12-30T03:05:50-06:00",
     "offline_since": null,
     "tags": [
       "Diskriminierung",
@@ -235839,7 +235930,7 @@
       "Stärken",
       "Monate"
     ],
-    "last_checked": "2026-12-29T01:54:17-06:00",
+    "last_checked": "2026-12-30T03:05:50-06:00",
     "recipient": "Deutscher Bundestag",
     "closed": false
   },
@@ -236101,6 +236192,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 442
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 443
       }
     ],
     "title": "Der Club muss bleiben",
@@ -236112,7 +236207,7 @@
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "country": "DE",
-    "signatures": 442,
+    "signatures": 443,
     "start_date": "2026-11-29",
     "lang": "de",
     "campaign_id": "openpetition:der-club-muss-bleiben",
@@ -236764,6 +236859,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 65
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 66
       }
     ],
     "title": "Einbeziehung von Beamtinnen und Beamten in die gesetzliche Rentenversicherung",
@@ -236775,7 +236874,7 @@
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "country": "DE",
-    "signatures": 65,
+    "signatures": 66,
     "start_date": "2026-11-27",
     "lang": "de",
     "campaign_id": "openpetition:einbeziehung-von-beamtinnen-und-beamten-in-die-gesetzliche-rentenversicherung",
@@ -237558,6 +237657,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 233
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 234
       }
     ],
     "title": "Bessere Spielgeräte für den Ami-Spielplatz",
@@ -237569,7 +237672,7 @@
     "category": "Familie",
     "category_url": "https://www.openpetition.de/petitionen?category=14#petitionen",
     "country": "DE",
-    "signatures": 233,
+    "signatures": 234,
     "start_date": "2026-11-28",
     "lang": "de",
     "campaign_id": "openpetition:bessere-spielgeraete-fuer-den-ami-spielplatz",
@@ -239087,6 +239190,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 286
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 291
       }
     ],
     "title": "ADHS und Autismus: Behandelt uns endlich !",
@@ -239098,7 +239205,7 @@
     "category": "Gesundheit",
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
     "country": "DE",
-    "signatures": 286,
+    "signatures": 291,
     "start_date": "2026-11-30",
     "lang": "de",
     "campaign_id": "openpetition:adhs-und-autismus-behandelt-uns-endlich-2",
@@ -240729,6 +240836,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 73
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 74
       }
     ],
     "title": "Schluss mit der Sofortpension: Einstweiligen Ruhestand für politische Beamte in M-V reformieren!",
@@ -240740,7 +240851,7 @@
     "category": "Steuern",
     "category_url": "https://www.openpetition.de/petitionen?category=16#petitionen",
     "country": "DE",
-    "signatures": 73,
+    "signatures": 74,
     "start_date": "2026-12-02",
     "lang": "de",
     "campaign_id": "openpetition:schluss-mit-der-sofortpension-einstweiligen-ruhestand-fuer-politische-beamte-in-m-v-reformieren",
@@ -246043,6 +246154,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 381
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 382
       }
     ],
     "title": "Für den Erhalt unserer Grundschule in Schirgiswalde – Zukunft vor Ort sichern",
@@ -246054,7 +246169,7 @@
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "country": "DE",
-    "signatures": 381,
+    "signatures": 382,
     "start_date": "2026-12-12",
     "lang": "de",
     "campaign_id": "openpetition:fuer-den-erhalt-unserer-grundschule-in-schirgiswalde-zukunft-vor-ort-sichern",
@@ -246693,6 +246808,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 37
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 38
       }
     ],
     "title": "Ende der deutschen Staatsfinanzierung von israelischen Verbrechen gegen die Menschlichkeit",
@@ -246704,7 +246823,7 @@
     "category": "Außenpolitik",
     "category_url": "https://www.openpetition.de/petitionen?category=1#petitionen",
     "country": "DE",
-    "signatures": 37,
+    "signatures": 38,
     "start_date": "2026-12-05",
     "lang": "de",
     "campaign_id": "openpetition:ende-der-deutschen-staatsfinanzierung-von-israelischen-verbrechen-gegen-die-menschlichkeit",
@@ -247951,6 +248070,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 51
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 52
       }
     ],
     "title": "Pflege darf Familien nicht krank machen!",
@@ -247962,7 +248085,7 @@
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "country": "DE",
-    "signatures": 51,
+    "signatures": 52,
     "start_date": "2026-12-11",
     "lang": "de",
     "campaign_id": "openpetition:pflege-darf-familien-nicht-krank-machen",
@@ -249774,6 +249897,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 34
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 35
       }
     ],
     "title": "Weniger Smartphones im Bundestag – mehr Aufmerksamkeit für die Demokratie!",
@@ -249785,7 +249912,7 @@
     "category": "Außenpolitik",
     "category_url": "https://www.openpetition.de/petitionen?category=1#petitionen",
     "country": "DE",
-    "signatures": 34,
+    "signatures": 35,
     "start_date": "2026-12-15",
     "lang": "de",
     "campaign_id": "openpetition:weniger-smartphones-im-bundestag-mehr-aufmerksamkeit-fuer-die-demokratie",
@@ -249835,6 +249962,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 134
+      },
+      {
+        "checked_at": "2026-12-30T03:05:50-06:00",
+        "count": 135
       }
     ],
     "title": "KESB und Familiengerichte im Kanton Aargau trennen",
@@ -249846,7 +249977,7 @@
     "category": "Familie",
     "category_url": "https://www.openpetition.de/ch/petitionen?category=14#petitionen",
     "country": "CH",
-    "signatures": 134,
+    "signatures": 135,
     "goal": 3000,
     "start_date": "2026-12-16",
     "lang": "de",

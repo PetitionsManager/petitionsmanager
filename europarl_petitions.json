@@ -33,12 +33,12 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-29T21:34:29-06:00",
+    "generated_at": "2026-12-30T03:05:40-06:00",
     "petition_count": 2467,
     "available": 2395,
     "new_petitions_last_run": [],
     "bilanz": {
-      "stand": "2026-12-29T21:34:29-06:00",
+      "stand": "2026-12-30T03:05:39-06:00",
       "gefunden": 2395,
       "im_bestand": 2395,
       "unbrauchbar": 0,
@@ -136,10 +136,27 @@
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
         "neu": 0
+      },
+      {
+        "zeit": "2026-12-30T03:05:39-06:00",
+        "gesamt": 2467,
+        "online": 2467,
+        "offline": 0,
+        "ohne_titel": 0,
+        "platzhalter": 0,
+        "nicht_ausgeliefert": 0,
+        "torsi": 0,
+        "dubletten": 0,
+        "mit_start": 1299,
+        "juengstes_start": "2026-10-27",
+        "mit_code_im_text": 0,
+        "mit_ballast_in_kurzfassung": 0,
+        "herkunft": "lokal_cron",
+        "neu": 0
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-29T21:34:29-06:00",
+      "zeit": "2026-12-30T03:05:39-06:00",
       "gesamt": 2467,
       "online": 2467,
       "offline": 0,
@@ -158,10 +175,10 @@
       {
         "stufe": "hinweis",
         "thema": "Startdatum ist ein Verfahrensdatum",
-        "text": "Tagesgenaues Datum bei 1299 von 2467 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 63 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
-        "zeit": "2026-12-29T21:34:29-06:00",
+        "text": "Tagesgenaues Datum bei 1299 von 2467 Sätzen; es ist das Zulässigkeitsdatum aus der Mitteilung an die Mitglieder, nicht der Start der Petition. Das jüngste ist 64 Tage alt (2026-10-27) — bauartbedingt, weil das Dokument erst mit der Kommissionsantwort entsteht. Der Altersmelder ist hier deshalb ausge",
+        "zeit": "2026-12-30T03:05:39-06:00",
         "thema_en": "Start date is a procedural date",
-        "text_en": "Day-exact date on 1299 of 2467 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 63 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
+        "text_en": "Day-exact date on 1299 of 2467 records; it is the date of admissibility from the Notice to Members, not the start of the petition. The newest is 64 days old (2026-10-27) — by design, as the document is only drawn up once the Commission has replied. The ageing check is therefore skipped here."
       }
     ],
     "health_warning": null,
