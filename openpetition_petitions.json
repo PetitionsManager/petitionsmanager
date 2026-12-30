@@ -33,14 +33,26 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-30T03:09:17-06:00",
-    "petition_count": 3238,
-    "available": 1600,
-    "new_petitions_last_run": [],
+    "generated_at": "2026-12-30T08:15:52-06:00",
+    "petition_count": 3249,
+    "available": 1611,
+    "new_petitions_last_run": [
+      "verbot-von-privatem-feuerwerk-in-tuebingen",
+      "onkologische-ambulanz-stollberg-erhalten-fuer-eine-sichere-und-wohnortnahe-krebsversorgung",
+      "ein-raum-der-stille-und-des-gebets-am-airport-weeze-kleiner-raum-grosser-mehrwert-fuer-reisende",
+      "keine-weiteren-flaechen-fuer-neue-windkraftanlagen-in-der-krummhoern-opfern",
+      "rettet-die-kaiser-therme-bad-abbach-schliessung-aussetzen-und-alternativen-pruefen",
+      "zeit-fuer-eine-schulreform-lehrplaene-entschlacken-alltagskompetenzen-staerken-schueler-entlasten",
+      "weniger-boeller-mehr-ruecksicht-buckenhof-fuer-mensch-und-tier",
+      "feuerwerksverbot-in-schermbeck-2",
+      "stoppt-den-bus-kahlschlag-im-maerkischen-kreis-trotz-beschlossenem-nvp-2026",
+      "tiere-brauchen-eine-stimme-bayern-unser-ziel-50-000-unterschriften-fuer-mehr-tierschutz",
+      "hilfe-statt-vergraemung-betreute-taubenschlaege-fuer-klagenfurt"
+    ],
     "bilanz": {
-      "stand": "2026-12-30T03:09:16-06:00",
-      "gefunden": 1600,
-      "im_bestand": 1600,
+      "stand": "2026-12-30T08:15:51-06:00",
+      "gefunden": 1611,
+      "im_bestand": 1611,
       "unbrauchbar": 0,
       "verworfen": 0,
       "dublette": 0,
@@ -48,7 +60,7 @@
       "zurueckgestellt": 0,
       "offen": 0,
       "offene_beispiele": [],
-      "bestand_gesamt": 3238,
+      "bestand_gesamt": 3249,
       "bestand_ausserhalb": 1638
     },
     "lauf_verlauf": [
@@ -153,27 +165,44 @@
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
         "neu": 0
+      },
+      {
+        "zeit": "2026-12-30T08:15:51-06:00",
+        "gesamt": 3249,
+        "online": 3249,
+        "offline": 0,
+        "ohne_titel": 0,
+        "platzhalter": 0,
+        "nicht_ausgeliefert": 0,
+        "torsi": 0,
+        "dubletten": 0,
+        "mit_start": 3234,
+        "juengstes_start": "2026-12-30",
+        "mit_code_im_text": 0,
+        "mit_ballast_in_kurzfassung": 0,
+        "herkunft": "lokal_cron",
+        "neu": 11
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-30T03:09:16-06:00",
-      "gesamt": 3238,
-      "online": 3238,
+      "zeit": "2026-12-30T08:15:51-06:00",
+      "gesamt": 3249,
+      "online": 3249,
       "offline": 0,
       "ohne_titel": 0,
       "platzhalter": 0,
       "nicht_ausgeliefert": 0,
       "torsi": 0,
       "dubletten": 0,
-      "mit_start": 3223,
-      "juengstes_start": "2026-12-29",
+      "mit_start": 3234,
+      "juengstes_start": "2026-12-30",
       "mit_code_im_text": 0,
       "mit_ballast_in_kurzfassung": 0
     },
     "verlauf_felder_ab": "2026-12-27T20:02:09-06:00",
     "befunde": [],
     "health_warning": null,
-    "online_count": 3238
+    "online_count": 3249
   },
   "fuer-den-erhalt-einer-sicheren-individuellen-geburtshilfe-stoppt-den-neuen-hebammenhilfevertrag-2": {
     "slug": "fuer-den-erhalt-einer-sicheren-individuellen-geburtshilfe-stoppt-den-neuen-hebammenhilfevertrag-2",
@@ -3978,6 +4007,10 @@
       {
         "checked_at": "2026-12-28T09:40:49-06:00",
         "count": 10388
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 10391
       }
     ],
     "title": "SOS - Rettet den Uferweg und die Laubenpieper am Breitehorn in Berlin - Spandau",
@@ -3989,7 +4022,7 @@
     "started_by": "Laubenpieper am Breitehornweg in Berlin-Spandau",
     "category": "Bauen",
     "category_url": "https://www.openpetition.de/petitionen?category=6#petitionen",
-    "signatures": 10388,
+    "signatures": 10391,
     "goal": 20000,
     "start_date": "2025-07-01",
     "status": "online",
@@ -4670,6 +4703,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 10186
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 10188
       }
     ],
     "title": "Hände weg vom grünen Hinterhof in München-Untersendling LIN25.de",
@@ -4681,7 +4718,7 @@
     "started_by": "LIN25 Mietergemeinschaft",
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
-    "signatures": 10186,
+    "signatures": 10188,
     "start_date": "2025-07-01",
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
@@ -18809,6 +18846,10 @@
       {
         "checked_at": "2026-12-25T12:05:47-06:00",
         "count": 5682
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 5683
       }
     ],
     "title": "Wuppertal soll den Zusatznamen „Schwebebahnstadt“ bekommen!",
@@ -18820,7 +18861,7 @@
     "started_by": "FDP/WFW Ratsfraktion im Rat der Stadt Wuppertal.",
     "category": "Kultur",
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
-    "signatures": 5682,
+    "signatures": 5683,
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
     "offline_since": null,
@@ -20640,6 +20681,10 @@
       {
         "checked_at": "2026-12-28T09:40:49-06:00",
         "count": 2122
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 2123
       }
     ],
     "title": "Keinen weiteren Windkraftausbau im Land des Rotmilans!",
@@ -20651,7 +20696,7 @@
     "started_by": "Bürgerinitiative Gegenwind-Nordharz",
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
-    "signatures": 2122,
+    "signatures": 2123,
     "status": "online",
     "last_seen": "2026-12-29T21:34:44-06:00",
     "offline_since": null,
@@ -28156,6 +28201,10 @@
       {
         "checked_at": "2026-12-26T20:33:23-06:00",
         "count": 1757
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 1758
       }
     ],
     "title": "Allee im Waldemar-Bonsels-Weg bedroht – Schützt den alten Baumbestand in Ahrensburg",
@@ -28167,7 +28216,7 @@
     "started_by": "Initiative Zukunft WBW",
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
-    "signatures": 1757,
+    "signatures": 1758,
     "status": "online",
     "last_seen": "2026-12-29T21:34:44-06:00",
     "offline_since": null,
@@ -33654,6 +33703,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 1145
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 1146
       }
     ],
     "title": "Ja zu Bad Godesbergs Freibädern!",
@@ -33665,7 +33718,7 @@
     "started_by": "FDP Bad Godesberg",
     "category": "Sport",
     "category_url": "https://www.openpetition.de/petitionen?category=44#petitionen",
-    "signatures": 1145,
+    "signatures": 1146,
     "status": "online",
     "last_seen": "2026-12-27T19:06:48-06:00",
     "offline_since": null,
@@ -71265,6 +71318,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 129
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 130
       }
     ],
     "title": "Kein Solarpark Lindenberg (Thomasberg/Siebig) - Erhalt von Natur, Naherholungsgebiet, Landwirtschaft",
@@ -71276,7 +71333,7 @@
     "started_by": "Bürgerinitiative zum Schutz des Lindenberggebietes",
     "category": "Bauen",
     "category_url": "https://www.openpetition.de/petitionen?category=6#petitionen",
-    "signatures": 129,
+    "signatures": 130,
     "status": "online",
     "last_seen": "2026-12-27T19:06:48-06:00",
     "offline_since": null,
@@ -71852,6 +71909,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 119
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 120
       }
     ],
     "title": "Für eine verträgliche Nachverdichtung der Wiese am Platanenweg",
@@ -71863,7 +71924,7 @@
     "started_by": "Interessengemeinschaft Wiese Platanenweg",
     "category": "Bauen",
     "category_url": "https://www.openpetition.de/petitionen?category=6#petitionen",
-    "signatures": 119,
+    "signatures": 120,
     "status": "online",
     "last_seen": "2026-12-27T19:06:48-06:00",
     "offline_since": null,
@@ -90887,6 +90948,10 @@
       {
         "checked_at": "2026-12-29T01:54:17-06:00",
         "count": 183
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 184
       }
     ],
     "title": "Der Kaffeemann Hannover Maschsee",
@@ -90898,7 +90963,7 @@
     "started_by": "Aminulah Babakarchel",
     "category": "Kultur",
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
-    "signatures": 183,
+    "signatures": 184,
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
     "offline_since": null,
@@ -95042,6 +95107,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 66
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 67
       }
     ],
     "title": "Glyphosat raus aus dem Gleisbett – Für eine umweltfreundliche Deutsche Bahn",
@@ -95053,7 +95122,7 @@
     "started_by": "Nicolai Johannes Fasel",
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
-    "signatures": 66,
+    "signatures": 67,
     "status": "online",
     "last_seen": "2026-12-27T19:06:48-06:00",
     "offline_since": null,
@@ -100328,6 +100397,10 @@
       {
         "checked_at": "2026-09-17T20:17:31+00:00",
         "count": 22
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 23
       }
     ],
     "title": "Damit Zukunft in Miltenberg Raum hat – für Menschen, Natur und Bildung",
@@ -100339,11 +100412,11 @@
     "started_by": "Cornelia Neike",
     "category": "Bauen",
     "category_url": "https://www.openpetition.de/petitionen?category=6#petitionen",
-    "signatures": 22,
+    "signatures": 23,
     "status": "online",
-    "last_seen": "2026-12-23T19:44:11-06:00",
+    "last_seen": "2026-12-30T08:11:51-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-23T19:44:11-06:00",
+    "last_checked": "2026-12-30T08:11:51-06:00",
     "lang": "de",
     "campaign_id": "openpetition:damit-zukunft-in-miltenberg-raum-hat-fuer-menschen-natur-und-bildung",
     "i18n_state": {
@@ -100363,7 +100436,8 @@
     ],
     "country": "DE",
     "start_date": "2026-07-01",
-    "deadline": "2027-01-04"
+    "deadline": "2027-01-04",
+    "closed": false
   },
   "verantwortung-fuer-designermoebel-im-jobcenter": {
     "slug": "verantwortung-fuer-designermoebel-im-jobcenter",
@@ -102793,6 +102867,10 @@
       {
         "checked_at": "2026-08-08T23:50:52-06:00",
         "count": 10
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 11
       }
     ],
     "title": "Neugestaltung Spielplatz Hölderlinstrasse/Schillerstraße Sögel",
@@ -102804,11 +102882,11 @@
     "started_by": "Nina Schröder",
     "category": "Familie",
     "category_url": "https://www.openpetition.de/petitionen?category=14#petitionen",
-    "signatures": 10,
+    "signatures": 11,
     "status": "online",
-    "last_seen": "2026-12-25T17:22:00-06:00",
+    "last_seen": "2026-12-30T08:11:51-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-25T17:22:00-06:00",
+    "last_checked": "2026-12-30T08:11:51-06:00",
     "lang": "de",
     "campaign_id": "openpetition:neugestaltung-spielplatz-hoelderlinstrasse-schillerstrasse-soegel",
     "i18n_state": {
@@ -102828,7 +102906,8 @@
     ],
     "country": "DE",
     "start_date": "2026-07-01",
-    "deadline": "2027-01-04"
+    "deadline": "2027-01-04",
+    "closed": false
   },
   "rewe-darf-nicht-schliessen-keine-weitere-abwaertsspirale-am-schulzen-hof": {
     "slug": "rewe-darf-nicht-schliessen-keine-weitere-abwaertsspirale-am-schulzen-hof",
@@ -105562,6 +105641,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 5476
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 5477
       }
     ],
     "title": "Keine Deponie im Naturschutzgebiet - jetzt handeln!",
@@ -105573,7 +105656,7 @@
     "started_by": "Sigrid Lentsch",
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/at/petitionen?category=46#petitionen",
-    "signatures": 5476,
+    "signatures": 5477,
     "start_date": "2025-05-01",
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
@@ -106809,6 +106892,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 2405
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 2406
       }
     ],
     "title": "Unsere Au braucht Hilfe!  Der Klosterneuburger Au droht die Verlandung.",
@@ -106820,7 +106907,7 @@
     "started_by": "Initiative zur Rettung der Klosterneuburger Au",
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/at/petitionen?category=46#petitionen",
-    "signatures": 2405,
+    "signatures": 2406,
     "start_date": "2025-09-01",
     "status": "online",
     "last_seen": "2026-12-27T19:06:48-06:00",
@@ -113432,6 +113519,10 @@
       {
         "checked_at": "2026-12-23T19:44:11-06:00",
         "count": 524
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 527
       }
     ],
     "title": "LÄRM AUS im Wipp- und Stubaital",
@@ -113443,7 +113534,7 @@
     "started_by": "NEOS Tirol",
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/at/petitionen?category=47#petitionen",
-    "signatures": 524,
+    "signatures": 527,
     "status": "online",
     "last_seen": "2026-12-29T21:34:44-06:00",
     "offline_since": null,
@@ -124290,6 +124381,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 3574
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 3575
       }
     ],
     "title": "Damit Niedersachsen nicht verstummt – Amateurmusik nachhaltig fördern!",
@@ -124301,7 +124396,7 @@
     "started_by": "AMNi e.V.",
     "category": "Kultur",
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
-    "signatures": 3574,
+    "signatures": 3575,
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
     "offline_since": null,
@@ -126016,6 +126111,10 @@
       {
         "checked_at": "2026-12-18T12:26:30-06:00",
         "count": 630
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 631
       }
     ],
     "title": "Polizeipräsenz für Großauheim, Klein-Auheim, Steinheim und Wolfgang — Wiedereinrichtung eines Wach- und Streifendienstes vor Ort",
@@ -126027,12 +126126,12 @@
     "started_by": "Patrick Kronenberger",
     "category": "Sicherheit",
     "category_url": "https://www.openpetition.de/petitionen?category=55#petitionen",
-    "signatures": 630,
+    "signatures": 631,
     "goal": 400,
     "status": "online",
-    "last_seen": "2026-12-24T16:59:09-06:00",
+    "last_seen": "2026-12-30T08:11:51-06:00",
     "offline_since": null,
-    "last_checked": "2026-12-24T16:59:09-06:00",
+    "last_checked": "2026-12-30T08:11:51-06:00",
     "lang": "de",
     "campaign_id": "openpetition:polizeipraesenz-fuer-grossauheim-klein-auheim-steinheim-und-wolfgang-wiedereinrichtung-eines-wach-un",
     "i18n_state": {
@@ -126052,7 +126151,8 @@
     ],
     "country": "DE",
     "start_date": "2026-07-01",
-    "deadline": "2027-01-07"
+    "deadline": "2027-01-07",
+    "closed": false
   },
   "kein-motorsport-rennen-mehr-auf-auf-dem-ehemaligen-reichsparteitags-gelaende": {
     "slug": "kein-motorsport-rennen-mehr-auf-auf-dem-ehemaligen-reichsparteitags-gelaende",
@@ -126432,6 +126532,10 @@
       {
         "checked_at": "2026-12-23T19:44:11-06:00",
         "count": 81
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 83
       }
     ],
     "title": "Faire Wesenstests statt Rasselisten – Hunde nach Verhalten beurteilen",
@@ -126443,7 +126547,7 @@
     "started_by": "Leonardo Renz",
     "category": "Tierschutz",
     "category_url": "https://www.openpetition.de/petitionen?category=45#petitionen",
-    "signatures": 81,
+    "signatures": 83,
     "status": "online",
     "last_seen": "2026-12-29T21:34:44-06:00",
     "offline_since": null,
@@ -128954,6 +129058,10 @@
       {
         "checked_at": "2026-12-22T08:16:34-06:00",
         "count": 3691
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 3692
       }
     ],
     "title": "Jens Spahn: Doppelmoral bei der Leihmutterschaft — Rücktritt vom Fraktionsvorsitz",
@@ -128964,7 +129072,7 @@
     "started_by": "Osus.tv",
     "category": "Familie",
     "category_url": "https://www.openpetition.de/petitionen?category=14#petitionen",
-    "signatures": 3691,
+    "signatures": 3692,
     "lang": "de",
     "campaign_id": "openpetition:jens-spahn-doppelmoral-bei-der-leihmutterschaft-ruecktritt-vom-fraktionsvorsitz",
     "i18n_state": {
@@ -133360,6 +133468,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 1415
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 1416
       }
     ],
     "title": "Unseren Ludwig-Jahn-Sportplatz erhalten - Ratsbeschluss aufheben!",
@@ -133370,7 +133482,7 @@
     "started_by": "LJP-Freunde",
     "category": "Sport",
     "category_url": "https://www.openpetition.de/petitionen?category=44#petitionen",
-    "signatures": 1415,
+    "signatures": 1416,
     "lang": "de",
     "campaign_id": "openpetition:unseren-ludwig-jahn-sportplatz-erhalten-ratsbeschluss-aufheben",
     "i18n_state": {
@@ -141277,6 +141389,10 @@
       {
         "checked_at": "2026-11-24T11:50:42-06:00",
         "count": 55
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 56
       }
     ],
     "title": "Gerechte Rente nach österr. Vorbild: 2.000 € netto & Schutz vor Armut!",
@@ -141287,14 +141403,14 @@
     "started_by": "Katrin Kersten",
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
-    "signatures": 55,
+    "signatures": 56,
     "lang": "de",
     "campaign_id": "openpetition:gerechte-rente-nach-oesterr-vorbild-2-000-netto-schutz-vor-armut",
     "i18n_state": {
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-22T16:10:34-06:00",
+    "last_seen": "2026-12-30T08:11:51-06:00",
     "offline_since": null,
     "tags": [
       "Rente",
@@ -141308,10 +141424,12 @@
       "Gearbeitet",
       "Gepflegt"
     ],
-    "last_checked": "2026-12-22T16:10:34-06:00",
+    "last_checked": "2026-12-30T08:11:51-06:00",
     "country": "DE",
     "start_date": "2026-08-01",
-    "deadline": "2027-02-03"
+    "deadline": "2027-02-03",
+    "recipient": "Der Deutsche Bundestags",
+    "closed": false
   },
   "schulreform-schritt-1-entschlackt-die-lehrplaene-fuer-unsere-kinder-und-jugendlichen-fuer-uns-alle": {
     "slug": "schulreform-schritt-1-entschlackt-die-lehrplaene-fuer-unsere-kinder-und-jugendlichen-fuer-uns-alle",
@@ -143034,6 +143152,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 14
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 15
       }
     ],
     "title": "Ausweitung § 165 IX SGB",
@@ -143044,7 +143166,7 @@
     "started_by": "Adrian Gruchot",
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
-    "signatures": 14,
+    "signatures": 15,
     "lang": "de",
     "campaign_id": "openpetition:ausweitung-165-ix-sgb-2",
     "i18n_state": {
@@ -144083,6 +144205,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 1004
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 1005
       }
     ],
     "title": "Für eine nachhaltige Streunerkatzenpolitik und die Unterstützung des Ehrenamts In Kärnten",
@@ -144093,7 +144219,7 @@
     "started_by": "Streuner Glück",
     "category": "Tierschutz",
     "category_url": "https://www.openpetition.de/at/petitionen?category=45#petitionen",
-    "signatures": 1004,
+    "signatures": 1005,
     "lang": "de",
     "campaign_id": "openpetition:fuer-eine-nachhaltige-streunerkatzenpolitik-und-die-unterstuetzung-des-ehrenamts-in-kaernten-2",
     "i18n_state": {
@@ -144973,6 +145099,10 @@
       {
         "checked_at": "2026-12-15T09:24:01-06:00",
         "count": 86
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 87
       }
     ],
     "title": "Kinderschutz statt Täterschutz",
@@ -144983,7 +145113,7 @@
     "started_by": "Iris Bubits",
     "category": "Familie",
     "category_url": "https://www.openpetition.de/at/petitionen?category=14#petitionen",
-    "signatures": 86,
+    "signatures": 87,
     "lang": "de",
     "campaign_id": "openpetition:kinderschutz-statt-taeterschutz",
     "i18n_state": {
@@ -147939,6 +148069,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 3737
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 3739
       }
     ],
     "title": "Helft uns das FSJ Pädagogik in Sachsen zu erhalten - Zukunft statt Kürzungen!",
@@ -147950,7 +148084,7 @@
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "country": "DE",
-    "signatures": 3737,
+    "signatures": 3739,
     "start_date": "2026-08-01",
     "status": "online",
     "last_seen": "2026-12-27T19:06:48-06:00",
@@ -151681,6 +151815,10 @@
       {
         "checked_at": "2026-12-25T12:05:47-06:00",
         "count": 923
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 924
       }
     ],
     "title": "Für eine faire und lebendige Gastro in Reutlingen: Umdenken der Sperrzeiten zur Außenbewirtschaftung",
@@ -151692,7 +151830,7 @@
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "country": "DE",
-    "signatures": 923,
+    "signatures": 924,
     "goal": 1500,
     "start_date": "2026-09-01",
     "status": "online",
@@ -154681,6 +154819,10 @@
       {
         "checked_at": "2026-12-25T17:22:00-06:00",
         "count": 727
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 728
       }
     ],
     "title": "Gegen die erneute Erhöhung der Hebesätze der Grundsteuer B in Wesseling für 2026 und 2027",
@@ -154692,7 +154834,7 @@
     "category": "Steuern",
     "category_url": "https://www.openpetition.de/petitionen?category=16#petitionen",
     "country": "DE",
-    "signatures": 727,
+    "signatures": 728,
     "start_date": "2026-09-01",
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
@@ -161948,6 +162090,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 500
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 501
       }
     ],
     "title": "Halbstundentakt für die OV7 in Langenberg und Velbert",
@@ -161959,7 +162105,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 500,
+    "signatures": 501,
     "goal": 500,
     "start_date": "2026-09-01",
     "status": "online",
@@ -171140,6 +171286,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 2022
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 2023
       }
     ],
     "title": "Care-Arbeit Ist Arbeit",
@@ -171151,7 +171301,7 @@
     "category": "Familie",
     "category_url": "https://www.openpetition.de/at/petitionen?category=14#petitionen",
     "country": "AT",
-    "signatures": 2022,
+    "signatures": 2023,
     "start_date": "2026-08-01",
     "status": "online",
     "last_seen": "2026-12-27T19:06:48-06:00",
@@ -172243,6 +172393,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 628
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 630
       }
     ],
     "title": "NEIN zur Hühnerfarm im Naherholungsgebiet Lehen/St. Veit, Telfs, Tirol",
@@ -172254,7 +172408,7 @@
     "category": "Bauen",
     "category_url": "https://www.openpetition.de/at/petitionen?category=6#petitionen",
     "country": "AT",
-    "signatures": 628,
+    "signatures": 630,
     "start_date": "2026-09-01",
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
@@ -182015,6 +182169,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 506
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 508
       }
     ],
     "title": "Keine neuen Gaskraftwerke, Frau Reiche!! Hören Sie auf die Klimaforschung! Stop all fossil fuels!",
@@ -182026,7 +182184,7 @@
     "category": "Energie",
     "category_url": "https://www.openpetition.de/petitionen?category=50#petitionen",
     "country": "DE",
-    "signatures": 506,
+    "signatures": 508,
     "start_date": "2025-09-01",
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
@@ -189128,6 +189286,10 @@
       {
         "checked_at": "2026-11-03T10:26:31+01:00",
         "count": 176
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 177
       }
     ],
     "title": "Gemeinschaftsunterkunft in Seeshaupt: Standort und Genehmigungsverfahren nochmals überprüfen",
@@ -189139,7 +189301,7 @@
     "category": "Bauen",
     "category_url": "https://www.openpetition.de/petitionen?category=6#petitionen",
     "country": "DE",
-    "signatures": 176,
+    "signatures": 177,
     "start_date": "2026-10-02",
     "lang": "de",
     "campaign_id": "openpetition:gemeinschaftsunterkunft-in-seeshaupt-standort-und-genehmigungsverfahren-nochmals-ueberpruefen",
@@ -191358,6 +191520,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 110
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 111
       }
     ],
     "title": "Rücktrittsforderung: Friedrich Merz als Vorsitzender der CDU und der CDU/CSU-Bundestagsfraktion",
@@ -191369,7 +191535,7 @@
     "category": "Bürgerrechte",
     "category_url": "https://www.openpetition.de/petitionen?category=58#petitionen",
     "country": "DE",
-    "signatures": 110,
+    "signatures": 111,
     "start_date": "2026-10-04",
     "lang": "de",
     "campaign_id": "openpetition:ruecktrittsforderung-friedrich-merz-als-vorsitzender-der-cdu-und-der-cdu-csu-bundestagsfraktion",
@@ -203724,6 +203890,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 4176
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 4195
       }
     ],
     "title": "Balance Sports am Hammerwerk erhalten – Sport und Reha in Grevenbroich sichern!",
@@ -203735,7 +203905,7 @@
     "category": "Sport",
     "category_url": "https://www.openpetition.de/petitionen?category=44#petitionen",
     "country": "DE",
-    "signatures": 4176,
+    "signatures": 4195,
     "start_date": "2026-10-19",
     "lang": "de",
     "campaign_id": "openpetition:balance-sports-am-hammerwerk-erhalten-sport-und-reha-in-grevenbroich-sichern",
@@ -206815,6 +206985,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 1089
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 1090
       }
     ],
     "title": "Petition zur Erneuerung der mathematisch-naturwissenschaftlichen Bildung an deutschen Gymnasien",
@@ -206826,7 +207000,7 @@
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "country": "DE",
-    "signatures": 1089,
+    "signatures": 1090,
     "start_date": "2026-10-25",
     "lang": "de",
     "campaign_id": "openpetition:petition-zur-erneuerung-der-mathematisch-naturwissenschaftlichen-bildung-an-deutschen-gymnasien-2",
@@ -210461,6 +210635,10 @@
       {
         "checked_at": "2026-12-16T11:55:31-06:00",
         "count": 72
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 73
       }
     ],
     "title": "Schluss mit laschen Strafen bei Kindesmissbrauch – Unsere Kinder verdienen echten Schutz!",
@@ -210472,7 +210650,7 @@
     "category": "Sicherheit",
     "category_url": "https://www.openpetition.de/at/petitionen?category=55#petitionen",
     "country": "AT",
-    "signatures": 72,
+    "signatures": 73,
     "start_date": "2026-10-24",
     "lang": "de",
     "campaign_id": "openpetition:schluss-mit-laschen-strafen-bei-kindesmissbrauch-unsere-kinder-verdienen-echten-schutz",
@@ -211982,6 +212160,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 701
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 702
       }
     ],
     "title": "Wohnquartier Knobben in Hörstel: Bebauung mit Augenmaß statt 11 Mehrfamilienhäusern",
@@ -211993,7 +212175,7 @@
     "category": "Bauen",
     "category_url": "https://www.openpetition.de/petitionen?category=6#petitionen",
     "country": "DE",
-    "signatures": 701,
+    "signatures": 702,
     "start_date": "2026-10-29",
     "lang": "de",
     "campaign_id": "openpetition:wohnquartier-knobben-in-hoerstel-bebauung-mit-augenmass-statt-11-mehrfamilienhaeusern",
@@ -216046,6 +216228,10 @@
       {
         "checked_at": "2026-12-20T19:26:37-06:00",
         "count": 26
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 27
       }
     ],
     "title": "Damit der Vorhang offen bleibt. Dresdner Staatsoperette",
@@ -216057,7 +216243,7 @@
     "category": "Kultur",
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
     "country": "DE",
-    "signatures": 26,
+    "signatures": 27,
     "start_date": "2026-10-30",
     "lang": "de",
     "campaign_id": "openpetition:damit-der-vorhang-offen-bleibt-dresdner-staatsoperette",
@@ -216065,7 +216251,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-26T20:33:23-06:00",
+    "last_seen": "2026-12-30T08:11:51-06:00",
     "offline_since": null,
     "tags": [
       "Dresden",
@@ -216079,8 +216265,10 @@
       "Insgesamt",
       "Kleineren"
     ],
-    "last_checked": "2026-12-26T20:33:23-06:00",
-    "deadline": "2027-04-29"
+    "last_checked": "2026-12-30T08:11:51-06:00",
+    "deadline": "2027-04-29",
+    "recipient": "Stadtrat Dresden Kulturausschuss",
+    "closed": false
   },
   "kriegsstrasse-umbenennen-zur-friedensstrasse": {
     "slug": "kriegsstrasse-umbenennen-zur-friedensstrasse",
@@ -216446,6 +216634,10 @@
       {
         "checked_at": "2026-12-21T16:02:17-06:00",
         "count": 671
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 672
       }
     ],
     "title": "Verkehrslösung Finkenstein - Fürnitz",
@@ -216457,7 +216649,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/at/petitionen?category=47#petitionen",
     "country": "AT",
-    "signatures": 671,
+    "signatures": 672,
     "goal": 920,
     "start_date": "2026-11-03",
     "lang": "de",
@@ -217901,6 +218093,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 744
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 745
       }
     ],
     "title": "Unterschriftensammlung gegen die Schließung der Volksbankfiliale in Bispingen",
@@ -217912,7 +218108,7 @@
     "category": "Verbraucherschutz",
     "category_url": "https://www.openpetition.de/petitionen?category=59#petitionen",
     "country": "DE",
-    "signatures": 744,
+    "signatures": 745,
     "goal": 300,
     "start_date": "2026-11-05",
     "lang": "de",
@@ -221739,6 +221935,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 555
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 556
       }
     ],
     "title": "Rettet die Parkplätze in Deidesheim!",
@@ -221750,7 +221950,7 @@
     "category": "Verwaltung",
     "category_url": "https://www.openpetition.de/petitionen?category=12#petitionen",
     "country": "DE",
-    "signatures": 555,
+    "signatures": 556,
     "start_date": "2026-11-11",
     "lang": "de",
     "campaign_id": "openpetition:rettet-die-parkplaetze-in-deidesheim",
@@ -230375,6 +230575,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 324
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 326
       }
     ],
     "title": "KROTTENBACH - Wieweit soll Nachverdichtung noch gehen ?",
@@ -230386,7 +230590,7 @@
     "category": "Bürgerrechte",
     "category_url": "https://www.openpetition.de/petitionen?category=58#petitionen",
     "country": "DE",
-    "signatures": 324,
+    "signatures": 326,
     "start_date": "2026-11-20",
     "lang": "de",
     "campaign_id": "openpetition:krottenbach-wieweit-soll-nachverdichtung-noch-gehen",
@@ -233760,6 +233964,10 @@
       {
         "checked_at": "2026-12-25T17:22:00-06:00",
         "count": 52
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 53
       }
     ],
     "title": "Tempo 30 auf der Berliner Straße in Wickenrode – Schutz für unsere Kinder und Fußgänger!",
@@ -233771,7 +233979,7 @@
     "category": "Sicherheit",
     "category_url": "https://www.openpetition.de/petitionen?category=55#petitionen",
     "country": "DE",
-    "signatures": 52,
+    "signatures": 53,
     "start_date": "2026-11-25",
     "lang": "de",
     "campaign_id": "openpetition:tempo-30-auf-der-berliner-strasse-in-wickenrode-schutz-fuer-unsere-kinder-und-fussgaenger",
@@ -235755,6 +235963,10 @@
       {
         "checked_at": "2026-12-28T09:40:49-06:00",
         "count": 250
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 252
       }
     ],
     "title": "Einbürgerung in Halle – Hohe Ablehnungsquoten brauchen Antworten!",
@@ -235766,7 +235978,7 @@
     "category": "Migration",
     "category_url": "https://www.openpetition.de/petitionen?category=56#petitionen",
     "country": "DE",
-    "signatures": 250,
+    "signatures": 252,
     "start_date": "2026-11-27",
     "lang": "de",
     "campaign_id": "openpetition:einbuergerung-in-halle-hohe-ablehnungsquoten-brauchen-antworten",
@@ -238124,6 +238336,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 43
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 45
       }
     ],
     "title": "Kein Verkauf von Böllern – ein großes Feuerwerk für alle!",
@@ -238135,7 +238351,7 @@
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
     "country": "DE",
-    "signatures": 43,
+    "signatures": 45,
     "start_date": "2026-11-28",
     "lang": "de",
     "campaign_id": "openpetition:kein-verkauf-von-boellern-ein-grosses-feuerwerk-fuer-alle",
@@ -240763,6 +240979,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 588
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 590
       }
     ],
     "title": "Hände weg von unseren Landschaftsschutzgebieten – Kein Bauturbo auf Kosten der Natur!",
@@ -240774,7 +240994,7 @@
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
     "country": "DE",
-    "signatures": 588,
+    "signatures": 590,
     "start_date": "2026-12-04",
     "lang": "de",
     "campaign_id": "openpetition:haende-weg-von-unseren-landschaftsschutzgebieten-kein-bauturbo-auf-kosten-der-natur",
@@ -241144,6 +241364,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 278
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 282
       }
     ],
     "title": "Rücknahme des Mehrheitsbeschlusses (CDU,FDP,FWG) zur Hugenottenstrasse in Friedrichsdorf",
@@ -241155,7 +241379,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 278,
+    "signatures": 282,
     "start_date": "2026-12-01",
     "lang": "de",
     "campaign_id": "openpetition:ruecknahme-des-mehrheitsbeschlusses-cdu-fdp-fwg-zur-hugenottenstrasse-in-friedrichsdorf",
@@ -247198,6 +247422,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 403
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 404
       }
     ],
     "title": "Eine Apotheke für Wulka - jetzt unterschreiben!",
@@ -247209,7 +247437,7 @@
     "category": "Gesundheit",
     "category_url": "https://www.openpetition.de/at/petitionen?category=20#petitionen",
     "country": "AT",
-    "signatures": 403,
+    "signatures": 404,
     "goal": 500,
     "start_date": "2026-12-09",
     "lang": "de",
@@ -248542,6 +248770,10 @@
       {
         "checked_at": "2026-12-21T16:02:17-06:00",
         "count": 16
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 17
       }
     ],
     "title": "lasst uns schlafen nicht leiden - späterer schulbeginn in Bayern",
@@ -248553,7 +248785,7 @@
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "country": "DE",
-    "signatures": 16,
+    "signatures": 17,
     "goal": 100,
     "start_date": "2026-12-15",
     "lang": "de",
@@ -249389,6 +249621,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 281
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 284
       }
     ],
     "title": "Schulstraße am Schulzentrum Neusäß - Zwei Stunden für mehr Sicherheit",
@@ -249400,7 +249636,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 281,
+    "signatures": 284,
     "goal": 500,
     "start_date": "2026-12-14",
     "lang": "de",
@@ -253611,6 +253847,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 43
+      },
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 44
       }
     ],
     "title": "Waldkindergarten für Odenkirchen: Standort Kirschhecke ernsthaft prüfen!",
@@ -253622,7 +253862,7 @@
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "country": "DE",
-    "signatures": 43,
+    "signatures": 44,
     "start_date": "2026-12-23",
     "lang": "de",
     "campaign_id": "openpetition:waldkindergarten-fuer-odenkirchen-standort-kirschhecke-ernsthaft-pruefen",
@@ -254311,5 +254551,501 @@
       "Lebensrettende"
     ],
     "last_checked": "2026-12-29T21:34:44-06:00"
+  },
+  "verbot-von-privatem-feuerwerk-in-tuebingen": {
+    "slug": "verbot-von-privatem-feuerwerk-in-tuebingen",
+    "first_seen": "2026-12-30T08:11:51-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 1466
+      }
+    ],
+    "title": "Verbot von privatem Feuerwerk in Tübingen",
+    "summary": "Sprengstoff gehört nicht in die Hände von Laien. Privates Feuerwerk tötet jedes Jahr unzählige von Lebewesen und ist eine massive Belastung für Umwelt, Mensch und Tier. Tote und panische Tiere, überfüllte Notaufnahmen, absurd hohe Kosten für Einsätze von Rettungskräften, Tierschützer*innen – insbesondere in der Wildtierhilfe –, Polizei, Feuerwehr und Stadtreinigung sind jedes Jahr aufs Neue die traurige Realität. Ein Verbot von privatem Feuerwerk ist längst ein notwendiger Schritt, um unser Gesu",
+    "image_url": "https://www.openpetition.de/images/petition/verbot-von-privatem-feuerwerk-in-tuebingen_1765309731_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/verbot-von-privatem-feuerwerk-in-tuebingen",
+    "recipient": "Oberbürgermeister Boris Palmer",
+    "description_full": "<!--marker--><p>Sprengstoff gehört nicht in die Hände von Laien.</p><p>Privates Feuerwerk tötet jedes Jahr unzählige von Lebewesen und ist eine massive Belastung für Umwelt, Mensch und Tier.</p><p>Tote und panische Tiere, überfüllte Notaufnahmen, absurd hohe Kosten für Einsätze von Rettungskräften, Tierschützer*innen – insbesondere in der Wildtierhilfe –, Polizei, Feuerwehr und Stadtreinigung sind jedes Jahr aufs Neue die traurige Realität.</p><p>Ein Verbot von privatem Feuerwerk ist längst ein notwendiger Schritt, um unser Gesundheitssystem und unsere Natur nicht weiter vorsätzlich zu gefährden.</p><p>Sinnloses Geböller ist weder Ausdruck von Freiheit noch von schützenswerter Tradition. Es zeigt vielmehr, dass nicht verstanden wurde: Persönliche Freiheit endet dort, wo sie das Leben und die Sicherheit anderer gefährdet.</p><p>Tübingen ist dank jahrelanger engagierter Umweltpolitik in vielen Bereichen Vorreiter.</p><p>Warum also nicht endlich auch hier konsequent handeln – und privates Feuerwerk nicht nur in der Altstadt, sondern im gesamten Stadtgebiet inklusive aller Vororte grundsätzlich verbieten?</p><p>Die vorliegende Petition setzt sich genau dafür ein: für ein konsequentes, stadtweites Verbot von privatem Feuerwerk.</p><p>Zum Schutz von Mensch, Tier, Umwelt und Einsatzkräften. Sie fordert verantwortungsvolles Handeln, das sich nicht an überholten Gewohnheiten, sondern an realen Folgen und am Gemeinwohl orientiert.</p><p>Mehrere Städte in Baden-Württemberg wie Heilbronn oder Esslingen sind diesen Schritt für 2025 bereits gegangen.</p><p>Wann folgt Tübingen?</p><p>Danke für jede Stimme.</p>\n<h3>Begründung</h3>\n<!--marker--><br/><p>Im Grunde ist es müßig, die Argumente gegen privates Feuerwerk jedes Jahr erneut zu wiederholen – sie sind hinlänglich bekannt und werden dennoch ignoriert.</p><p>Die Schäden sind seit Langem dokumentiertiert:</p><p>Massive Umweltbelastungen durch Feinstaub und Müll, hohe Verletzungsgefahren für Menschen (insbesondere an Augen und Händen, durch schwere Unfälle sowie psychische Belastungen), sowie enormer Stress und Tod für unzählige Haus- und Wildtiere.</p><p>Jährlich führen Lärm und Panik zu unzähligen gesundheitlichen Herzproblemen, Kreislaufzusammenbrüchen, Orientierungslosigkeit, Erschöpfung, schwersten Verletzungen und dem Auseinanderreißen von Tierfamilien und -rudeln – bis zum Tod.</p><p>Hinzu kommen verwüstete Innenstädte, die zeitweise zu regelrechten „Kampfzonen“ werden, vermeidbare Brände, erhebliche Sachschäden und eine extrem angespannte Versorgungslage in den Krankenhäusern.</p><p>Die Böllerei beschränkt sich dabei längst nicht mehr auf eine Nacht, sondern zieht sich oft über Tage vor und nach Silvester.</p><p>Die Kosten für die Allgemeinheit und vor allem das Leid unzähliger wehrloser Tiere sowie die massiven Umweltschäden stehen in keinerlei Verhältnis zum unsinnigen „Aber es ist doch Tradition“-Argument.</p>",
+    "started_by": "Melissa Schultze",
+    "category": "Umwelt",
+    "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
+    "country": "DE",
+    "signatures": 1466,
+    "start_date": "2025-12-01",
+    "closed": false,
+    "lang": "de",
+    "campaign_id": "openpetition:verbot-von-privatem-feuerwerk-in-tuebingen",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "deadline": "2027-01-30",
+    "status": "online",
+    "last_seen": "2026-12-30T08:11:51-06:00",
+    "offline_since": null,
+    "tags": [
+      "Feuerwerk",
+      "Jahr",
+      "Privatem",
+      "Privates",
+      "Verbot",
+      "Unzählige",
+      "Tübingen",
+      "Massive",
+      "Schritt",
+      "Kosten"
+    ],
+    "last_checked": "2026-12-30T08:11:51-06:00"
+  },
+  "onkologische-ambulanz-stollberg-erhalten-fuer-eine-sichere-und-wohnortnahe-krebsversorgung": {
+    "slug": "onkologische-ambulanz-stollberg-erhalten-fuer-eine-sichere-und-wohnortnahe-krebsversorgung",
+    "first_seen": "2026-12-30T08:11:51-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 101
+      }
+    ],
+    "title": "Onkologische Ambulanz Stollberg erhalten – Für eine sichere und wohnortnahe Krebsversorgung!",
+    "summary": "Wir setzen uns für den langfristigen Erhalt der onkologischen Ambulanz des Erzgebirgsklinikums, Haus Stollberg, und die dauerhafte Sicherstellung einer wohnortnahen, hochwertigen und menschlichen Krebsversorgung ein. Angesichts der öffentlich angekündigten strukturellen Veränderungen innerhalb des Erzgebirgsklinikums ist es mir als selbst betroffenem Krebspatienten ein besonderes Anliegen, frühzeitig auf die Bedeutung dieser Einrichtung aufmerksam zu machen. Wir appellieren an die Verantwortlich",
+    "image_url": "https://www.openpetition.de/images/petition/rettet-die-onkologische-ambulanz-in-stollberg-krebspatienten-brauchen-wohnortnahe-versorgung_1798625291_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/onkologische-ambulanz-stollberg-erhalten-fuer-eine-sichere-und-wohnortnahe-krebsversorgung",
+    "recipient": "Klinikgeschäftsführung und Aufsichtsrat, Landrat und Kreistag Erzgebirgskreis, KV Sachsen, Zulassungsausschuss Chemnitz, Sächsisches Gesundheitsministerium",
+    "description_full": "<!--marker--><p>Wir setzen uns für den langfristigen Erhalt der onkologischen Ambulanz des Erzgebirgsklinikums, Haus Stollberg, und die dauerhafte Sicherstellung einer wohnortnahen, hochwertigen und menschlichen Krebsversorgung ein.<br/>Angesichts der öffentlich angekündigten strukturellen Veränderungen innerhalb des Erzgebirgsklinikums ist es mir als selbst betroffenem Krebspatienten ein besonderes Anliegen, frühzeitig auf die Bedeutung dieser Einrichtung aufmerksam zu machen.<br/>Wir appellieren an die Verantwortlichen:</p><ul><li>Sichern Sie den langfristigen Fortbestand der onkologischen Ambulanz am Standort Stollberg.</li><li>Gewährleisten Sie die ambulante onkologische Versorgung auch über das Jahr 2027 hinaus.</li><li>Schaffen Sie Transparenz über die zukünftige Ausrichtung der onkologischen Versorgung am Standort.</li><li>Berücksichtigen Sie bei allen wirtschaftlichen und strukturellen Entscheidungen die besonderen Bedürfnisse krebskranker Menschen.</li><li>Beziehen Sie Patienten, Angehörige und medizinisches Personal in zukünftige Entscheidungsprozesse ein.</li></ul><p>Unser Anliegen ist es, die bestehende, wertvolle Versorgung nachhaltig zu sichern und auch zukünftigen Generationen von Krebspatienten zugänglich zu machen.<br/>Offizielle Informationen zur zukünftigen Entwicklung des Erzgebirgsklinikums:<br/><a href=\"https://www.erzgebirgsklinikum.de/aktuelles/v/kreistag-beschliesst-zielbild-fuer-das-erzgebirgsklinikum-vier-standorte-mit-klaren-medizinischen-schwerpunkten/\" rel=\"noopener\" target=\"_blank\">https://www.erzgebirgsklinikum.de/aktuelles/v/kreistag-beschliesst-zielbild-fuer-das-erzgebirgsklinikum-vier-standorte-mit-klaren-medizinischen-schwerpunkten/</a><br/>Informationen zur onkologischen Ambulanz:<br/><a href=\"https://www.erzgebirgsklinikum.de/haus/stollberg/ambulante-sprechzeiten/\" rel=\"noopener\" target=\"_blank\">https://www.erzgebirgsklinikum.de/haus/stollberg/ambulante-sprechzeiten/</a></p>\n<h3>Begründung</h3>\n<!--marker--><p><b>Ein persönliches Anliegen, das viele Menschen betrifft</b><br/>Ich bin selbst seit Jahren Krebspatient in der onkologischen Ambulanz des Erzgebirgsklinikums, Haus Stollberg. Dort fühle ich mich sowohl fachlich als auch menschlich außerordentlich gut aufgehoben, verstanden und betreut.<br/>Aus eigener Erfahrung weiß ich, wie wertvoll es ist, während einer Krebserkrankung auf ein vertrautes medizinisches Team zählen zu können, das einem nicht nur mit fachlicher Kompetenz, sondern auch mit Empathie, Verständnis und Menschlichkeit begegnet.<br/>Eine Krebsdiagnose verändert das gesamte Leben. Körperliche Beschwerden, psychische Belastungen, Ängste und die Ungewissheit über die eigene Zukunft begleiten viele Betroffene.<br/>Gerade in dieser schwierigen Lebensphase sind Vertrauen, medizinische Kontinuität, kurze Wege und menschliche Zuwendung von unschätzbarem Wert.<br/>Für mich persönlich ist die onkologische Ambulanz in Stollberg weit mehr als eine medizinische Einrichtung. Sie ist ein Ort des Vertrauens, der Sicherheit und der Unterstützung im Umgang mit meiner Erkrankung.<br/>Der langfristige Erhalt dieser Einrichtung bedeutet für die Patienten:</p><ul><li>Eine wohnortnahe medizinische Versorgung</li><li>Möglichst kurze Anfahrtswege</li><li>Vertraute ärztliche und pflegerische Ansprechpartner</li><li>Kontinuität bestehender Behandlungen</li><li>Entlastung von Familien und Angehörigen</li><li>Sicherheit und Vertrauen im Umgang mit der Erkrankung</li></ul><p>Auch die hervorragende Arbeit des ärztlichen und pflegerischen Personals verdient höchste Anerkennung und Wertschätzung.<br/>Wir haben Verständnis dafür, dass sich Krankenhäuser wirtschaftlichen und strukturellen Herausforderungen stellen müssen. Dennoch sollten die besonderen Bedürfnisse schwer erkrankter Menschen bei allen zukünftigen Entscheidungen einen hohen Stellenwert einnehmen.<br/>Mit dieser Petition möchte ich frühzeitig ein positives und konstruktives Zeichen für den langfristigen Erhalt der onkologischen Versorgung am Standort Stollberg setzen.<br/>Ich starte diese Petition nicht nur für mich selbst, sondern für alle gegenwärtigen und zukünftigen Krebspatientinnen und Krebspatienten unserer Region.<br/><b>Wer gegen Krebs kämpft, braucht Sicherheit, Vertrauen und eine verlässliche medizinische Versorgung.</b><br/>Als selbst betroffener Krebspatient bitte ich Sie deshalb von Herzen:<br/>Unterstützen Sie diese Petition mit Ihrer Unterschrift und teilen Sie unser Anliegen mit möglichst vielen Menschen.<br/>Setzen wir gemeinsam ein Zeichen für Menschlichkeit, medizinische Verantwortung und eine dauerhaft wohnortnahe Krebsversorgung im Erzgebirge.<br/><b>Für die Patienten.</b><br/><b> Für ihre Angehörigen.</b><br/><b> Für unsere Region.</b><br/><b>Gemeinsam für den Erhalt der onkologischen Ambulanz in Stollberg!</b><br/><b>Jeder Mensch zählt. Jede Unterschrift zählt.</b></p>",
+    "started_by": "Daniel Baumann",
+    "category": "Gesundheit",
+    "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
+    "country": "DE",
+    "signatures": 101,
+    "start_date": "2026-12-30",
+    "closed": false,
+    "lang": "de",
+    "campaign_id": "openpetition:onkologische-ambulanz-stollberg-erhalten-fuer-eine-sichere-und-wohnortnahe-krebsversorgung",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "deadline": "2027-06-29",
+    "status": "online",
+    "last_seen": "2026-12-30T08:11:51-06:00",
+    "offline_since": null,
+    "tags": [
+      "Onkologischen",
+      "Stollberg",
+      "Ambulanz",
+      "Erzgebirgsklinikums",
+      "Versorgung",
+      "Medizinische",
+      "Anliegen",
+      "Erhalt",
+      "Krebsversorgung",
+      "Krebspatienten"
+    ],
+    "last_checked": "2026-12-30T08:11:51-06:00"
+  },
+  "ein-raum-der-stille-und-des-gebets-am-airport-weeze-kleiner-raum-grosser-mehrwert-fuer-reisende": {
+    "slug": "ein-raum-der-stille-und-des-gebets-am-airport-weeze-kleiner-raum-grosser-mehrwert-fuer-reisende",
+    "first_seen": "2026-12-30T08:11:51-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 88
+      }
+    ],
+    "title": "Ein Raum der Stille und des Gebets am Airport Weeze - kleiner Raum, großer Mehrwert für Reisende",
+    "summary": "Wir bitten die Flughafen Niederrhein GmbH, am Airport Weeze einen kleinen, neutral gestalteten Raum der Stille und des Gebets einzurichten. Der Raum soll allen Reisenden offenstehen und sowohl für Gebete als auch für Momente der Ruhe und Besinnung genutzt werden können. Wir möchten dem Flughafen bei der Umsetzung größtmögliche Flexibilität lassen. Ein bereits vorhandener Raum könnte entsprechend genutzt werden. Standort und Größe sollen sich nach den räumlichen und organisatorischen Möglichkeite",
+    "image_url": "https://www.openpetition.de/images/default_petition.jpg",
+    "url": "https://www.openpetition.de/petition/online/ein-raum-der-stille-und-des-gebets-am-airport-weeze-kleiner-raum-grosser-mehrwert-fuer-reisende",
+    "recipient": "Flughafen Niederrhein GmbH – die Betreibergesellschaft des Airport Weeze und die zuständige Flughafenleitung.",
+    "description_full": "<!--marker--><p>Wir bitten die Flughafen Niederrhein GmbH, am Airport Weeze einen kleinen, neutral gestalteten Raum der Stille und des Gebets einzurichten.<br/>Der Raum soll allen Reisenden offenstehen und sowohl für Gebete als auch für Momente der Ruhe und Besinnung genutzt werden können.<br/>Wir möchten dem Flughafen bei der Umsetzung größtmögliche Flexibilität lassen. Ein bereits vorhandener Raum könnte entsprechend genutzt werden. Standort und Größe sollen sich nach den räumlichen und organisatorischen Möglichkeiten des Flughafens richten.<br/>Wünschenswert wäre ein Standort im Abflugbereich nach der Sicherheitskontrolle, damit Reisende den Raum während ihrer Wartezeit nutzen können.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Der Airport Weeze verbindet Menschen aus unterschiedlichen Ländern, Kulturen und Religionen. Viele Reisende verbringen mehrere Stunden am Flughafen.<br/>Für Menschen, die ihre täglichen Gebete verrichten möchten, fehlt bislang ein geeigneter, ruhiger und geschützter Ort. Häufig müssen sie sich selbst eine freie Ecke suchen.<br/>Auch Reisende, die unabhängig von ihrer Religion einen Moment der Ruhe, Besinnung oder persönlichen Einkehr suchen, würden von einem solchen Raum profitieren.<br/>Ein neutral gestalteter Raum der Stille wäre ein Zeichen von Rücksichtnahme, Offenheit und Gastfreundschaft. Es geht nicht um eine bevorzugte Behandlung einer bestimmten Religion, sondern um einen kleinen Raum mit großem Mehrwert für alle Reisenden.</p>",
+    "started_by": "Nabil El Mejouate",
+    "category": "Verkehr",
+    "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
+    "country": "DE",
+    "signatures": 88,
+    "goal": 2000,
+    "start_date": "2026-12-29",
+    "closed": false,
+    "lang": "de",
+    "campaign_id": "openpetition:ein-raum-der-stille-und-des-gebets-am-airport-weeze-kleiner-raum-grosser-mehrwert-fuer-reisende",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "deadline": "2027-12-29",
+    "status": "online",
+    "last_seen": "2026-12-30T08:11:51-06:00",
+    "offline_since": null,
+    "tags": [
+      "Raum",
+      "Flughafen",
+      "Reisende",
+      "Airport",
+      "Genutzt",
+      "Stille",
+      "Weeze",
+      "Besinnung",
+      "Reisenden",
+      "Standort"
+    ],
+    "last_checked": "2026-12-30T08:11:51-06:00"
+  },
+  "keine-weiteren-flaechen-fuer-neue-windkraftanlagen-in-der-krummhoern-opfern": {
+    "slug": "keine-weiteren-flaechen-fuer-neue-windkraftanlagen-in-der-krummhoern-opfern",
+    "first_seen": "2026-12-30T08:11:51-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 18
+      }
+    ],
+    "title": "Keine weiteren Flächen für neue Windkraftanlagen in der Krummhörn opfern",
+    "summary": "Keine weiteren Flächen für neue Windkraftanlagen in der Krummhörn opfern – stattdessen auf Repowering mit strengen Abstandsregeln, Solarenergie auf versiegelten Flächen und verbindliche Schutz- und Rückbaukonzepte setzen!",
+    "image_url": "https://www.openpetition.de/images/petition/keine-weiteren-flaechen-fuer-neue-windkraftanlagen-in-der-krummhoern-opfern_1798547139_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/keine-weiteren-flaechen-fuer-neue-windkraftanlagen-in-der-krummhoern-opfern",
+    "recipient": "Bürgermeister Jan Hillebrand",
+    "description_full": "<!--marker--><p>Keine weiteren Flächen für neue Windkraftanlagen in der Krummhörn opfern – stattdessen auf Repowering mit strengen Abstandsregeln, Solarenergie auf versiegelten Flächen und verbindliche Schutz- und Rückbaukonzepte setzen!</p>\n<h3>Begründung</h3>\n<!--marker--><p><i>Im Rahmen der frühzeitigen Öffentlichkeitsbeteiligung zur 37. Änderung des Flächennutzungsplans</i><br/><i> </i><br/><b>Keine weiteren Flächen für neue Windkraftanlagen in der Krummhörn opfern – stattdessen auf Repowering mit strengen Abstandsregeln, Solarenergie auf versiegelten Flächen und verbindliche Schutz- und Rückbaukonzepte setzen!</b><br/><b> </b><br/>Sehr geehrte Damen und Herren des Gemeinderates,<br/>sehr geehrte Gemeindeverwaltung,<br/> <br/>uns allen ist bewusst, dass Strom nicht einfach aus der Steckdose kommt und die Energiewende eine gesamtgesellschaftliche Aufgabe ist. Doch die Gemeinde Krummhörn leistet bereits heute einen weit überproportionalen Beitrag zur Stromerzeugung aus Windenergie. (Quellen: <a href=\"https://www.krummhoern.de/wp-content/uploads/2025/03/Potenzialstudie-Wind-Krummhoern.pdf\" rel=\"noopener\" target=\"_blank\">https://www.krummhoern.de/wp-content/uploads/2025/03/Potenzialstudie-Wind-Krummhoern.pdf</a> <a href=\"https://www.nwzonline.de/lokales/emden/windkraftanlagen-krummhoern-potenzialanalyse-weist-383-hektar-als-moegliche-neue-standorte-aus-RKXV2FIAQD6QMYJAFRADUX7LDQ.html\" rel=\"noopener\" target=\"_blank\">https://www.nwzonline.de/lokales/emden/windkraftanlagen-krummhoern-potenzialanalyse-weist-383-hektar-als-moegliche-neue-standorte-aus-RKXV2FIAQD6QMYJAFRADUX7LDQ.html</a>)</p><ul><li><b>Belastung für Mensch und Tier:</b> In vielen Ortsteilen sind die Geräuschkulisse sowie der periodische Schattenwurf der Anlagen für Anwohnerinnen und Anwohner sowie Tiere kaum noch erträglich. (Quellen: <a href=\"https://www.umweltbundesamt.de/themen/laerm/nachbarschaftslaerm-laerm-von-anlagen/laerm-von-windenergieanlagen\" rel=\"noopener\" target=\"_blank\">https://www.umweltbundesamt.de/themen/laerm/nachbarschaftslaerm-laerm-von-anlagen/laerm-von-windenergieanlagen</a> <a href=\"https://tlubn.thueringen.de/umweltschutz/immissionsschutz/anlagenbezogener-immissionsschutz/laerm/industrie/wea\" rel=\"noopener\" target=\"_blank\">https://tlubn.thueringen.de/umweltschutz/immissionsschutz/anlagenbezogener-immissionsschutz/laerm/industrie/wea</a> <a href=\"https://www.bfn.de/publikationen/praxisinfo/bewertung-der-auswirkungen-von-windenergieanlagen-der-neuen-generation-auf\" rel=\"noopener\" target=\"_blank\">https://www.bfn.de/publikationen/praxisinfo/bewertung-der-auswirkungen-von-windenergieanlagen-der-neuen-generation-auf</a>)</li><li><b>Gefahr für Natur und Tourismus:</b> Die Krummhörn lebt von ihrer weiten Landschaft und dem Tourismus. Ein weiterer Zubau gefährdet sowohl den heimischen Vogelbestand und Rastvögel als auch die Attraktivität unserer Region für Gäste. (Quelle: <a href=\"https://www.bfn.de/landschaftsbild-und-energiewende\" rel=\"noopener\" target=\"_blank\">https://www.bfn.de/landschaftsbild-und-energiewende</a> <a href=\"https://www.bfn.de/windenergie-land\" rel=\"noopener\" target=\"_blank\">https://www.bfn.de/windenergie-land</a> <a href=\"https://nabu.de\" rel=\"noopener\" target=\"_blank\">https://nabu.de</a>)</li><li><b>Klimaschutz darf nicht gegen Umweltschutz ausgespielt werden:</b> Der Bau und Betrieb neuer Anlagen bergen erhebliche Risiken durch schwer recycelbare Verbundmaterialien und Schadstoffe. (Quellen: <a href=\"https://www.umweltbundesamt.de/themen/abfall-ressourcen/produktverantwortung-in-der-abfallwirtschaft/windenergieanlagen/rotorblattaufbereitung-recycling-von\" rel=\"noopener\" target=\"_blank\">https://www.umweltbundesamt.de/themen/abfall-ressourcen/produktverantwortung-in-der-abfallwirtschaft/windenergieanlagen/rotorblattaufbereitung-recycling-von</a> <a href=\"https://www.bundestag.de/resource/blob/1182914/WD-8-022-26.pdf\" rel=\"noopener\" target=\"_blank\">https://www.bundestag.de/resource/blob/1182914/WD-8-022-26.pdf</a> <a href=\"https://www.umweltbundesamt.de/system/files/document/2026-09_Factsheet_Schaltanlagen.pdf\" rel=\"noopener\" target=\"_blank\">https://www.umweltbundesamt.de/system/files/document/2026-09_Factsheet_Schaltanlagen.pdf</a> <a href=\"https://www.bundestag.de/resource/blob/1126652/WD-8-065-25.pdf\" rel=\"noopener\" target=\"_blank\">https://www.bundestag.de/resource/blob/1126652/WD-8-065-25.pdf</a>)</li></ul><br/><p><b>Unsere konstruktiven Forderungen an die Gemeinde Krummhörn:</b><br/>Im Sinne einer echten Bürgerbeteiligung fordern wir den Rat der Gemeinde Krummhörn auf, die geplante Neuausweisung von ca. 48 Hektar (37. Änderung des Flächennutzungsplans) zu stoppen und stattdessen folgende Alternativen umzusetzen:<br/> </p><ol><li><b>Repowering unter strenger Einhaltung der Abstandsregeln:</b> Bestehende, veraltete Windkraftanlagen sollen durch moderne, deutlich effizientere Anlagen auf den bereits ausgewiesenen Flächen ersetzt werden, anstatt immer mehr unberührte Landschaft zu opfern. Da moderne Anlagen wesentlich höher sind, muss dabei der gesetzliche Mindestabstand zu Wohnhäusern zwingend geprüft, eingehalten und konsequent umgesetzt werden.</li><li><b>Photovoltaik auf bereits versiegelten Flächen:</b> Große, bereits versiegelte Flächen müssen konsequent für Solarenergie genutzt werden. Dazu gehören insbesondere die Überdachung großer Besucherparkplätze (wie in Greetsiel oder am Pilsumer Leuchtturm) sowie Supermarktparkplätze. Wo dies über laufende Pachtverträge oder bei privaten Eigentümern nicht direkt durch die Gemeinde umsetzbar ist, soll die Gemeinde gezielte Förderprogramme und Anreize schaffen.</li><li><b>Doppelnutzung durch Agri-Photovoltaik:</b> Sollte der Energiebedarf durch Repowering und Parkplatz-Überdachungen noch nicht gedeckt sein, sind auf Grün- flächen vorrangig Solaranlagen zu prüfen, die den Boden nicht versiegeln und eine parallele landwirtschaftliche Nutzung (z. B. als Weideland) weiterhin ermöglichen.</li><li><b>Verbindliche Rückbau-, Entsorgungs- und Havarie-Konzepte vor Baubeginn:</b> Vor der Genehmigung oder dem Bau jeder neuen Windkraftanlage muss öffentlich und transparent dargelegt werden, was nach Laufzeitende mit der Anlage geschieht – einschließlich konkreter Angaben zu den anfallenden Müllmengen sowie zur fachgerechten Lagerung, Verwertung oder Beseitigung von Sondermüll.</li><li><b>Aktionsplan für Brandfälle und Umweltschutz:</b> Die Gemeinde muss klar offenlegen und einen verbindlichen Aktionsplan aufstellen, wie im Falle eines Anlagenbrandes oder einer Havarie mit austretendem Mikroplastik, Karbonpartikeln und weiteren Umweltverschmutzungen umgegangen wird. Der Schutz von Bevölkerung, Natur und unseren landwirtschaftlichen Flächen darf im Ernstfall nicht dem Zufall überlassen werden oder zulasten der örtlichen Landwirte gehen.  </li></ol><p>Wir bitten den Rat der Gemeinde Krummhörn, die Sorgen der Einwohnerinnen und Einwohner ernst zu nehmen und unsere einzigartige Heimat vor einer weiteren Überlastung und Umweltgefahren zu schützen.<br/> <br/>Mit freundlichen Grüßen<br/> <br/>Die Unterzeichnerinnen und Unterzeichner<br/> </p>",
+    "started_by": "Torsten Hintz",
+    "category": "Energie",
+    "category_url": "https://www.openpetition.de/petitionen?category=50#petitionen",
+    "country": "DE",
+    "signatures": 18,
+    "start_date": "2026-12-29",
+    "closed": false,
+    "lang": "de",
+    "campaign_id": "openpetition:keine-weiteren-flaechen-fuer-neue-windkraftanlagen-in-der-krummhoern-opfern",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "deadline": "2027-01-31",
+    "status": "online",
+    "last_seen": "2026-12-30T08:11:51-06:00",
+    "offline_since": null,
+    "tags": [
+      "Flächen",
+      "Krummhörn",
+      "Windkraftanlagen",
+      "Repowering",
+      "Gemeinde",
+      "Opfern",
+      "Abstandsregeln",
+      "Solarenergie",
+      "Verbindliche",
+      "Versiegelten"
+    ],
+    "last_checked": "2026-12-30T08:11:51-06:00"
+  },
+  "rettet-die-kaiser-therme-bad-abbach-schliessung-aussetzen-und-alternativen-pruefen": {
+    "slug": "rettet-die-kaiser-therme-bad-abbach-schliessung-aussetzen-und-alternativen-pruefen",
+    "first_seen": "2026-12-30T08:11:51-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 16
+      }
+    ],
+    "title": "Rettet die Kaiser-Therme Bad Abbach - Schließung aussetzen und Alternativen prüfen!",
+    "summary": "Wir fordern die Verantwortlichen des Zweckverbands Kurmittelhaus Bad Abbach sowie die beteiligten Körperschaften, den Bezirk Niederbayern, den Landkreis Kelheim und den Markt Bad Abbach, auf, die zum 31. Januar 2027 angekündigte endgültige Betriebseinstellung der Kaiser-Therme auszusetzen und alternative Möglichkeiten zu deren Erhalt ergebnisoffen zu prüfen. Insbesondere fordern wir: * Die zeitnahe Einberufung eines runden Tisches unter Einbindung des Bayerischen Gemeindetages. * Die Prüfung alt",
+    "image_url": "https://www.openpetition.de/images/default_petition.jpg",
+    "url": "https://www.openpetition.de/petition/online/rettet-die-kaiser-therme-bad-abbach-schliessung-aussetzen-und-alternativen-pruefen",
+    "recipient": "Verbandsversammlung des Zweckverbands Kurmittelhaus Bad Abbach.",
+    "description_full": "<!--marker--><p>Wir fordern die Verantwortlichen des Zweckverbands Kurmittelhaus Bad Abbach sowie die beteiligten Körperschaften, den Bezirk Niederbayern, den Landkreis Kelheim und den Markt Bad Abbach, auf, die zum 31. Januar 2027 angekündigte endgültige Betriebseinstellung der Kaiser-Therme auszusetzen und alternative Möglichkeiten zu deren Erhalt ergebnisoffen zu prüfen.</p><p>Insbesondere fordern wir:</p><ul><li>Die zeitnahe Einberufung eines runden Tisches unter Einbindung des Bayerischen Gemeindetages.</li><li>Die Prüfung alternativer Betreiber- und Finanzierungskonzepte, insbesondere einer eigenständigen Bürgergenossenschaft unter Beteiligung regionaler Unternehmen und eines professionellen Thermenbetreibers.</li><li>Die nachvollziehbare Offenlegung des tatsächlichen technischen und baulichen Sanierungsbedarfs.</li><li>Die Prüfung einer schrittweisen Sanierung unter Einbindung staatlicher Fördermittel.</li><li>Die Prüfung einer vollständigen oder teilweisen Verwendung des Strukturausgleichs von sieben Millionen Euro für den Erhalt der Kaiser-Therme.</li><li>Die Untersuchung eines erweiterten Nutzungskonzepts, das auch ganzjähriges Schulschwimmen und die Schwimmausbildung von Kindern ermöglicht.</li><li>Eine transparente wirtschaftliche Gegenüberstellung der Kosten eines alternativen Weiterbetriebs und der endgültigen Schließung einschließlich eines möglichen späteren Rückbaus.</li></ul><p>Wir fordern keinen Weiterbetrieb um jeden Preis, sondern eine nachvollziehbare und ergebnisoffene Prüfung aller ernsthaft in Betracht kommenden Alternativen, bevor die Kaiser-Therme endgültig geschlossen wird.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Die Kaiser-Therme Bad Abbach ist seit Jahrzehnten eine bedeutende Gesundheits-, Erholungs- und Freizeiteinrichtung, deren Bedeutung weit über die Grenzen des Marktes Bad Abbach und des Landkreises Kelheim hinausgeht.</p><p>Ihre endgültige Schließung bedeutet nicht nur den Verlust einer ganzjährig nutzbaren Einrichtung, sondern birgt auch erhebliche Risiken für den regionalen Tourismus, die Gastronomie, die Beherbergungsbetriebe und die örtliche Wirtschaft.</p><p>Als regelmäßiger Besucher der Kaiser-Therme seit nahezu 20 Jahren habe ich in zahlreichen persönlichen Gesprächen mit Gästen aus dem In- und Ausland erfahren, welchen Stellenwert diese Einrichtung für die Besucher hat.<br/>Das Scheitern des bisherigen Verkaufsverfahrens darf nicht zwangsläufig das Ende der Kaiser-Therme bedeuten.</p><p>Bereits seit 2024 war bekannt, dass das Verkaufsverfahren scheitern könnte. Eine nachvollziehbar ausgearbeitete alternative Strategie zum Erhalt der Kaiser-Therme für diesen Fall ist mir bislang jedoch nicht bekannt.</p><p>Am 9. Dezember 2026 hatte ich auf Einladung von Josef Zellmeier MdL die Gelegenheit, den Bayerischen Landtag zu besuchen. In einem persönlichen Gespräch mit Maximilian Gotz, Oberbürgermeister der Stadt Erding und Präsident des Bayerischen Gemeindetages, bot dieser an, einen runden Tisch zu organisieren und seine jahrzehntelangen Erfahrungen mit der Entwicklung der Therme Erding einzubringen.<br/><b>Dieses Angebot sollte aufgegriffen werden.</b></p><p>Darüber hinaus könnte ein erweitertes Nutzungskonzept neue Perspektiven eröffnen. So wäre beispielsweise zu prüfen, ob durch eine Überdachung oder Einhausung des bestehenden Außenbeckens künftig ganzjähriges Schulschwimmen und die Schwimmausbildung von Kindern ermöglicht werden könnten.</p><p>Auch die geplante Sanierung des Inselbades, für die nach Angaben des Marktes Bad Abbach 4,9 Millionen Euro veranschlagt sind, sollte in eine vergleichende Betrachtung einbezogen werden.<br/>Während das Inselbad nur wenige Monate im Jahr genutzt werden kann, könnte eine entsprechend weiterentwickelte Kaiser-Therme ganzjährig der Gesundheitsvorsorge, der Erholung, dem Tourismus und der Schwimmausbildung dienen.</p><p>Mit der endgültigen Betriebseinstellung und dem möglichen Verlust des eingearbeiteten Fachpersonals drohen Tatsachen geschaffen zu werden, die eine spätere Wiederaufnahme des Betriebs erheblich erschweren.</p><p>Deshalb bitten wir alle Bürgerinnen und Bürger, Thermenbesucher und Freunde der Kaiser-Therme aus dem In- und Ausland um ihre Unterstützung.</p><p>Die Kaiser-Therme verdient eine letzte, ernsthafte und ergebnisoffene Chance.<br/>Ralf Schollmeyer</p>",
+    "started_by": "Ralf Schollmeyer",
+    "category": "Gesundheit",
+    "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
+    "country": "DE",
+    "signatures": 16,
+    "start_date": "2026-12-28",
+    "closed": false,
+    "lang": "de",
+    "campaign_id": "openpetition:rettet-die-kaiser-therme-bad-abbach-schliessung-aussetzen-und-alternativen-pruefen",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "deadline": "2027-01-24",
+    "status": "online",
+    "last_seen": "2026-12-30T08:11:51-06:00",
+    "offline_since": null,
+    "tags": [
+      "Kaiser-Therme",
+      "Abbach",
+      "Prüfung",
+      "Bayerischen",
+      "Erhalt",
+      "Prüfen",
+      "Betriebseinstellung",
+      "Schwimmausbildung",
+      "Gemeindetages",
+      "Alternativen"
+    ],
+    "last_checked": "2026-12-30T08:11:51-06:00"
+  },
+  "zeit-fuer-eine-schulreform-lehrplaene-entschlacken-alltagskompetenzen-staerken-schueler-entlasten": {
+    "slug": "zeit-fuer-eine-schulreform-lehrplaene-entschlacken-alltagskompetenzen-staerken-schueler-entlasten",
+    "first_seen": "2026-12-30T08:11:51-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 12
+      }
+    ],
+    "title": "Zeit für eine Schulreform: Lehrpläne entschlacken, Alltagskompetenzen stärken, Schüler entlasten",
+    "summary": "Es ist Zeit zu handeln! Unser Schulsystem ist weder individuell genug, noch ist es auf die Herausforderungen des 21. Jahrhunderts angepasst. Während sich die Welt rasant weiterentwickelt, lernen unsere Kinder nach überfrachteten Lehrplänen und Strukturen, die oft noch aus dem letzten Jahrhundert stammen. Das Ergebnis sehen wir jeden Tag in unseren Familien: Schon Erstklässler sind völlig überfordert und überlastet. Kinder kauen vor Stress Fingernägel, zerkauen ihre Stifte, leiden unter Bauchschm",
+    "image_url": "https://www.openpetition.de/images/petition/zeit-fuer-eine-schulreform-lehrplaene-entschlacken-alltagskompetenzen-staerken-schueler-entlasten_1798593441_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/zeit-fuer-eine-schulreform-lehrplaene-entschlacken-alltagskompetenzen-staerken-schueler-entlasten",
+    "recipient": "Kultusministerkonferenz",
+    "description_full": "<!--marker--><p>Es ist Zeit zu handeln! Unser Schulsystem ist weder individuell genug, noch ist es auf die Herausforderungen des 21. Jahrhunderts angepasst. Während sich die Welt rasant weiterentwickelt, lernen unsere Kinder nach überfrachteten Lehrplänen und Strukturen, die oft noch aus dem letzten Jahrhundert stammen.<br/><b>Das Ergebnis sehen wir jeden Tag in unseren Familien:</b> Schon Erstklässler sind völlig überfordert und überlastet. Kinder kauen vor Stress Fingernägel, zerkauen ihre Stifte, leiden unter Bauchschmerzen oder entwickeln bereits in der Grundschule eine Schulangst. Nach einem langen Schultag warten oft noch tägliche Hausaufgaben und zusätzliche digitale Aufgaben am Tablet – für freies Spielen, Bewegung und Erholung bleibt kaum noch Raum.<br/>Gleichzeitig bereitet die Schule unsere Kinder kaum auf das echte Leben vor: Was nützen Gedichtsinterpretationen, wenn junge Menschen nach dem Schulabschluss weder wissen, wie man mit Geld umgeht, wie man eine Steuererklärung macht, eine Lampe aufhängt und anschließt, noch wie man auf seine körperliche und mentale Gesundheit achtet? Auch das Thema gesunde Ernährung findet meist nur in einzelnen Wahlprofilen (wie etwa „Mensch und Umwelt“ an der Realschule) statt – wer einen anderen Zweig wählt, geht dazu leer aus.</p><p><b>Wir fordern deshalb einen sofortigen Kurswechsel in der Bildungspolitik:</b></p><ol><li><b>Lehrpläne radikal entschlacken:</b> Weniger Stoffdruck und weniger reines Auswendiglernen – dafür mehr Zeit für tiefes Verstehen und individuelles Lerntempo.</li><li><b>Alltagskompetenzen für alle einführen:</b> Finanzbildung, Steuern, gesunde Ernährung sowie körperliche und mentale Gesundheit müssen als feste Bestandteile für <i>alle</i> Schülerinnen und Schüler unterrichtet werden.</li><li><b>Grundschulkinder sofort entlasten:</b> Weg von frühem Leistungsdruck, Ziffernnoten und Hausaufgaben-Stress in den ersten Schuljahren. Lernen muss innerhalb der Schulzeit stattfinden, damit Kinder am Nachmittag Zeit zum Kindsein haben.</li></ol><p>Unsere Kinder sind keine Maschinen, die nach veralteten Standards funktionieren müssen. Es braucht endlich eine Bildung, die dem Kind gerecht wird – für unsere Kinder und Jugendlichen, für uns alle!<br/>Es wäre außerdem darüber nachzudenken, dass nicht mehr jedes Bundesland eigene Regeln hat, sondern man bundesweit das selbe Niveau, Anforderungen etc. hat.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Dass unser aktuelles Schulsystem Kinder überfordert und krank macht, ist längst durch große Studien belegt:</p><ul><li><b>Massive Erschöpfung und fehlende Gesundheitsbildung:</b> Laut dem <i>DAK-Präventionsradar</i> (Befragung von über 26.500 Schulkindern, September 2025) fühlen sich fast zwei Drittel der Schülerinnen und Schüler erschöpft und ein Drittel zeigt depressive Symptome. Gleichzeitig verfügen über 84 Prozent (im Folgejahr 2026 sogar knapp 90 Prozent) über keine ausreichende Gesundheitskompetenz. Selbst der Vorstand der DAK-Gesundheit fordert deshalb inzwischen ein eigenes Schulfach „Gesundheit und Prävention“.</li><li><b>Wachsender Schuldruck:</b> Auch die <i>Weltgesundheitsorganisation (WHO/Europa)</i> warnt in ihrer internationalen HBSC-Studie (November 2024) vor dem stark gestiegenen schulischen Druck, der die psychische Gesundheit von Kindern und Jugendlichen massiv belastet.</li><li><b>Selbst Lehrkräfte schlagen Alarm:</b> In Befragungen des <i>Bayerischen Lehrer- und Lehrerinnenverbands (BLLV)</i> nennen Grundschullehrkräfte die <b>Reduzierung der Stofffülle</b> als ihre dringlichste Forderung. Rund drei Viertel der Lehrkräfte kritisieren zudem, dass der frühe Übertrittsdruck nach der 4. Klasse echtes, kompetenzorientiertes Lernen behindert.</li></ul><p><b>Blick nach Skandinavien – es geht auch anders:</b><br/>Länder wie Finnland zeigen seit Jahrzehnten, dass hohe Bildungsqualität ohne frühen Drill möglich ist: Dort werden Kinder nicht schon nach der 4. Klasse aussortiert, sondern lernen bis zur 9. Klasse gemeinsam. In den ersten Schuljahren gibt es keine Ziffernnoten und kaum Hausaufgaben, weil Übungszeiten fest in den Schultag integriert sind. Gleichzeitig sind echte Alltagskompetenzen (wie Kochen, gesunde Ernährung, Haushaltsführung und Umgang mit Geld) in Finnland und Schweden ein selbstverständliches Pflichtfach für alle Schülerinnen und Schüler – unabhängig vom Schulabschluss.<br/><b>Quellennachweise:</b></p><ol><li>DAK-Gesundheit / IFT-Nord: <i>Präventionsradar 2025 &amp; 2026 – Kinder- und Jugendgesundheit in Schulen</i></li><li>WHO/Europa: <i>HBSC-Studie (Health Behaviour in School-aged Children), Bericht vom 13.11.2024</i></li><li>Bayerischer Lehrer- und Lehrerinnenverband (BLLV): <i>Umfrage unter Grundschullehrkräften zum LehrplanPLUS</i></li></ol>",
+    "started_by": "Pia Herrmann",
+    "category": "Bildung",
+    "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
+    "country": "DE",
+    "signatures": 12,
+    "start_date": "2026-12-29",
+    "closed": false,
+    "lang": "de",
+    "campaign_id": "openpetition:zeit-fuer-eine-schulreform-lehrplaene-entschlacken-alltagskompetenzen-staerken-schueler-entlasten",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "deadline": "2027-06-29",
+    "status": "online",
+    "last_seen": "2026-12-30T08:11:51-06:00",
+    "offline_since": null,
+    "tags": [
+      "Kinder",
+      "Lernen",
+      "Gesundheit",
+      "Schüler",
+      "Alltagskompetenzen",
+      "Gleichzeitig",
+      "Schülerinnen",
+      "Schulsystem",
+      "Überfordert",
+      "Ernährung"
+    ],
+    "last_checked": "2026-12-30T08:11:51-06:00"
+  },
+  "weniger-boeller-mehr-ruecksicht-buckenhof-fuer-mensch-und-tier": {
+    "slug": "weniger-boeller-mehr-ruecksicht-buckenhof-fuer-mensch-und-tier",
+    "first_seen": "2026-12-30T08:11:51-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 8
+      }
+    ],
+    "title": "Weniger Böller, mehr Rücksicht – Buckenhof für Mensch und Tier",
+    "summary": "Wir bitten die Bürgermeisterin und den Gemeinderat von Buckenhof, gemeinsam mit den Bürgerinnen und Bürgern einen ruhigeren und rücksichtsvolleren Jahreswechsel zu ermöglichen. Die Gemeinde soll alle rechtlichen Möglichkeiten ausschöpfen, privates Silvesterfeuerwerk – Böller, Raketen und Feuerwerksbatterien – möglichst weitreichend einzuschränken. Wo ein vollständiges Verbot rechtlich nicht möglich ist, wünschen wir uns möglichst umfassende feuerwerksfreie Bereiche und ein möglichst kurzes erlau",
+    "image_url": "https://www.openpetition.de/images/petition/weniger-boeller-mehr-ruecksicht-buckenhof-fuer-mensch-und-tier_1798627150_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/weniger-boeller-mehr-ruecksicht-buckenhof-fuer-mensch-und-tier",
+    "recipient": "Bürgermeisterin Astrid Kaiser",
+    "description_full": "<!--marker--><p>Wir bitten die Bürgermeisterin und den Gemeinderat von Buckenhof, gemeinsam mit den Bürgerinnen und Bürgern einen ruhigeren und rücksichtsvolleren Jahreswechsel zu ermöglichen.</p><p>Die Gemeinde soll alle rechtlichen Möglichkeiten ausschöpfen, privates Silvesterfeuerwerk – Böller, Raketen und Feuerwerksbatterien – möglichst weitreichend einzuschränken.</p><p>Wo ein vollständiges Verbot rechtlich nicht möglich ist, wünschen wir uns möglichst umfassende feuerwerksfreie Bereiche und ein möglichst kurzes erlaubtes Zeitfenster rund um Mitternacht. Ausnahmegenehmigungen für private Feuerwerke außerhalb des Jahreswechsels sollen zurückhaltend vergeben werden.</p><p>Gleichzeitig soll die Gemeinde öffentlich dazu aufrufen, freiwillig auf lautes Feuerwerk zu verzichten, und dafür sensibilisieren, welche Belastung die Knallerei für Haus- und Wildtiere sowie geräuschempfindliche Menschen bedeutet.</p><p>Wo kommunale Befugnisse fehlen, soll sich Buckenhof bei Land und Bund für weitergehende Einschränkungsmöglichkeiten einsetzen.</p><p>Unser Wunsch ist ein Jahreswechsel, bei dem Rücksicht auf Menschen und Tiere selbstverständlich dazugehört.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Ich lebe mit drei Hunden in Buckenhof. Einer davon ist ein Angsthund. Der Wunsch, meine Hunde vor der Angst durch Feuerwerk zu schützen, ist mein persönlicher Anlass für diese Petition.</p><p>Was für manche zum Feiern dazugehört, bedeutet für viele Tiere Angst und Stress. Besonders unvorhersehbare Knalle vor und nach der Silvesternacht erschweren es, Spaziergänge und ruhige Zeiten zu planen. Auch Wildtiere und geräuschempfindliche Menschen brauchen Schutz und Rückzugsmöglichkeiten.</p><p>Ich wünsche mir, dass wir diese Belastung stärker wahrnehmen und beim Feiern aufeinander achten. Weniger Feuerwerk, geschützte Bereiche und kurze, verlässliche Zeiten können viel bewirken. Jeder freiwillige Verzicht hilft zusätzlich.</p><p>Gemeinsam feiern und Rücksicht nehmen gehören für mich zusammen – damit der Jahreswechsel in Buckenhof für möglichst alle friedlich wird.</p><p>Bitte unterstützen Sie diese Petition für mehr Rücksicht auf Mensch und Tier.</p>",
+    "started_by": "Vanessa Bartlsperger",
+    "category": "Tierschutz",
+    "category_url": "https://www.openpetition.de/petitionen?category=45#petitionen",
+    "country": "DE",
+    "signatures": 8,
+    "start_date": "2026-12-30",
+    "closed": false,
+    "lang": "de",
+    "campaign_id": "openpetition:weniger-boeller-mehr-ruecksicht-buckenhof-fuer-mensch-und-tier",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "deadline": "2027-06-29",
+    "status": "online",
+    "last_seen": "2026-12-30T08:11:51-06:00",
+    "offline_since": null,
+    "tags": [
+      "Möglichst",
+      "Buckenhof",
+      "Jahreswechsel",
+      "Rücksicht",
+      "Feuerwerk",
+      "Gemeinsam",
+      "Bereiche",
+      "Gemeinde",
+      "Böller",
+      "Feiern"
+    ],
+    "last_checked": "2026-12-30T08:11:51-06:00"
+  },
+  "feuerwerksverbot-in-schermbeck-2": {
+    "slug": "feuerwerksverbot-in-schermbeck-2",
+    "first_seen": "2026-12-30T08:11:51-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 7
+      }
+    ],
+    "title": "Feuerwerksverbot in Schermbeck",
+    "summary": "Unsere konkreten Forderungen an die Gemeinde Schermbeck 1. Ein vollständiges Verbot privaten Silvesterfeuerwerks im gesamten Gemeindegebiet Schermbeck, soweit dies rechtlich durch kommunale Maßnahmen oder übergeordnete Regelungen umgesetzt werden kann. 2. Die konsequente Prüfung und Ausschöpfung sämtlicher rechtlicher Möglichkeiten, um privates Feuerwerk dauerhaft zu untersagen oder erheblich einzuschränken. 3. Ein verstärktes Vorgehen gegen das unzulässige vorzeitige Abbrennen von Feuerwerkskör",
+    "image_url": "https://www.openpetition.de/images/default_petition.jpg",
+    "url": "https://www.openpetition.de/petition/online/feuerwerksverbot-in-schermbeck-2",
+    "recipient": "Gemeinde Schermbeck",
+    "description_full": "<!--marker--><p><b>Unsere konkreten Forderungen an die Gemeinde Schermbeck</b><br/></p><ol><li><b>Ein vollständiges Verbot privaten Silvesterfeuerwerks im gesamten Gemeindegebiet Schermbeck</b>, soweit dies rechtlich durch kommunale Maßnahmen oder übergeordnete Regelungen umgesetzt werden kann.</li><li>Die konsequente Prüfung und Ausschöpfung sämtlicher rechtlicher Möglichkeiten, um privates Feuerwerk dauerhaft zu untersagen oder erheblich einzuschränken.</li><li>Ein verstärktes Vorgehen gegen das unzulässige vorzeitige Abbrennen von Feuerwerkskörpern, insbesondere in den Wochen vor Silvester.</li><li>Gezielte Kontrollen an bekannten Brennpunkten, insbesondere rund um den Sportplatz und die Skateranlage in Altschermbeck.</li><li>Eine bessere Information der Bevölkerung über geltende Verbote, Ruhezeiten und mögliche Konsequenzen bei Verstößen.</li><li>Die Prüfung eines zentralen, professionell organisierten und umweltverträglicheren Silvesterangebots als Alternative zum privaten Feuerwerk.</li></ol>\n<h3>Begründung</h3>\n<!--marker--><p><b>Tierschutz:</b> Haustiere leiden unter enormem Stress und Angst. Wildtiere werden aufgeschreckt, verlieren ihre Rückzugsorte und können durch die Knallerei erheblich beeinträchtigt werden.<br/><b>Gesundheit und Lebensqualität:</b> Extreme Knallgeräusche belasten Menschen, insbesondere Kinder, ältere Menschen sowie Personen mit gesundheitlichen Einschränkungen oder traumatischen Erfahrungen.<br/><b>Umwelt:</b> Feinstaub, Verpackungsmüll und Feuerwerksreste belasten unsere Umwelt und hinterlassen jedes Jahr erhebliche Verschmutzungen.<br/><b>Sicherheit:</b> Feuerwerkskörper führen regelmäßig zu Verletzungen, Bränden und Sachschäden. Rettungsdienste und Feuerwehr werden zusätzlich beansprucht.<br/><b>Rücksichtnahme:</b> Die persönliche Freiheit, Feuerwerk abzubrennen, darf nicht grenzenlos auf Kosten der Gesundheit, Sicherheit und Lebensqualität anderer Menschen und Tiere ausgeübt werden.</p>",
+    "started_by": "Lukas Wisian",
+    "category": "Umwelt",
+    "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
+    "country": "DE",
+    "signatures": 7,
+    "start_date": "2026-12-29",
+    "closed": false,
+    "lang": "de",
+    "campaign_id": "openpetition:feuerwerksverbot-in-schermbeck-2",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "deadline": "2027-06-28",
+    "status": "online",
+    "last_seen": "2026-12-30T08:11:51-06:00",
+    "offline_since": null,
+    "tags": [
+      "Schermbeck",
+      "Feuerwerk",
+      "Erheblich",
+      "Privaten",
+      "Prüfung",
+      "Silvesterfeuerwerks",
+      "Einzuschränken",
+      "Gemeindegebiet",
+      "Lebensqualität",
+      "Möglichkeiten"
+    ],
+    "last_checked": "2026-12-30T08:11:51-06:00"
+  },
+  "stoppt-den-bus-kahlschlag-im-maerkischen-kreis-trotz-beschlossenem-nvp-2026": {
+    "slug": "stoppt-den-bus-kahlschlag-im-maerkischen-kreis-trotz-beschlossenem-nvp-2026",
+    "first_seen": "2026-12-30T08:11:51-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 7
+      }
+    ],
+    "title": "Stoppt den Bus-Kahlschlag im Märkischen Kreis - trotz beschlossenem NVP 2026!",
+    "summary": "Unsere Forderungen an den Landrat Ralf Schwarzkopf, den Kreistag und die MVG: 1. Eine direkte Bürgerbeteiligung, z.B. über eine Umfrage über die MVG Homepage. 2. Wichtige Verbindungen zwischen den Städten sollen nicht herabgestuft werden und weiterhin als Achse, und nicht als Hauptverbindung gelten. 3. Fahrten nach Fahrplan sind den BEA Verbindungen vorzuziehen. 4. In den Hauptzeiten überhaupt keine BEA Busverbindungen. 5. BEA Busse maximal für kleine und entlegene Ortsteile (unter 250 Einwohner",
+    "image_url": "https://www.openpetition.de/images/petition/stoppt-den-bus-kahlschlag-im-maerkischen-kreis-trotz-beschlossenem-nvp-2026_1798021247_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/stoppt-den-bus-kahlschlag-im-maerkischen-kreis-trotz-beschlossenem-nvp-2026",
+    "recipient": "Landrat Ralf Schwarzkopf, Kreistag und die MVG",
+    "description_full": "<!--marker--><p><b>Unsere Forderungen an den Landrat Ralf Schwarzkopf, den Kreistag und die MVG:</b><br/></p><ol><li>Eine direkte Bürgerbeteiligung, z.B. über eine Umfrage über die MVG Homepage.</li><li>Wichtige Verbindungen zwischen den Städten sollen nicht herabgestuft werden und weiterhin als Achse, und nicht als Hauptverbindung gelten.</li><li>Fahrten nach Fahrplan sind den BEA Verbindungen vorzuziehen. </li><li>In den Hauptzeiten überhaupt keine BEA Busverbindungen.</li><li>BEA Busse maximal für kleine und entlegene Ortsteile (unter 250 Einwohner). Sowie am Sonntag in den Schwachverkehrszeiten auf wenig frequentierten Fahrten.</li><li>Eine Busverbindung für jede Ab- und ankommende Zugverbindung im Kreis bis 23 Uhr.</li><li>Keine Kürzungen bei den Schulbusfahrten.</li><li>Große Gewerbegebiete und Handelszentren (Stadtzentrum) sind während der Betriebs-/Geschäftszeiten mit einer Stunde Vor- bzw. Nachlauf anzubinden.</li><li>Kultur und Freizeitstätten sind anzubinden.</li><li>Ausflugsziele sind anzubinden.</li></ol>\n<h3>Begründung</h3>\n<!--marker--><p><b>2. Runde, nachdem der Märkische Kreis den Nahverkehrsplan 2026 </b><br/><b>am 10. Dezember 2026 beschlossen hat.</b></p><p>Warum wir weiterkämpfen und Eure Unterstützung benötigen:</p><p>Der Märkische Kreis hat, auf Anweisung der Kommunen und aus finanziellen Gesichtspunkten, ein noch nie dagewesenes Kürzungspaket für den ÖPNV im MK, in seiner Sitzung am 10. Dezember 2026, mit der Mehrheit der CDU und SPD, beschlossen! Siehe hierzu folgenden Bericht: <a href=\"https://www.mk-journal.de/index.php/2026/12/11/grosse-mehrheit-fuer-neuen-nahverkehrsplan/\" rel=\"noopener\" target=\"_blank\">https://www.mk-journal.de/index.php/2026/12/11/grosse-mehrheit-fuer-neuen-nahverkehrsplan/</a></p><p>Die angebliche bedarfsgerechte Neuausrichtung der MVG mit dem Slogan „Fahrplan nach Maß“ wurde bereits in unserem ersten Aktionszeitraum enttarnt! Der vorliegende NVP sieht eine maßlose Leistungskürzung im ÖPNV flächendeckend vor. Anfangs wurde von einem Kürzungsvolumen von 25 % berichtet und in den letzten Sitzungen waren es &amp;quot;nur&amp;quot; noch 20,3 %. Das dürfte auch ein Verdienst unserer Proteste sein. Vergleiche hierzu diese Berichte: <a href=\"https://www1.wdr.de/nrw/sauerland-siegerland/maerkischer-kreis/busverkehr-oepnv-sparpaket-kuerzungen-100.html\" rel=\"noopener\" target=\"_blank\">https://www1.wdr.de/nrw/sauerland-siegerland/maerkischer-kreis/busverkehr-oepnv-sparpaket-kuerzungen-100.html</a> </p><p>Nun geht es darum die negativen Auswirkungen für unseren ÖPNV im Märkischen Kreis zu reduzieren. Jede gerettete Busverbindung ist ein Gewinn.</p><p>Bald sollen die S1 und S2 wegfallen. Die S3 ist bereits entfallen. Die Verbindungen werden in der ÖPNV Hierarchie herabgestuft, so das S-Bus-Linien gar nicht mehr möglich sind und dass die Takte auf 2 Stunden ausgeweitet werden können. Weiter führt das dazu, das noch mehr kleinere Ortschaften gar nicht mehr angefahren werden. Hinzu kommt eine stark eingeschränkte Fahrbereitschaft der MVG Busse. Vielfach sollen Fahrten auf ein System Namens BEA verlagert werden. Also weg vom verlässlichen Fahrplan. U.a. findet Ihr hier die komplette Streichliste: <a href=\"https://www.come-on.de/luedenscheid/die-streichliste-der-mvg-in-diesen-orten-und-bei-diesen-linien-wird-gekuerzt-94576522.html\" rel=\"noopener\" target=\"_blank\">https://www.come-on.de/luedenscheid/die-streichliste-der-mvg-in-diesen-orten-und-bei-diesen-linien-wird-gekuerzt-94576522.html</a> oder im NVP 2026 ab Seite 170 (<a href=\"https://www.maerkischer-kreis.de/fileadmin/user_upload/Downloads/FB1/261215_MK_NVP2026.pdf\" rel=\"noopener\" target=\"_blank\">https://www.maerkischer-kreis.de/fileadmin/user_upload/Downloads/FB1/261215_MK_NVP2026.pdf</a>).</p><p>In den Ausschuss- und Kreistagssitzungen wird der neue Nahverkehrsplan als Rahmen deklariert. D.h., dass keiner wirklich weiß, was auf uns zukommt. Und deshalb wollen wir Bürger beteiligt werden und haben die oben genannten Forderungen.</p><p>Unseren Forderungen werden wir Nachdruck verleihen und planen diese Vorgehensweise:</p><p>Für die Erreichung der Ziele werden wir kreisweite Kundgebungen abhalten.<br/>Es ist geplant weitere eigene Vorschläge zu erarbeiten und entsprechenden Gremien, wie dem Kreistag, den Bürgermeistern, der Bezirksregierung und unserem NRW Verkehrsminister vorzulegen.<br/>Es sollen weitere online-Petitionen mit ergänzenden Themen zum ÖPNV folgen.<br/>Jeder im Kreis soll von der Aktion unterrichtet werden.<br/>Jeder im Kreis soll sich nach seinen persönlichen Möglichkeiten beteiligen können.<br/>Wer schriftlich unterschreiben möchte, oder mit einer Liste für Unterschriften sogen kann, kann hier eine Liste herunterladen und später ausgefüllt wieder hochladen. Diese Unterschriften zählen ebenso, wie die direkt online abgegeben Unterschriften.<br/>Wer eine gemeinsame Aktion planen möchte, möchte sich bitte bei uns melden. Wir freuen uns über jeden Aktiven.<br/>Wer fehlende Busverbindungen feststellt kann uns unterrichten, oder selber aktiv werden. Geht zu Bürgersprechstunden, sendet eMails an die Verantwortlichen, oder schreibt Leserbriefe. Aber bitte werdet aktiv und meldet Euch bei Bürgermeistern, den Verwaltungen, der Politik und den Zeitungen. Eine kurze Info an uns, wäre ebenfalls hilfreich.<br/>Wer bereits eine Beschwerdegruppe mit unserem Thema ÖPNV, auch wenn es nur das Thema streift, hat oder hatte, möchte sich bitte melden. Gemeinsam sind wir stärker!</p><p>Wir sind über diese Petition erreichbar. Bitte nutzt den Button „Frage an den Initiator“. Jede Anfrage wird beantwortet!</p>",
+    "started_by": "Heiko Kaczmarek",
+    "category": "Verkehr",
+    "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
+    "country": "DE",
+    "signatures": 7,
+    "start_date": "2026-12-23",
+    "closed": false,
+    "lang": "de",
+    "campaign_id": "openpetition:stoppt-den-bus-kahlschlag-im-maerkischen-kreis-trotz-beschlossenem-nvp-2026",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "deadline": "2027-06-22",
+    "status": "online",
+    "last_seen": "2026-12-30T08:11:51-06:00",
+    "offline_since": null,
+    "tags": [
+      "Kreis",
+      "ÖPNV",
+      "Verbindungen",
+      "Forderungen",
+      "Fahrplan",
+      "Fahrten",
+      "Möchte",
+      "Busverbindungen",
+      "Unterschriften",
+      "Herabgestuft"
+    ],
+    "last_checked": "2026-12-30T08:11:51-06:00"
+  },
+  "tiere-brauchen-eine-stimme-bayern-unser-ziel-50-000-unterschriften-fuer-mehr-tierschutz": {
+    "slug": "tiere-brauchen-eine-stimme-bayern-unser-ziel-50-000-unterschriften-fuer-mehr-tierschutz",
+    "first_seen": "2026-12-30T08:11:51-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 5
+      }
+    ],
+    "title": "Tiere brauchen eine Stimme – Bayern Unser Ziel: 50.000 Unterschriften für mehr Tierschutz!",
+    "summary": "Wir fordern den Freistaat Bayern auf, den Tierschutz deutlich zu stärken und konkrete Verbesserungen für Tiere umzusetzen. Unsere zentralen Forderungen sind: 1. Mehr finanzielle Unterstützung für Tierheime: Tierheime sollen dauerhaft und verlässlich finanziell unterstützt werden, damit Futter, medizinische Versorgung, Personal und Unterbringung gesichert werden können. 2. Freiwillige Spendenmöglichkeiten an Supermarktkassen: Wir möchten, dass Kundinnen und Kunden unkompliziert freiwillig kleine",
+    "image_url": "https://www.openpetition.de/images/default_petition.jpg",
+    "url": "https://www.openpetition.de/petition/online/tiere-brauchen-eine-stimme-bayern-unser-ziel-50-000-unterschriften-fuer-mehr-tierschutz",
+    "recipient": "Petitionsausschuss des bayerischen Landtags",
+    "description_full": "<!--marker--><p>Wir fordern den Freistaat Bayern auf, den Tierschutz deutlich zu stärken und konkrete Verbesserungen für Tiere umzusetzen.<br/>Unsere zentralen Forderungen sind:</p><ol><li><b>Mehr finanzielle Unterstützung für Tierheime:</b> Tierheime sollen dauerhaft und verlässlich finanziell unterstützt werden, damit Futter, medizinische Versorgung, Personal und Unterbringung gesichert werden können.</li><li><b>Freiwillige Spendenmöglichkeiten an Supermarktkassen:</b> Wir möchten, dass Kundinnen und Kunden unkompliziert freiwillig kleine Beträge für Tierheime und Tierschutzprojekte spenden können.</li><li><b>Konsequenter Schutz vor Tierquälerei:</b> Verstöße gegen den Tierschutz müssen konsequent verfolgt werden. Wir fordern eine bessere Kontrolle, eine konsequente Anwendung bestehender Gesetze und den Einsatz Bayerns für wirksamere gesetzliche Regelungen auf Bundesebene.</li><li><b>Schutz für Straßenkatzen:</b> Wir fordern eine flächendeckendere Unterstützung von Kastrations-, Kennzeichnungs- und Registrierungsmaßnahmen sowie kommunale Hilfsprogramme für freilebende Katzen.</li><li><b>Unterstützung bei Tierarztkosten:</b> Menschen mit geringem Einkommen sollen unter bestimmten Voraussetzungen Unterstützung bei notwendigen tierärztlichen Behandlungen ihrer Haustiere erhalten können.</li><li><b>Bekämpfung illegalen Tierhandels:</b> Illegale Tiertransporte und der Handel mit Tieren unter tierschutzwidrigen Bedingungen müssen konsequent kontrolliert und verfolgt werden.</li><li><b>Mehr Schutz an Silvester:</b> Wir fordern eine Einschränkung privaten Feuerwerks, insbesondere zum Schutz von Haus- und Wildtieren, sowie den Einsatz Bayerns für weitergehende bundesweite Regelungen.</li></ol><p>Unser Ziel ist ein Bayern, in dem Tiere besser geschützt werden und Tierheime sowie verantwortungsvolle Tierhalter nicht mit ihren Problemen allein gelassen werden.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Tiere sind fühlende Lebewesen. Sie sind auf den Schutz, die Verantwortung und die Hilfe des Menschen angewiesen. Trotzdem geraten viele Tiere in Not, werden ausgesetzt, misshandelt oder unter schlechten Bedingungen gehalten.<br/>Tierheime leisten täglich unverzichtbare Arbeit. Sie nehmen ausgesetzte, beschlagnahmte, verletzte und herrenlose Tiere auf. Viele Einrichtungen stehen jedoch vor großen finanziellen Herausforderungen. Die Kosten für Futter, Personal, Energie und tierärztliche Behandlungen steigen, während die vorhandenen Mittel häufig nicht ausreichen.<br/>Auch freilebende Katzen, illegaler Tierhandel und Tierquälerei bleiben große Herausforderungen. Gleichzeitig können notwendige Tierarztkosten für Menschen mit geringem Einkommen zu einer erheblichen Belastung werden.<br/>Wir möchten nicht länger nur über diese Probleme sprechen. Wir möchten Menschen zusammenbringen, Aufmerksamkeit schaffen und konkrete politische Veränderungen anstoßen.<br/>Mit dieser Petition geben wir Bürgerinnen und Bürgern in ganz Bayern die Möglichkeit, gemeinsam ihre Stimme für Tiere zu erheben.<br/>Jede Unterschrift ist ein Zeichen dafür, dass Tierschutz ernst genommen werden muss.<br/>Tiere können ihre Forderungen nicht selbst an die Politik richten. Deshalb müssen wir ihnen eine Stimme geben.<br/><b>Tiere brauchen eine Stimme – Bayern.</b></p>",
+    "started_by": "Angelina Nervo",
+    "category": "Tierschutz",
+    "category_url": "https://www.openpetition.de/petitionen?category=45#petitionen",
+    "country": "DE",
+    "signatures": 5,
+    "start_date": "2026-12-29",
+    "closed": false,
+    "lang": "de",
+    "campaign_id": "openpetition:tiere-brauchen-eine-stimme-bayern-unser-ziel-50-000-unterschriften-fuer-mehr-tierschutz",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "deadline": "2027-06-28",
+    "status": "online",
+    "last_seen": "2026-12-30T08:11:51-06:00",
+    "offline_since": null,
+    "tags": [
+      "Tiere",
+      "Tierheime",
+      "Bayern",
+      "Unterstützung",
+      "Tierschutz",
+      "Schutz",
+      "Möchten",
+      "Stimme",
+      "Forderungen",
+      "Konkrete"
+    ],
+    "last_checked": "2026-12-30T08:11:51-06:00"
+  },
+  "hilfe-statt-vergraemung-betreute-taubenschlaege-fuer-klagenfurt": {
+    "slug": "hilfe-statt-vergraemung-betreute-taubenschlaege-fuer-klagenfurt",
+    "first_seen": "2026-12-30T08:11:51-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-30T08:11:51-06:00",
+        "count": 47
+      }
+    ],
+    "title": "Hilfe statt Vergrämung - Betreute Taubenschläge für Klagenfurt",
+    "summary": "Unsere Forderung Wir fordern die Stadt Klagenfurt auf, betreute Taubenschläge einzurichten, um das Leid der Stadttauben nachhaltig und tierschutzgerecht zu reduzieren und ein harmonisches Zusammenleben von Mensch und Tier zu ermöglichen. Was soll erreicht werden? * Eine artgerechte Versorgung und Betreuung der Stadttauben. * Eine nachhaltige und tierschutzgerechte Regulierung der Taubenpopulation durch den kontrollierten Austausch der Eier gegen Attrappen. * Weniger Verschmutzung im öffentlichen",
+    "image_url": "https://www.openpetition.eu/images/petition/hilfe-statt-vergraemung-betreute-taubenschlaege-fuer-klagenfurt_1798614282_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/hilfe-statt-vergraemung-betreute-taubenschlaege-fuer-klagenfurt",
+    "recipient": "Bürgermeister Christian Scheider",
+    "description_full": "<!--marker--><p><b>Unsere Forderung</b><br/>Wir fordern die Stadt Klagenfurt auf, betreute Taubenschläge einzurichten, um das Leid der Stadttauben nachhaltig und tierschutzgerecht zu reduzieren und ein harmonisches Zusammenleben von Mensch und Tier zu ermöglichen.<br/>Was soll erreicht werden?</p><ul><li>Eine artgerechte Versorgung und Betreuung der Stadttauben.</li><li>Eine nachhaltige und tierschutzgerechte Regulierung der Taubenpopulation durch den kontrollierten Austausch der Eier gegen Attrappen.</li><li>Weniger Verschmutzung im öffentlichen Raum durch die gezielte Bindung der Tauben an betreute Standorte.</li><li>Weniger Tierleid, Krankheiten und unkontrollierte Vermehrung.</li></ul><p><b>Schritte zur Umsetzung</b><br/>Die Stadt Klagenfurt soll geeignete Standorte für betreute Taubenschläge zur Verfügung stellen und deren Einrichtung sowie laufende Betreuung unterstützen. Die Versorgung, Reinigung und Kontrolle der Taubenbestände kann in Zusammenarbeit mit erfahrenen Tierschutzorganisationen und engagierten ehrenamtlichen Helfer*innen erfolgen.<br/>Unser Ziel: Eine nachhaltige Lösung, die sowohl den Stadttauben als auch den Menschen in Klagenfurt zugutekommt.<br/>Denn Stadttauben sind keine Plage, sondern fühlende Lebewesen, für die wir Verantwortung tragen.</p>\n<h3>Begründung</h3>\n<!--marker--><p><b>Wegsehen ist keine Lösung – Stadttauben brauchen unsere Hilfe!</b><br/>Wir sind eine Gruppe engagierter Tierschützer*innen, denen das Schicksal der Stadttauben in Klagenfurt sehr am Herzen liegt. Immer wieder begegnen wir diesen Tieren im Stadtgebiet und erleben, wie sie auf der Suche nach Nahrung und sicheren Schlafplätzen ums Überleben kämpfen müssen.<br/>Es macht uns betroffen und traurig, zu sehen, wie viele dieser Tiere krank, verletzt, geschwächt oder unterernährt sind. Sie werden oft als störend empfunden, verjagt oder einfach ihrem Schicksal überlassen. Dabei haben sie sich ihre Lebenssituation nicht ausgesucht. Viele Stadttauben sind Nachkommen ehemaliger Zuchttauben und Brieftauben, die vom Menschen gezüchtet und später sich selbst überlassen wurden.<br/><b>Stadttauben sind fühlende Lebewesen. Sie empfinden Hunger, Schmerz, Angst und Leid – genau wie andere Tiere auch. Sie verdienen unseren Respekt und einen verantwortungsvollen Umgang.</b><br/>Wir sind überzeugt, dass es bessere Lösungen gibt als Vertreibung, Vergrämung und Wegsehen. Betreute Taubenschläge haben sich vielerorts als nachhaltiger und tierschutzgerechter Ansatz bewährt. Dort finden die Tiere einen geschützten Rückzugsort, werden mit artgerechtem Futter und Wasser versorgt und medizinisch beobachtet. Durch den regelmäßigen Austausch der gelegten Eier gegen Attrappen kann die Taubenpopulation auf humane Weise reguliert werden. Gleichzeitig lässt sich die Verschmutzung im öffentlichen Raum durch die Bindung der Tiere an die betreuten Standorte reduzieren.<br/>Deshalb appellieren wir an die Stadt Klagenfurt, Verantwortung zu übernehmen und endlich konkrete Maßnahmen zu setzen.<br/><b>Unsere Forderung: Betreute Taubenschläge in Klagenfurt – für weniger Tierleid, eine nachhaltige Populationskontrolle und ein friedliches Zusammenleben von Mensch und Tier!</b><br/>Wir möchten etwas bewegen – gemeinsam mit allen Menschen, denen Tierschutz und Mitgefühl wichtig sind.<br/>Bitte unterstützt unsere Forderung mit eurer Unterschrift!<br/>Jede Stimme zählt. Jede Unterschrift ist ein Zeichen dafür, dass Tierleid nicht einfach hingenommen werden darf.<br/><b>Helft mit, Klagenfurt zu einer Stadt zu machen, die auch den Schwächsten eine Stimme gibt.</b><br/>Vielen Dank für eure Unterstützung!</p>",
+    "started_by": "Sarah Dobernig, Corinna Guggenberger-Holl, Heidi Lepuschitz, Carmen Wister",
+    "category": "Tierschutz",
+    "category_url": "https://www.openpetition.de/at/petitionen?category=45#petitionen",
+    "country": "AT",
+    "signatures": 47,
+    "start_date": "2026-12-30",
+    "closed": false,
+    "lang": "de",
+    "campaign_id": "openpetition:hilfe-statt-vergraemung-betreute-taubenschlaege-fuer-klagenfurt",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "deadline": "2027-06-29",
+    "status": "online",
+    "last_seen": "2026-12-30T08:11:51-06:00",
+    "offline_since": null,
+    "tags": [
+      "Stadttauben",
+      "Klagenfurt",
+      "Betreute",
+      "Taubenschläge",
+      "Stadt",
+      "Nachhaltige",
+      "Weniger",
+      "Tiere",
+      "Taubenpopulation",
+      "Verschmutzung"
+    ],
+    "last_checked": "2026-12-30T08:11:51-06:00"
   }
 }
