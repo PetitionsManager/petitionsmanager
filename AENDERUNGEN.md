@@ -3,6 +3,11 @@
 Neueste Fassung zuerst. Die Nummer ist `CACHE` in
 `webapp/sw.js`; sie steigt mit jeder Änderung an der App.
 
+## v82
+
+- „Finanziell unterstützen“ führt jetzt zur Liberapay-Seite von
+  PetitionsManager statt zum persönlichen Konto.
+
 ## v81
 
 - Lassen sich keine Petitionen laden, nennt die Meldung jetzt die

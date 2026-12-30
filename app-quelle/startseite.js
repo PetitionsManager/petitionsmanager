@@ -293,7 +293,7 @@
      zustand von vor Monaten — bei einer Seite, deren ganzer Zweck „wie geht
      es den Quellen JETZT" ist, wäre das schlechter als kein Link. */
   var DASHBOARD_URL = LIVE_BASE.replace(/\/data$/, "/dashboard.html");
-  var SUPPORT_DONATE = "https://liberapay.com/Timeras/donate";
+  var SUPPORT_DONATE = "https://liberapay.com/PetitionsManager/donate";
   /* Aufnahmekodex für Petitionsplattformen.
      ENTWURF – vom Nutzer am 2026-07-28 beauftragt, aber juristisch NICHT
      geprüft. Der Text ist eine Selbstverpflichtung, kein Rechtstext: er
