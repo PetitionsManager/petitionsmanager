@@ -33,26 +33,18 @@
       "last_checked": "zuletzt geprueft",
       "offline_since": "seit wann offline oder null"
     },
-    "generated_at": "2026-12-30T08:15:52-06:00",
-    "petition_count": 3249,
-    "available": 1611,
+    "generated_at": "2026-12-30T13:23:28-06:00",
+    "petition_count": 3252,
+    "available": 1613,
     "new_petitions_last_run": [
-      "verbot-von-privatem-feuerwerk-in-tuebingen",
-      "onkologische-ambulanz-stollberg-erhalten-fuer-eine-sichere-und-wohnortnahe-krebsversorgung",
-      "ein-raum-der-stille-und-des-gebets-am-airport-weeze-kleiner-raum-grosser-mehrwert-fuer-reisende",
-      "keine-weiteren-flaechen-fuer-neue-windkraftanlagen-in-der-krummhoern-opfern",
-      "rettet-die-kaiser-therme-bad-abbach-schliessung-aussetzen-und-alternativen-pruefen",
-      "zeit-fuer-eine-schulreform-lehrplaene-entschlacken-alltagskompetenzen-staerken-schueler-entlasten",
-      "weniger-boeller-mehr-ruecksicht-buckenhof-fuer-mensch-und-tier",
-      "feuerwerksverbot-in-schermbeck-2",
-      "stoppt-den-bus-kahlschlag-im-maerkischen-kreis-trotz-beschlossenem-nvp-2026",
-      "tiere-brauchen-eine-stimme-bayern-unser-ziel-50-000-unterschriften-fuer-mehr-tierschutz",
-      "hilfe-statt-vergraemung-betreute-taubenschlaege-fuer-klagenfurt"
+      "kein-afd-bundesparteitag-in-der-messe-stuttgart-2027-keine-buehne-fuer-rechtsextreme",
+      "keine-deponie-in-pettneu-schutz-fuer-unsere-natur-unsere-kinder-und-unsere-heimat",
+      "entzug-medienauftrags-kath-ch-und-bitte-nach-verkuendigung-des-unveraenderten-glaubens"
     ],
     "bilanz": {
-      "stand": "2026-12-30T08:15:51-06:00",
-      "gefunden": 1611,
-      "im_bestand": 1611,
+      "stand": "2026-12-30T13:23:27-06:00",
+      "gefunden": 1613,
+      "im_bestand": 1613,
       "unbrauchbar": 0,
       "verworfen": 0,
       "dublette": 0,
@@ -60,8 +52,8 @@
       "zurueckgestellt": 0,
       "offen": 0,
       "offene_beispiele": [],
-      "bestand_gesamt": 3249,
-      "bestand_ausserhalb": 1638
+      "bestand_gesamt": 3252,
+      "bestand_ausserhalb": 1639
     },
     "lauf_verlauf": [
       {
@@ -182,19 +174,36 @@
         "mit_ballast_in_kurzfassung": 0,
         "herkunft": "lokal_cron",
         "neu": 11
+      },
+      {
+        "zeit": "2026-12-30T13:23:27-06:00",
+        "gesamt": 3252,
+        "online": 3252,
+        "offline": 0,
+        "ohne_titel": 0,
+        "platzhalter": 0,
+        "nicht_ausgeliefert": 0,
+        "torsi": 0,
+        "dubletten": 0,
+        "mit_start": 3237,
+        "juengstes_start": "2026-12-30",
+        "mit_code_im_text": 0,
+        "mit_ballast_in_kurzfassung": 0,
+        "herkunft": "lokal_cron",
+        "neu": 3
       }
     ],
     "kennzahlen": {
-      "zeit": "2026-12-30T08:15:51-06:00",
-      "gesamt": 3249,
-      "online": 3249,
+      "zeit": "2026-12-30T13:23:27-06:00",
+      "gesamt": 3252,
+      "online": 3252,
       "offline": 0,
       "ohne_titel": 0,
       "platzhalter": 0,
       "nicht_ausgeliefert": 0,
       "torsi": 0,
       "dubletten": 0,
-      "mit_start": 3234,
+      "mit_start": 3237,
       "juengstes_start": "2026-12-30",
       "mit_code_im_text": 0,
       "mit_ballast_in_kurzfassung": 0
@@ -202,7 +211,7 @@
     "verlauf_felder_ab": "2026-12-27T20:02:09-06:00",
     "befunde": [],
     "health_warning": null,
-    "online_count": 3249
+    "online_count": 3252
   },
   "fuer-den-erhalt-einer-sicheren-individuellen-geburtshilfe-stoppt-den-neuen-hebammenhilfevertrag-2": {
     "slug": "fuer-den-erhalt-einer-sicheren-individuellen-geburtshilfe-stoppt-den-neuen-hebammenhilfevertrag-2",
@@ -16095,6 +16104,10 @@
       {
         "checked_at": "2026-12-29T01:54:17-06:00",
         "count": 3681
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 3682
       }
     ],
     "title": "Novalis 13. Kiez vor Profit. Retten wir das Herz unseres Romantikerkiezes!",
@@ -16106,7 +16119,7 @@
     "started_by": "Initiative Novalisstrasse 13",
     "category": "Wohnen",
     "category_url": "https://www.openpetition.de/petitionen?category=42#petitionen",
-    "signatures": 3681,
+    "signatures": 3682,
     "start_date": "2026-03-01",
     "status": "online",
     "last_seen": "2026-12-29T01:54:17-06:00",
@@ -19652,6 +19665,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 2281
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 2282
       }
     ],
     "title": "Keine Windkraftanlagen im Bayerischen Wald",
@@ -19663,7 +19680,7 @@
     "started_by": "Bettina Eibl",
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/petitionen?category=46#petitionen",
-    "signatures": 2281,
+    "signatures": 2282,
     "goal": 2500,
     "start_date": "2025-09-01",
     "status": "online",
@@ -28626,6 +28643,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 1490
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 1505
       }
     ],
     "title": "Kein Abriss, sondern Umbau der ehemaligen Landwirtschaftskammer in Bonn-Roleber!",
@@ -28637,7 +28658,7 @@
     "started_by": "Lebenswerte Region Bonn-Siebengebirge e.V.",
     "category": "Wohnen",
     "category_url": "https://www.openpetition.de/petitionen?category=42#petitionen",
-    "signatures": 1490,
+    "signatures": 1505,
     "goal": 1500,
     "start_date": "2025-07-01",
     "status": "online",
@@ -51119,6 +51140,10 @@
       {
         "checked_at": "2026-12-28T09:40:49-06:00",
         "count": 496
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 497
       }
     ],
     "title": "Für Therapiefreiheit ohne Quotendruck – Rücknahme der neuen Vorhaltepauschale für Hausärzte ab 2026",
@@ -51130,7 +51155,7 @@
     "started_by": "IVfG - Interdisziplinärer Verband für Gesundheitsberufe e. V.",
     "category": "Gesundheit",
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
-    "signatures": 496,
+    "signatures": 497,
     "start_date": "2026-03-01",
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
@@ -69241,7 +69266,7 @@
       "Aufnahmezusagen"
     ],
     "country": "DE",
-    "deadline": "2026-12-31",
+    "deadline": "2027-03-31",
     "closed": false
   },
   "petition-zur-erhaltung-unserer-wochenfreizeiten-jugend-der-kirchengemeinde-suelldorf-iserbrook": {
@@ -71205,6 +71230,10 @@
       {
         "checked_at": "2026-12-15T09:24:01-06:00",
         "count": 260
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 261
       }
     ],
     "title": "Gegen die rückwirkende Grundsteuererhöhung der Stadt Alsdorf 2026",
@@ -71216,7 +71245,7 @@
     "started_by": "Thorsten Hacking",
     "category": "Steuern",
     "category_url": "https://www.openpetition.de/petitionen?category=16#petitionen",
-    "signatures": 260,
+    "signatures": 261,
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
     "offline_since": null,
@@ -79781,6 +79810,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 109
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 110
       }
     ],
     "title": "Zebrastreifen Mohriner Allee 120/ Sicherheit für Fußgänger und Kinder",
@@ -79792,7 +79825,7 @@
     "started_by": "Kate Cheung",
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
-    "signatures": 109,
+    "signatures": 110,
     "goal": 100,
     "status": "online",
     "last_seen": "2026-12-28T09:40:49-06:00",
@@ -126365,7 +126398,7 @@
     ],
     "country": "DE",
     "start_date": "2026-07-01",
-    "deadline": "2027-01-08",
+    "deadline": "2027-06-01",
     "closed": false
   },
   "petition-fuer-die-schaffung-einer-buergeroase-am-platz-der-wirtschaft-in-suhl": {
@@ -134206,7 +134239,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
       "Kinder",
@@ -134220,10 +134253,12 @@
       "Sicher",
       "Hause"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-30T13:18:54-06:00",
     "country": "DE",
     "start_date": "2026-07-01",
-    "deadline": "2027-01-22"
+    "deadline": "2027-01-22",
+    "recipient": "Bürgermeister Jürgen Bernsmann",
+    "closed": false
   },
   "katzenelend-stoppen-kastrationspflicht-fuer-freigaenger": {
     "slug": "katzenelend-stoppen-kastrationspflicht-fuer-freigaenger",
@@ -143683,6 +143718,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 1573
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 1575
       }
     ],
     "title": "Petition zur Sanierung des Gailstegs Unterschütt",
@@ -143693,7 +143732,7 @@
     "started_by": "Anrainer:innen der Schütt, Erlendorf & SPÖ Villach",
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/at/petitionen?category=47#petitionen",
-    "signatures": 1573,
+    "signatures": 1575,
     "lang": "de",
     "campaign_id": "openpetition:petition-zur-sanierung-des-gailstegs-unterschuett",
     "i18n_state": {
@@ -145812,7 +145851,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-29T01:54:17-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
       "Abschiebung",
@@ -145826,7 +145865,7 @@
       "Berücksichtigung",
       "Strafverfahren"
     ],
-    "last_checked": "2026-12-29T01:54:17-06:00",
+    "last_checked": "2026-12-30T13:18:54-06:00",
     "country": "AT",
     "start_date": "2026-07-01",
     "deadline": "2027-01-09",
@@ -148677,6 +148716,10 @@
       {
         "checked_at": "2026-12-28T09:40:49-06:00",
         "count": 1877
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 1878
       }
     ],
     "title": "Klinik-Rettung jetzt: Bad Dürkheim wehrt sich!",
@@ -148688,7 +148731,7 @@
     "category": "Gesundheit",
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
     "country": "DE",
-    "signatures": 1877,
+    "signatures": 1878,
     "goal": 2000,
     "start_date": "2026-09-01",
     "status": "online",
@@ -150899,6 +150942,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 1141
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 1142
       }
     ],
     "title": "Ristorante Firenze: Erst prüfen, dann entscheiden — kein Abriss der Wintergärten",
@@ -150910,7 +150957,7 @@
     "category": "Bauen",
     "category_url": "https://www.openpetition.de/petitionen?category=6#petitionen",
     "country": "DE",
-    "signatures": 1141,
+    "signatures": 1142,
     "start_date": "2026-08-01",
     "status": "online",
     "last_seen": "2026-12-27T19:06:48-06:00",
@@ -156177,6 +156224,10 @@
       {
         "checked_at": "2026-12-22T08:16:34-06:00",
         "count": 407
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 408
       }
     ],
     "title": "Rettet Siggis Hütte auf dem Ettelsberg – sie muss bleiben!",
@@ -156188,7 +156239,7 @@
     "category": "Kultur",
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
     "country": "DE",
-    "signatures": 407,
+    "signatures": 408,
     "start_date": "2026-09-01",
     "status": "online",
     "last_seen": "2026-12-28T20:14:32-06:00",
@@ -156363,7 +156414,7 @@
     "signatures": 434,
     "start_date": "2026-08-01",
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
       "Lippe",
@@ -156377,13 +156428,15 @@
       "Transparent",
       "Interesse"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-30T13:18:54-06:00",
     "lang": "de",
     "campaign_id": "openpetition:klinikum-lippe-aufklaerung-jetzt-ausschuss-zur-aufarbeitung-einsetzen",
     "i18n_state": {
       "en": "fehlt"
     },
-    "deadline": "2027-02-19"
+    "deadline": "2027-02-19",
+    "recipient": "Kreistag des Kreises Lippe",
+    "closed": false
   },
   "gemeinsam-fuer-einen-basketballplatz-auf-den-altona-stolz-sein-kann": {
     "slug": "gemeinsam-fuer-einen-basketballplatz-auf-den-altona-stolz-sein-kann",
@@ -158828,6 +158881,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 306
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 307
       }
     ],
     "title": "🛹 Staßfurt braucht einen neuen Skatepark! 🛹",
@@ -158839,7 +158896,7 @@
     "category": "Sport",
     "category_url": "https://www.openpetition.de/petitionen?category=44#petitionen",
     "country": "DE",
-    "signatures": 306,
+    "signatures": 307,
     "start_date": "2026-09-01",
     "status": "online",
     "last_seen": "2026-12-27T19:06:48-06:00",
@@ -163393,7 +163450,7 @@
     "summary": "§ 114 verpflichtet den Landkreis Uelzen als Schulträger zu einem zumutbaren Schülertransport: \"Die Landkreise und kreisfreien Städte sind Träger der Schülerbeförderung. Sie haben die in ihrem Gebiet wohnenden Kinder, [...] sowie die in ihrem Gebiet [...] wohnenden Schülerinnen und Schüler [...] unter zumutbaren Bedingungen zur Schule zu befördern\". Dies war bisher am Rande des Zumutbaren und ist mit dem seit dem Schuljahr 2026/2027 geltenden Busfahrplan unserer Meinung überhaupt nicht mehr gegeb",
     "image_url": "https://www.openpetition.de/images/petition/einhaltung-von-114-niedersaechsisches-schulgesetz-zumutbare-schuelerbefoerderung_1789595900_desktop.jpg",
     "url": "https://www.openpetition.de/petition/online/einhaltung-von-114-niedersaechsisches-schulgesetz-zumutbare-schuelerbefoerderung",
-    "description_full": "<!--marker--><p>§ 114 verpflichtet den Landkreis Uelzen als Schulträger zu einem zumutbaren Schülertransport:<br/>\"Die Landkreise und kreisfreien Städte sind Träger der Schülerbeförderung. Sie haben die in ihrem Gebiet wohnenden Kinder, [...] sowie die in ihrem Gebiet [...] wohnenden Schülerinnen und Schüler [...] unter zumutbaren Bedingungen zur Schule zu befördern\".</p><p>Dies war bisher am Rande des Zumutbaren und ist mit dem seit dem Schuljahr 2026/2027 geltenden Busfahrplan unserer Meinung überhaupt nicht mehr gegeben. Der Busfahrplan wurde ohne Beteiligung und Berücksichtigung der Bedürfnisse der betroffenen Nutzergruppen zwischen Landkreis und VNO ausgearbeitet, ausgeschrieben und wird von der RBB ausgeführt. Der parallele Schülerverkehr wurde in den Linienverkehr integriert. Alle SchülerInnen müssen jetzt mit Linienbussen fahren, auch die GrundschülerInnen.</p><p>Der Landkreis beruft sich beim Busangebot auf das angeblich gesetzliche Minimum von Fahrten zur 1. Unterrichtsstunde und nach der 6., 8. und 10. Unterrichtsstunde zurück. Dabei dürfe eine Fahrt 90 Minuten dauern und einen Anspruch auf Sitzplatz gibt es nicht. Ein Stehplatz wäre ausreichend. Der Bus nach der 4. Stunde aus Uelzen Richtung Lüder wurde um 10 Minuten vorverlegt, so dass SchülerInnen ihn nicht erreichen können - es sei denn, die Lehrer lassen die Schüler eher aus dem Unterricht, womit die Kinder aber nicht versichert sind. SchülerInnen, die nach der 4. Stunde Schluss haben, müssen eben bis zur 6. Stunde warten...</p><p>Zusammengefasst: Die Anforderungen des <a href=\"https://voris.wolterskluwer-online.de/browse/document/caa8050b-bde5-3593-8f50-23fda0c544e6\" rel=\"noopener\" target=\"_blank\">§ 114 NSchG</a> sind nicht hinreichend übersetzt, benachteiligen FahrschülerInnen in noch erheblicherem Maß als vor der Änderung und belegen dass Kinder im Landkreis als Kostenfaktor statt als Zukunft unserer Gesellschaft gesehen werden: In der Zeitung hat der Landkreis stolz berichtet, dass mit dem neuen Fahrplan die Kosten für den Schülertransport von von 4.000 EUR auf <a href=\"https://www.landkreis-uelzen.de/Portaldata/2/Resources/landkreis_uelzen/verwaltung/Satzung_ueber_die_Regelung_der_Schuelerbefoerderung_im_Landkreis_Uelzen.pdf\" rel=\"noopener\" target=\"_blank\">1.000 EUR je SchülerIn</a> reduziert werden konnten.</p><p><b>WIR FORDERN</b><br/><b>kurzfristig einen attraktiven Busverkehr</b> für alle Nutzergruppen im Landkreis Uelzen (<b>SchülerInnen, unsere Mitmenschen</b>, <b>die </b>kein Auto oder Führerschein haben oder einfach <b>für die Verkehrswende den ÖPNV nutzen wollen!</b>). Das bedeutet:</p><ol><li>Fahrtzeiten, die gegenüber dem PkW maximal 15 Minuten länger dauern,</li><li>Verkürzung der Fahrtzeiten (Beispiel Lüder Grundschule - Uelzen Hammersteinplatz vorher Abfahrt 6:36 Uhr, Ankunft 7:09 Uhr jetzt Abfahrt 6:26 Uhr, Ankunft 7:24 Uhr),</li><li>Abfahrtzeiten, die die Kinder stressfrei und rechtzeitig zur Schule bringen (keine Wartezeit von 30 Minuten bis Schulbeginn) Abfahrt 6:45 Uhr in Lüder wäre bei Ankunft 7:24 Uhr ausreichend,</li><li>Kompaktere Linienführung - kein Zick-Zack für Verbindungen nach Uelzen und zurück,</li><li>Direkt-/Expressverbindungen,</li><li>sichere und beleuchtete Haltepunkte mit Wetterschutz (Bad Bodenteich Neustädter Str.),</li><li>Anschlusssicherheit bei Umsteigeverbindungen statt Verlängerung der Umsteigezeiten,</li><li>ausreichend Sitzplätze mit Anschnallgurten zur Sicherheit der Fahrgäste,</li><li>Busverbindungen auch nach der 4. und 5. Stunde von der Schule nach Hause,</li><li>Busverbindungen über die Kreisgrenzen hinaus, z.B. nach Wittingen, Hankensbüttel, Unterlüß....</li><li><b>Kurz: ein zuverlässiges, getaktetes Angebot an Busverbindungen für Jedermann. Ziel sollte sein, dass auch Pendler nach Uelzen, z. B. die Mitarbeitenden im Kreishaus, mit Bus statt Auto fahren. </b></li></ol><br/><p><b>Die Dezentralisierung der (gymnasialen) Schullandschaft im Landkreis, z. B. </b>durch die Entscheidung zur Umgestaltung der Oberschule Bad Bodenteich zur IGS bzw. Angebot eines gymnasialen Zweigs im Südkreis. Dies böte die Möglichkeit, das Schulangebot im Landkreis vielfältiger und spezialisierter zu gestalten, z.B. durch Angebot spezialisierter Zweige. Viele SchülerInnen hätten kürzere Fahrwege, Leerfahrten von Uelzen könnten besser genutzt werden, indem z.B. die Schule an den unterschiedlichen Schulen asynchron beginnt.</p><p><b>WIR BIETEN</b><br/>unsere Erfahrung und unseren Blick auf die Bedürfnisse von Nutzenden des Busverkehrs. Gerne begleiten und beraten wir bei der Ausarbeitung eines attraktiven Fahrplans, der die Bedürfnisse der Fahrgäste berücksichtigt und damit mehr Akzeptanz für das Busangebot bzw. den Nahverkehr schafft.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Mit dem neuen Schuljahr trat der neue Busfahrplan mit weiteren Beeinträchtigungen für die FahrschülerInnen nach Uelzen, aus Wrestedt, Stederdorf zur Oberschule nach Bad Bodenteich und zur KGS nach Clenze in Kraft:</p><ul><li>Busse sind häufig verspätet,</li><li>Umstiege können nicht erreicht werden,</li><li>Kinder sind seit Schulbeginn wiederholt zu spät zum Unterricht gekommen: Stress für die Kinder und erhebliche Auswirkungen auf den Schulbetrieb, denn bei nur 50% Anwesenheit in den Klassen kann der Stoff nicht wie geplant unterrichtet werden.</li></ul><br/><p>Vielfach haben wir Eltern die Fahrten übernommen, wenn Umstiege nicht erreicht wurden und die Kinder anriefen \"der Bus kommt nicht, ich muss doch zur Schule\".</p><p>Die Aufgabe der Eltern ist es aber nicht, bei Fahrplanausfällen die Busse zu ersetzen. Es kann nicht die Erwartungshaltung des Schulträgers sein, dass Eltern dann ihre Kinder zur Schule bringen und Verdienstausfall, Sprit- und Fahrzeugkosten übernehmen. Die Einsparungen für den Schülertransport dürfen nicht auf Kosten der Eltern erfolgen!</p><p>Das Bild der FahrschülerInnen am Beispiel von Lüder zeichnet sich aktuell wie folgt: Aufstehen morgens um 5:30 Uhr, zur Bushaltestelle laufen um 6:15 Uhr, den Bus um 6:26 Uhr nehmen (der Bus wurde seit 14. September um 10 Minuten in der Abfahrt vorverlegt, um Anschlusssicherheit zu gewährleisten - das geht auch über Echtzeitfahrtinformation, Kommunikation der Fahrer und vor allem: Festlegung in den Vergabekriterien!), Ankunft in Uelzen um 7:24 Uhr.</p><p>Bei Besuch der KGS in Clenze Umsteigen in Bad Bodenteich Neustädter Str., <b>19 Minuten warten ohne Wetterschutz</b>, Ankunft Clenze KGS 7:34 Uhr.</p><p>Schulschluss am HEG nach der 6. Stunde um 12:50 Uhr, Abfahrt um 13:20 Uhr Ankunft Lüder Grundschule um 14:10 Uhr - zu Hause 14:25 Uhr.</p><p><b>6 Schulstunden bedeuten schon ab der 5. Klasse einen 8-Stunden-Tag außer Haus. Wie ein Arbeitstag!</b></p><p>Unsere FahrschülerInnen erleben durch die Gestaltung des Busverkehrs eine so große Erschwernis, dass die Situation als diskriminierend bezeichnet werden kann. Wie sollen morgens gute Schulleistungen oder auch nur die Aufnahmefähigkeit zum Lernen möglich sein nach so langer Anreisezeit? Klassenarbeiten in den ersten Schulstunden werden zum Stress, wenn der Bus wie häufig Verspätung hat.<br/>Gegenüber den Stadtkindern werden den Fahrschülerinnen am Tag mehrere Stunden geraubt. Stunden, die Kraft kosten und erschöpfend sind.</p><p><b>Statt die Situation für die SchülerInnen und alle anderen Fahrgäste der Busse im Kreis Uelzen zu verbessern, hat der neue Busfahrplan zu einer gravierenden Verschlechterung geführt.</b><br/>Statt durch ein attraktives ÖPNV-Angebot die SchülerInnen vom Busverkehr zu überzeugen und damit die Verkehrswende auch im ländlichen Raum zu fördern, werden die Busse so unattraktiv gemacht, dass jede/r SchülerIn mit dem Führerschein gerne aufs Auto umsteigen wird, sofern sie es sich leisten können. Wer fährt 80 Minuten von Haus-zu-Haus mit dem Bus, wenn es mit dem Auto 30 Minuten dauert?</p><p>Schlechter öffentlicher Nahverkehr grenzt Menschen aus, die nicht mobil sind. Kurzfristig Kosten für den öffentlichen Nahverkehr zu sparen führt zu gesellschaftlichen Folgekosten.<br/>Niemand wird auf die Dörfer in unserem Landkreis ziehen, die gesamte Infrastruktur wird weniger, die Orte überaltern und beginnen zu verwahrlosen...die politischen Folgen davon sehen wir in Sachsen-Anhalt.</p><p>Statt den Nahverkehr rein aus der Kostenbrille zu planen, lohnt sich langfristig ein attraktives Angebot: Ein guter Nahverkehr ist eine Investition - nicht nur in die Zukunft unserer Kinder, weil wir ihnen mehr Lebensqualität während der Schulzeit schenken, sondern insbesondere in die Zukunft unseres Landkreises und unserer Umwelt.</p>",
+    "description_full": "<!--marker--><p>§ 114 verpflichtet den Landkreis Uelzen als Schulträger zu einem zumutbaren Schülertransport:<br/>\"Die Landkreise und kreisfreien Städte sind Träger der Schülerbeförderung. Sie haben die in ihrem Gebiet wohnenden Kinder, [...] sowie die in ihrem Gebiet [...] wohnenden Schülerinnen und Schüler [...] unter zumutbaren Bedingungen zur Schule zu befördern\".</p><p>Dies war bisher am Rande des Zumutbaren und ist mit dem seit dem Schuljahr 2026/2027 geltenden Busfahrplan unserer Meinung überhaupt nicht mehr gegeben. Der Busfahrplan wurde ohne Beteiligung und Berücksichtigung der Bedürfnisse der betroffenen Nutzergruppen zwischen Landkreis und VNO ausgearbeitet, ausgeschrieben und wird von der RBB ausgeführt. Der parallele Schülerverkehr wurde in den Linienverkehr integriert. Alle SchülerInnen müssen jetzt mit Linienbussen fahren, auch die GrundschülerInnen.</p><p>Der Landkreis beruft sich beim Busangebot auf das angeblich gesetzliche Minimum von Fahrten zur 1. Unterrichtsstunde und nach der 6., 8. und 10. Unterrichtsstunde zurück. Dabei dürfe eine Fahrt 90 Minuten dauern und einen Anspruch auf Sitzplatz gibt es nicht. Ein Stehplatz wäre ausreichend. Der Bus nach der 4. Stunde aus Uelzen Richtung Lüder wurde um 10 Minuten vorverlegt, so dass SchülerInnen ihn nicht erreichen können - es sei denn, die Lehrer lassen die Schüler eher aus dem Unterricht, womit die Kinder aber nicht versichert sind. SchülerInnen, die nach der 4. Stunde Schluss haben, müssen eben bis zur 6. Stunde warten...</p><p>Zusammengefasst: Die Anforderungen des <a href=\"https://voris.wolterskluwer-online.de/browse/document/caa8050b-bde5-3593-8f50-23fda0c544e6\" rel=\"noopener\" target=\"_blank\">§ 114 NSchG</a> sind nicht hinreichend übersetzt, benachteiligen FahrschülerInnen in noch erheblicherem Maß als vor der Änderung und belegen dass Kinder im Landkreis als Kostenfaktor statt als Zukunft unserer Gesellschaft gesehen werden: In der Zeitung hat der Landkreis stolz berichtet, dass mit dem neuen Fahrplan die Kosten für den Schülertransport von von 4.000 EUR auf <a href=\"https://www.landkreis-uelzen.de/Portaldata/2/Resources/landkreis_uelzen/verwaltung/Satzung_ueber_die_Regelung_der_Schuelerbefoerderung_im_Landkreis_Uelzen.pdf\" rel=\"noopener\" target=\"_blank\">1.000 EUR je SchülerIn</a> reduziert werden konnten.</p><p><b>WIR FORDERN</b><br/><b>kurzfristig einen attraktiven Busverkehr</b> für alle Nutzergruppen im Landkreis Uelzen (<b>SchülerInnen, unsere Mitmenschen</b>, <b>die </b>kein Auto oder Führerschein haben oder einfach <b>für die Verkehrswende den ÖPNV nutzen wollen!</b>). Das bedeutet:</p><ol><li>Fahrtzeiten, die gegenüber dem PkW maximal 15 Minuten länger dauern,</li><li>Verkürzung der Fahrtzeiten (Beispiel Lüder Grundschule - Uelzen Hammersteinplatz vorher Abfahrt 6:36 Uhr, Ankunft 7:09 Uhr jetzt Abfahrt 6:26 Uhr, Ankunft 7:24 Uhr),</li><li>Abfahrtzeiten, die die Kinder stressfrei und rechtzeitig zur Schule bringen (keine Wartezeit von 30 Minuten bis Schulbeginn) Abfahrt 6:45 Uhr in Lüder wäre bei Ankunft 7:24 Uhr ausreichend,</li><li>Kompaktere Linienführung - kein Zick-Zack für Verbindungen nach Uelzen und zurück,</li><li>Direkt-/Expressverbindungen,</li><li>sichere und beleuchtete Haltepunkte mit Wetterschutz (Bad Bodenteich Neustädter Str.),</li><li>Anschlusssicherheit bei Umsteigeverbindungen statt Verlängerung der Umsteigezeiten,</li><li>ausreichend Sitzplätze mit Anschnallgurten zur Sicherheit der Fahrgäste,</li><li>Busverbindungen auch nach der 4. und 5. Stunde von der Schule nach Hause,</li><li>Busverbindungen über die Kreisgrenzen hinaus, z.B. nach Wittingen, Hankensbüttel, Unterlüß....</li><li><b>Kurz: ein zuverlässiges, getaktetes Angebot an Busverbindungen für Jedermann. Ziel sollte sein, dass auch Pendler nach Uelzen, z. B. die Mitarbeitenden im Kreishaus, mit Bus statt Auto fahren. </b></li></ol><br/><p><b>WIR BIETEN</b><br/>unsere Erfahrung und unseren Blick auf die Bedürfnisse von Nutzenden des Busverkehrs. Gerne begleiten und beraten wir bei der Ausarbeitung eines attraktiven Fahrplans, der die Bedürfnisse der Fahrgäste berücksichtigt und damit mehr Akzeptanz für das Busangebot bzw. den Nahverkehr schafft.</p>\n<h3>Begründung</h3>\n<!--marker--><p>Mit dem neuen Schuljahr trat der neue Busfahrplan mit weiteren Beeinträchtigungen für die FahrschülerInnen nach Uelzen, aus Wrestedt, Stederdorf zur Oberschule nach Bad Bodenteich und zur KGS nach Clenze in Kraft:</p><ul><li>Busse sind häufig verspätet,</li><li>Umstiege können nicht erreicht werden,</li><li>Kinder sind seit Schulbeginn wiederholt zu spät zum Unterricht gekommen: Stress für die Kinder und erhebliche Auswirkungen auf den Schulbetrieb, denn bei nur 50% Anwesenheit in den Klassen kann der Stoff nicht wie geplant unterrichtet werden.</li></ul><br/><p>Vielfach haben wir Eltern die Fahrten übernommen, wenn Umstiege nicht erreicht wurden und die Kinder anriefen \"der Bus kommt nicht, ich muss doch zur Schule\".</p><p>Die Aufgabe der Eltern ist es aber nicht, bei Fahrplanausfällen die Busse zu ersetzen. Es kann nicht die Erwartungshaltung des Schulträgers sein, dass Eltern dann ihre Kinder zur Schule bringen und Verdienstausfall, Sprit- und Fahrzeugkosten übernehmen. Die Einsparungen für den Schülertransport dürfen nicht auf Kosten der Eltern erfolgen!</p><p>Das Bild der FahrschülerInnen am Beispiel von Lüder zeichnet sich aktuell wie folgt: Aufstehen morgens um 5:30 Uhr, zur Bushaltestelle laufen um 6:15 Uhr, den Bus um 6:26 Uhr nehmen (der Bus wurde seit 14. September um 10 Minuten in der Abfahrt vorverlegt, um Anschlusssicherheit zu gewährleisten - das geht auch über Echtzeitfahrtinformation, Kommunikation der Fahrer und vor allem: Festlegung in den Vergabekriterien!), Ankunft in Uelzen um 7:24 Uhr.</p><p>Bei Besuch der KGS in Clenze Umsteigen in Bad Bodenteich Neustädter Str., <b>19 Minuten warten ohne Wetterschutz</b>, Ankunft Clenze KGS 7:34 Uhr.</p><p>Schulschluss am HEG nach der 6. Stunde um 12:50 Uhr, Abfahrt um 13:20 Uhr Ankunft Lüder Grundschule um 14:10 Uhr - zu Hause 14:25 Uhr.</p><p><b>6 Schulstunden bedeuten schon ab der 5. Klasse einen 8-Stunden-Tag außer Haus. Wie ein Arbeitstag!</b></p><p>Unsere FahrschülerInnen erleben durch die Gestaltung des Busverkehrs eine so große Erschwernis, dass die Situation als diskriminierend bezeichnet werden kann. Wie sollen morgens gute Schulleistungen oder auch nur die Aufnahmefähigkeit zum Lernen möglich sein nach so langer Anreisezeit? Klassenarbeiten in den ersten Schulstunden werden zum Stress, wenn der Bus wie häufig Verspätung hat.<br/>Gegenüber den Stadtkindern werden den Fahrschülerinnen am Tag mehrere Stunden geraubt. Stunden, die Kraft kosten und erschöpfend sind.</p><p><b>Statt die Situation für die SchülerInnen und alle anderen Fahrgäste der Busse im Kreis Uelzen zu verbessern, hat der neue Busfahrplan zu einer gravierenden Verschlechterung geführt.</b><br/>Statt durch ein attraktives ÖPNV-Angebot die SchülerInnen vom Busverkehr zu überzeugen und damit die Verkehrswende auch im ländlichen Raum zu fördern, werden die Busse so unattraktiv gemacht, dass jede/r SchülerIn mit dem Führerschein gerne aufs Auto umsteigen wird, sofern sie es sich leisten können. Wer fährt 80 Minuten von Haus-zu-Haus mit dem Bus, wenn es mit dem Auto 30 Minuten dauert?</p><p>Schlechter öffentlicher Nahverkehr grenzt Menschen aus, die nicht mobil sind. Kurzfristig Kosten für den öffentlichen Nahverkehr zu sparen führt zu gesellschaftlichen Folgekosten.<br/>Niemand wird auf die Dörfer in unserem Landkreis ziehen, die gesamte Infrastruktur wird weniger, die Orte überaltern und beginnen zu verwahrlosen...die politischen Folgen davon sehen wir in Sachsen-Anhalt.</p><p>Statt den Nahverkehr rein aus der Kostenbrille zu planen, lohnt sich langfristig ein attraktives Angebot: Ein guter Nahverkehr ist eine Investition - nicht nur in die Zukunft unserer Kinder, weil wir ihnen mehr Lebensqualität während der Schulzeit schenken, sondern insbesondere in die Zukunft unseres Landkreises und unserer Umwelt.</p>",
     "started_by": "Catrin Kroll",
     "category": "Bürgerrechte",
     "category_url": "https://www.openpetition.de/petitionen?category=58#petitionen",
@@ -163401,27 +163458,29 @@
     "signatures": 423,
     "start_date": "2026-09-16",
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
-      "Landkreis",
       "Kinder",
       "Uelzen",
+      "Landkreis",
       "Schülerinnen",
-      "Schule",
       "Zumutbaren",
-      "Schülertransport",
-      "Busfahrplan",
-      "Wohnenden",
-      "Minuten"
+      "Ankunft",
+      "Minuten",
+      "Schule",
+      "Abfahrt",
+      "Stunde"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-30T13:18:54-06:00",
     "lang": "de",
     "campaign_id": "openpetition:einhaltung-von-114-niedersaechsisches-schulgesetz-zumutbare-schuelerbefoerderung",
     "i18n_state": {
       "en": "fehlt"
     },
-    "deadline": "2027-03-15"
+    "deadline": "2027-03-15",
+    "recipient": "Landrat Heiko Blume",
+    "closed": false
   },
   "sichere-schwimmbahnen-in-berliner-baedern-durch-klare-geschwindigkeitsregelung": {
     "slug": "sichere-schwimmbahnen-in-berliner-baedern-durch-klare-geschwindigkeitsregelung",
@@ -171125,6 +171184,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 3540
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 3541
       }
     ],
     "title": "FINGER WEG VOM NAMLOSBACH!  Nein zum Tabubruch im Natura-2000-Gebiet Tiroler Lech",
@@ -171136,7 +171199,7 @@
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/at/petitionen?category=46#petitionen",
     "country": "AT",
-    "signatures": 3540,
+    "signatures": 3541,
     "goal": 4000,
     "start_date": "2026-08-01",
     "status": "online",
@@ -171786,6 +171849,10 @@
       {
         "checked_at": "2026-12-22T16:10:34-06:00",
         "count": 990
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 991
       }
     ],
     "title": "Offener Brief an Papst Leo XIV. - Fast 1000 Unterschriften erreicht! Helfen Sie uns - und dem Papst!",
@@ -171797,7 +171864,7 @@
     "category": "Kultur",
     "category_url": "https://www.openpetition.de/petitionen?category=25#petitionen",
     "country": "DE",
-    "signatures": 990,
+    "signatures": 991,
     "goal": 30000,
     "start_date": "2026-07-01",
     "status": "online",
@@ -176976,7 +177043,7 @@
     "signatures": 174,
     "start_date": "2026-09-20",
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
       "MONAT",
@@ -176990,13 +177057,15 @@
       "Eltern",
       "Einkommensstufen"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-30T13:18:54-06:00",
     "lang": "de",
     "campaign_id": "openpetition:keine-drastische-erhoehung-der-kitabeitraege-in-der-staedteregion-aachen",
     "i18n_state": {
       "en": "fehlt"
     },
-    "deadline": "2027-03-19"
+    "deadline": "2027-03-19",
+    "recipient": "Städteregionsrat Tim Grüttemeier",
+    "closed": false
   },
   "rettet-die-minipressenmesse-mainz": {
     "slug": "rettet-die-minipressenmesse-mainz",
@@ -179351,7 +179420,7 @@
     "signatures": 463,
     "start_date": "2026-09-22",
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
       "Familien",
@@ -179365,13 +179434,15 @@
       "Krippengebühren",
       "Entscheidung"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-30T13:18:54-06:00",
     "lang": "de",
     "campaign_id": "openpetition:keine-unverhaeltnismaessige-erhoehung-der-kita-und-krippengebuehren-in-selters-taunus",
     "i18n_state": {
       "en": "fehlt"
     },
-    "deadline": "2027-03-21"
+    "deadline": "2027-03-21",
+    "recipient": "Gemeindevertretung der Gemeinde Selters (Taunus)",
+    "closed": false
   },
   "bus-rettung-fuer-19-kinder-aus-welver-bitte-helfen-sie-den-kindern-2": {
     "slug": "bus-rettung-fuer-19-kinder-aus-welver-bitte-helfen-sie-den-kindern-2",
@@ -179989,7 +180060,7 @@
     "goal": 100,
     "start_date": "2026-09-01",
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
       "Unterrichts",
@@ -180003,13 +180074,15 @@
       "Gesamte",
       "Kühlung"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-30T13:18:54-06:00",
     "lang": "de",
     "campaign_id": "openpetition:gemeinsam-fuer-wirksamen-hitzeschutz-an-der-ganztagsgrundschule-rastpfuhl",
     "i18n_state": {
       "en": "fehlt"
     },
-    "deadline": "2027-03-09"
+    "deadline": "2027-03-09",
+    "recipient": "Landeshauptstadt Saarbrücken",
+    "closed": false
   },
   "kurswechsel-jetzt-ruecktritt-von-bundeskanzler-merz-buergerwillen-respektieren-politische-ignoranz": {
     "slug": "kurswechsel-jetzt-ruecktritt-von-bundeskanzler-merz-buergerwillen-respektieren-politische-ignoranz",
@@ -187559,6 +187632,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 343
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 345
       }
     ],
     "title": "Gerechte Reform des Pflegebeitrags für Kinderlose – Keine Erhöhung des Zuschlags!",
@@ -187570,7 +187647,7 @@
     "category": "Soziales",
     "category_url": "https://www.openpetition.de/petitionen?category=39#petitionen",
     "country": "DE",
-    "signatures": 343,
+    "signatures": 345,
     "start_date": "2026-10-01",
     "status": "online",
     "last_seen": "2026-12-27T19:06:48-06:00",
@@ -188297,7 +188374,7 @@
     "goal": 800,
     "start_date": "2026-09-30",
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
       "Furttalstrasse",
@@ -188311,13 +188388,15 @@
       "Umliegenden",
       "Wohnhäusern"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
+    "last_checked": "2026-12-30T13:18:54-06:00",
     "lang": "de",
     "campaign_id": "openpetition:tempo-30-auf-der-furttalstrasse-in-zuerich-affoltern-zum-schutz-unserer-kinder-und-tiere",
     "i18n_state": {
       "en": "fehlt"
     },
-    "deadline": "2027-03-29"
+    "deadline": "2027-03-29",
+    "recipient": "Dienstabteilung Verkehr der Stadt Zürich und Tiefbauamt des Kantons Zürich",
+    "closed": false
   },
   "einzelzimmer-zuschlag-muss-weg-2": {
     "slug": "einzelzimmer-zuschlag-muss-weg-2",
@@ -189488,6 +189567,10 @@
       {
         "checked_at": "2026-12-28T20:14:32-06:00",
         "count": 1235
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 1238
       }
     ],
     "title": "Paketsteuer abschaffen – Schluss mit Zusatzkosten beim Onlinekauf",
@@ -189499,7 +189582,7 @@
     "category": "Verbraucherschutz",
     "category_url": "https://www.openpetition.de/at/petitionen?category=59#petitionen",
     "country": "AT",
-    "signatures": 1235,
+    "signatures": 1238,
     "start_date": "2026-10-04",
     "lang": "de",
     "campaign_id": "openpetition:paketsteuer-abschaffen-schluss-mit-zusatzkosten-beim-onlinekauf",
@@ -190635,6 +190718,10 @@
       {
         "checked_at": "2026-12-28T09:40:49-06:00",
         "count": 407
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 408
       }
     ],
     "title": "Nancy und Heiko gehören zusammen – Familienzusammenführung auf Borkum ermöglichen",
@@ -190646,7 +190733,7 @@
     "category": "Migration",
     "category_url": "https://www.openpetition.de/petitionen?category=56#petitionen",
     "country": "DE",
-    "signatures": 407,
+    "signatures": 408,
     "start_date": "2026-10-03",
     "lang": "de",
     "campaign_id": "openpetition:nancy-und-heiko-gehoeren-zusammen-familienzusammenfuehrung-auf-borkum-ermoeglichen",
@@ -190735,6 +190822,10 @@
       {
         "checked_at": "2026-12-25T17:22:00-06:00",
         "count": 662
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 663
       }
     ],
     "title": "Grünen Blockinnenbereich am Krugenofen 51/51a erhalten – keine Zustimmung nach §36a BauGB",
@@ -190746,7 +190837,7 @@
     "category": "Wohnen",
     "category_url": "https://www.openpetition.de/petitionen?category=42#petitionen",
     "country": "DE",
-    "signatures": 662,
+    "signatures": 663,
     "start_date": "2026-10-04",
     "lang": "de",
     "campaign_id": "openpetition:gruenen-blockinnenbereich-am-krugenofen-51-51a-erhalten-keine-zustimmung-nach-36a-baugb",
@@ -191271,6 +191362,10 @@
       {
         "checked_at": "2026-12-25T12:05:47-06:00",
         "count": 80
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 81
       }
     ],
     "title": "Pfullingen Schloßstraße: Kein Mobilfunkmast neben Kindergärten und Schulen",
@@ -191282,7 +191377,7 @@
     "category": "Gesundheit",
     "category_url": "https://www.openpetition.de/petitionen?category=20#petitionen",
     "country": "DE",
-    "signatures": 80,
+    "signatures": 81,
     "start_date": "2026-09-01",
     "lang": "de",
     "campaign_id": "openpetition:pfullingen-schlossstrasse-kein-mobilfunkmast-neben-kindergaerten-und-schulen",
@@ -192973,6 +193068,10 @@
       {
         "checked_at": "2026-12-26T20:33:23-06:00",
         "count": 246
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 247
       }
     ],
     "title": "Dringender Aufruf: Am 7. März 2027 entscheidet Ulten über das PSKW - unterstütze uns bitte",
@@ -192984,7 +193083,7 @@
     "category": "Umwelt",
     "category_url": "https://www.openpetition.de/it/petitionen?category=46#petitionen",
     "country": "IT",
-    "signatures": 246,
+    "signatures": 247,
     "goal": 500,
     "start_date": "2026-10-06",
     "lang": "de",
@@ -195154,7 +195253,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
       "Behinderungen",
@@ -195168,8 +195267,10 @@
       "Körperliche",
       "Aufgrund"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
-    "deadline": "2027-04-07"
+    "last_checked": "2026-12-30T13:18:54-06:00",
+    "deadline": "2027-04-07",
+    "recipient": "Deutscher Bundestag Petitionsausschuss",
+    "closed": false
   },
   "konsequenterer-strafrechtlicher-schutz-von-kindern-vor-sexuellem-missbrauch": {
     "slug": "konsequenterer-strafrechtlicher-schutz-von-kindern-vor-sexuellem-missbrauch",
@@ -195812,6 +195913,10 @@
       {
         "checked_at": "2026-12-24T16:59:09-06:00",
         "count": 1167
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 1168
       }
     ],
     "title": "Klagenfurts Schulen sanieren und ausbauen –JETZT!",
@@ -195823,7 +195928,7 @@
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/at/petitionen?category=7#petitionen",
     "country": "AT",
-    "signatures": 1167,
+    "signatures": 1168,
     "start_date": "2026-10-08",
     "lang": "de",
     "campaign_id": "openpetition:klagenfurts-schulen-sanieren-und-ausbauen-jetzt",
@@ -197959,7 +198064,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
       "Freiflächen",
@@ -197973,8 +198078,10 @@
       "Nachbarschaft",
       "Nahegelegenen"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
-    "deadline": "2027-04-09"
+    "last_checked": "2026-12-30T13:18:54-06:00",
+    "deadline": "2027-04-09",
+    "recipient": "Gemeinderat der Stadt Salzburg",
+    "closed": false
   },
   "radweganbindung-vs-aspernallee-dammhaufensiedlung": {
     "slug": "radweganbindung-vs-aspernallee-dammhaufensiedlung",
@@ -199632,7 +199739,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
       "Studierende",
@@ -199646,8 +199753,10 @@
       "Vorhandenen",
       "Situation"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
-    "deadline": "2027-04-12"
+    "last_checked": "2026-12-30T13:18:54-06:00",
+    "deadline": "2027-04-12",
+    "recipient": "Institutsleitung des Instituts für Psychologie sowie Dekanat und Prodekanat für Studium und Lehre der Lebenswissenschaftlichen Fakultät der Humboldt-Universität zu Berlin",
+    "closed": false
   },
   "petition-zum-erhalt-der-buslinie-265-zwischen-idstein-und-eltville": {
     "slug": "petition-zum-erhalt-der-buslinie-265-zwischen-idstein-und-eltville",
@@ -203698,6 +203807,10 @@
       {
         "checked_at": "2026-11-30T08:34:15-06:00",
         "count": 50
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 51
       }
     ],
     "title": "Verbot von E-Scootern im Schloss und Park Benrath – Schutz für Kulturerbe und Fußgänger",
@@ -203709,7 +203822,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 50,
+    "signatures": 51,
     "start_date": "2026-10-09",
     "lang": "de",
     "campaign_id": "openpetition:verbot-von-e-scootern-im-schloss-und-park-benrath-schutz-fuer-kulturerbe-und-fussgaenger",
@@ -203717,7 +203830,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-24T22:29:39-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
       "Park",
@@ -203731,8 +203844,10 @@
       "Schlossplatzes",
       "Abstellverbot"
     ],
-    "last_checked": "2026-12-24T22:29:39-06:00",
-    "deadline": "2027-04-08"
+    "last_checked": "2026-12-30T13:18:54-06:00",
+    "deadline": "2027-04-08",
+    "recipient": "Stiftung Schloss und Park Benrath, Bezirksvertretung 9 der Landeshauptstadt Düsseldorf, Amt für Verkehrsmanagement Düsseldorf",
+    "closed": false
   },
   "kein-musterungszentrum-in-wiesbaden": {
     "slug": "kein-musterungszentrum-in-wiesbaden",
@@ -209434,7 +209549,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
       "Pflege",
@@ -209448,8 +209563,10 @@
       "Arbeitsbedingungen",
       "Finanzierung"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
-    "deadline": "2027-04-25"
+    "last_checked": "2026-12-30T13:18:54-06:00",
+    "deadline": "2027-04-25",
+    "recipient": "Deutscher Bundestag Petitionsausschuss",
+    "closed": false
   },
   "erneuerbare-energien-in-jesteburg-windkraft-mit-verantwortung-und-regionalem-nutzen": {
     "slug": "erneuerbare-energien-in-jesteburg-windkraft-mit-verantwortung-und-regionalem-nutzen",
@@ -209489,7 +209606,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
       "Chancen",
@@ -209503,8 +209620,10 @@
       "Region",
       "Setzen"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
-    "deadline": "2027-04-23"
+    "last_checked": "2026-12-30T13:18:54-06:00",
+    "deadline": "2027-04-23",
+    "recipient": "Landkreis Harburg – zuständige Stellen für die Regionalplanung und das sachliche Teilprogramm Windenergie.",
+    "closed": false
   },
   "unser-oelberg-geschichte-bewahren-ruhe-und-begegnung-schaffen": {
     "slug": "unser-oelberg-geschichte-bewahren-ruhe-und-begegnung-schaffen",
@@ -210283,6 +210402,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 37
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 39
       }
     ],
     "title": "Kostenfreie Ausweichparkplätze für Pendler bei Veranstaltungen auf der Talavera Würzburg",
@@ -210294,7 +210417,7 @@
     "category": "Verkehr",
     "category_url": "https://www.openpetition.de/petitionen?category=47#petitionen",
     "country": "DE",
-    "signatures": 37,
+    "signatures": 39,
     "start_date": "2026-10-25",
     "lang": "de",
     "campaign_id": "openpetition:kostenfreie-ausweichparkplaetze-fuer-pendler-bei-veranstaltungen-auf-der-talavera-wuerzburg",
@@ -223294,7 +223417,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-16T11:55:31-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
       "Angehörige",
@@ -223308,8 +223431,10 @@
       "Familien",
       "Dürfen"
     ],
-    "last_checked": "2026-12-16T11:55:31-06:00",
-    "deadline": "2027-05-10"
+    "last_checked": "2026-12-30T13:18:54-06:00",
+    "deadline": "2027-05-10",
+    "recipient": "Deutscher Bundestag Petitionsausschuss",
+    "closed": false
   },
   "neues-klettergeruest-fuer-den-spielplatz-am-chamissoplatz-in-2027-nicht-erst-2028-oder-spaeter": {
     "slug": "neues-klettergeruest-fuer-den-spielplatz-am-chamissoplatz-in-2027-nicht-erst-2028-oder-spaeter",
@@ -223789,6 +223914,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 156
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 157
       }
     ],
     "title": "GOAT STATT GOTT: Für eine konsequente Entweihung der Innsbrucker Boulderkirche",
@@ -223800,7 +223929,7 @@
     "category": "Sport",
     "category_url": "https://www.openpetition.de/at/petitionen?category=44#petitionen",
     "country": "AT",
-    "signatures": 156,
+    "signatures": 157,
     "start_date": "2026-11-09",
     "lang": "de",
     "campaign_id": "openpetition:goat-statt-gott-fuer-eine-konsequente-entweihung-der-innsbrucker-boulderkirche",
@@ -226427,6 +226556,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 1293
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 1294
       }
     ],
     "title": "Streicht uns nicht die zweite Chance! Das Hermann-Kesten-Kolleg muss bleiben!",
@@ -226438,7 +226571,7 @@
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "country": "DE",
-    "signatures": 1293,
+    "signatures": 1294,
     "start_date": "2026-11-16",
     "lang": "de",
     "campaign_id": "openpetition:streicht-uns-nicht-die-zweite-chance-das-hermann-kesten-kolleg-muss-bleiben",
@@ -232023,6 +232156,10 @@
       {
         "checked_at": "2026-11-27T13:10:49-06:00",
         "count": 77
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 78
       }
     ],
     "title": "Erhalt des Barrier Wappens und der Barrier Flagge",
@@ -232034,7 +232171,7 @@
     "category": "Verwaltung",
     "category_url": "https://www.openpetition.de/petitionen?category=12#petitionen",
     "country": "DE",
-    "signatures": 77,
+    "signatures": 78,
     "start_date": "2026-11-23",
     "lang": "de",
     "campaign_id": "openpetition:erhalt-des-barrier-wappens-und-der-barrier-flagge",
@@ -232042,7 +232179,7 @@
       "en": "fehlt"
     },
     "status": "online",
-    "last_seen": "2026-12-26T11:31:31-06:00",
+    "last_seen": "2026-12-30T13:18:54-06:00",
     "offline_since": null,
     "tags": [
       "Barrier",
@@ -232056,8 +232193,10 @@
       "Historischen",
       "Regelungen"
     ],
-    "last_checked": "2026-12-26T11:31:31-06:00",
-    "deadline": "2027-02-26"
+    "last_checked": "2026-12-30T13:18:54-06:00",
+    "deadline": "2027-02-26",
+    "recipient": "Bürgermeisterin Claudia Schuch",
+    "closed": false
   },
   "eine-bitte-aus-der-region-holt-den-mayrhofen-stadl-zurueck-vor-das-kurhaus": {
     "slug": "eine-bitte-aus-der-region-holt-den-mayrhofen-stadl-zurueck-vor-das-kurhaus",
@@ -243497,6 +243636,10 @@
       {
         "checked_at": "2026-12-24T16:59:09-06:00",
         "count": 31
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 32
       }
     ],
     "title": "Ein Skatepark für Lenggries – Perspektive für unsere Jugend",
@@ -243508,7 +243651,7 @@
     "category": "Familie",
     "category_url": "https://www.openpetition.de/petitionen?category=14#petitionen",
     "country": "DE",
-    "signatures": 31,
+    "signatures": 32,
     "start_date": "2026-12-04",
     "lang": "de",
     "campaign_id": "openpetition:ein-skatepark-fuer-lenggries-perspektive-fuer-unsere-jugend",
@@ -249756,6 +249899,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 82
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 83
       }
     ],
     "title": "Kommunen am Limit! Wer bestellt, muss bezahlen.",
@@ -249767,7 +249914,7 @@
     "category": "Steuern",
     "category_url": "https://www.openpetition.de/petitionen?category=16#petitionen",
     "country": "DE",
-    "signatures": 82,
+    "signatures": 83,
     "goal": 100,
     "start_date": "2026-12-08",
     "lang": "de",
@@ -251750,6 +251897,10 @@
       {
         "checked_at": "2026-12-27T19:06:48-06:00",
         "count": 191
+      },
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 192
       }
     ],
     "title": "Eine Schule. Ein Standort. Eine Zukunft. Luitpoldschule jetzt erweitern!",
@@ -251761,7 +251912,7 @@
     "category": "Bildung",
     "category_url": "https://www.openpetition.de/petitionen?category=7#petitionen",
     "country": "DE",
-    "signatures": 191,
+    "signatures": 192,
     "goal": 300,
     "start_date": "2026-12-18",
     "lang": "de",
@@ -255047,5 +255198,141 @@
       "Verschmutzung"
     ],
     "last_checked": "2026-12-30T08:11:51-06:00"
+  },
+  "kein-afd-bundesparteitag-in-der-messe-stuttgart-2027-keine-buehne-fuer-rechtsextreme": {
+    "slug": "kein-afd-bundesparteitag-in-der-messe-stuttgart-2027-keine-buehne-fuer-rechtsextreme",
+    "first_seen": "2026-12-30T13:18:54-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 37
+      }
+    ],
+    "title": "Kein AfD-Bundesparteitag in der Messe Stuttgart 2027! Keine Bühne für Rechtsextreme!",
+    "summary": "Forderung: Die Stadt Stuttgart schöpft alle ihr zur Verfügung stehenden Handlungsspielräume aus, um den AfD-Bundesparteitag 2027 in der Messe Stuttgart zu verhindern.",
+    "image_url": "https://www.openpetition.de/images/petition/kein-afd-bundesparteitag-in-der-messe-stuttgart-2027-keine-buehne-fuer-rechtsextreme_1798018931_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/kein-afd-bundesparteitag-in-der-messe-stuttgart-2027-keine-buehne-fuer-rechtsextreme",
+    "recipient": "Oberbürgermeister Frank Nopper",
+    "description_full": "<!--marker--><p><b>Forderung:</b><br/><b>Die Stadt Stuttgart schöpft alle ihr zur Verfügung stehenden Handlungsspielräume aus, um den AfD-Bundesparteitag 2027 in der Messe Stuttgart zu verhindern.</b></p>\n<h3>Begründung</h3>\n<!--marker--><br/><p>Die AfD will vom 2. bis 4. Juli 2027 ihren Bundesparteitag in der Messe Stuttgart abhalten. Dort soll ein neues Grundsatzprogramm verabschiedet werden. Stuttgart darf dafür nicht unwidersprochen die Bühne bieten!<br/> <br/><b>Worum es geht</b></p><p>Die AfD steht für eine Politik, die Menschen wegen ihrer Herkunft, Religion, ihres Geschlechts, ihrer sexuellen Identität oder einer Behinderung ausgrenzt, abwertet und ihnen gleiche Rechte und Teilhabe abspricht.</p><p>Sie vertritt ein völkisch-nationalistisches <a href=\"https://freiheitsrechte.org/uploads/publications/Demokratie/GFF_AfD-Gutachten.pdf\" rel=\"noopener\" target=\"_blank\">Gesellschaftsbild</a>, schürt Rassismus und arbeitet daran, demokratische Institutionen und Grundrechte auszuhöhlen. Das ist keine gewöhnliche politische Auseinandersetzung, sondern ein Angriff auf die Grundlagen unseres Zusammenlebens und unserer Demokratie.</p><p>Das ist längst mehr als eine politische Einschätzung. Der Verfassungsschutz stuft mehrere AfD-Landesverbände als gesichert rechtsextremistische Bestrebung ein. Darunter sind Sachsen, Sachsen-Anhalt, Niedersachsen, Thüringen und Brandenburg. Dazu werden mehrere Landesverbände vom Verfassungsschutz beobachtet. Auch die Bundespartei selbst steht unter Beobachtung des Bundesverfassungsschutzes. Gerichte haben bestätigt, dass der AfD-Politiker Björn Höcke als Faschist bezeichnet werden durfte.</p><p>Die Stadt Stuttgart ist zu 48 Prozent Teilhaberin der Messe Stuttgart und trägt politische Verantwortung dafür, wem sie ihre Räume und Infrastruktur zur Verfügung stellt! Sie muss alles in ihrer Macht Stehende tun, um den Bundesparteitag der AFD in der Messe Stuttgart zu verhindern und das eigene Leitbild in die Tat umsetzen: \"Die Landeshauptstadt Stuttgart bekennt sich ... klar zur gleichberechtigten Teilhabe aller Bevölkerungsgruppen am gesellschaftlichen Leben, erkennt vielfältige Lebensformen an und stellt sich gegen alle Formen von Menschenfeindlichkeit, Diskriminierung, Antisemitismus, Ausgrenzung und Rassismus...\"</p><p>Quellen:</p><p>Grundsatzurteil des OVG NRW vom 13. Mai 2024 (Az. 5 A 1218/22)</p><p><a href=\"https://nrwe.justiz.nrw.de/ovgs/ovg_nrw/j2024/5_A_1218_22_Urteil_20240513.html\" rel=\"noopener\" target=\"_blank\">https://nrwe.justiz.nrw.de/ovgs/ovg_nrw/j2024/5_A_1218_22_Urteil_20240513.html</a></p><p>Bundeszentrale für politische Bildung: Die Programmatik der AfD<br/><a href=\"https://www.bpb.de/themen/parteien/parteien-in-deutschland/afd/273132/die-programmatik-der-afd/\" rel=\"noopener\" target=\"_blank\">https://www.bpb.de/themen/parteien/parteien-in-deutschland/afd/273132/die-programmatik-der-afd/</a></p><p>Mediendienst Integration: \"Die Landesverbände in <a href=\"https://mik.brandenburg.de/mik/de/service/presse/pressemitteilungen/detail-pm-und-meldungen/~14-08-2025-einstufungsvernerk-lv-afd#\" rel=\"noopener\" target=\"_blank\">Brandenburg</a>, <a href=\"https://www.sueddeutsche.de/politik/afd-verfassungsschutz-rechtsextremismus-1.5471538\" rel=\"noopener\" target=\"_blank\">Thüringen</a>, <a href=\"https://www.tagesschau.de/inland/innenpolitik/verfassungsschutz-afd-sachsen-rechtsextremistisch-100.html\" rel=\"noopener\" target=\"_blank\">Sachsen</a>, <a href=\"https://www.verwaltungsgericht-hannover.niedersachsen.de/aktuelles/pressemitteilungen/niedersachsischer-verfassungsschutz-darf-den-afd-landesverband-niedersachsen-vorlaufig-zum-beobachtungsobjekt-von-erheblicher-bedeutung-hochstufen-251275.html\" rel=\"noopener\" target=\"_blank\">Niedersachsen</a> und <a href=\"https://www.tagesschau.de/eilmeldung/afd-sachsen-anhalt-rechtsextremistisch-100.html\" rel=\"noopener\" target=\"_blank\">Sachsen-Anhalt</a> gelten als gesichert rechtsextrem.\"<br/><a href=\"https://mediendienst-integration.de/extremismus/rechtsextremismus/ist-die-afd-rechtsextrem/\" rel=\"noopener\" target=\"_blank\">https://mediendienst-integration.de/extremismus/rechtsextremismus/ist-die-afd-rechtsextrem/</a></p><p>Correktiv: <a href=\"https://correctiv.org/aktuelles/afd/2026/06/17/wie-stuft-der-verfassungsschutz-die-afd-in-den-bundeslaendern-ein/\" rel=\"noopener\" target=\"_blank\">https://correctiv.org/aktuelles/afd/2026/06/17/wie-stuft-der-verfassungsschutz-die-afd-in-den-bundeslaendern-ein/</a></p><p>„Remigration“ und Demokratie-Angriffe: Verfassungsschutz legt auf 682 Seiten gegen AfD nach: <a href=\"https://correctiv.org/aktuelles/afd/2026/12/15/remigration-und-demokratie-angriffe-verfassungsschutz-legt-auf-682-seiten-gegen-afd-nach/\" rel=\"noopener\" target=\"_blank\">https://correctiv.org/aktuelles/afd/2026/12/15/remigration-und-demokratie-angriffe-verfassungsschutz-legt-auf-682-seiten-gegen-afd-nach/</a></p><p>Björn Höcke durfte als Faschist bezeichnet werden: <a href=\"https://www.studentenbewegung-frankfurt.de/wp-content/uploads/2020/02/190926_vg_meiningen_faschismus_hoecke.pdf\" rel=\"noopener\" target=\"_blank\">https://www.studentenbewegung-frankfurt.de/wp-content/uploads/2020/02/190926_vg_meiningen_faschismus_hoecke.pdf</a></p>",
+    "started_by": "Manja Reinholdt",
+    "category": "Verwaltung",
+    "category_url": "https://www.openpetition.de/petitionen?category=12#petitionen",
+    "country": "DE",
+    "signatures": 37,
+    "start_date": "2026-12-23",
+    "closed": false,
+    "lang": "de",
+    "campaign_id": "openpetition:kein-afd-bundesparteitag-in-der-messe-stuttgart-2027-keine-buehne-fuer-rechtsextreme",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "deadline": "2027-06-04",
+    "status": "online",
+    "last_seen": "2026-12-30T13:18:54-06:00",
+    "offline_since": null,
+    "tags": [
+      "Stuttgart",
+      "Messe",
+      "Politische",
+      "AfD-Bundesparteitag",
+      "Verfassungsschutz",
+      "Verhindern",
+      "Verfügung",
+      "Stadt",
+      "Handlungsspielräume",
+      "Bundesparteitag"
+    ],
+    "last_checked": "2026-12-30T13:18:54-06:00"
+  },
+  "keine-deponie-in-pettneu-schutz-fuer-unsere-natur-unsere-kinder-und-unsere-heimat": {
+    "slug": "keine-deponie-in-pettneu-schutz-fuer-unsere-natur-unsere-kinder-und-unsere-heimat",
+    "first_seen": "2026-12-30T13:18:54-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 174
+      }
+    ],
+    "title": "Keine Deponie in Pettneu  – Schutz für unsere Natur, unsere Kinder und unsere Heimat!“",
+    "summary": "Wir fordern die Verhinderung der geplanten Bodenaushubdeponie in Pettneu am Arlberg. Der Schutz unserer Natur, des Waldes, unserer Kinder und des Schulweges sowie die Sicherheit der Anwohner müssen Vorrang haben. Wir fordern eine umfassende Prüfung der Umwelt-, Lärm- und Verkehrsbelastung sowie möglicher Gefahren für den Hang und den darunter verlaufenden S16-Tunnel. Unsere Heimat darf nicht zum Ablagerungsplatz für 71.000 m³ Bodenaushub werden! Quellen: https://www.pettneu.gv.at/Verhandlung_Bod",
+    "image_url": "https://www.openpetition.eu/images/petition/keine-deponie-in-pettneu-schutz-fuer-unsere-natur-unsere-kinder-und-unsere-heimat_1798625936_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/keine-deponie-in-pettneu-schutz-fuer-unsere-natur-unsere-kinder-und-unsere-heimat",
+    "recipient": "Streng Bau (Fröschl)",
+    "description_full": "<!--marker--><p>Wir fordern die Verhinderung der geplanten Bodenaushubdeponie in Pettneu am Arlberg. Der Schutz unserer Natur, des Waldes, unserer Kinder und des Schulweges sowie die Sicherheit der Anwohner müssen Vorrang haben. Wir fordern eine umfassende Prüfung der Umwelt-, Lärm- und Verkehrsbelastung sowie möglicher Gefahren für den Hang und den darunter verlaufenden S16-Tunnel. Unsere Heimat darf nicht zum Ablagerungsplatz für 71.000 m³ Bodenaushub werden!</p><p>Quellen:</p><p><a href=\"https://www.pettneu.gv.at/Verhandlung_Bodenaushubdeponie\" rel=\"noopener\" target=\"_blank\">https://www.pettneu.gv.at/Verhandlung_Bodenaushubdeponie</a></p><p><a href=\"https://tirol.orf.at/stories/3385528/\" rel=\"noopener\" target=\"_blank\">https://tirol.orf.at/stories/3385528/</a></p>\n<h3>Begründung</h3>\n<!--marker--><p>Warum diese Petition wichtig ist – Gemeinsam gegen die geplante Deponie in Pettneu am Arlberg!</p><p>Die geplante Bodenaushubdeponie mit einem Volumen von rund 71.000 m³ stellt einen erheblichen Eingriff in unsere Natur und unsere unmittelbare Heimat dar. Wir sind der Meinung, dass ein Vorhaben dieser Größenordnung nicht ohne kritische Prüfung und ohne die Einbeziehung der betroffenen Bevölkerung umgesetzt werden darf.</p><p>Es geht dabei nicht nur um die Ablagerung von Bodenaushub, sondern um weitreichende Folgen für Mensch, Natur und Umwelt.</p><p>Besonders kritisch sehen wir folgende Punkte:</p><p>- Natur und Wald: Mögliche Rodung von rund 5.000 m² Wald und der damit verbundene Verlust wertvoller Natur- und Lebensräume.<br/>- Sicherheit: Mögliche Auswirkungen auf die Hangstabilität und die Versickerung von Wasser, insbesondere aufgrund des darunter verlaufenden S16-Tunnels.<br/>- Verkehr: Eine erhebliche zusätzliche Belastung durch tausende Lkw-Fahrten auf Straßen und Wegen, die für ein derartiges Verkehrsaufkommen möglicherweise nicht ausgelegt sind.<br/>- Kinder und Schulweg: Zusätzliche Gefahren für Kinder, die diesen Weg täglich zu Fuß benutzen.<br/>- Lärm und Lebensqualität: Dauerhafte Belastungen durch Lkw-Verkehr, Baumaschinen, Staub und Lärm für die Anwohner.<br/>- Naturschutz: Der Verlust von wertvollen Grünflächen und natürlichen Rückzugsräumen.</p><p>Besonders widersprüchlich erscheint uns, dass entlang der S16 in den vergangenen Jahren umfangreiche Schutzmaßnahmen und Verbauungen errichtet wurden, um Menschen, Infrastruktur und Natur vor Naturgefahren zu schützen, während unmittelbar daneben ein derart großes Deponievorhaben entstehen soll.</p><p>Mit dieser Petition wollen wir unserer Stimme gemeinsam Gehör verschaffen. Wir möchten erreichen, dass die Interessen der Bevölkerung ernst genommen werden und Natur-, Umwelt- und Sicherheitsaspekte nicht wirtschaftlichen Interessen untergeordnet werden.</p><p>Es geht um den Schutz unserer Heimat, unserer Kinder und der Lebensqualität kommender Generationen.</p><p>Bitte unterstützt diese Petition und setzt gemeinsam mit uns ein Zeichen: Unsere Heimat ist schützenswert!</p><p>Quellen:</p><p><a href=\"https://www.pettneu.gv.at/Verhandlung_Bodenaushubdeponie\" rel=\"noopener\" target=\"_blank\">https://www.pettneu.gv.at/Verhandlung_Bodenaushubdeponie</a></p><p><a href=\"https://tirol.orf.at/stories/3385528/\" rel=\"noopener\" target=\"_blank\">https://tirol.orf.at/stories/3385528/</a></p>",
+    "started_by": "Gegen die Bodenaushubdeponie in Pettneu am Arlberg  (Strohsack)",
+    "category": "Umwelt",
+    "category_url": "https://www.openpetition.de/at/petitionen?category=46#petitionen",
+    "country": "AT",
+    "signatures": 174,
+    "start_date": "2026-12-30",
+    "closed": false,
+    "lang": "de",
+    "campaign_id": "openpetition:keine-deponie-in-pettneu-schutz-fuer-unsere-natur-unsere-kinder-und-unsere-heimat",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "deadline": "2027-06-29",
+    "status": "online",
+    "last_seen": "2026-12-30T13:18:54-06:00",
+    "offline_since": null,
+    "tags": [
+      "Natur",
+      "Unserer",
+      "Heimat",
+      "Kinder",
+      "Pettneu",
+      "Schutz",
+      "Umwelt",
+      "Lärm",
+      "Bodenaushubdeponie",
+      "Verlaufenden"
+    ],
+    "last_checked": "2026-12-30T13:18:54-06:00"
+  },
+  "entzug-medienauftrags-kath-ch-und-bitte-nach-verkuendigung-des-unveraenderten-glaubens": {
+    "slug": "entzug-medienauftrags-kath-ch-und-bitte-nach-verkuendigung-des-unveraenderten-glaubens",
+    "first_seen": "2026-12-30T13:18:54-06:00",
+    "signatures_history": [
+      {
+        "checked_at": "2026-12-30T13:18:54-06:00",
+        "count": 174
+      }
+    ],
+    "title": "Entzug Medienauftrags kath.ch und Bitte nach Verkündigung des unveränderten Glaubens",
+    "summary": "Für die Treue zum katholischen Glauben – Entzug des Medienauftrags von kath.ch und Bitte um Verkündigung des Glaubens anhand der Glaubenswahrheiten. Eure Exzellenzen, hochwürdigste Herren Bischöfe Wir bitten Sie, dem Katholischen Medienzentrum den Auftrag für kath.ch zu entziehen und die entsprechende Vereinbarung in Zusammenarbeit mit der RKZ zu beenden. In wiederholt veröffentlichten Beiträgen sehen wir Widersprüche zur katholischen Lehre sowie eine Missachtung jener Gläubigen, die an ihr fest",
+    "image_url": "https://www.openpetition.eu/images/petition/entzug-medienauftrags-kath-ch-und-bitte-nach-verkuendigung-des-unveraenderten-glaubens_1798468201_desktop.jpg",
+    "url": "https://www.openpetition.de/petition/online/entzug-medienauftrags-kath-ch-und-bitte-nach-verkuendigung-des-unveraenderten-glaubens",
+    "recipient": "Schweizerische Bischofskonferenz",
+    "description_full": "<!--marker--><p><b>Für die Treue zum katholischen Glauben – Entzug des Medienauftrags von kath.ch und Bitte um Verkündigung des Glaubens anhand der Glaubenswahrheiten.</b><br/> <br/>Eure Exzellenzen, hochwürdigste Herren Bischöfe<br/>Wir bitten Sie, dem Katholischen Medienzentrum den Auftrag für kath.ch zu entziehen und die entsprechende Vereinbarung in Zusammenarbeit mit der RKZ zu beenden. In wiederholt veröffentlichten Beiträgen sehen wir Widersprüche zur katholischen Lehre sowie eine Missachtung jener Gläubigen, die an ihr festhalten.<br/>Zugleich bitten wir Sie, als Nachfolger der Apostel die nachfolgende Glaubenwahrheiten ins Zentrum Ihrer Verkündigung zu stellen und den Gläubigen in der Schweiz damit Orientierung zu geben.<br/>Gerade in Zeiten der Verwirrung können solche Glaubenwahrheiten Klarheit in immer wiederkehrenden Fragen schaffen, insbesondere in der Frage der Frauenordination.<br/> <br/><b>Glaubenswahrheiten – Euer Herz lasse sich nicht verwirren (Joh 14,1)</b><br/>1. Der eine und dreifaltige Gott, offenbart in Jesus Christus<br/>Die Kirche lehrt, dass Gott einer ist in drei göttlichen Personen: Vater, Sohn und Heiliger Geist. Jesus Christus, der ewige Sohn des Vaters, ist wahrer Gott und wahrer Mensch, aus der Jungfrau Maria geboren. Durch seinen Tod und seine Auferstehung hat er uns erlöst. Er allein ist der Erlöser der Welt und der Mittler zwischen Gott und den Menschen.<br/> <br/>2. Die Heilige Schrift, die apostolische Überlieferung, die Kirche und die Gottesmutter<br/>Die Kirche lehrt, dass die Heilige Schrift das unter der Eingebung des Heiligen Geistes aufgezeichnete Wort Gottes ist. In der Dogmatischen Konstitution Dei Verbum des Zweiten Vatikanischen Konzils und in den Beschlüssen des Konzils von Trient lehrt sie, dass die Heilige Schrift und die apostolische Überlieferung mit gleicher Ehrfurcht anzunehmen und zu verehren sind. Das kirchliche Lehramt dient dem Wort Gottes, bewahrt es treu und legt es verbindlich aus.<br/>Die Kirche lehrt, dass sie die eine, heilige, katholische und apostolische Kirche ist, die Christus gegründet hat und die vom Nachfolger Petri und den Bischöfen in Gemeinschaft mit ihm geleitet wird.<br/>Die Kirche lehrt: Extra Ecclesiam nulla salus – ausserhalb der Kirche kein Heil. Auch wer Christus und seine Kirche ohne eigene Schuld nicht kennt, kann nur durch die Gnade Christi gerettet werden.<br/>Die Kirche lehrt die vier marianischen Dogmen: Maria ist die wahre Gottesmutter. Sie wurde vom ersten Augenblick ihrer Empfängnis an vor der Erbsünde bewahrt, blieb vor, bei und nach der Geburt Jesu Jungfrau und wurde am Ende ihres irdischen Lebens mit Leib und Seele in die Herrlichkeit des Himmels aufgenommen.<br/> <br/>3. Die sakramentale Ordnung<br/>Die Kirche lehrt, dass die sieben Sakramente von Christus eingesetzte Gnadenmittel sind. In der Eucharistie ist der Herr wahrhaft, wirklich und wesentlich gegenwärtig. Die Kirche ruft zur würdigen Feier der heiligen Messe und zum Empfang des Sakraments der Beichte auf.<br/>Die Kirche lehrt, dass die heilige Weihe nur einem getauften Mann gültig gespendet werden kann. Papst Johannes Paul II. hat im Apostolischen Schreiben Ordinatio sacerdotalis bekräftigt, dass die Kirche keinerlei Vollmacht besitzt, Frauen die Priesterweihe zu spenden. Diese Lehre ist von allen Gläubigen endgültig festzuhalten.<br/> <br/>4. Das sittliche Gesetz<br/>Die Kirche lehrt die bleibende Geltung des göttlichen und natürlichen Sittengesetzes. Gottes Barmherzigkeit hebt seinen Ruf zur Umkehr nicht auf. Die Kirche verteidigt das menschliche Leben von der Empfängnis bis zum natürlichen Tod und die Ehe als unauflöslichen Bund zwischen Mann und Frau.<br/> <br/>5. Das ewige Leben und die letzten Dinge<br/>Die Kirche lehrt die Unsterblichkeit der Seele, das besondere Gericht nach dem Tod, die himmlische Seligkeit, die Läuterung im Fegefeuer und die ewige Verdammnis derer, die ohne Reue in Todsünde sterben. Sie lehrt die Wiederkunft Christi, die Auferstehung der Toten und das Jüngste Gericht.<br/>Wir bitten die allerseligste Jungfrau und Gottesmutter Maria um ihre Fürsprache, damit die Hirten der Kirche den ihnen anvertrauten Glauben treu verkünden und die Gläubigen zum ewigen Heil führen.</p><p>In Hochachtung und Demut gegeben zu Sankt Stephanus 2026<br/><b>Glaubenstreue Katholiken</b><br/> </p><p><b>Kirchliche Quellen und lehramtliche Grundlagen</b></p><ul><li>Zweites Vatikanisches Konzil, Dogmatische Konstitution Dei Verbum, insbesondere Nr. 9–10.</li><li>Konzil von Trient, 4. Sitzung: Dekret über die Heiligen Schriften und die apostolischen Überlieferungen.</li><li>Katechismus der Katholischen Kirche (KKK), Nr. 80–87, 490–493, 499–501, 846–848, 966, 1374, 1577 und 1021–1060.</li><li>Papst Johannes Paul II., Apostolisches Schreiben Ordinatio sacerdotalis, Nr. 4.</li></ul>\n<h3>Begründung</h3>\n<!--marker--><p>Für die Treue zum katholischen Glauben</p>",
+    "started_by": "Glaubenstreue Katholiken",
+    "category": "Medien",
+    "category_url": "https://www.openpetition.de/ch/petitionen?category=32#petitionen",
+    "country": "CH",
+    "signatures": 174,
+    "goal": 2000,
+    "start_date": "2026-12-26",
+    "closed": false,
+    "lang": "de",
+    "campaign_id": "openpetition:entzug-medienauftrags-kath-ch-und-bitte-nach-verkuendigung-des-unveraenderten-glaubens",
+    "i18n_state": {
+      "en": "fehlt"
+    },
+    "deadline": "2027-06-25",
+    "status": "online",
+    "last_seen": "2026-12-30T13:18:54-06:00",
+    "offline_since": null,
+    "tags": [
+      "Kirche",
+      "Lehrt",
+      "Katholischen",
+      "Gläubigen",
+      "Christus",
+      "Heilige",
+      "Kath",
+      "Verkündigung",
+      "Glauben",
+      "Bitten"
+    ],
+    "last_checked": "2026-12-30T13:18:54-06:00"
   }
 }
