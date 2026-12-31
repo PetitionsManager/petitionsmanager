@@ -649,7 +649,22 @@
          "Liberapay."),
        T("support.help.btn", "Mithelfen"),
        { mailto: T("mail.wantToSupport", "Ich möchte unterstützen"),
-         donate: true }],
+         donate: true,
+         html: "<p>" + esc(T("support.donateWhy",
+             "Wir nutzen Liberapay, weil der Dienst gemeinnützig ist, als " +
+             "offenes Projekt entwickelt wird und nichts von der Spende " +
+             "einbehält. Es gehen nur die Gebühren für die Zahlung ab.")) +
+           "</p><p>" + esc(T("support.donateAccount",
+             "Liberapay verlangt ein Konto, denn im Mittelpunkt stehen dort " +
+             "regelmäßige, auch kleine Spenden. Sie helfen Projekten " +
+             "nachhaltig und langfristig. Das zeigt auch die Auswahl der " +
+             "Beträge.")) +
+           "</p><p>" + esc(T("support.donateOnce",
+             "Nur einmal spenden? Dort „Manuelle Erneuerung“ wählen und " +
+             "einmal bezahlen. Danach wird nichts von selbst abgebucht.")) +
+           "</p><p>" + esc(T("support.donateOther",
+             "Lieber ohne Liberapay? Dann bitte über „Mithelfen“ bei uns " +
+             "melden. Wir freuen uns.")) + "</p>" }],
       ["fa-share-nodes",
        T("support.share.q", "Möchtest du die App teilen?"),
        T("support.share.a",

@@ -3,6 +3,11 @@
 Neueste Fassung zuerst. Die Nummer ist `CACHE` in
 `webapp/sw.js`; sie steigt mit jeder Änderung an der App.
 
+## v83
+
+- Unter „Möchtest du helfen?“ steht jetzt, warum PetitionsManager Liberapay
+  nutzt, warum dort ein Konto nötig ist und wie man nur einmal spendet.
+
 ## v82
 
 - „Finanziell unterstützen“ führt jetzt zur Liberapay-Seite von

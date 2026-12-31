@@ -633,6 +633,10 @@ window.PM_TEXTS = {
       kodexText: "Nach diesen Regeln entscheiden wir, welche Petitionsplattform in die App kommt und welche nicht.",
       kodexBtn: "Verstoß melden",
       donate: "Finanziell unterstützen",
+      donateWhy: "Wir nutzen Liberapay, weil der Dienst gemeinnützig ist, als offenes Projekt entwickelt wird und nichts von der Spende einbehält. Es gehen nur die Gebühren für die Zahlung ab.",
+      donateAccount: "Liberapay verlangt ein Konto, denn im Mittelpunkt stehen dort regelmäßige, auch kleine Spenden. Sie helfen Projekten nachhaltig und langfristig. Das zeigt auch die Auswahl der Beträge.",
+      donateOnce: "Nur einmal spenden? Dort „Manuelle Erneuerung“ wählen und einmal bezahlen. Danach wird nichts von selbst abgebucht.",
+      donateOther: "Lieber ohne Liberapay? Dann bitte über „Mithelfen“ bei uns melden. Wir freuen uns.",
       shareText: "Behalte Petitionen mehrerer Plattformen im Blick.",
       linkCopied: "Link kopiert",
       copyPrompt: "Link kopieren:"
@@ -1385,6 +1389,10 @@ window.PM_TEXTS = {
       kodexText: "These are the rules by which we decide which petition platform goes into the app and which does not.",
       kodexBtn: "Report a violation",
       donate: "Support financially",
+      donateWhy: "We use Liberapay because it is a non-profit, is developed as an open project and takes no cut of your donation. Only the payment processing fees are deducted.",
+      donateAccount: "Liberapay requires an account because it focuses on regular donations, including small ones. They support projects sustainably and in the long term. The choice of amounts reflects this too.",
+      donateOnce: "Want to donate just once? Choose “Manual renewal” there and pay once. Nothing is charged automatically after that.",
+      donateOther: "Prefer not to use Liberapay? Please get in touch via “Contribute”. We look forward to hearing from you.",
       shareText: "Keep an eye on petitions from several platforms.",
       linkCopied: "Link copied",
       copyPrompt: "Copy link:"
